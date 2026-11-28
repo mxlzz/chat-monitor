@@ -103,3 +103,6 @@ El usuario solicitó retomar T1. Continúa 0.1.1 publicada en el plugin privado 
 ## 2026-11-28 — Intento T1 en ChatGPT Desktop
 
 Desktop mostró Continúa 0.1.1 y el servidor `continua` en el gestor MCP. En un chat nuevo en modo Chat, la invocación explícita con mención del plugin no abrió el diagnóstico. Bloqueo previo al montaje, sin mediciones, sin activación del botón original. Se descarta la falta de acceso a Desktop como causa del bloqueo actual. [Evidencia](evidence/H0.09-timer-probe.md).
+
+## 2026-11-28 — H0.10 retomada tras T1 bloqueado
+Usuario autoriza retomar script externo. Se preserva H0.09.PUBLISH y el resultado negativo previo al montaje en modo Chat; H0.09 suspendida. Candidato ahora botón nativo de respuesta sin MCP. Reconsulta términos vigentes, documentación y discusión comunitaria no acredita permiso específico de autoenvío; se requiere aclaración oficial. Sin nuevos ensayos, instalaciones, mensajes ni permisos. [Evidencia](evidence/H0.10-external-script.md).

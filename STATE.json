@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "blocked",
   "milestone": "H0",
-  "task": "H0.09.T1",
+  "task": "H0.10.PERMISSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -48,8 +48,8 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "Permiso aplicable para envío desatendido por script externo no establecido; falta verificar aceptación del clic por el host, sin elusión.",
-    "En ChatGPT Desktop y modo Chat, la invocación con la mención de Continúa 0.1.1 no abrió el diagnóstico. Falta comprobar exposición de la herramienta MCP stdio en ese modo. H0.08.P1 diferida y H0.07.E1 bloqueada."
+    "H0.10: permiso específico de activación desatendida de botón nativo de respuesta no establecido; consulta oficial pendiente. La existencia de un comentario favorable en foro no acredita permiso.",
+    "H0.09.T1 bloqueada antes del montaje de widget en modo Chat; suspendida por decisión del usuario. H0.08.P1 diferida; H0.07.E1 bloqueada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -57,12 +57,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.09.T1",
-    "description": "Reabrir T1 si se identifica una vía admitida para que un chat normal invoque el MCP stdio del mismo plugin. Verificar el montaje antes de medir.",
-    "expected_evidence": "evidence/H0.09-timer-probe.md",
-    "acceptance": "Control vence una vez y cancelación no vence. Clasificar cada condición según callback en ausencia, callback al regresar, pérdida de instancia o resultado indeterminado. Sin mensajes automáticos."
+    "task": "H0.10.PERMISSION",
+    "description": "Obtener aclaración oficial sobre extensión privada que activa un botón Continúa nativo de un chat normal tras demora, sin extracción ni elusión; solo si se establece permiso aplicable, diseñar y verificar entrega única en host de prueba.",
+    "expected_evidence": "evidence/H0.10-external-script.md",
+    "acceptance": "Respuesta aplicable y trazable de OpenAI, seguida si procede de prueba única autorizada, sin eludir gesto requerido ni límites. Ausencia de permiso mantiene bloqueo."
   },
-  "last_confirmed_base": "92b67e1b1cb1275a22a3ff326bbaaa7d2fe439e5",
-  "last_change": "Desktop reconoce Continúa 0.1.1, pero la prueba en modo Chat no abrió el widget. La documentación describe stdio en hilos locales y no se identificó una ruta documentada para este plugin en Chat normal. T1 bloqueado antes del montaje.",
+  "last_confirmed_base": "bed3a52acc59a348761af3289bbb52cc2f89c5fc",
+  "last_change": "Reconciliado T1 bloqueado con retorno autorizado a H0.10; fuentes vigentes revisadas, foro no acredita autorización; pendiente aclaración oficial.",
   "updated_at": "2026-11-28"
 }

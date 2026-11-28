@@ -37,3 +37,6 @@ Usuario aprueba aislar ciclo de vida con temporizador local sin servidor común.
 
 ## H0.10 — Script externo (2026-11-28)
 Usuario retoma detección y activación del botón Continúa por script. Priorizar extensión Edge como hipótesis, sin lectura de respuestas ni elusión. H0.09 diferida; H0.10.PERMISSION precede prueba de entrega única en host. No dashboard ni nuevo simulador de reloj.
+
+### Retoma H0.10 tras T1
+H0.09 bloqueada antes del montaje en Chat normal, se suspende conservando publicación y evidencia. H0.10 candidato botón nativo de respuesta; aclaración oficial previa a prueba. No eludir gesto requerido, no instalar ni repetir ensayos sin evidencia nueva.
