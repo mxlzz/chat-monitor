@@ -83,3 +83,6 @@ El usuario confirmó el envío en el chat anfitrión. Se contrastó el límite d
 ## Ensayo de envío a dos chats
 
 La política de navegación del navegador conectado rechazó el acceso a ambos destinos antes de cualquier envío. [Evidencia](evidence/H0.04-work-browser.md#ensayo-de-dos-destinos-existentes).
+
+## 2026-11-28 — Revisión de continuidad
+Inventario personal privado vacío y directorio sin coincidencia para Chat Monitor Test; alcance limitado. E1 pendiente de configuración del Site existente en Desktop, sin nuevas publicaciones ni envíos. Mantener bloqueo de navegación y suspender desarrollo secundario.

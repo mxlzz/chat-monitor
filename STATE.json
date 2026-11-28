@@ -57,7 +57,7 @@
     "expected_evidence": "evidence/H0.07-mcp-events.md",
     "acceptance": "Una única ejecución visible correlacionada con evento real, y cancelación verificada; un 2xx o simulador no es aceptación."
   },
-  "last_confirmed_base": "7d67aefd3539f20450e6d0d8e3371d72fc9c07a8",
-  "last_change": "Ensayo de dos destinos bloqueado por la política del navegador conectado antes de acceder a los chats. Cero envíos.",
+  "last_confirmed_base": "d5565c0cdaef36bd281a1607d1c77470b95b139e",
+  "last_change": "Revisión del inventario: Chat Monitor Test no identificado en el ámbito accesible. E1 sigue bloqueada; falta instalación/conexión y suscripción en Work.",
   "updated_at": "2026-11-28"
 }
