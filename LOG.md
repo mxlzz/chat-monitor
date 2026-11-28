@@ -99,3 +99,7 @@ Usuario decide retomar scripts tras limitación del temporizador en respuesta. C
 ## 2026-11-28 — H0.09 reactivada y actualización publicada
 
 El usuario solicitó retomar T1. Continúa 0.1.1 publicada en el plugin privado existente, verificada por lectura de los seis archivos y en la ficha de ChatGPT. El ensayo stdio confirmó las dos herramientas y la equivalencia del botón original. Chat web no ofreció Continúa en el selector probado y venció la solicitud de acceso a Desktop. T1 espera acceso al host para medir los casos del protocolo. Sin envío. Se conserva H0.10.PERMISSION como línea paralela bloqueada. [Evidencia](evidence/H0.09-timer-probe.md).
+
+## 2026-11-28 — Intento T1 en ChatGPT Desktop
+
+Desktop mostró Continúa 0.1.1 y el servidor `continua` en el gestor MCP. En un chat nuevo en modo Chat, la invocación explícita con mención del plugin no abrió el diagnóstico. Bloqueo previo al montaje, sin mediciones, sin activación del botón original. Se descarta la falta de acceso a Desktop como causa del bloqueo actual. [Evidencia](evidence/H0.09-timer-probe.md).
