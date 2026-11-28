@@ -58,11 +58,11 @@
   ],
   "next_action": {
     "task": "H0.09.T1",
-    "description": "Verificar si ChatGPT Desktop en modo Chat expone herramientas de plugins por stdio. Contrastar estado del proceso y descubrimiento de la herramienta. Abrir el diagnóstico y ejecutar T1 únicamente si el host ofrece la herramienta.",
+    "description": "Reabrir T1 si se identifica una vía admitida para que un chat normal invoque el MCP stdio del mismo plugin. Verificar el montaje antes de medir.",
     "expected_evidence": "evidence/H0.09-timer-probe.md",
     "acceptance": "Control vence una vez y cancelación no vence. Clasificar cada condición según callback en ausencia, callback al regresar, pérdida de instancia o resultado indeterminado. Sin mensajes automáticos."
   },
-  "last_confirmed_base": "744af47b911eb5fe7f6218df4421d7a4af90c45d",
-  "last_change": "Desktop accesible. Continúa 0.1.1 y su servidor figuran instalados. La invocación en modo Chat no abrió el widget. T1 bloqueado antes del montaje. H0.10.PERMISSION conserva su bloqueo.",
+  "last_confirmed_base": "92b67e1b1cb1275a22a3ff326bbaaa7d2fe439e5",
+  "last_change": "Desktop reconoce Continúa 0.1.1, pero la prueba en modo Chat no abrió el widget. La documentación describe stdio en hilos locales y no se identificó una ruta documentada para este plugin en Chat normal. T1 bloqueado antes del montaje.",
   "updated_at": "2026-11-28"
 }
