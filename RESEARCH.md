@@ -46,3 +46,5 @@ Prioridad confirmada por usuario: el mecanismo de envío es condición previa. D
 [H0.04 — Contrato oficial](evidence/H0.04-official-send.md): ui/message formalmente admite active/new; thread entrypoint es instancia por conversación abierta manualmente. Explorar solo si se puede probar transporte por vía documentada; no asumir remoto/desatendido.
 
 [H0.07](evidence/H0.07-mcp-events.md): MCP Events documenta suscripción y callback que activa Work; Sites aloja MCP, combinación de emisión/recepción aún no acreditada. Work a pedido observado; navegador en ejecución por evento no probado. E1 es prueba prioritaria.
+
+[H0.08](evidence/H0.08-widget-probe.md): señal selectiva a widget por instancia, no copiar botón ni leer conversaciones. Fixture 9/9; recepción real y duración de instancia pendientes. No implica permiso para enviar.

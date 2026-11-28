@@ -86,3 +86,6 @@ La política de navegación del navegador conectado rechazó el acceso a ambos d
 
 ## 2026-11-28 — Revisión de continuidad
 Inventario personal privado vacío y directorio sin coincidencia para Chat Monitor Test; alcance limitado. E1 pendiente de configuración del Site existente en Desktop, sin nuevas publicaciones ni envíos. Mantener bloqueo de navegación y suspender desarrollo secundario.
+
+## 2026-11-28 — señal selectiva a widgets
+Usuario propone capturar botones y autoriza prueba. Especificaciones fijadas confirman aislamiento, instancia por hilo y ciclo de vida no garantizado. Fixture 9/9 en JS, sin host real. Inventario y búsqueda sin plugin editable; no se modificó la instalación. P1 real requiere entorno autor. [Evidencia](evidence/H0.08-widget-probe.md).

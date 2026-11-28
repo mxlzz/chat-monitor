@@ -28,3 +28,6 @@ Decisión explícita del usuario: suspender H0.06, dashboard y desarrollo de com
 
 ## H0.07 — Activación de Work desde Sites (2026-11-26)
 Nueva hipótesis solicitada: Work como controlador de conversaciones originales (sin migrarlas). Tras envío a pedido observado, priorizar E1 Site → evento MCP → Work con marcador sintético; E2 navegador en ejecución por evento; E3 envío único solo con permiso y autorización específica. Ver evidence/H0.07-mcp-events.md. No adoptar arquitectura ni iniciar dashboard; no crear/pasar por tareas de otros proyectos. H0.06 diferida.
+
+## H0.08 — Widget por conversación (2026-11-28)
+Usuario autoriza explorar registro de botones. Ensayo de señal inocua selectiva a dos widgets antes de evaluar envío. Mantener H0.07 como línea bloqueada y no repetir navegación rechazada. P1 exige plugin existente y no genera mensajes; P2 solo con permiso comprobado. No dashboard.

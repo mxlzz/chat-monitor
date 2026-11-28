@@ -3,16 +3,17 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "blocked",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.07.E1",
+  "task": "H0.08.P1",
   "completed_tasks": [
     "H0.01",
     "H0.02",
     "H0.03",
     "H0.04",
     "H0.05",
-    "H0.07.DOC"
+    "H0.07.DOC",
+    "H0.08.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -26,7 +27,8 @@
     "evidence/H0.04-official-send.md",
     "evidence/H0.04-private-widget.md",
     "evidence/H0.04-work-browser.md",
-    "evidence/H0.07-mcp-events.md"
+    "evidence/H0.07-mcp-events.md",
+    "evidence/H0.08-widget-probe.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -41,10 +43,9 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "E1: Sites omite el identificador del plugin y la ficha del experimento no aparece en el catálogo web personal.",
-    "No se verificó emisión de eventos desde Sites ni disponibilidad de navegador en Work activado por evento.",
-    "Envío desatendido y finalización confirmada siguen sin establecerse; H1 general bloqueado.",
-    "Ensayo de dos destinos: el navegador conectado rechazó navegar a chatgpt.com."
+    "P1 real requiere acceso al entorno que administra el plugin Continúa instalado; inventario y búsqueda de este chat sin coincidencia editable.",
+    "Ciclo de vida y recepción selectiva del widget real no verificados. Envío desatendido sin permiso aplicable establecido; no ejecutar.",
+    "H0.07.E1 y navegador conectado mantienen sus bloqueos documentados."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -52,12 +53,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.07.E1",
-    "description": "Completar la configuración de este Site en Desktop con la cuenta propietaria. Verificar descubrimiento de monitor.test, suscripción en el mismo chat Work, entrega, respuesta exacta EVENTO_RECIBIDO y baja.",
-    "expected_evidence": "evidence/H0.07-mcp-events.md",
-    "acceptance": "Una única ejecución visible correlacionada con evento real, y cancelación verificada; un 2xx o simulador no es aceptación."
+    "task": "H0.08.P1",
+    "description": "Ampliar en el entorno autor el plugin Continúa existente con modo diagnóstico de marcador fijo; no reinstalar ni enviar al chat. Probar A/B visibles y pestaña inactiva con opt-in, límites y parada ante rechazo. Seguir el protocolo de evidencia H0.08.",
+    "expected_evidence": "evidence/H0.08-widget-probe.md",
+    "acceptance": "Solo B muestra PRUEBA_RECIBIDA sin clic local ni nuevo turno; A no cambia; recepción única y expiración; registrar comportamiento al cambiar pestañas. No aceptar simulación como resultado real."
   },
-  "last_confirmed_base": "d5565c0cdaef36bd281a1607d1c77470b95b139e",
-  "last_change": "Revisión del inventario: Chat Monitor Test no identificado en el ámbito accesible. E1 sigue bloqueada; falta instalación/conexión y suscripción en Work.",
+  "last_confirmed_base": "d0a93309739a513c999932923973893a39d353d6",
+  "last_change": "H0.08 fixture 9/9; contrato widget verificado y P1 real pendiente del acceso al plugin existente.",
   "updated_at": "2026-11-28"
 }
