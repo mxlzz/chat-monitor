@@ -92,3 +92,6 @@ Usuario propone capturar botones y autoriza prueba. Especificaciones fijadas con
 
 ## 2026-11-28 — temporizador de diagnóstico
 Usuario aprueba temporizador propio antes de script externo. HTML separado listo; Node PASS con DOM sintético y temporizadores reales. Chromium denegó archivo; no se eludió. HEAD cambió durante trabajo y se preservaron hallazgos de plugin stdio localizado. Este inventario editable vacío; sin edición del plugin ni mensajes. T1 pendiente en entorno autor; H0.08 diferida. Ver evidencia H0.09.
+
+## 2026-11-28 — Retorno a script externo
+Usuario decide retomar scripts tras limitación del temporizador en respuesta. Contraste Chrome alarms y MDN: reloj independiente no garantiza activación humana; clic sintético distinguible. Preferencia provisional extensión Edge; no autorización de servicio acreditada ni ensayo real. H0.09 diferida. Ver evidencia H0.10.

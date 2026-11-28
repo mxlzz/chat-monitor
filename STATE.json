@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "blocked",
   "milestone": "H0",
-  "task": "H0.09.T1",
+  "task": "H0.10.PERMISSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -14,7 +14,8 @@
     "H0.05",
     "H0.07.DOC",
     "H0.08.FIXTURE",
-    "H0.09.LOCAL"
+    "H0.09.LOCAL",
+    "H0.10.DOC"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -30,7 +31,8 @@
     "evidence/H0.04-work-browser.md",
     "evidence/H0.07-mcp-events.md",
     "evidence/H0.08-widget-probe.md",
-    "evidence/H0.09-timer-probe.md"
+    "evidence/H0.09-timer-probe.md",
+    "evidence/H0.10-external-script.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -45,9 +47,8 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "La publicación de la actualización requiere un archivo local y el entorno de ejecución no está disponible. T1 necesita acceso a ChatGPT con el plugin actualizado.",
-    "Persistencia y ejecución en segundo plano del widget no verificadas; permiso de envío desatendido no establecido.",
-    "H0.08.P1 diferida; H0.07.E1 y navegador conectado mantienen bloqueos."
+    "Permiso aplicable para envío desatendido por script externo no establecido; falta verificar aceptación del clic por el host, sin elusión.",
+    "No hay control del host ChatGPT para ensayar desde esta sesión. H0.09.T1 y H0.08.P1 diferidas; H0.07.E1 bloqueada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -55,12 +56,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.09.T1",
-    "description": "Empaquetar y actualizar el plugin privado existente con el servidor ya preparado. Verificar lanzamiento del diagnóstico y ejecutar T1 en ChatGPT.",
-    "expected_evidence": "evidence/H0.09-timer-probe.md",
-    "acceptance": "Medición del callback en ausencia o resultado negativo por condición; no inferir de simulador. Sin autoenvío ni reinstalación innecesaria."
+    "task": "H0.10.PERMISSION",
+    "description": "Aclarar permiso específico de automatización opt-in de un control propio sin extracción ni elusión. Si se establece, preparar prueba única en chat descartable con aceptación del host y autorización expresa; no repetir simuladores del reloj.",
+    "expected_evidence": "evidence/H0.10-external-script.md",
+    "acceptance": "Permiso aplicable y entrega única observada en el destino original, respetando gesto requerido, identidad, borrador, finalización y cancelación; denegación cierra la vía."
   },
-  "last_confirmed_base": "114b6b61675826bf54ae3b06ce72184c28de1b44",
-  "last_change": "Código del servidor con H0.09 verificado por ensayo MCP sintético. Plugin instalado y T1 real pendientes.",
+  "last_confirmed_base": "031cb724c3732fc24e29aff07cb7019414d9e000",
+  "last_change": "Usuario retoma script externo. Extensión Edge candidata provisional; clic sintético no equivale a gesto humano. H0.09 diferida.",
   "updated_at": "2026-11-28"
 }

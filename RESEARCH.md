@@ -50,3 +50,5 @@ Prioridad confirmada por usuario: el mecanismo de envío es condición previa. D
 [H0.08](evidence/H0.08-widget-probe.md): señal selectiva a widget por instancia, no copiar botón ni leer conversaciones. Fixture 9/9; recepción real y duración de instancia pendientes. No implica permiso para enviar.
 
 [H0.09](evidence/H0.09-timer-probe.md): temporizador visual sin backend compartido. Ensayo local no acredita ciclo de vida del host ni envío.
+
+[H0.10](evidence/H0.10-external-script.md): script externo y reloj de extensión; aceptación del clic y permiso no establecidos. No inferir capacidad de envío.

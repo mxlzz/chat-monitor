@@ -34,3 +34,6 @@ Usuario autoriza explorar registro de botones. Ensayo de señal inocua selectiva
 
 ## H0.09 — Temporizador propio del widget (2026-11-28)
 Usuario aprueba aislar ciclo de vida con temporizador local sin servidor común. H0.08.P1 diferida; conservar evidencia de plugin stdio identificado. T1 control y ausencia, sin red ni envío; no valida R4. H1/dashboard suspendidos.
+
+## H0.10 — Script externo (2026-11-28)
+Usuario retoma detección y activación del botón Continúa por script. Priorizar extensión Edge como hipótesis, sin lectura de respuestas ni elusión. H0.09 diferida; H0.10.PERMISSION precede prueba de entrega única en host. No dashboard ni nuevo simulador de reloj.
