@@ -3,7 +3,7 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "blocked",
   "milestone": "H0",
   "task": "H0.08.P1",
   "completed_tasks": [
@@ -43,7 +43,7 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "P1 real requiere acceso al entorno que administra el plugin Continúa instalado; inventario y búsqueda de este chat sin coincidencia editable.",
+    "Plugin privado localizado: el manifiesto instalado usa stdio. P1 requiere entorno de ejecución para el backend privado compartido y acceso a dos instancias en el host.",
     "Ciclo de vida y recepción selectiva del widget real no verificados. Envío desatendido sin permiso aplicable establecido; no ejecutar.",
     "H0.07.E1 y navegador conectado mantienen sus bloqueos documentados."
   ],
@@ -54,11 +54,11 @@
   ],
   "next_action": {
     "task": "H0.08.P1",
-    "description": "Ampliar en el entorno autor el plugin Continúa existente con modo diagnóstico de marcador fijo; no reinstalar ni enviar al chat. Probar A/B visibles y pestaña inactiva con opt-in, límites y parada ante rechazo. Seguir el protocolo de evidencia H0.08.",
+    "description": "Preparar el backend privado compartido en un entorno de ejecución disponible y ampliar el plugin identificado con un diagnóstico separado. Verificar las dos instancias en ChatGPT conforme a P1.",
     "expected_evidence": "evidence/H0.08-widget-probe.md",
     "acceptance": "Solo B muestra PRUEBA_RECIBIDA sin clic local ni nuevo turno; A no cambia; recepción única y expiración; registrar comportamiento al cambiar pestañas. No aceptar simulación como resultado real."
   },
-  "last_confirmed_base": "d0a93309739a513c999932923973893a39d353d6",
-  "last_change": "H0.08 fixture 9/9; contrato widget verificado y P1 real pendiente del acceso al plugin existente.",
+  "last_confirmed_base": "1018803a8370d60cf7c4c32250df367249ec635e",
+  "last_change": "Identificado y leído el plugin Continúa instalado. El Site homónimo no es su servidor configurado. Ejecución no disponible.",
   "updated_at": "2026-11-28"
 }
