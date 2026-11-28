@@ -3,7 +3,7 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "blocked",
   "milestone": "H0",
   "task": "H0.09.T1",
   "completed_tasks": [
@@ -49,7 +49,7 @@
   ],
   "blockers": [
     "Permiso aplicable para envío desatendido por script externo no establecido; falta verificar aceptación del clic por el host, sin elusión.",
-    "H0.09.T1 necesita acceso a ChatGPT Desktop para abrir el diagnóstico de Continúa 0.1.1. H0.08.P1 diferida y H0.07.E1 bloqueada."
+    "En ChatGPT Desktop y modo Chat, la invocación con la mención de Continúa 0.1.1 no abrió el diagnóstico. Falta comprobar exposición de la herramienta MCP stdio en ese modo. H0.08.P1 diferida y H0.07.E1 bloqueada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -58,11 +58,11 @@
   ],
   "next_action": {
     "task": "H0.09.T1",
-    "description": "Abrir el diagnóstico desde Continúa 0.1.1 en un chat normal de prueba y ejecutar T1. Medir control visible, cancelación, cambios de pestaña y conversación, y 5 min si procede. Registrar tiempos relativos y clasificación sin activar el botón original.",
+    "description": "Verificar si ChatGPT Desktop en modo Chat expone herramientas de plugins por stdio. Contrastar estado del proceso y descubrimiento de la herramienta. Abrir el diagnóstico y ejecutar T1 únicamente si el host ofrece la herramienta.",
     "expected_evidence": "evidence/H0.09-timer-probe.md",
     "acceptance": "Control vence una vez y cancelación no vence. Clasificar cada condición según callback en ausencia, callback al regresar, pérdida de instancia o resultado indeterminado. Sin mensajes automáticos."
   },
-  "last_confirmed_base": "9a982585cbe5dd58069e72de6ab25cc9c5186ff9",
-  "last_change": "H0.09 reactivada. Continúa 0.1.1 publicada y verificada en la ficha de ChatGPT. Diagnóstico verificado por stdio local. T1 pendiente de acceso a Desktop. H0.10.PERMISSION conserva su bloqueo.",
+  "last_confirmed_base": "744af47b911eb5fe7f6218df4421d7a4af90c45d",
+  "last_change": "Desktop accesible. Continúa 0.1.1 y su servidor figuran instalados. La invocación en modo Chat no abrió el widget. T1 bloqueado antes del montaje. H0.10.PERMISSION conserva su bloqueo.",
   "updated_at": "2026-11-28"
 }
