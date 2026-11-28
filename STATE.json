@@ -3,7 +3,7 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "blocked",
   "milestone": "H0",
   "task": "H0.09.T1",
   "completed_tasks": [
@@ -45,7 +45,7 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "T1 en ChatGPT requiere entorno autor del plugin instalado identificado por otra ejecución; este inventario editable vacío. El backend compartido de H0.08 no es necesario.",
+    "La publicación de la actualización requiere un archivo local y el entorno de ejecución no está disponible. T1 necesita acceso a ChatGPT con el plugin actualizado.",
     "Persistencia y ejecución en segundo plano del widget no verificadas; permiso de envío desatendido no establecido.",
     "H0.08.P1 diferida; H0.07.E1 y navegador conectado mantienen bloqueos."
   ],
@@ -56,11 +56,11 @@
   ],
   "next_action": {
     "task": "H0.09.T1",
-    "description": "Incorporar timer-probe.html como recurso diagnóstico separado en Continúa existente (stdio). Probar control visible, pestaña inactiva, cambio de conversación y, si procede, 5 min. Sin enviar mensajes. Registrar callback y retraso, distinguir destrucción/remontaje y ejecución tardía.",
+    "description": "Empaquetar y actualizar el plugin privado existente con el servidor ya preparado. Verificar lanzamiento del diagnóstico y ejecutar T1 en ChatGPT.",
     "expected_evidence": "evidence/H0.09-timer-probe.md",
     "acceptance": "Medición del callback en ausencia o resultado negativo por condición; no inferir de simulador. Sin autoenvío ni reinstalación innecesaria."
   },
-  "last_confirmed_base": "1c6f0fedc26df60c77b335862d288c220289edc8",
-  "last_change": "Diagnóstico HTML listo; prueba Node PASS con DOM sintético; Chromium bloqueó archivo. Reconciliado hallazgo paralelo del plugin stdio; falta T1 en host.",
+  "last_confirmed_base": "114b6b61675826bf54ae3b06ce72184c28de1b44",
+  "last_change": "Código del servidor con H0.09 verificado por ensayo MCP sintético. Plugin instalado y T1 real pendientes.",
   "updated_at": "2026-11-28"
 }
