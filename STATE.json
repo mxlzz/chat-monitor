@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.10.PERMISSION",
+  "task": "H0.10.E1",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -16,7 +16,9 @@
     "H0.08.FIXTURE",
     "H0.09.LOCAL",
     "H0.10.DOC",
-    "H0.09.PUBLISH"
+    "H0.09.PUBLISH",
+    "H0.10.PERMISSION",
+    "H0.10.E1.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -48,8 +50,8 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "H0.10: respuesta favorable para uso personal reportada por propietario; falta confirmar texto y alcance del permiso de activación desatendida. No se ha probado detección ni entrega.",
-    "H0.09.T1 bloqueada antes del montaje de widget en modo Chat; suspendida por decisión del usuario. H0.08.P1 diferida; H0.07.E1 bloqueada."
+    "E1 requiere carga voluntaria de extensión y ensayo de una única entrega en chat normal descartable de Edge; detección y envío reales no verificados.",
+    "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -57,12 +59,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.10.PERMISSION",
-    "description": "Confirmar el alcance de la respuesta favorable de soporte reportada por el propietario, a partir de su texto pertinente anonimizado. Si cubre el clic desatendido sin elusión, avanzar a E1 de entrega única en un chat de prueba, sin dependencias del plugin.",
+    "task": "H0.10.E1",
+    "description": "Cargar voluntariamente paquete E1 en Edge, preparar chat descartable con botón Continúa E1-7K4, confirmar condiciones, armar 30 s una vez y observar entrega. No sortear restricciones.",
     "expected_evidence": "evidence/H0.10-external-script.md",
-    "acceptance": "Respuesta aplicable al caso concreto, preservando condiciones; E1 posterior requiere identidad del control, opt-in, ausencia de borrador/generación, cancelación, una entrega observada y no eludir gestos o restricciones."
+    "acceptance": "Un solo mensaje Continúa observado en el mismo chat, sin intervención manual en envío ni duplicados, o resultado negativo explícito. Detección y entrega reales separadas; no extrapolar a modo de fondo."
   },
-  "last_confirmed_base": "166a295f734bbcd8cf1a34fb983f018f33282366",
-  "last_change": "Respuesta favorable de uso personal reportada; protocolo E1 acotado preparado. Pendiente confirmar alcance de la respuesta, sin nueva consulta por defecto.",
+  "last_confirmed_base": "bd7d5586c6e10618d89b0feb3a55435fe8a9a2dd",
+  "last_change": "Respuesta específica comunicada por usuario; permiso acotado, E1 empaquetado y validado 10/10 en fixture. Falta ensayo real opt-in.",
   "updated_at": "2026-11-28"
 }

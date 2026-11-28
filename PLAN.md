@@ -40,3 +40,6 @@ Usuario retoma detección y activación del botón Continúa por script. Prioriz
 
 ### Retoma H0.10 tras T1
 H0.09 bloqueada antes del montaje en Chat normal, se suspende conservando publicación y evidencia. H0.10 candidato botón nativo de respuesta; aclaración oficial previa a prueba. No eludir gesto requerido, no instalar ni repetir ensayos sin evidencia nueva.
+
+### H0.10 — E1 habilitado de forma acotada
+Respuesta favorable específica comunicada por usuario; ensayo mínimo autorizado dentro de límites documentados. Fixture y paquete listos; probar solo una entrega en chat descartable visible y enfocado. No validar R4 ni H1 global a partir de E1; no dashboard. Reevaluar A-H0 tras ensayo real.

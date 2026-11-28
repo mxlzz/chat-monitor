@@ -54,3 +54,5 @@ Prioridad confirmada por usuario: el mecanismo de envío es condición previa. D
 [H0.10](evidence/H0.10-external-script.md): script externo y reloj de extensión; aceptación del clic y permiso no establecidos. No inferir capacidad de envío.
 
 H0.10: reconsulta de términos y documentación el 2026-11-28; comentario comunitario favorable a clics en editor GPT no acredita autorización de autoenvío en chats normales. Ver anexo actualizado. Consulta oficial pendiente.
+
+H0.10: usuario comunica respuesta favorable específica para extensión local de uso personal bajo límites consultados. E1 candidato MV3 de permisos temporales, prueba sintética 10/10. Falta host real, no permiso general ni extracción.

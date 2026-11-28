@@ -109,3 +109,6 @@ Usuario autoriza retomar script externo. Se preserva H0.09.PUBLISH y el resultad
 
 ## 2026-11-28 — Respuesta de permiso reportada
 Propietario informa respuesta favorable condicionada a uso personal. Registrar como testimonio, no verificación directa. Se acota E1 a control nativo registrado, prueba única, permiso mínimo y detención ante rechazo. Pendiente confirmar alcance de contestación original; sin instalación, lectura de conversaciones ni envío. [Evidencia](evidence/H0.10-external-script.md).
+
+## 2026-11-28 — H0.10 E1 preparado
+El propietario aporta respuesta favorable específica para uso personal y control local. Se registra alcance limitado, sin certificación independiente de fuente. Se crea extensión experimental MV3 activeTab/scripting, prueba única de botón nativo y 30 s visibles. 10/10 pruebas de DOM sintético; empaquetado local. No instalado ni envío real. E1 espera intervención del propietario. Ver evidencia H0.10.
