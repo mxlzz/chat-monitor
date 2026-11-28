@@ -106,3 +106,6 @@ Desktop mostró Continúa 0.1.1 y el servidor `continua` en el gestor MCP. En un
 
 ## 2026-11-28 — H0.10 retomada tras T1 bloqueado
 Usuario autoriza retomar script externo. Se preserva H0.09.PUBLISH y el resultado negativo previo al montaje en modo Chat; H0.09 suspendida. Candidato ahora botón nativo de respuesta sin MCP. Reconsulta términos vigentes, documentación y discusión comunitaria no acredita permiso específico de autoenvío; se requiere aclaración oficial. Sin nuevos ensayos, instalaciones, mensajes ni permisos. [Evidencia](evidence/H0.10-external-script.md).
+
+## 2026-11-28 — Respuesta de permiso reportada
+Propietario informa respuesta favorable condicionada a uso personal. Registrar como testimonio, no verificación directa. Se acota E1 a control nativo registrado, prueba única, permiso mínimo y detención ante rechazo. Pendiente confirmar alcance de contestación original; sin instalación, lectura de conversaciones ni envío. [Evidencia](evidence/H0.10-external-script.md).

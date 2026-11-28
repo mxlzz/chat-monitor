@@ -3,7 +3,7 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "blocked",
+  "status": "waiting",
   "milestone": "H0",
   "task": "H0.10.PERMISSION",
   "completed_tasks": [
@@ -48,7 +48,7 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "H0.10: permiso específico de activación desatendida de botón nativo de respuesta no establecido; consulta oficial pendiente. La existencia de un comentario favorable en foro no acredita permiso.",
+    "H0.10: respuesta favorable para uso personal reportada por propietario; falta confirmar texto y alcance del permiso de activación desatendida. No se ha probado detección ni entrega.",
     "H0.09.T1 bloqueada antes del montaje de widget en modo Chat; suspendida por decisión del usuario. H0.08.P1 diferida; H0.07.E1 bloqueada."
   ],
   "risks": [
@@ -58,11 +58,11 @@
   ],
   "next_action": {
     "task": "H0.10.PERMISSION",
-    "description": "Obtener aclaración oficial sobre extensión privada que activa un botón Continúa nativo de un chat normal tras demora, sin extracción ni elusión; solo si se establece permiso aplicable, diseñar y verificar entrega única en host de prueba.",
+    "description": "Confirmar el alcance de la respuesta favorable de soporte reportada por el propietario, a partir de su texto pertinente anonimizado. Si cubre el clic desatendido sin elusión, avanzar a E1 de entrega única en un chat de prueba, sin dependencias del plugin.",
     "expected_evidence": "evidence/H0.10-external-script.md",
-    "acceptance": "Respuesta aplicable y trazable de OpenAI, seguida si procede de prueba única autorizada, sin eludir gesto requerido ni límites. Ausencia de permiso mantiene bloqueo."
+    "acceptance": "Respuesta aplicable al caso concreto, preservando condiciones; E1 posterior requiere identidad del control, opt-in, ausencia de borrador/generación, cancelación, una entrega observada y no eludir gestos o restricciones."
   },
-  "last_confirmed_base": "bed3a52acc59a348761af3289bbb52cc2f89c5fc",
-  "last_change": "Reconciliado T1 bloqueado con retorno autorizado a H0.10; fuentes vigentes revisadas, foro no acredita autorización; pendiente aclaración oficial.",
+  "last_confirmed_base": "166a295f734bbcd8cf1a34fb983f018f33282366",
+  "last_change": "Respuesta favorable de uso personal reportada; protocolo E1 acotado preparado. Pendiente confirmar alcance de la respuesta, sin nueva consulta por defecto.",
   "updated_at": "2026-11-28"
 }
