@@ -56,7 +56,7 @@
     "expected_evidence": "evidence/H0.07-mcp-events.md",
     "acceptance": "Una única ejecución visible correlacionada con evento real, y cancelación verificada; un 2xx o simulador no es aceptación."
   },
-  "last_confirmed_base": "bf4b5eb87415cdcae06b091e39b2d9cb6c80e70b",
-  "last_change": "Pulsación del usuario confirmada por registros y ausencia de suscripción. No se emitió ningún evento.",
+  "last_confirmed_base": "8c884f5d98e0e8a932356299a731b16dc1a7eae9",
+  "last_change": "El usuario confirmó el botón en el chat anfitrión. El envío a otra conversación existente sigue sin opción de destino en ui/message.",
   "updated_at": "2026-11-28"
 }

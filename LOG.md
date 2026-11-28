@@ -75,3 +75,7 @@ Se verificaron publicación, habilitación MCP y tabla de suscripciones del Site
 ## 2026-11-28 — Pulsación de E1 sin destino
 
 El botón respondió que no había suscripción. Se comprobó que la tabla seguía vacía y que Sites aún no devolvía identificador del plugin. [Evidencia](evidence/H0.07-mcp-events.md#2026-11-28--pulsación-real-sin-suscripción).
+
+## 2026-11-28 — Confirmación del botón de Continúa
+
+El usuario confirmó el envío en el chat anfitrión. Se contrastó el límite de destino de ui/message. [Evidencia](evidence/H0.04-official-send.md#2026-11-28--confirmación-del-botón-en-su-conversación).
