@@ -71,3 +71,7 @@ Verificado contrato oficial MCP Events, requisitos de callback y ciclo de suscri
 ## 2026-11-26 — E1 publicado en privado
 
 Se verificaron publicación, habilitación MCP y tabla de suscripciones del Site. El directorio personal web no mostró el plugin del experimento y Sites no entregó su identificador. Sin suscripción, callback ni respuesta de Work verificados. [Evidencia](evidence/H0.07-mcp-events.md#e1--site-publicado-y-suscripción-pendiente).
+
+## 2026-11-28 — Pulsación de E1 sin destino
+
+El botón respondió que no había suscripción. Se comprobó que la tabla seguía vacía y que Sites aún no devolvía identificador del plugin. [Evidencia](evidence/H0.07-mcp-events.md#2026-11-28--pulsación-real-sin-suscripción).
