@@ -79,3 +79,7 @@ El botón respondió que no había suscripción. Se comprobó que la tabla segu�
 ## 2026-11-28 — Confirmación del botón de Continúa
 
 El usuario confirmó el envío en el chat anfitrión. Se contrastó el límite de destino de ui/message. [Evidencia](evidence/H0.04-official-send.md#2026-11-28--confirmación-del-botón-en-su-conversación).
+
+## Ensayo de envío a dos chats
+
+La política de navegación del navegador conectado rechazó el acceso a ambos destinos antes de cualquier envío. [Evidencia](evidence/H0.04-work-browser.md#ensayo-de-dos-destinos-existentes).

@@ -43,7 +43,8 @@
   "blockers": [
     "E1: Sites omite el identificador del plugin y la ficha del experimento no aparece en el catálogo web personal.",
     "No se verificó emisión de eventos desde Sites ni disponibilidad de navegador en Work activado por evento.",
-    "Envío desatendido y finalización confirmada siguen sin establecerse; H1 general bloqueado."
+    "Envío desatendido y finalización confirmada siguen sin establecerse; H1 general bloqueado.",
+    "Ensayo de dos destinos: el navegador conectado rechazó navegar a chatgpt.com."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -56,7 +57,7 @@
     "expected_evidence": "evidence/H0.07-mcp-events.md",
     "acceptance": "Una única ejecución visible correlacionada con evento real, y cancelación verificada; un 2xx o simulador no es aceptación."
   },
-  "last_confirmed_base": "8c884f5d98e0e8a932356299a731b16dc1a7eae9",
-  "last_change": "El usuario confirmó el botón en el chat anfitrión. El envío a otra conversación existente sigue sin opción de destino en ui/message.",
+  "last_confirmed_base": "7d67aefd3539f20450e6d0d8e3371d72fc9c07a8",
+  "last_change": "Ensayo de dos destinos bloqueado por la política del navegador conectado antes de acceder a los chats. Cero envíos.",
   "updated_at": "2026-11-28"
 }
