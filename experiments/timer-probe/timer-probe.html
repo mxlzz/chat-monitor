@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { color-scheme: light dark; }
+body { font: 1rem system-ui; margin: .65rem; }
+button,select { font: inherit; padding: .45rem; margin: .2rem; }
+output { display:block; font-size:1.2rem; font-weight:600; margin:.5rem 0; }
+pre { white-space:pre-wrap; font: .8rem monospace; }
+</style>
+<h3>Continúa — diagnóstico de temporizador</h3>
+<p>Solo prueba visual. No envía mensajes ni consulta el chat.</p>
+<label>Demora <select id="delay"><option value="5">5 s (control)</option><option value="30" selected>30 s</option><option value="300">5 min</option></select></label>
+<button id="start" type="button">Iniciar prueba</button>
+<button id="cancel" type="button" disabled>Cancelar</button>
+<output id="status" aria-live="polite">SIN INICIAR</output>
+<pre id="log"></pre>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const start = el('start'), cancel = el('cancel'), delay = el('delay');
+  const status = el('status'), log = el('log');
+  let phase = 'idle', started = 0, deadline = 0, job = null;
+  const add = message => {
+    const elapsed = Math.round(performance.now() - started);
+    log.textContent += `${elapsed} ms | ${message} | ${document.visibilityState}\n`;
+  };
+  function stopJob() { if (job !== null) clearTimeout(job); job = null; }
+  function finish(next, message) {
+    if (phase !== 'running') return;
+    phase = next; stopJob(); start.disabled = true; delay.disabled = true;
+    cancel.disabled = true; status.textContent = message; add(message);
+  }
+  function tick() {
+    if (phase !== 'running') return;
+    const remaining = deadline - performance.now();
+    if (remaining <= 0) {
+      finish('expired', 'TEMPORIZADOR_VENCIDO');
+      log.textContent += `Retraso del callback: ${Math.round(-remaining)} ms\n`;
+      return;
+    }
+    status.textContent = `Restan ${Math.ceil(remaining / 1000)} s`;
+    job = setTimeout(tick, Math.min(1000, remaining));
+  }
+  start.addEventListener('click', () => {
+    if (phase !== 'idle') return;
+    const seconds = Number(delay.value);
+    if (![5, 30, 300].includes(seconds)) return;
+    phase = 'running'; started = performance.now(); deadline = started + seconds * 1000;
+    start.disabled = true; delay.disabled = true; cancel.disabled = false;
+    log.textContent = ''; add(`INICIO ${seconds} s`); tick();
+  });
+  cancel.addEventListener('click', () => finish('cancelled', 'CANCELADO'));
+  document.addEventListener('visibilitychange', () => {
+    if (phase !== 'idle') add('CAMBIO_VISIBILIDAD');
+  });
+  window.addEventListener('pagehide', () => finish('stopped', 'PAGINA_CERRADA'));
+})();
+</script>
+</html>

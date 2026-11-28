@@ -1,0 +1,30 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {performance} from 'node:perf_hooks';
+const html=readFileSync(new URL('./timer-probe.html',import.meta.url),'utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+function mount(){
+  const make=(textContent='')=>({textContent,disabled:false,value:'5',events:{},addEventListener(k,fn){this.events[k]=fn;}});
+  const els={start:make(),cancel:make(),delay:make(),status:make('SIN INICIAR'),log:make()};
+  const document={...make(),visibilityState:'visible',getElementById:id=>els[id]};
+  const window=make();
+  vm.runInNewContext(script,{document,window,performance,setTimeout,clearTimeout});
+  return {els,document,window,start:()=>els.start.events.click(),cancel:()=>els.cancel.events.click()};
+}
+const [a,b,c,d]=Array.from({length:4},mount);
+assert.equal(c.els.status.textContent,'SIN INICIAR');
+a.start(); b.start(); d.start();
+b.cancel(); d.window.events.pagehide();
+a.document.visibilityState='hidden';a.document.events.visibilitychange();
+await new Promise(resolve=>setTimeout(resolve,5400));
+assert.equal(a.els.status.textContent,'TEMPORIZADOR_VENCIDO');
+assert.match(a.els.log.textContent,/TEMPORIZADOR_VENCIDO \| hidden/);
+assert.equal((a.els.log.textContent.match(/TEMPORIZADOR_VENCIDO/g)||[]).length,1);
+assert.equal(b.els.status.textContent,'CANCELADO');
+assert.equal(c.els.status.textContent,'SIN INICIAR');
+assert.equal(d.els.status.textContent,'PAGINA_CERRADA');
+a.start();assert.equal((a.els.log.textContent.match(/TEMPORIZADOR_VENCIDO/g)||[]).length,1);
+assert.equal(a.els.start.disabled,true);assert.equal(a.els.cancel.disabled,true);
+console.log('PASS: 4 isolated instances; actual Node.js timers; start, one expiry, cancellation, no auto-start, pagehide and no restart. Visibility is synthetic.');
+console.log(a.els.log.textContent);

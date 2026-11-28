@@ -31,3 +31,6 @@ Nueva hipótesis solicitada: Work como controlador de conversaciones originales 
 
 ## H0.08 — Widget por conversación (2026-11-28)
 Usuario autoriza explorar registro de botones. Ensayo de señal inocua selectiva a dos widgets antes de evaluar envío. Mantener H0.07 como línea bloqueada y no repetir navegación rechazada. P1 exige plugin existente y no genera mensajes; P2 solo con permiso comprobado. No dashboard.
+
+## H0.09 — Temporizador propio del widget (2026-11-28)
+Usuario aprueba aislar ciclo de vida con temporizador local sin servidor común. H0.08.P1 diferida; conservar evidencia de plugin stdio identificado. T1 control y ausencia, sin red ni envío; no valida R4. H1/dashboard suspendidos.

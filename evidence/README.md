@@ -12,3 +12,4 @@
 - [H0.04 — Contrato oficial de envío](H0.04-official-send.md): verificación formal de destinos e instancias por conversación; sin prueba real.
 - [H0.07 — Site → Work por MCP Events](H0.07-mcp-events.md): contrato confirmado, integración E1 pendiente.
 - [H0.08 — Señal selectiva a widgets](H0.08-widget-probe.md): ensayo aislado 9/9, recepción real pendiente.
+- [H0.09 — Temporizador del widget](H0.09-timer-probe.md): recurso listo, ejecución en host pendiente.

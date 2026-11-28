@@ -89,3 +89,6 @@ Inventario personal privado vacío y directorio sin coincidencia para Chat Monit
 
 ## 2026-11-28 — señal selectiva a widgets
 Usuario propone capturar botones y autoriza prueba. Especificaciones fijadas confirman aislamiento, instancia por hilo y ciclo de vida no garantizado. Fixture 9/9 en JS, sin host real. Inventario y búsqueda sin plugin editable; no se modificó la instalación. P1 real requiere entorno autor. [Evidencia](evidence/H0.08-widget-probe.md).
+
+## 2026-11-28 — temporizador de diagnóstico
+Usuario aprueba temporizador propio antes de script externo. HTML separado listo; Node PASS con DOM sintético y temporizadores reales. Chromium denegó archivo; no se eludió. HEAD cambió durante trabajo y se preservaron hallazgos de plugin stdio localizado. Este inventario editable vacío; sin edición del plugin ni mensajes. T1 pendiente en entorno autor; H0.08 diferida. Ver evidencia H0.09.

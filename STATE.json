@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "blocked",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.08.P1",
+  "task": "H0.09.T1",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -13,7 +13,8 @@
     "H0.04",
     "H0.05",
     "H0.07.DOC",
-    "H0.08.FIXTURE"
+    "H0.08.FIXTURE",
+    "H0.09.LOCAL"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -28,7 +29,8 @@
     "evidence/H0.04-private-widget.md",
     "evidence/H0.04-work-browser.md",
     "evidence/H0.07-mcp-events.md",
-    "evidence/H0.08-widget-probe.md"
+    "evidence/H0.08-widget-probe.md",
+    "evidence/H0.09-timer-probe.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -43,9 +45,9 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "Plugin privado localizado: el manifiesto instalado usa stdio. P1 requiere entorno de ejecución para el backend privado compartido y acceso a dos instancias en el host.",
-    "Ciclo de vida y recepción selectiva del widget real no verificados. Envío desatendido sin permiso aplicable establecido; no ejecutar.",
-    "H0.07.E1 y navegador conectado mantienen sus bloqueos documentados."
+    "T1 en ChatGPT requiere entorno autor del plugin instalado identificado por otra ejecución; este inventario editable vacío. El backend compartido de H0.08 no es necesario.",
+    "Persistencia y ejecución en segundo plano del widget no verificadas; permiso de envío desatendido no establecido.",
+    "H0.08.P1 diferida; H0.07.E1 y navegador conectado mantienen bloqueos."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -53,12 +55,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.08.P1",
-    "description": "Preparar el backend privado compartido en un entorno de ejecución disponible y ampliar el plugin identificado con un diagnóstico separado. Verificar las dos instancias en ChatGPT conforme a P1.",
-    "expected_evidence": "evidence/H0.08-widget-probe.md",
-    "acceptance": "Solo B muestra PRUEBA_RECIBIDA sin clic local ni nuevo turno; A no cambia; recepción única y expiración; registrar comportamiento al cambiar pestañas. No aceptar simulación como resultado real."
+    "task": "H0.09.T1",
+    "description": "Incorporar timer-probe.html como recurso diagnóstico separado en Continúa existente (stdio). Probar control visible, pestaña inactiva, cambio de conversación y, si procede, 5 min. Sin enviar mensajes. Registrar callback y retraso, distinguir destrucción/remontaje y ejecución tardía.",
+    "expected_evidence": "evidence/H0.09-timer-probe.md",
+    "acceptance": "Medición del callback en ausencia o resultado negativo por condición; no inferir de simulador. Sin autoenvío ni reinstalación innecesaria."
   },
-  "last_confirmed_base": "1018803a8370d60cf7c4c32250df367249ec635e",
-  "last_change": "Identificado y leído el plugin Continúa instalado. El Site homónimo no es su servidor configurado. Ejecución no disponible.",
+  "last_confirmed_base": "1c6f0fedc26df60c77b335862d288c220289edc8",
+  "last_change": "Diagnóstico HTML listo; prueba Node PASS con DOM sintético; Chromium bloqueó archivo. Reconciliado hallazgo paralelo del plugin stdio; falta T1 en host.",
   "updated_at": "2026-11-28"
 }
