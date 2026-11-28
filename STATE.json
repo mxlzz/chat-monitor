@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "blocked",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.10.PERMISSION",
+  "task": "H0.09.T1",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -15,7 +15,8 @@
     "H0.07.DOC",
     "H0.08.FIXTURE",
     "H0.09.LOCAL",
-    "H0.10.DOC"
+    "H0.10.DOC",
+    "H0.09.PUBLISH"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -48,7 +49,7 @@
   ],
   "blockers": [
     "Permiso aplicable para envío desatendido por script externo no establecido; falta verificar aceptación del clic por el host, sin elusión.",
-    "No hay control del host ChatGPT para ensayar desde esta sesión. H0.09.T1 y H0.08.P1 diferidas; H0.07.E1 bloqueada."
+    "H0.09.T1 necesita acceso a ChatGPT Desktop para abrir el diagnóstico de Continúa 0.1.1. H0.08.P1 diferida y H0.07.E1 bloqueada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -56,12 +57,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.10.PERMISSION",
-    "description": "Aclarar permiso específico de automatización opt-in de un control propio sin extracción ni elusión. Si se establece, preparar prueba única en chat descartable con aceptación del host y autorización expresa; no repetir simuladores del reloj.",
-    "expected_evidence": "evidence/H0.10-external-script.md",
-    "acceptance": "Permiso aplicable y entrega única observada en el destino original, respetando gesto requerido, identidad, borrador, finalización y cancelación; denegación cierra la vía."
+    "task": "H0.09.T1",
+    "description": "Abrir el diagnóstico desde Continúa 0.1.1 en un chat normal de prueba y ejecutar T1. Medir control visible, cancelación, cambios de pestaña y conversación, y 5 min si procede. Registrar tiempos relativos y clasificación sin activar el botón original.",
+    "expected_evidence": "evidence/H0.09-timer-probe.md",
+    "acceptance": "Control vence una vez y cancelación no vence. Clasificar cada condición según callback en ausencia, callback al regresar, pérdida de instancia o resultado indeterminado. Sin mensajes automáticos."
   },
-  "last_confirmed_base": "031cb724c3732fc24e29aff07cb7019414d9e000",
-  "last_change": "Usuario retoma script externo. Extensión Edge candidata provisional; clic sintético no equivale a gesto humano. H0.09 diferida.",
+  "last_confirmed_base": "9a982585cbe5dd58069e72de6ab25cc9c5186ff9",
+  "last_change": "H0.09 reactivada. Continúa 0.1.1 publicada y verificada en la ficha de ChatGPT. Diagnóstico verificado por stdio local. T1 pendiente de acceso a Desktop. H0.10.PERMISSION conserva su bloqueo.",
   "updated_at": "2026-11-28"
 }
