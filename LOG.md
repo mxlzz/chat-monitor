@@ -95,3 +95,7 @@ Usuario aprueba temporizador propio antes de script externo. HTML separado listo
 
 ## 2026-11-28 — Retorno a script externo
 Usuario decide retomar scripts tras limitación del temporizador en respuesta. Contraste Chrome alarms y MDN: reloj independiente no garantiza activación humana; clic sintético distinguible. Preferencia provisional extensión Edge; no autorización de servicio acreditada ni ensayo real. H0.09 diferida. Ver evidencia H0.10.
+
+## 2026-11-28 — H0.09 reactivada y actualización publicada
+
+El usuario solicitó retomar T1. Continúa 0.1.1 publicada en el plugin privado existente, verificada por lectura de los seis archivos y en la ficha de ChatGPT. El ensayo stdio confirmó las dos herramientas y la equivalencia del botón original. Chat web no ofreció Continúa en el selector probado y venció la solicitud de acceso a Desktop. T1 espera acceso al host para medir los casos del protocolo. Sin envío. Se conserva H0.10.PERMISSION como línea paralela bloqueada. [Evidencia](evidence/H0.09-timer-probe.md).
