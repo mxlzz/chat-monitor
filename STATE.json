@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "blocked",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.10.DIAGNOSIS",
+  "task": "H0.11.MANUAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -36,7 +36,8 @@
     "evidence/H0.07-mcp-events.md",
     "evidence/H0.08-widget-probe.md",
     "evidence/H0.09-timer-probe.md",
-    "evidence/H0.10-external-script.md"
+    "evidence/H0.10-external-script.md",
+    "evidence/H0.11-hosted-mcp-app.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -60,12 +61,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.10.DIAGNOSIS",
-    "description": "Esclarecer fallo de activación programática con evidencia diagnóstica sin nuevo intento de envío: documentación aplicable del anfitrión o error ya observado anonimizado. No simular gestos exigidos; evaluar alternativa solo si se acredita que no elude controles.",
-    "expected_evidence": "evidence/H0.10-external-script.md",
-    "acceptance": "Causa sustentada o incertidumbre explícita; vía alternativa autorizada y no evasiva si existe. Si se exige gesto humano, cerrar modalidad desatendida."
+    "task": "H0.11.MANUAL",
+    "description": "Abrir el plugin remoto de Continúa en un chat normal de prueba. Invocar mostrar_continua_mcp_apps y verificar una entrega manual en el chat anfitrión. Solo evaluar envío diferido si el anfitrión lo admite.",
+    "expected_evidence": "evidence/H0.11-hosted-mcp-app.md",
+    "acceptance": "Un único mensaje Continúa aparece en el chat normal anfitrión. Acuse del SDK o prueba local no equivalen a entrega."
   },
-  "last_confirmed_base": "b1a3b09d46763bea4b98415d6cebcf95cf96a692",
-  "last_change": "Control manual positivo reportado; E1 automático negativo. Script DOM básico no cambia mecanismo; causa pendiente.",
+  "last_confirmed_base": "40d07daa0871c68fd777bf42488621f550b132d1",
+  "last_change": "Site Continúa republicado en privado con recurso MCP Apps manual. Plugin remoto identificado e instalado. Prueba en chat normal pendiente.",
   "updated_at": "2026-11-30"
 }

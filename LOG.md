@@ -118,3 +118,7 @@ El propietario informa aviso de clic intentado al vencimiento sin mensaje nuevo.
 
 ## 2026-11-30 — Control manual positivo
 El propietario confirma entrega manual del botón, no por extensión. Se diferencia activación sin identificar causa interna. Script DOM básico no cambia mecanismo; no simular gestos exigidos. H0.10.DIAGNOSIS bloqueada hasta evidencia adicional. Ver evidencia H0.10.
+
+## 2026-11-30 — Continúa remoto por MCP Apps
+
+Publicación privada verificada. Sites devolvió el plugin remoto y se comprobó su instalación. Entrega manual en chat normal y permiso del anfitrión para temporizador siguen pendientes. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
