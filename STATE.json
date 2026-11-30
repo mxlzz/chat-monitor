@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "blocked",
   "milestone": "H0",
-  "task": "H0.10.E1.CONTROL",
+  "task": "H0.10.DIAGNOSIS",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -18,7 +18,8 @@
     "H0.10.DOC",
     "H0.09.PUBLISH",
     "H0.10.PERMISSION",
-    "H0.10.E1.FIXTURE"
+    "H0.10.E1.FIXTURE",
+    "H0.10.E1.CONTROL"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -50,7 +51,7 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "E1 en Chrome: intento reportado sin entrega; causa no establecida. Falta control manual del mismo botón, sin reintentar el clic automatizado.",
+    "E1 automático sin entrega y control manual positivo, según propietario; no se conoce causa interna ni se ha establecido una vía alternativa de activación desatendida sin eludir controles.",
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada."
   ],
   "risks": [
@@ -59,12 +60,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.10.E1.CONTROL",
-    "description": "Deshabilitar E1 tras el intento y comprobar que no llegó ningún turno ni hay envío pendiente. Si el mismo botón sigue disponible y el editor está vacío, realizar un único clic manual en el chat descartable. Registrar si entrega o no; no intentar eludir controles.",
+    "task": "H0.10.DIAGNOSIS",
+    "description": "Esclarecer fallo de activación programática con evidencia diagnóstica sin nuevo intento de envío: documentación aplicable del anfitrión o error ya observado anonimizado. No simular gestos exigidos; evaluar alternativa solo si se acredita que no elude controles.",
     "expected_evidence": "evidence/H0.10-external-script.md",
-    "acceptance": "Resultado de control manual observado por el propietario, diferenciando fallo del control y fallo específico de activación programática. No atribuir causa interna sin evidencia."
+    "acceptance": "Causa sustentada o incertidumbre explícita; vía alternativa autorizada y no evasiva si existe. Si se exige gesto humano, cerrar modalidad desatendida."
   },
-  "last_confirmed_base": "3389745e217da18e1eec3f93e26a5cfe86a3bbc3",
-  "last_change": "E1 Chrome: aviso de intento al vencimiento, sin entrega observada. Control manual pendiente.",
+  "last_confirmed_base": "b1a3b09d46763bea4b98415d6cebcf95cf96a692",
+  "last_change": "Control manual positivo reportado; E1 automático negativo. Script DOM básico no cambia mecanismo; causa pendiente.",
   "updated_at": "2026-11-30"
 }

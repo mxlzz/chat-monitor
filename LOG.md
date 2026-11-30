@@ -115,3 +115,6 @@ El propietario aporta respuesta favorable específica para uso personal y contro
 
 ## 2026-11-30 — E1 Chrome sin entrega
 El propietario informa aviso de clic intentado al vencimiento sin mensaje nuevo. Aviso previo a la llamada DOM, no acredita envío. E1 no supera aceptación; control manual pendiente, sin reintentar automatización ni eludir restricciones. Ver evidencia H0.10.
+
+## 2026-11-30 — Control manual positivo
+El propietario confirma entrega manual del botón, no por extensión. Se diferencia activación sin identificar causa interna. Script DOM básico no cambia mecanismo; no simular gestos exigidos. H0.10.DIAGNOSIS bloqueada hasta evidencia adicional. Ver evidencia H0.10.
