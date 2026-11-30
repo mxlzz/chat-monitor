@@ -62,11 +62,11 @@
   ],
   "next_action": {
     "task": "H0.11.MANUAL",
-    "description": "En un chat normal nuevo de prueba, invocar mostrar_continua_mcp_apps del plugin remoto y verificar apertura del recurso v2. Si el botón aparece, confirmar una única entrega manual. Si falla, registrar error del anfitrión. No avanzar a temporizador sin evidencia de soporte.",
+    "description": "Invocar mostrar_control_visual_continua en ChatGPT normal y contrastar el resultado visible con la llamada y la lectura registradas. Solo proseguir a la entrega manual si abre el widget correspondiente.",
     "expected_evidence": "evidence/H0.11-hosted-mcp-app.md",
     "acceptance": "Un único mensaje Continúa aparece en el chat normal anfitrión. Acuse del SDK o prueba local no equivalen a entrega."
   },
-  "last_confirmed_base": "b2e1c2e605da699053c062407de724a675930a5d",
-  "last_change": "Versión privada 3 corrige el contrato del recurso MCP. Herramienta actualizada verificada; apertura y envío manual pendientes.",
+  "last_confirmed_base": "80a01629cc8ad8a50ceda82a34f443d61713985b",
+  "last_change": "El widget remoto volvió a fallar al abrir. Versión privada 4 con control visual estático y registro de lecturas.",
   "updated_at": "2026-11-30"
 }

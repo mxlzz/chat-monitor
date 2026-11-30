@@ -126,3 +126,7 @@ Publicación privada verificada. Sites devolvió el plugin remoto y se comprobó
 ## 2026-11-30 — Corrección de carga del widget remoto
 
 La herramienta respondía y el chat mostraba un error al abrir el widget. Se publicó una corrección privada de protocolo y del recurso del widget. Se verificó la respuesta remota actualizada y queda pendiente comprobar la apertura real. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
+
+## 2026-11-30 — Control visual de carga del componente
+
+El error persistió con la versión 3. Se publicó un control HTML estático y se habilitó registro mínimo de llamadas y lecturas. Falta observar el control en ChatGPT normal. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
