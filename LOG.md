@@ -122,3 +122,7 @@ El propietario confirma entrega manual del botón, no por extensión. Se diferen
 ## 2026-11-30 — Continúa remoto por MCP Apps
 
 Publicación privada verificada. Sites devolvió el plugin remoto y se comprobó su instalación. Entrega manual en chat normal y permiso del anfitrión para temporizador siguen pendientes. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
+
+## 2026-11-30 — Corrección de carga del widget remoto
+
+La herramienta respondía y el chat mostraba un error al abrir el widget. Se publicó una corrección privada de protocolo y del recurso del widget. Se verificó la respuesta remota actualizada y queda pendiente comprobar la apertura real. [Evidencia](evidence/H0.11-hosted-mcp-app.md).

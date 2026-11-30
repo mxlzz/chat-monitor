@@ -62,11 +62,11 @@
   ],
   "next_action": {
     "task": "H0.11.MANUAL",
-    "description": "Abrir el plugin remoto de Continúa en un chat normal de prueba. Invocar mostrar_continua_mcp_apps y verificar una entrega manual en el chat anfitrión. Solo evaluar envío diferido si el anfitrión lo admite.",
+    "description": "En un chat normal nuevo de prueba, invocar mostrar_continua_mcp_apps del plugin remoto y verificar apertura del recurso v2. Si el botón aparece, confirmar una única entrega manual. Si falla, registrar error del anfitrión. No avanzar a temporizador sin evidencia de soporte.",
     "expected_evidence": "evidence/H0.11-hosted-mcp-app.md",
     "acceptance": "Un único mensaje Continúa aparece en el chat normal anfitrión. Acuse del SDK o prueba local no equivalen a entrega."
   },
-  "last_confirmed_base": "40d07daa0871c68fd777bf42488621f550b132d1",
-  "last_change": "Site Continúa republicado en privado con recurso MCP Apps manual. Plugin remoto identificado e instalado. Prueba en chat normal pendiente.",
+  "last_confirmed_base": "b2e1c2e605da699053c062407de724a675930a5d",
+  "last_change": "Versión privada 3 corrige el contrato del recurso MCP. Herramienta actualizada verificada; apertura y envío manual pendientes.",
   "updated_at": "2026-11-30"
 }
