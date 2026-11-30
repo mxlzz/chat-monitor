@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.10.E1",
+  "task": "H0.10.E1.CONTROL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -50,7 +50,7 @@
     "LOG.md#2026-11-25--envío-como-condición-previa"
   ],
   "blockers": [
-    "E1 requiere carga voluntaria de extensión y ensayo de una única entrega en chat normal descartable de Edge; detección y envío reales no verificados.",
+    "E1 en Chrome: intento reportado sin entrega; causa no establecida. Falta control manual del mismo botón, sin reintentar el clic automatizado.",
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada."
   ],
   "risks": [
@@ -59,12 +59,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.10.E1",
-    "description": "Cargar voluntariamente paquete E1 en Edge, preparar chat descartable con botón Continúa E1-7K4, confirmar condiciones, armar 30 s una vez y observar entrega. No sortear restricciones.",
+    "task": "H0.10.E1.CONTROL",
+    "description": "Deshabilitar E1 tras el intento y comprobar que no llegó ningún turno ni hay envío pendiente. Si el mismo botón sigue disponible y el editor está vacío, realizar un único clic manual en el chat descartable. Registrar si entrega o no; no intentar eludir controles.",
     "expected_evidence": "evidence/H0.10-external-script.md",
-    "acceptance": "Un solo mensaje Continúa observado en el mismo chat, sin intervención manual en envío ni duplicados, o resultado negativo explícito. Detección y entrega reales separadas; no extrapolar a modo de fondo."
+    "acceptance": "Resultado de control manual observado por el propietario, diferenciando fallo del control y fallo específico de activación programática. No atribuir causa interna sin evidencia."
   },
-  "last_confirmed_base": "bd7d5586c6e10618d89b0feb3a55435fe8a9a2dd",
-  "last_change": "Respuesta específica comunicada por usuario; permiso acotado, E1 empaquetado y validado 10/10 en fixture. Falta ensayo real opt-in.",
-  "updated_at": "2026-11-28"
+  "last_confirmed_base": "3389745e217da18e1eec3f93e26a5cfe86a3bbc3",
+  "last_change": "E1 Chrome: aviso de intento al vencimiento, sin entrega observada. Control manual pendiente.",
+  "updated_at": "2026-11-30"
 }

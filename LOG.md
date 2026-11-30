@@ -112,3 +112,6 @@ Propietario informa respuesta favorable condicionada a uso personal. Registrar c
 
 ## 2026-11-28 — H0.10 E1 preparado
 El propietario aporta respuesta favorable específica para uso personal y control local. Se registra alcance limitado, sin certificación independiente de fuente. Se crea extensión experimental MV3 activeTab/scripting, prueba única de botón nativo y 30 s visibles. 10/10 pruebas de DOM sintético; empaquetado local. No instalado ni envío real. E1 espera intervención del propietario. Ver evidencia H0.10.
+
+## 2026-11-30 — E1 Chrome sin entrega
+El propietario informa aviso de clic intentado al vencimiento sin mensaje nuevo. Aviso previo a la llamada DOM, no acredita envío. E1 no supera aceptación; control manual pendiente, sin reintentar automatización ni eludir restricciones. Ver evidencia H0.10.
