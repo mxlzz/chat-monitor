@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E3.PREP",
+  "task": "H0.12.E3.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -48,7 +48,8 @@
     "evidence/H0.12-queue-audit.md",
     "evidence/H0.12-fixture.md",
     "evidence/H0.12-e2.md",
-    "evidence/H0.12-e2b.md"
+    "evidence/H0.12-e2b.md",
+    "evidence/H0.12-e3.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -67,7 +68,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E2b positivo comunicado por propietario; falta validar ejecución en pestaña inactiva y confirmación reproducible de unicidad/inicio de respuesta. No se habilita automatización general."
+    "E3 candidato listo; regresiones y modelo de visibilidad aprobados, pero entorno instrumental no confirmó pestaña realmente oculta. Falta ensayo voluntario del propietario."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -75,12 +76,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E3.PREP",
-    "description": "Preparar y validar en entorno propio una prueba única del mismo envío mediante compositor normal con pestaña inactiva, sin foco programático, sin extracción ni elusión, con destino y borrador estables y cancelación ante intervención en el propio chat. No ejecutar en ChatGPT hasta ensayo voluntario específico.",
+    "task": "H0.12.E3.REAL",
+    "description": "Realizar un único ensayo E3 en chat descartable con borrador nuevo y pasar a otra pestaña durante al menos 8 s tras armar; comprobar ausencia de interferencia y entrega única con respuesta nueva. Detener ante cancelación o incertidumbre.",
     "expected_evidence": "evidence/H0.12-e3.md",
-    "acceptance": "Candidato verificable y prueba aislada de pestaña inactiva, sin duplicados, sin cambio de foco y con detención ante suspensión/estado incierto. No confundir con entrega real."
+    "acceptance": "Un único mensaje recibido en el chat correcto mientras está inactivo, nueva respuesta iniciada, sin interferir con pestaña activa. Resultado comunicado por propietario, sin extrapolar al modo automático general."
   },
-  "last_confirmed_base": "c3b2b12ed5b6c84801c37104daaebad0271a5e6a",
-  "last_change": "Propietario confirma éxito de E2b. Resultado positivo reportado de envío preencolado; siguiente prueba de pestaña inactiva pendiente.",
+  "last_confirmed_base": "85fafd863a8a91e801ae4e986285ef229edef01a",
+  "last_change": "E3 empaquetada y contrastada: 22 casos aislados aprobados; prueba real de visibilidad no superada por entorno de ensayo. H0.12.E3.PREP parcial; ensayo del propietario pendiente.",
   "updated_at": "2026-12-01"
 }

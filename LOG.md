@@ -163,3 +163,6 @@ E2 no reconoció compositor antes de armar. Propietario pide texto libre. E2b v0
 
 ## 2026-12-01 — Primer resultado positivo de E2b
 El propietario comunica éxito del ensayo E2b en ChatGPT. Resultado reportado, sin observación independiente ni mediciones separadas. Se preserva evidencia negativa previa y se prepara prueba de pestaña inactiva H0.12.E3.PREP. No avanzar a dashboard ni autoenvío general. [Evidencia](evidence/H0.12-e2b.md).
+
+## 2026-12-01 — E3 candidato para pestaña inactiva
+Se conserva E2b y se permite ocultar destino tras armado. 22 casos aislados aprobados; prueba de pestaña realmente oculta no superada por visibilidad instrumental. Navegación data: denegada, no se repite. ZIP íntegro y fuentes contrastadas. PREP parcial; ensayo real de propietario pendiente. [Evidencia](evidence/H0.12-e3.md).

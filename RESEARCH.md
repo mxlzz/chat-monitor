@@ -66,3 +66,5 @@ H0.12: respuesta favorable comunicada por propietario para modalidad personal ac
 [H0.12.E2.PREP](evidence/H0.12-e2.md): candidato propio sin dependencias, mínimo y de una sola orden preencolada. Pruebas aisladas aprobadas; entrega real pendiente. No extrapolar al fondo ni adoptar stack definitivo.
 
 [H0.12.E2b](evidence/H0.12-e2b.md): resultado positivo de entrega reportado por el propietario en Chat normal; transporte local candidato, no validación independiente ni de fondo. E3.PREP es siguiente unidad.
+
+[H0.12.E3](evidence/H0.12-e3.md): candidato de entrega en pestaña inactiva, 22 casos aislados; sin verificación de ocultamiento real. No impedir suspensión ni ampliar permisos; prueba del propietario pendiente.
