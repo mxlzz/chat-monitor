@@ -172,3 +172,6 @@ El propietario confirma funcionamiento tras protocolo de cambio de pestaña. Evi
 
 ## 2026-12-01 — Reevaluación del botón de respuesta tras E3
 Comparación directa E1/E3 confirma el mismo método DOM de clic, con controles distintos. E3 positivo no resuelve E1 negativo; sin nueva vía autorizada, no reintentar el botón de respuesta. E4.PREP sigue pendiente; reportes READY deliberados más fin confirmado como señal de continuación. [Evidencia](evidence/H0.10-external-script.md).
+
+## 2026-12-01 — E4 preparado
+Campo de texto elegido en popup, compositor inicialmente vacío, una entrega temporizada por mecanismo E3. Pruebas reales en HTML propio 19/19 y worker mock 6/6, paquete y fuentes contrastados. Sin nuevos permisos ni acceso a ChatGPT. Interpretación acotada del permiso comunicado: texto explícitamente preencolado, no generación autónoma. Ensayo real voluntario pendiente. [Evidencia](evidence/H0.12-e4.md).

@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E4.PREP",
+  "task": "H0.12.E4.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -28,7 +28,8 @@
     "H0.12.E2b.PREP",
     "H0.12.E2b.REAL.REPORTED",
     "H0.12.E3.REAL.REPORTED",
-    "H0.10.E1.REVIEW"
+    "H0.10.E1.REVIEW",
+    "H0.12.E4.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -51,7 +52,8 @@
     "evidence/H0.12-fixture.md",
     "evidence/H0.12-e2.md",
     "evidence/H0.12-e2b.md",
-    "evidence/H0.12-e3.md"
+    "evidence/H0.12-e3.md",
+    "evidence/H0.12-e4.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -70,7 +72,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E3 positivo comunicado por propietario; falta verificación independiente y estabilidad prolongada. E4 debe validar introducción autorizada de texto sin reemplazar borradores; autoenvío general aún no validado."
+    "E4 preparado y validado en entorno propio; escritura y envío real todavía no verificados. Ensayo voluntario del propietario pendiente. E3 positivo reportado no acredita estabilidad prolongada ni ciclos."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -78,12 +80,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E4.PREP",
-    "description": "Preparar y probar en página propia la introducción de texto elegido por el propietario en compositor vacío y un único envío mediante E3, sin interferencia, extracción ni elusión. Revisar alcance de permiso antes de ensayo real; cancelar ante cambio de destino, borrador o estado.",
+    "task": "H0.12.E4.REAL",
+    "description": "Propietario carga E4 voluntariamente en chat descartable normal finalizado, compositor vacío y sin adjuntos. Introduce texto en popup, autoriza una única entrega, permanece en pestaña visible y verifica texto exacto, unicidad y nueva respuesta. No reintentar si falla o es incierto.",
     "expected_evidence": "evidence/H0.12-e4.md",
-    "acceptance": "Pruebas reproducibles de introducción de texto en entorno propio, protección de borrador, cancelación, entrega única, ausencia de foco programático y dependencias nuevas. Sin ensayo real hasta autorización y activación específica."
+    "acceptance": "Introducción y envío único del texto elegido en chat correcto sin escribirlo manualmente en compositor, inicio de respuesta; resultado positivo o negativo reportado. Pestaña inactiva y ciclos no validados por este ensayo."
   },
-  "last_confirmed_base": "2cd4c6b6d82b6f1425be388f635f8516cb5caa92",
-  "last_change": "Comparación E1/E3 completada: ambos usan click DOM estándar, no hay nueva evidencia para reintentar botón interactivo fallido. Se conserva E4.PREP y READY voluntario como señal candidata.",
+  "last_confirmed_base": "6cac81e9b3a98a9a2dfea0cf52275babe017d9bc",
+  "last_change": "E4 v0.1.3 preparado: 19/19 casos Chromium en HTML propio y 6/6 grupos worker mock; ZIP verificado, fuentes contrastadas. Pendiente prueba real voluntaria.",
   "updated_at": "2026-12-01"
 }

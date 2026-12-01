@@ -72,3 +72,5 @@ H0.12: respuesta favorable comunicada por propietario para modalidad personal ac
 E3: resultado positivo reportado en ensayo de pestaña inactiva, evidencia favorable de viabilidad puntual. No extrapolar a suspensión prolongada, ventanas minimizadas o R4. Siguiente E4.PREP, introducción de texto autorizado sin reemplazar borradores.
 
 Reevaluación E1/E3: mismo clic estándar sobre distintos controles. No hay evidencia de que mejoras de E3 resuelvan activación del botón de respuesta. Conservar reporte voluntario READY y transporte E4 como candidatos.
+
+[H0.12.E4](evidence/H0.12-e4.md): candidato de escritura de texto explícitamente elegido en compositor vacío; 25 casos/grupos aislados aprobados. No valida aceptación por ChatGPT ni fondo real. Mantener E3 y probar E4 primero en pestaña visible.

@@ -55,3 +55,6 @@ Se mantiene OBJECTIVE.md. AI Chat Queue candidato condicionado; ChatCMD referenc
 
 ### H0.12.E2 — Ensayo mínimo autorizado acotadamente
 Primera entrega con texto introducido y confirmado por el propietario en compositor normal, una orden consumida por instalación, demora de 5 s, pestaña visible y foco sin modificar, no lectura de historial. Se elige alcance mínimo para aislar aceptación del envío, no se prueba aún generación de texto ni modo desatendido en fondo. Ver evidencia H0.12.E2. Solo tras entrega y nueva respuesta observadas evaluar siguiente ensayo; detener ante rechazo.
+
+### H0.12.E4
+Tras E2b y E3 positivos reportados, aislar escritura autorizada en compositor vacío: primero pestaña visible, luego fondo si corresponde. Mantener un solo intento, detener ante negativa o entrega incierta; no habilitar ciclos hasta confirmar READY, finalización y transporte. Ver evidencia H0.12-e4.
