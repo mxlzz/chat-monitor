@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E2b.REAL",
+  "task": "H0.12.E3.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -25,7 +25,8 @@
     "H0.12.PERMISSION",
     "H0.12.FIXTURE.BROWSER",
     "H0.12.E2.PREP",
-    "H0.12.E2b.PREP"
+    "H0.12.E2b.PREP",
+    "H0.12.E2b.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -66,7 +67,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E2: compositor no reconocido, rechazo previo a armado. E2b preparado con texto libre y detección ampliada; falta prueba real voluntaria."
+    "E2b positivo comunicado por propietario; falta validar ejecución en pestaña inactiva y confirmación reproducible de unicidad/inicio de respuesta. No se habilita automatización general."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -74,12 +75,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E2b.REAL",
-    "description": "Desactivar E2 y cargar E2b una vez. Ensayo con cualquier texto propio en chat normal descartable finalizado, sin adjuntos ni otras pestañas del mismo chat. Autorizar con botón y observar una única entrega y nueva respuesta. Si rechazo previo al armado, informar diagnóstico; si intento incierto, detener.",
-    "expected_evidence": "evidence/H0.12-e2b.md",
-    "acceptance": "Un mensaje preencolado recibido una vez en chat correcto y nueva respuesta iniciada. No extrapolar al modo automático general ni segundo plano."
+    "task": "H0.12.E3.PREP",
+    "description": "Preparar y validar en entorno propio una prueba única del mismo envío mediante compositor normal con pestaña inactiva, sin foco programático, sin extracción ni elusión, con destino y borrador estables y cancelación ante intervención en el propio chat. No ejecutar en ChatGPT hasta ensayo voluntario específico.",
+    "expected_evidence": "evidence/H0.12-e3.md",
+    "acceptance": "Candidato verificable y prueba aislada de pestaña inactiva, sin duplicados, sin cambio de foco y con detención ante suspensión/estado incierto. No confundir con entrega real."
   },
-  "last_confirmed_base": "08cd2ccb867414ec406fa9dd9ab7a0727f697283",
-  "last_change": "E2 rechazó antes del armado por detección de compositor; E2b v0.1.1 admite borrador arbitrario y variantes sin form. 10 casos Chromium offline y 4 mock worker aprobados. Pendiente ensayo real.",
-  "updated_at": "2026-11-30"
+  "last_confirmed_base": "c3b2b12ed5b6c84801c37104daaebad0271a5e6a",
+  "last_change": "Propietario confirma éxito de E2b. Resultado positivo reportado de envío preencolado; siguiente prueba de pestaña inactiva pendiente.",
+  "updated_at": "2026-12-01"
 }

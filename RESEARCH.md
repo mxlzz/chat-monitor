@@ -64,3 +64,5 @@ H0.10: usuario comunica respuesta favorable específica para extensión local de
 H0.12: respuesta favorable comunicada por propietario para modalidad personal acotada, sin permiso general ni verificación independiente. Prueba de formulario propio 5/5 en Chromium offline; no acredita adaptador real. Preparar candidato mínimo sin dependencias externas ni historial; detener ante restricciones.
 
 [H0.12.E2.PREP](evidence/H0.12-e2.md): candidato propio sin dependencias, mínimo y de una sola orden preencolada. Pruebas aisladas aprobadas; entrega real pendiente. No extrapolar al fondo ni adoptar stack definitivo.
+
+[H0.12.E2b](evidence/H0.12-e2b.md): resultado positivo de entrega reportado por el propietario en Chat normal; transporte local candidato, no validación independiente ni de fondo. E3.PREP es siguiente unidad.

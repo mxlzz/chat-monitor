@@ -160,3 +160,6 @@ Chat temporal rechazado por el filtro propio de destino antes de consumo o inyec
 
 ## E2b — corrección de compositor y texto libre
 E2 no reconoció compositor antes de armar. Propietario pide texto libre. E2b v0.1.1, selectores ampliados sin form obligatorio, autorización por un botón, no consumir rechazo inequívoco previo. Pruebas Chromium propias 10/10 y worker simulado 4/4; ZIP contrastado. Sin entrega real ni ampliación de permiso. [Evidencia](evidence/H0.12-e2b.md).
+
+## 2026-12-01 — Primer resultado positivo de E2b
+El propietario comunica éxito del ensayo E2b en ChatGPT. Resultado reportado, sin observación independiente ni mediciones separadas. Se preserva evidencia negativa previa y se prepara prueba de pestaña inactiva H0.12.E3.PREP. No avanzar a dashboard ni autoenvío general. [Evidencia](evidence/H0.12-e2b.md).
