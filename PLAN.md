@@ -43,3 +43,12 @@ H0.09 bloqueada antes del montaje en Chat normal, se suspende conservando public
 
 ### H0.10 — E1 habilitado de forma acotada
 Respuesta favorable específica comunicada por usuario; ensayo mínimo autorizado dentro de límites documentados. Fixture y paquete listos; probar solo una entrega en chat descartable visible y enfocado. No validar R4 ni H1 global a partir de E1; no dashboard. Reevaluar A-H0 tras ensayo real.
+
+## H0.12 — Replanteo aprobado: cola de mensajes y compositor normal (2026-11-30)
+Se mantiene OBJECTIVE.md. AI Chat Queue candidato condicionado; ChatCMD referencia de arquitectura. Requisito operativo: no usar ratón/teclado físico ni robar foco; PC encendida admisible, sin depender de Work, coste cero. H0.04.CLOUD diferida por cuota, no reintentar entrega incierta. Secuencia:
+1. H0.12.A auditoría focalizada, H0.12.FIXTURE prueba aislada, revisión de dependencias y puerta de permiso del nuevo mecanismo. Solo tras superar ambas puertas, un envío en chat normal descartable autorizado y luego prueba de pestaña inactiva. Aceptar exclusivamente turno nuevo único y comienzo de respuesta, destino correcto, borrador intacto, sin interferencia ni elusión. Fase eliminatoria.
+2. H1 motor de supervisión: registro de chats (incluido proyecto), reportes voluntarios correlacionados con turno, colas independientes; verificar tres chats sin confusión. No extracción de respuestas.
+3. H2 continuación automática opt-in: demora y texto configurables, READY vigente + final confirmado, límite finito, cancelación humana, pausa y conciliación. Tres chats independientes; simular carreras y fallos antes de ensayos reales autorizados.
+4. H3 panel: alta/agrupación, reportes, envío a pedido, enlace original y ajustes. Validar identidad y autorización por destino.
+5. H4 remoto: PWA privada, Tailscale candidato, autenticación/cifrado/revocación, Safari iPhone y Windows. Sin publicar puertos; no ampliar permisos sin autorización.
+6. H5 robustez: recuperación, errores y cuotas, validación prolongada acotada, instalación reproducible. Node.js/SQLite/React/TypeScript y GPL-compatible candidatos, no stack o cambio de licencia aprobado. No iniciar fases posteriores si falla la puerta de envío.

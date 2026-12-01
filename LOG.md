@@ -142,3 +142,6 @@ Se publicó en privado la versión 5 en el mismo plugin. El control estático se
 ## 2026-11-30 — Cierre del control estático y prueba de entrega directa
 
 El propietario observó el error de apertura del diagnóstico de la versión 5 dentro del chat normal. Se cierra la línea de la tarjeta y se retoma el envío por el cuadro normal con Cloud Browser, que ya registró una entrega a pedido. Queda pendiente observar un turno nuevo y el inicio de su respuesta en un chat de prueba autorizado. [Fallo de apertura](evidence/H0.11-hosted-mcp-app.md) · [Ensayo de entrega](evidence/H0.04-work-browser.md).
+
+## 2026-11-30 — Plan de cola aprobado y auditoría inicial
+Propietario aprueba plan de seis fases. AI Chat Queue candidato y ChatCMD referencia, sin interferencia con PC. H0.12.A completada por revisión estática; inspección del historial incompatible sin autorización específica; no prueba real. H0.04.CLOUD diferida por cuota, entrega reciente no conciliada. Próxima unidad sintética H0.12.FIXTURE. [Evidencia](evidence/H0.12-queue-audit.md).
