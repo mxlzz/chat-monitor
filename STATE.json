@@ -27,7 +27,8 @@
     "H0.12.E2.PREP",
     "H0.12.E2b.PREP",
     "H0.12.E2b.REAL.REPORTED",
-    "H0.12.E3.REAL.REPORTED"
+    "H0.12.E3.REAL.REPORTED",
+    "H0.10.E1.REVIEW"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -82,7 +83,7 @@
     "expected_evidence": "evidence/H0.12-e4.md",
     "acceptance": "Pruebas reproducibles de introducción de texto en entorno propio, protección de borrador, cancelación, entrega única, ausencia de foco programático y dependencias nuevas. Sin ensayo real hasta autorización y activación específica."
   },
-  "last_confirmed_base": "e2c5ec60431385523cabd40bdac6b79fc8e0601f",
-  "last_change": "E3 positivo reportado por propietario; siguiente preparación E4 de introducción de texto, sin automatización general.",
+  "last_confirmed_base": "2cd4c6b6d82b6f1425be388f635f8516cb5caa92",
+  "last_change": "Comparación E1/E3 completada: ambos usan click DOM estándar, no hay nueva evidencia para reintentar botón interactivo fallido. Se conserva E4.PREP y READY voluntario como señal candidata.",
   "updated_at": "2026-12-01"
 }

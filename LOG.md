@@ -169,3 +169,6 @@ Se conserva E2b y se permite ocultar destino tras armado. 22 casos aislados apro
 
 ## 2026-12-01 — E3 positivo comunicado
 El propietario confirma funcionamiento tras protocolo de cambio de pestaña. Evidencia reportada, sin mediciones independientes. Se conserva E3 y se pasa a preparar E4 (introducción autorizada de texto en compositor vacío), sin ciclos ni dashboard. [Evidencia](evidence/H0.12-e3.md).
+
+## 2026-12-01 — Reevaluación del botón de respuesta tras E3
+Comparación directa E1/E3 confirma el mismo método DOM de clic, con controles distintos. E3 positivo no resuelve E1 negativo; sin nueva vía autorizada, no reintentar el botón de respuesta. E4.PREP sigue pendiente; reportes READY deliberados más fin confirmado como señal de continuación. [Evidencia](evidence/H0.10-external-script.md).

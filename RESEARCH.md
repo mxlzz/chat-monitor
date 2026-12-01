@@ -70,3 +70,5 @@ H0.12: respuesta favorable comunicada por propietario para modalidad personal ac
 [H0.12.E3](evidence/H0.12-e3.md): candidato de entrega en pestaña inactiva, 22 casos aislados; sin verificación de ocultamiento real. No impedir suspensión ni ampliar permisos; prueba del propietario pendiente.
 
 E3: resultado positivo reportado en ensayo de pestaña inactiva, evidencia favorable de viabilidad puntual. No extrapolar a suspensión prolongada, ventanas minimizadas o R4. Siguiente E4.PREP, introducción de texto autorizado sin reemplazar borradores.
+
+Reevaluación E1/E3: mismo clic estándar sobre distintos controles. No hay evidencia de que mejoras de E3 resuelvan activación del botón de respuesta. Conservar reporte voluntario READY y transporte E4 como candidatos.
