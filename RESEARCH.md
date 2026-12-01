@@ -58,3 +58,5 @@ H0.10: reconsulta de términos y documentación el 2026-11-28; comentario comuni
 H0.10: usuario comunica respuesta favorable específica para extensión local de uso personal bajo límites consultados. E1 candidato MV3 de permisos temporales, prueba sintética 10/10. Falta host real, no permiso general ni extracción.
 
 [H0.12.A](evidence/H0.12-queue-audit.md): auditoría de AI Chat Queue v0.1.0 fijada; candidato de cola local, no adopción íntegra. Confirmación de entrega lee historial; permiso real y compatibilidad de fondo pendientes. ChatCMD referencia MIT, sin captura ni control de máquina. No se ejecutaron dependencias.
+
+[H0.12.FIXTURE](evidence/H0.12-fixture.md): modelo de entrega 13/13, registro y exclusión en memoria; navegador no validado. No instalar ni enviar hasta permiso aplicable.

@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.FIXTURE",
+  "task": "H0.12.PERMISSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -20,7 +20,8 @@
     "H0.10.PERMISSION",
     "H0.10.E1.FIXTURE",
     "H0.10.E1.CONTROL",
-    "H0.12.A"
+    "H0.12.A",
+    "H0.12.FIXTURE.MODEL"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -39,7 +40,8 @@
     "evidence/H0.09-timer-probe.md",
     "evidence/H0.10-external-script.md",
     "evidence/H0.11-hosted-mcp-app.md",
-    "evidence/H0.12-queue-audit.md"
+    "evidence/H0.12-queue-audit.md",
+    "evidence/H0.12-fixture.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -58,7 +60,8 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "H0.12 envío real bloqueado: falta acreditar permiso aplicable al compositor y excluir inspección del historial. Unidad sintética ejecutable."
+    "H0.12 envío real bloqueado: falta permiso aplicable al compositor, sin historial ni elusión.",
+    "H0.12.FIXTURE: modelo sintético ejecutado; página de navegador no validada (timeout en control local)."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -66,12 +69,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.FIXTURE",
-    "description": "Ejecutar ensayo aislado de contrato de entrega única en página propia con datos ficticios; sin ChatGPT ni dependencias externas. Comprobar exclusión por destino, borrador, intervención y fallo incierto. No avanzar a ensayo real sin puerta de permiso y revisión de dependencias.",
-    "expected_evidence": "evidence/H0.12-fixture.md",
-    "acceptance": "Resultados reproducibles de envío ficticio único, cancelación y bloqueo ante destino ambiguo, error o entrega incierta; no confundir con aceptación real."
+    "task": "H0.12.PERMISSION",
+    "description": "Obtener confirmación de alcance aplicable de OpenAI para extensión personal que envíe texto preencolado mediante compositor normal de chat existente, sin extraer historial, sin simular gestos exigidos y sin eludir restricciones/cuotas; distinguir pestaña inactiva. No probar en host real hasta contar con permiso, prueba de página propia y destino autorizado.",
+    "expected_evidence": "evidence/H0.12-queue-audit.md",
+    "acceptance": "Permiso aplicable al mecanismo y alcance; si ambiguo/negativo, mantener bloqueo y no instalar ni enviar."
   },
-  "last_confirmed_base": "5310a26702848ad2f25382c46b81b23959db8fe0",
-  "last_change": "Plan aprobado y H0.12.A completada mediante revisión estática fijada. Prueba sintética disponible; permiso real pendiente.",
+  "last_confirmed_base": "61b9ef7f1e491fc2e6cb894e3530d430c053e00f",
+  "last_change": "Modelo de entrega ficticia H0.12: 13/13; navegador no validado; puerta real pendiente.",
   "updated_at": "2026-11-30"
 }

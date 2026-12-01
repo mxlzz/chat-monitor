@@ -145,3 +145,6 @@ El propietario observó el error de apertura del diagnóstico de la versión 5 d
 
 ## 2026-11-30 — Plan de cola aprobado y auditoría inicial
 Propietario aprueba plan de seis fases. AI Chat Queue candidato y ChatCMD referencia, sin interferencia con PC. H0.12.A completada por revisión estática; inspección del historial incompatible sin autorización específica; no prueba real. H0.04.CLOUD diferida por cuota, entrega reciente no conciliada. Próxima unidad sintética H0.12.FIXTURE. [Evidencia](evidence/H0.12-queue-audit.md).
+
+## 2026-11-30 — Contrato sintético de entrega H0.12
+Modelo de entrega única: 13/13 pruebas ejecutadas en V8 aislado. Control local de Chromium agotó plazo; no prueba de página ni envío real. Se conserva la puerta de permiso específica del compositor y no se amplía el alcance. [Evidencia](evidence/H0.12-fixture.md).
