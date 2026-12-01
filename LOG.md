@@ -130,3 +130,7 @@ La herramienta respondía y el chat mostraba un error al abrir el widget. Se pub
 ## 2026-11-30 — Control visual de carga del componente
 
 El error persistió con la versión 3. Se publicó un control HTML estático y se habilitó registro mínimo de llamadas y lecturas. Falta observar el control en ChatGPT normal. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
+
+## 2026-11-30 — Control ausente del catálogo de ChatGPT
+
+El artefacto de la versión 4 incluye el control, pero ChatGPT sigue exponiendo dos herramientas. La prueba visual se detuvo antes de invocar el control. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
