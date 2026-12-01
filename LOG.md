@@ -154,3 +154,6 @@ Respuesta favorable comunicada por propietario para envío preencolado mediante 
 
 ## 2026-11-30 — E2 preparado y validado aisladamente
 Extensión experimental de una orden preencolada sin modificación de borrador ni historial. Probe ejecutado en Chromium offline: 5/5 grupos; worker simulado 4/4; ZIP verificado. No se instaló ni accedió a ChatGPT. Próximo ensayo único voluntario; no reintentar ante rechazo. [Evidencia](evidence/H0.12-e2.md).
+
+## 2026-11-30 — E2: rechazo previo al armado
+Chat temporal rechazado por el filtro propio de destino antes de consumo o inyección. Sin intento de envío. Mantener extensión y realizar ensayo en chat normal descartable. [Evidencia](evidence/H0.12-e2.md).

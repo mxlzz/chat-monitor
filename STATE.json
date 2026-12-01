@@ -73,11 +73,11 @@
   ],
   "next_action": {
     "task": "H0.12.E2.REAL",
-    "description": "Propietario realiza un único ensayo opt-in con texto preencolado Continúa, en chat normal descartable visible, sin otras pestañas del mismo chat, siguiendo protocolo. No reintentar ante cancelación/entrega incierta. Registrar resultado antes de avanzar.",
+    "description": "Realizar el ensayo E2 original una sola vez en chat normal descartable (no temporal, sin parámetros ni fragmentos en URL). El rechazo de destino anterior fue previo al consumo; no resetear ni reinstalar. Confirmar ausencia de envío pendiente y seguir protocolo. Si se produce intento incierto o cancelación posterior al armado, detener.",
     "expected_evidence": "evidence/H0.12-e2.md",
     "acceptance": "Un solo turno Continúa recibido en el mismo chat y comienzo de respuesta siguiente, o negativo explícito. No extrapolar a fondo ni R4."
   },
-  "last_confirmed_base": "a93c7a9a3facd8b2277f6a31341ef82c9a21aec4",
-  "last_change": "E2 preparado: probe real en formulario propio Chromium 5/5 grupos, worker mock 4/4, ZIP íntegro y fuentes contrastadas. Pendiente ensayo voluntario en chat normal.",
+  "last_confirmed_base": "9689876e074f208c42c1bc99f55b4efdb4bab322",
+  "last_change": "E2 rechazó chat temporal en validación propia previa al consumo e inyección. No se intentó envío; ensayo en chat normal descartable sigue pendiente.",
   "updated_at": "2026-11-30"
 }
