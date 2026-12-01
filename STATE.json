@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.11.MANUAL",
+  "task": "H0.04.CLOUD",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -53,7 +53,8 @@
   ],
   "blockers": [
     "E1 automático sin entrega y control manual positivo, según propietario; no se conoce causa interna ni se ha establecido una vía alternativa de activación desatendida sin eludir controles.",
-    "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada."
+    "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
+    "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -61,12 +62,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.11.MANUAL",
-    "description": "En un chat normal de prueba, invocar mostrar_continua_mcp_apps una vez y registrar si aparece CONTROL VISUAL CARGADO o un error. Contrastar con la telemetría antes de restaurar el widget manual y ensayar entregas.",
-    "expected_evidence": "evidence/H0.11-hosted-mcp-app.md",
-    "acceptance": "Un único mensaje Continúa aparece en el chat normal anfitrión. Acuse del SDK o prueba local no equivalen a entrega."
+    "task": "H0.04.CLOUD",
+    "description": "Con autorización de un solo envío y destino de prueba inequívoco, verificar en Cloud Browser la aparición de un nuevo turno del usuario con «Continúa» y el inicio de la siguiente respuesta. Detener ante restricción o entrega incierta.",
+    "expected_evidence": "evidence/H0.04-work-browser.md",
+    "acceptance": "Un único turno «Continúa» seguido de una nueva respuesta iniciada en el mismo chat normal de prueba."
   },
-  "last_confirmed_base": "9e9278c276bce5d1c6eafede1bff68bbf4d65537",
-  "last_change": "Versión 5 publicada en el mismo plugin. La herramienta existente devuelve el texto del control y su recurso ahora sirve el HTML estático. Falta confirmar la tarjeta en un chat normal.",
+  "last_confirmed_base": "2779191b1b8e1cd2366cbb2f862ac930f4e6936f",
+  "last_change": "Apertura de la tarjeta v5 fallida según el propietario. Se retoma el cuadro normal del chat. Hay una entrega previa a pedido y falta comprobar el inicio de respuesta.",
   "updated_at": "2026-11-30"
 }

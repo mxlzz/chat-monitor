@@ -138,3 +138,7 @@ El artefacto de la versión 4 incluye el control, pero ChatGPT sigue exponiendo 
 ## 2026-11-30 — Control visual a través de la herramienta existente
 
 Se publicó en privado la versión 5 en el mismo plugin. El control estático se sirve en la página del Site y temporalmente mediante la herramienta MCP Apps ya disponible. La llamada remota devolvió el texto actualizado. Sigue pendiente observar la tarjeta en un chat normal. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
+
+## 2026-11-30 — Cierre del control estático y prueba de entrega directa
+
+El propietario observó el error de apertura del diagnóstico de la versión 5 dentro del chat normal. Se cierra la línea de la tarjeta y se retoma el envío por el cuadro normal con Cloud Browser, que ya registró una entrega a pedido. Queda pendiente observar un turno nuevo y el inicio de su respuesta en un chat de prueba autorizado. [Fallo de apertura](evidence/H0.11-hosted-mcp-app.md) · [Ensayo de entrega](evidence/H0.04-work-browser.md).
