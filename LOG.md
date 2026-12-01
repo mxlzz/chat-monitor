@@ -157,3 +157,6 @@ Extensión experimental de una orden preencolada sin modificación de borrador n
 
 ## 2026-11-30 — E2: rechazo previo al armado
 Chat temporal rechazado por el filtro propio de destino antes de consumo o inyección. Sin intento de envío. Mantener extensión y realizar ensayo en chat normal descartable. [Evidencia](evidence/H0.12-e2.md).
+
+## E2b — corrección de compositor y texto libre
+E2 no reconoció compositor antes de armar. Propietario pide texto libre. E2b v0.1.1, selectores ampliados sin form obligatorio, autorización por un botón, no consumir rechazo inequívoco previo. Pruebas Chromium propias 10/10 y worker simulado 4/4; ZIP contrastado. Sin entrega real ni ampliación de permiso. [Evidencia](evidence/H0.12-e2b.md).
