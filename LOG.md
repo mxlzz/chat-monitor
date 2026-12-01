@@ -134,3 +134,7 @@ El error persistió con la versión 3. Se publicó un control HTML estático y s
 ## 2026-11-30 — Control ausente del catálogo de ChatGPT
 
 El artefacto de la versión 4 incluye el control, pero ChatGPT sigue exponiendo dos herramientas. La prueba visual se detuvo antes de invocar el control. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
+
+## 2026-11-30 — Control visual a través de la herramienta existente
+
+Se publicó en privado la versión 5 en el mismo plugin. El control estático se sirve en la página del Site y temporalmente mediante la herramienta MCP Apps ya disponible. La llamada remota devolvió el texto actualizado. Sigue pendiente observar la tarjeta en un chat normal. [Evidencia](evidence/H0.11-hosted-mcp-app.md).
