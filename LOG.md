@@ -166,3 +166,6 @@ El propietario comunica éxito del ensayo E2b en ChatGPT. Resultado reportado, s
 
 ## 2026-12-01 — E3 candidato para pestaña inactiva
 Se conserva E2b y se permite ocultar destino tras armado. 22 casos aislados aprobados; prueba de pestaña realmente oculta no superada por visibilidad instrumental. Navegación data: denegada, no se repite. ZIP íntegro y fuentes contrastadas. PREP parcial; ensayo real de propietario pendiente. [Evidencia](evidence/H0.12-e3.md).
+
+## 2026-12-01 — E3 positivo comunicado
+El propietario confirma funcionamiento tras protocolo de cambio de pestaña. Evidencia reportada, sin mediciones independientes. Se conserva E3 y se pasa a preparar E4 (introducción autorizada de texto en compositor vacío), sin ciclos ni dashboard. [Evidencia](evidence/H0.12-e3.md).

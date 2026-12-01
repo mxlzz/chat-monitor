@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E3.REAL",
+  "task": "H0.12.E4.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -26,7 +26,8 @@
     "H0.12.FIXTURE.BROWSER",
     "H0.12.E2.PREP",
     "H0.12.E2b.PREP",
-    "H0.12.E2b.REAL.REPORTED"
+    "H0.12.E2b.REAL.REPORTED",
+    "H0.12.E3.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -68,7 +69,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E3 candidato listo; regresiones y modelo de visibilidad aprobados, pero entorno instrumental no confirmó pestaña realmente oculta. Falta ensayo voluntario del propietario."
+    "E3 positivo comunicado por propietario; falta verificación independiente y estabilidad prolongada. E4 debe validar introducción autorizada de texto sin reemplazar borradores; autoenvío general aún no validado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -76,12 +77,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E3.REAL",
-    "description": "Realizar un único ensayo E3 en chat descartable con borrador nuevo y pasar a otra pestaña durante al menos 8 s tras armar; comprobar ausencia de interferencia y entrega única con respuesta nueva. Detener ante cancelación o incertidumbre.",
-    "expected_evidence": "evidence/H0.12-e3.md",
-    "acceptance": "Un único mensaje recibido en el chat correcto mientras está inactivo, nueva respuesta iniciada, sin interferir con pestaña activa. Resultado comunicado por propietario, sin extrapolar al modo automático general."
+    "task": "H0.12.E4.PREP",
+    "description": "Preparar y probar en página propia la introducción de texto elegido por el propietario en compositor vacío y un único envío mediante E3, sin interferencia, extracción ni elusión. Revisar alcance de permiso antes de ensayo real; cancelar ante cambio de destino, borrador o estado.",
+    "expected_evidence": "evidence/H0.12-e4.md",
+    "acceptance": "Pruebas reproducibles de introducción de texto en entorno propio, protección de borrador, cancelación, entrega única, ausencia de foco programático y dependencias nuevas. Sin ensayo real hasta autorización y activación específica."
   },
-  "last_confirmed_base": "85fafd863a8a91e801ae4e986285ef229edef01a",
-  "last_change": "E3 empaquetada y contrastada: 22 casos aislados aprobados; prueba real de visibilidad no superada por entorno de ensayo. H0.12.E3.PREP parcial; ensayo del propietario pendiente.",
+  "last_confirmed_base": "e2c5ec60431385523cabd40bdac6b79fc8e0601f",
+  "last_change": "E3 positivo reportado por propietario; siguiente preparación E4 de introducción de texto, sin automatización general.",
   "updated_at": "2026-12-01"
 }
