@@ -1,0 +1,5 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Chat Monitor E2</title>
+<style>body{font:14px system-ui;width:310px;padding:12px;margin:0}h2{font-size:17px}label{display:flex;gap:8px;align-items:flex-start;margin:14px 0}button{width:100%;padding:9px}#status{overflow-wrap:anywhere}</style>
+<h2>Ensayo E2 — un envío</h2><p>Solo chat descartable, ya finalizado. Escribí exactamente <b>Continúa</b> en el compositor, sin enviarlo.</p>
+<label><input id="confirm" type="checkbox"><span>Confirmo que es el chat de prueba, no hay otra pestaña del mismo chat, no hay generación ni aprobación pendiente y autorizo un único intento en 5 segundos.</span></label>
+<button id="arm" disabled>Armar una vez</button><p id="status" role="status">Sin armar.</p><p>La prueba consume una única orden aunque se cancele. No reintentar si el envío es incierto.</p><script src="popup.js"></script></html>

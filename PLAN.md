@@ -52,3 +52,6 @@ Se mantiene OBJECTIVE.md. AI Chat Queue candidato condicionado; ChatCMD referenc
 4. H3 panel: alta/agrupación, reportes, envío a pedido, enlace original y ajustes. Validar identidad y autorización por destino.
 5. H4 remoto: PWA privada, Tailscale candidato, autenticación/cifrado/revocación, Safari iPhone y Windows. Sin publicar puertos; no ampliar permisos sin autorización.
 6. H5 robustez: recuperación, errores y cuotas, validación prolongada acotada, instalación reproducible. Node.js/SQLite/React/TypeScript y GPL-compatible candidatos, no stack o cambio de licencia aprobado. No iniciar fases posteriores si falla la puerta de envío.
+
+### H0.12.E2 — Ensayo mínimo autorizado acotadamente
+Primera entrega con texto introducido y confirmado por el propietario en compositor normal, una orden consumida por instalación, demora de 5 s, pestaña visible y foco sin modificar, no lectura de historial. Se elige alcance mínimo para aislar aceptación del envío, no se prueba aún generación de texto ni modo desatendido en fondo. Ver evidencia H0.12.E2. Solo tras entrega y nueva respuesta observadas evaluar siguiente ensayo; detener ante rechazo.

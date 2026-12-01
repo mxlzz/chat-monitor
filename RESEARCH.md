@@ -62,3 +62,5 @@ H0.10: usuario comunica respuesta favorable específica para extensión local de
 [H0.12.FIXTURE](evidence/H0.12-fixture.md): modelo de entrega 13/13, registro y exclusión en memoria; navegador no validado. No instalar ni enviar hasta permiso aplicable.
 
 H0.12: respuesta favorable comunicada por propietario para modalidad personal acotada, sin permiso general ni verificación independiente. Prueba de formulario propio 5/5 en Chromium offline; no acredita adaptador real. Preparar candidato mínimo sin dependencias externas ni historial; detener ante restricciones.
+
+[H0.12.E2.PREP](evidence/H0.12-e2.md): candidato propio sin dependencias, mínimo y de una sola orden preencolada. Pruebas aisladas aprobadas; entrega real pendiente. No extrapolar al fondo ni adoptar stack definitivo.

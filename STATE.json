@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E2.PREP",
+  "task": "H0.12.E2.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -23,7 +23,8 @@
     "H0.12.A",
     "H0.12.FIXTURE.MODEL",
     "H0.12.PERMISSION",
-    "H0.12.FIXTURE.BROWSER"
+    "H0.12.FIXTURE.BROWSER",
+    "H0.12.E2.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -43,7 +44,8 @@
     "evidence/H0.10-external-script.md",
     "evidence/H0.11-hosted-mcp-app.md",
     "evidence/H0.12-queue-audit.md",
-    "evidence/H0.12-fixture.md"
+    "evidence/H0.12-fixture.md",
+    "evidence/H0.12-e2.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -62,7 +64,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "H0.12: autorización favorable comunicada por propietario, sin autenticación independiente; preparación acotada. Falta validar adaptador y entrega real; no instalar ni enviar sin consentimiento específico sobre destino y prueba."
+    "H0.12.E2: paquete y pruebas aisladas verificados; requiere instalación voluntaria, chat descartable y confirmación humana de un único envío. Sin prueba real ni de fondo."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -70,12 +72,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E2.PREP",
-    "description": "Preparar candidato mínimo de ensayo único mediante compositor normal, sin reutilizar dependencias no auditadas ni copiar código GPL sin cumplir licencia; preferir implementación propia sin dependencias, permiso temporal y sin historial, sin mecanismo de evasión. Validar el candidato en fixture propio antes de entregar paquete. Ensayo real solo con chat descartable designado, opt-in, sin interferencia y detención ante rechazo/entrega incierta.",
+    "task": "H0.12.E2.REAL",
+    "description": "Propietario realiza un único ensayo opt-in con texto preencolado Continúa, en chat normal descartable visible, sin otras pestañas del mismo chat, siguiendo protocolo. No reintentar ante cancelación/entrega incierta. Registrar resultado antes de avanzar.",
     "expected_evidence": "evidence/H0.12-e2.md",
-    "acceptance": "Artefacto verificable, alcance mínimo, una sola orden explícita, pruebas del candidato en entorno propio, ningún acceso real ni afirmación de entrega en ChatGPT. Después solicitar prueba autorizada; si la interfaz requiere gesto humano, detener."
+    "acceptance": "Un solo turno Continúa recibido en el mismo chat y comienzo de respuesta siguiente, o negativo explícito. No extrapolar a fondo ni R4."
   },
-  "last_confirmed_base": "f66a4437a537842cbba5324e187e8e0c7d3e138b",
-  "last_change": "H0.12 permiso acotado comunicado por propietario y prueba de formulario propio en Chromium 5/5; preparar candidato de entrega única, todavía sin envío real.",
+  "last_confirmed_base": "a93c7a9a3facd8b2277f6a31341ef82c9a21aec4",
+  "last_change": "E2 preparado: probe real en formulario propio Chromium 5/5 grupos, worker mock 4/4, ZIP íntegro y fuentes contrastadas. Pendiente ensayo voluntario en chat normal.",
   "updated_at": "2026-11-30"
 }
