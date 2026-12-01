@@ -60,3 +60,5 @@ H0.10: usuario comunica respuesta favorable específica para extensión local de
 [H0.12.A](evidence/H0.12-queue-audit.md): auditoría de AI Chat Queue v0.1.0 fijada; candidato de cola local, no adopción íntegra. Confirmación de entrega lee historial; permiso real y compatibilidad de fondo pendientes. ChatCMD referencia MIT, sin captura ni control de máquina. No se ejecutaron dependencias.
 
 [H0.12.FIXTURE](evidence/H0.12-fixture.md): modelo de entrega 13/13, registro y exclusión en memoria; navegador no validado. No instalar ni enviar hasta permiso aplicable.
+
+H0.12: respuesta favorable comunicada por propietario para modalidad personal acotada, sin permiso general ni verificación independiente. Prueba de formulario propio 5/5 en Chromium offline; no acredita adaptador real. Preparar candidato mínimo sin dependencias externas ni historial; detener ante restricciones.

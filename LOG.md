@@ -148,3 +148,6 @@ Propietario aprueba plan de seis fases. AI Chat Queue candidato y ChatCMD refere
 
 ## 2026-11-30 — Contrato sintético de entrega H0.12
 Modelo de entrega única: 13/13 pruebas ejecutadas en V8 aislado. Control local de Chromium agotó plazo; no prueba de página ni envío real. Se conserva la puerta de permiso específica del compositor y no se amplía el alcance. [Evidencia](evidence/H0.12-fixture.md).
+
+## 2026-11-30 — Permiso acotado y recuperación de navegador
+Respuesta favorable comunicada por propietario para envío preencolado mediante compositor normal, bajo límites consultados; no autenticación independiente. Chromium headless ejecutó formulario propio offline: 5/5 grupos; no extensión ni entrega real. H0.12.E2.PREP siguiente, sin extracción, elusión, gasto ni permisos ampliados. [Auditoría](evidence/H0.12-queue-audit.md) · [Fixture](evidence/H0.12-fixture.md).

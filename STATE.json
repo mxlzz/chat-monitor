@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.PERMISSION",
+  "task": "H0.12.E2.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -21,7 +21,9 @@
     "H0.10.E1.FIXTURE",
     "H0.10.E1.CONTROL",
     "H0.12.A",
-    "H0.12.FIXTURE.MODEL"
+    "H0.12.FIXTURE.MODEL",
+    "H0.12.PERMISSION",
+    "H0.12.FIXTURE.BROWSER"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -60,8 +62,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "H0.12 envío real bloqueado: falta permiso aplicable al compositor, sin historial ni elusión.",
-    "H0.12.FIXTURE: modelo sintético ejecutado; página de navegador no validada (timeout en control local)."
+    "H0.12: autorización favorable comunicada por propietario, sin autenticación independiente; preparación acotada. Falta validar adaptador y entrega real; no instalar ni enviar sin consentimiento específico sobre destino y prueba."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -69,12 +70,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.PERMISSION",
-    "description": "Obtener confirmación de alcance aplicable de OpenAI para extensión personal que envíe texto preencolado mediante compositor normal de chat existente, sin extraer historial, sin simular gestos exigidos y sin eludir restricciones/cuotas; distinguir pestaña inactiva. No probar en host real hasta contar con permiso, prueba de página propia y destino autorizado.",
-    "expected_evidence": "evidence/H0.12-queue-audit.md",
-    "acceptance": "Permiso aplicable al mecanismo y alcance; si ambiguo/negativo, mantener bloqueo y no instalar ni enviar."
+    "task": "H0.12.E2.PREP",
+    "description": "Preparar candidato mínimo de ensayo único mediante compositor normal, sin reutilizar dependencias no auditadas ni copiar código GPL sin cumplir licencia; preferir implementación propia sin dependencias, permiso temporal y sin historial, sin mecanismo de evasión. Validar el candidato en fixture propio antes de entregar paquete. Ensayo real solo con chat descartable designado, opt-in, sin interferencia y detención ante rechazo/entrega incierta.",
+    "expected_evidence": "evidence/H0.12-e2.md",
+    "acceptance": "Artefacto verificable, alcance mínimo, una sola orden explícita, pruebas del candidato en entorno propio, ningún acceso real ni afirmación de entrega en ChatGPT. Después solicitar prueba autorizada; si la interfaz requiere gesto humano, detener."
   },
-  "last_confirmed_base": "61b9ef7f1e491fc2e6cb894e3530d430c053e00f",
-  "last_change": "Modelo de entrega ficticia H0.12: 13/13; navegador no validado; puerta real pendiente.",
+  "last_confirmed_base": "f66a4437a537842cbba5324e187e8e0c7d3e138b",
+  "last_change": "H0.12 permiso acotado comunicado por propietario y prueba de formulario propio en Chromium 5/5; preparar candidato de entrega única, todavía sin envío real.",
   "updated_at": "2026-11-30"
 }
