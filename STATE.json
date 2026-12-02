@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.TEXT.MARKER.PERMISSION",
+  "task": "H0.12.E11.TEXT.MARKER.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -66,7 +66,8 @@
     "H0.12.E11.MARKER.VISUAL.CONFIRM.PARTIAL",
     "H0.12.E11.MARKER.LABEL.PERMISSION",
     "H0.12.E11.MARKER.LABEL.PREP",
-    "H0.12.E11.MARKER.LABEL.REAL.REPORTED"
+    "H0.12.E11.MARKER.LABEL.REAL.REPORTED",
+    "H0.12.E11.TEXT.MARKER.PERMISSION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -128,7 +129,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11: adquisición de botones negativa; propietario prioriza alternativa textual deliberada. Falta aclaración específica de alcance para detectar solo marcador final. Fin confirmado y correlación real pendientes; sin autoenvío."
+    "E11: aclaración favorable comunicada por propietario para marcador textual deliberado, sin verificación independiente; falta adquisición acotada, correlación y finalización fiable. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -136,12 +137,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.TEXT.MARKER.PERMISSION",
-    "description": "Aclarar permiso aplicable a detección automatizada exclusivamente de un marcador textual deliberado al final de una respuesta, con estado y desafío, sin conservar ni extraer el resto de la conversación o historial. Si favorable, preparar fixture y prueba puntual autorizada; si no, considerar reporte externo. Diferir diagnóstico de botones.",
-    "expected_evidence": "evidence/H0.12-e11-report-contract.md",
-    "acceptance": "Aclaración específica registrada o bloqueo documentado; sin implementación real, permisos adicionales ni cambio de condiciones R4."
+    "task": "H0.12.E11.TEXT.MARKER.PREP",
+    "description": "Preparar fixture sintético y diagnóstico puntual de marcador final deliberado READY/WAITING y demás estados permitidos, con desafío local por turno; aislar marcador final del agente actual, sin almacenar ni exportar conversación, leer historial ni ampliar permisos. Probar ausencias, duplicados, contradicciones, citas, desafío ajeno y respuesta parcial. Si no se puede aislar dentro del alcance, detener. Preparar ensayo real voluntario mínimo sin envío.",
+    "expected_evidence": "evidence/H0.12-e11-text-marker.md",
+    "acceptance": "Pruebas sintéticas reproducibles y diagnóstico puntual acotado; salida solo de estado/coincidencia y conteos no sensibles; UNKNOWN ante ambigüedad, terminal no certificado, sin autoenvío ni aprobaciones."
   },
-  "last_confirmed_base": "8fe927e214f4aa36a7c4dbeb93061c64a6fe8302",
-  "last_change": "Priorizar marcador textual deliberado por simplicidad; diferir diagnóstico de botones; WAITING aclaración de alcance.",
+  "last_confirmed_base": "2da07bd18e44a1219362cec7b69e813750a11187",
+  "last_change": "Aclaración favorable comunicada para marcador textual deliberado; READY preparación de prueba mínima.",
   "updated_at": "2026-12-02"
 }
