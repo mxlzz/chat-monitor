@@ -96,11 +96,11 @@
   ],
   "next_action": {
     "task": "H0.12.E6.BROWSER",
-    "description": "Propietario ejecuta prueba local inocua de experiments/edge-e6-browser/README.md, con la extensión separada y Python ya disponible; reporta diagnóstico A/B/C, cambio A2, navegación A3 y cierre B. No usar chats reales ni modificar 0.1.8.",
+    "description": "Propietario ejecuta iniciar-sin-python.cmd (Windows PowerShell 5.1) y prueba E6 con extensión separada según README; reporta A/B/C, cambio A2, navegación A3 y cierre B. No usar chats reales ni modificar 0.1.8.",
     "expected_evidence": "evidence/H0.12-e6.md",
     "acceptance": "Evidencia real de permisos independientes, acceso a ambas pestañas sin foco, rechazo de documento obsoleto, revocación por otro origen y cierre. Si difiere, registrar resultado sin ampliar permisos."
   },
-  "last_confirmed_base": "dd55eadfeb1e4ce75e5cc1756dc44cb55660fffb",
-  "last_change": "E6.BROWSER: diagnóstico local preparado; pruebas mock 8/8, sin evidencia de permisos reales. WAITING por ensayo manual.",
+  "last_confirmed_base": "24ea819582e08762a54afec19fdaa6b4093e548a",
+  "last_change": "E6.BROWSER: alternativa sin Python preparada, sin ejecución Windows verificada; ensayo manual pendiente.",
   "updated_at": "2026-12-02"
 }
