@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E8.REAL",
+  "task": "H0.12.E9.REMOTE.REVIEW",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -49,7 +49,8 @@
     "H0.12.E7.BROWSER",
     "H0.12.E8.PERMISSION",
     "H0.12.E8.CONSENT",
-    "H0.12.E8.PREP"
+    "H0.12.E8.PREP",
+    "H0.12.E8.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -99,7 +100,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E8 consentimiento acotado confirmado por propietario; candidato 0.1.9 preparado, 89/89 mocks. Pendiente ejecución personal de dos órdenes secuenciales en chats descartables; no permiso oficial independiente ni ciclos.",
+    "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación."
   ],
   "risks": [
@@ -108,12 +109,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E8.REAL",
-    "description": "Propietario carga experiments/edge-e8/extension, conserva 0.1.8 deshabilitada durante ensayo. Registra dos chats descartables A/B; desde tercera pestaña arma E8-A, espera al menos 10 s, verifica entrega única, nueva respuesta e indicador OCULTA y concilia. Solo tras éxito A, repetir con E8-B. Detener ante rechazo, duda o fallo; no reintentar ni enviar B si A falla. Reportar indicadores sin datos privados.",
-    "expected_evidence": "evidence/H0.12-e8.md",
-    "acceptance": "Dos órdenes individuales exactas, una por destino ya oculto, nuevas respuestas, foco conservado, conciliación manual. Sin extracción, permisos nuevos, ciclos ni reintentos."
+    "task": "H0.12.E9.REMOTE.REVIEW",
+    "description": "Evaluar vías de control remoto privado desde iPhone para las órdenes manuales ya probadas, conforme a la prioridad del PLAN. Comparar soluciones existentes, mínimo privilegio, coste cero, autenticación, revocación y ausencia de exposición pública; definir alcance de permiso y ensayo sintético antes de cualquier integración real. No modificar 0.1.9 ni habilitar ciclos.",
+    "expected_evidence": "evidence/H0.12-e9-remote.md",
+    "acceptance": "Alternativas comparadas con evidencia actual, recomendación justificada, límites de autorización, criterios de prueba privada y bloqueos explícitos; no instalar ni ampliar permisos."
   },
-  "last_confirmed_base": "d592b770ab8f879451c72a849d0556f253427bb8",
-  "last_change": "E8 consentimiento confirmado; candidato 0.1.9 separado con 89/89 aserciones mock verificadas; prueba real pendiente.",
+  "last_confirmed_base": "87c208169392e1d5bece57581998a26b8cc11ea9",
+  "last_change": "E8 resultado funcional positivo reportado por propietario; siguiente revisión de control remoto privado E9.",
   "updated_at": "2026-12-02"
 }
