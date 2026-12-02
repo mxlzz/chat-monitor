@@ -208,3 +208,6 @@ El propietario aclara que la prueba positiva de 0.1.8 ya incluía cambio de pest
 
 ## 2026-12-02 — E6.PREP aprobado en modelo
 Revisión de documentación Chrome confirma el carácter temporal de activeTab y la identificación de documentos. Preferencia experimental: registro explícito por pestaña, sin ampliar permisos. Worker 0.1.8 sigue limitado a pestaña activa y reserva global. Registro sintético: 44/44 comprobaciones, repetidas desde archivo publicado. No prueba permisos simultáneos, identidad canónica real, persistencia ni transporte. E6.BROWSER siguiente con páginas propias, sin acceder a ChatGPT. [Evidencia](evidence/H0.12-e6.md).
+
+## 2026-12-02 — E6.BROWSER: diagnóstico preparado, ejecución interactiva pendiente
+El entorno no permitió completar el arranque del navegador gráfico virtual; no se obtuvo evidencia de permisos simultáneos. Extensión experimental separada, servidor local y protocolo manual publicados en experiments/edge-e6-browser. Lógica del popup verificada con 8/8 comprobaciones simuladas; no prueba navegador real. 0.1.8 intacta, sin acceso a ChatGPT ni permisos nuevos. Esperar resultados del propietario en páginas A/B/C. [Evidencia](evidence/H0.12-e6.md).
