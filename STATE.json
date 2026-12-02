@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E10.STOP.SELECTOR.REAL",
+  "task": "H0.12.E11.REPORT.CONTRACT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -58,7 +58,8 @@
     "H0.12.E10.OBSERVATION.REAL.REPORTED",
     "H0.12.E10.CONTROL.DIAG.PREP",
     "H0.12.E10.CONTROL.DIAG.REAL.REPORTED",
-    "H0.12.E10.STOP.SELECTOR.PREP"
+    "H0.12.E10.STOP.SELECTOR.PREP",
+    "H0.12.E10.STOP.SELECTOR.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -117,7 +118,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 0.2.2 incorpora selector observado, latch de invalidación y transición; 25/25 mocks. Pendiente contraste normal real y discriminante terminal fiable. Autoenvío deshabilitado."
+    "E10 0.2.2 reconocimiento y transición normal positivos reportados, contraste con cancelación 0.2.1 favorable; no fuente terminal independiente, observación oculta ni discriminación de fallo silencioso acreditadas. Falta correlación READY real; autoenvío deshabilitado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -125,12 +126,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.STOP.SELECTOR.REAL",
-    "description": "Recargar 0.2.2 y realizar una observación voluntaria de respuesta normal en chat descartable, sin interrumpir ni tocar compositor durante generación. Compartir registro sanitizado y confirmar fin normal. Comparar con cancelación ya reportada; no repetir identificación. No habilitar envío.",
-    "expected_evidence": "evidence/H0.12-e10-stop-selector.md",
-    "acceptance": "Reconocimiento real de generación y transición normal reportados, contraste con cancelación; no certificar éxito sin evidencia discriminante."
+    "task": "H0.12.E11.REPORT.CONTRACT",
+    "description": "Retomar H0.06 diferida: contrato de reportes READY deliberados, revisión/baseline, identidad de turno y fuente, caducidad y fallos. Examinar semántica de STATE.json y alternativas de señal independiente autorizada; validar adquisición/correlación con fixtures, no repetir H0.05. No modificar repos de investigaciones, no ampliar permisos ni activar envío. Preservar 0.1.9/0.2.2.",
+    "expected_evidence": "evidence/H0.12-e11-report-contract.md",
+    "acceptance": "Contrato mínimo y prueba focalizada de correlación, límites explícitos de reportes y fin visual, próximo ensayo material; si no hay confirmación de éxito fiable, mantener bloqueo de autoenvío real."
   },
-  "last_confirmed_base": "faab5023261e2f381585f85615294d75ee5e2b94",
-  "last_change": "E10 selector corregido y 25/25 mocks; WAITING una observación de fin normal.",
+  "last_confirmed_base": "05c1ffbfaa77f68874417c1c9138a7b6487ccc1d",
+  "last_change": "E10 reconocimiento de generación y contraste normal positivos reportados, fin certificado pendiente; siguiente contrato de reportes READY.",
   "updated_at": "2026-12-02"
 }
