@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E10.OBSERVATION.PREP",
+  "task": "H0.12.E10.OBSERVATION.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -53,7 +53,8 @@
     "H0.12.E8.REAL.REPORTED",
     "H0.12.E10.LOCAL.SIGNAL.REVIEW",
     "H0.12.E10.SIGNAL.FIXTURE",
-    "H0.12.E10.OBSERVATION.PERMISSION"
+    "H0.12.E10.OBSERVATION.PERMISSION",
+    "H0.12.E10.OBSERVATION.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -87,7 +88,8 @@
     "evidence/H0.12-e8.md",
     "evidence/H0.12-e10-signal.md",
     "evidence/H0.12-e10-fixture.md",
-    "evidence/H0.12-e10-observation-permission.md"
+    "evidence/H0.12-e10-observation-permission.md",
+    "evidence/H0.12-e10-observation.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -109,7 +111,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 fixture: 3 FP heurísticos, 0 estrictos con fuente terminal ficticia; falta fin real discriminante. Propietario aporta aclaración favorable a observación de controles y autoenvío acotado, sin verificación independiente. Próximo diagnóstico pasivo; autoenvío real pendiente de fiabilidad y consentimiento específico."
+    "E10 observador 0.2.0 preparado: 31/31 mocks; fixture Chromium no ejecutado por fallo de arranque. Falta contraste humano de generación normal/cancelación en ChatGPT; fuente terminal real no acreditada. Autoenvío no habilitado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -117,12 +119,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.OBSERVATION.PREP",
-    "description": "Preparar observador pasivo separado para chats descartables registrados explícitamente: indicadores de controles, identidad documental, continuidad, transiciones, referencia humana; sin leer respuestas/historial, sin red privada, clic ni envío. Probar adquisición en fixture propio y delimitar ensayo real voluntario (fin normal/cancelación, fallos naturales). Mantener 0.1.9 y permisos actuales.",
+    "task": "H0.12.E10.OBSERVATION.REAL",
+    "description": "Propietario carga experiments/edge-e10-observer/extension como extensión aparte, deshabilita 0.1.9 temporalmente sin eliminarla. Ejecuta dos observaciones voluntarias en chat descartable: respuesta normal y cancelación manual, detiene y comparte únicamente registros diagnósticos sin contenido ni identificadores. Si error/pausa ocurre naturalmente, informar; no provocar restricciones. No envíos por extensión.",
     "expected_evidence": "evidence/H0.12-e10-observation.md",
-    "acceptance": "Diagnóstico reproducible y pruebas sintéticas; distinguir muestras de estados de inferencia de fin. Si no hay indicador discriminante, UNKNOWN; ningún envío ni permiso nuevo."
+    "acceptance": "Adquisición de transiciones reales correlacionada con referencia humana; distinguir observación de fin certificado. Si faltan discriminantes, UNKNOWN; sin extracción ni envío."
   },
-  "last_confirmed_base": "65a07b3103d717b9dec9fe9d7711a85af7a87293",
-  "last_change": "Aclaración favorable comunicada sobre observación de controles y autoenvío acotado; E10.OBSERVATION.PREP siguiente, sin activar ciclos.",
+  "last_confirmed_base": "a47619762cdcd37cb0545d8be316218d1da56389",
+  "last_change": "E10 observador pasivo 0.2.0 preparado, 31/31 mocks, prueba navegador real pendiente; autoenvío deshabilitado.",
   "updated_at": "2026-12-02"
 }
