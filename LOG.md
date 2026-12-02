@@ -304,3 +304,6 @@ Propietario propone simplificar señal de estado mediante texto. Se prioriza alt
 
 ## 2026-12-02 — E11 aclaración de alcance de marcador textual
 Propietario comunica respuesta favorable específica para detección de marcador de estado deliberado al final de respuesta, sin almacenar conversación ni extraer historial. Sin verificación independiente ni autorización general. Próximo E11.TEXT.MARKER.PREP, fixture y diagnóstico mínimo acotado; no enviar, no ampliar permisos ni modificar otros repos. [Contrato](evidence/H0.12-e11-report-contract.md).
+
+## 2026-12-02 — E11 marcador textual 0.4.0
+Variante separada, limita adquisición a nodo de texto final de último rol assistant y comparación de longitud/estado/desafío sintético. 25/25 mocks repetidos; sin navegador real. Diagnóstico no detecta duplicados en párrafos previos ni certifica fin; maySend=false. WAITING prueba voluntaria READY/WAITING en chat descartable. Sin cambios de permisos ni envío. [Evidencia](evidence/H0.12-e11-text-marker.md).
