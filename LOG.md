@@ -280,3 +280,6 @@ Propietario plantea diferenciar botones de continuación y aprobación con aviso
 
 ## 2026-12-02 — E11 atributos exactos sin coincidencias
 Propietario aporta diagnóstico cero para READY y WAITING. Falta confirmar renderizado visual; no inferir inexistencia general. No ampliar extracción ni repetir instalación. Siguiente E11.MARKER.VISUAL.CONFIRM, WAITING. [Evidencia](evidence/H0.12-e11-marker.md).
+
+## 2026-12-02 — E11 estructura real de marcador aportada
+Propietario inspecciona un botón WAITING regenerado: data-d-component genérico, sin aria-label, etiqueta en span. Explica el negativo de la vía de atributo para esta estructura; no verifica ambos botones anteriores. Sin repetir inspección. Próximo E11.MARKER.LABEL.PERMISSION, aclaración específica para etiqueta deliberada; sin implementación real ni envío. [Evidencia](evidence/H0.12-e11-marker.md).
