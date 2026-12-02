@@ -241,3 +241,6 @@ Propietario confirma éxito del ensayo en ChatGPT. Recepción y respuesta de un 
 
 ## 2026-12-02 — Prioridad local y acceso remoto diferido
 Propietario solicita posponer control iPhone; el producto local PC ya le resulta útil. E9.REMOTE.REVIEW diferida, R5 permanece pendiente. Siguiente E10.LOCAL.SIGNAL.REVIEW: señal fiable de finalización y READY, autorización y prueba sintética antes de continuación automática. Se conserva 0.1.9 y objetivo completo. [Plan](PLAN.md).
+
+## 2026-12-02 — E10 revisión de señales locales
+Se distingue READY del agente y fin de transporte; tab.status no detecta respuesta, GitHub no acredita fin, controles UI candidatos heurísticos sin permiso específico de observación continua. Reutilizar reportes deliberados cuando sea posible, correlación por turno y rechazo ante incertidumbre. No extraer texto ni activar ciclos. Próxima unidad E10.SIGNAL.FIXTURE sobre páginas propias, sin envío. [Evidencia](evidence/H0.12-e10-signal.md).
