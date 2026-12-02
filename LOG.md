@@ -199,3 +199,6 @@ La corrección del selector no resuelve el fallo comunicado. Diagnóstico del bo
 
 ## 2026-12-02 — E5c 0.1.8
 El propietario aporta atributos genéricos del botón real: type=submit, aria-label=Enviar, sin identificadores anteriores. Parche focalizado; 61 aserciones mock, regresión anterior reproducida. Pendiente entrega real. [Evidencia](evidence/H0.12-e5c.md).
+
+## 2026-12-02 — 0.1.8 positiva reportada
+El propietario confirma funcionamiento tras incorporar el selector observado. Se conserva versión 0.1.8 como referencia funcional reportada. Falta validar reutilización y envío con pestaña oculta, sin nueva instalación ni cambios de código. [Evidencia](evidence/H0.12-e5c.md).
