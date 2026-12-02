@@ -223,3 +223,6 @@ A2 y A3 detectados como identidad cambiada; B accesible mientras registrada y re
 
 ## 2026-12-02 — E7.FIXTURE preparado
 Extensión separada, formularios locales y selección manual desde C; comprobación exacta de identidad, reserva por destino y conciliación. 22/22 pruebas mock repetidas tras lectura, corregido diagnóstico HIDDEN/OCULTA. No prueba Chromium real, no acceso a ChatGPT, 0.1.8 intacta. E7.BROWSER pendiente de ensayo del propietario. [Evidencia](evidence/H0.12-e7.md).
+
+## 2026-12-02 — E7.BROWSER entrega positiva reportada
+El propietario confirma envío correcto a ambas pestañas de prueba. Se conserva resultado positivo; faltan controles negativos y conciliación. No repetir pruebas positivas ni extrapolar a ChatGPT. [Evidencia](evidence/H0.12-e7.md).
