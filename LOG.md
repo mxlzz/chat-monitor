@@ -232,3 +232,6 @@ Propietario confirma conciliación pendiente, rechazo de pestaña cambiada y cer
 
 ## 2026-12-02 — E8.PERMISSION revisión concluida
 Términos vigentes reconsultados; no autorización expresa multidestino hallada. Se delimita ensayo a dos órdenes explícitas secuenciales, análogas al alcance personal preencolado reportado. No inferir permiso general; falta confirmación de alcance y consentimiento específico del propietario antes de adaptar. Sin implementación ni acceso real. [Evidencia](evidence/H0.12-e8-permission.md).
+
+## 2026-12-02 — E8 consentimiento y preparación
+Propietario confirma alcance y dos órdenes independientes. Extensión 0.1.9 separada, sin Python/servidor, permisos originales, identidad por documento y URL, reserva durable previa y conciliación. 89/89 aserciones mock repetidas tras lectura; no ensayo ChatGPT desde entorno del agente. E8.REAL pendiente de prueba personal secuencial A y B. 0.1.8 intacta. [Evidencia](evidence/H0.12-e8.md).
