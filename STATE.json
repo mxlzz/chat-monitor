@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E5c.DOM_DIAG",
+  "task": "H0.12.E5c.0.1.8.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -34,7 +34,9 @@
     "H0.12.E5.PREP",
     "H0.12.E5b.PREP",
     "H0.12.E5c.PREP",
-    "H0.12.E5c.0.1.7.PREP"
+    "H0.12.E5c.0.1.7.PREP",
+    "H0.12.E5c.DOM_DIAG",
+    "H0.12.E5c.0.1.8.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -80,7 +82,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "0.1.7 sigue sin funcionar según propietario; diagnóstico exacto de esta versión no confirmado. Se requiere identificación manual del control real, sin lectura de historial."
+    "Inspección manual del propietario confirma botón type=submit aria-label=Enviar sin id ni data-testid; selector ausente en 0.1.7 y añadido en 0.1.8. Entrega real pendiente."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -88,12 +90,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E5c.DOM_DIAG",
-    "description": "Obtener únicamente atributos HTML del botón de envío normal mediante inspección manual del propietario en chat descartable. No ampliar selectores ni repetir intentos a ciegas.",
+    "task": "H0.12.E5c.0.1.8.REAL",
+    "description": "Actualizar archivos de E5c y recargar extensión. Probar orden explícita en chat descartable visible, compositor vacío. Tras confirmar entrega, probar segunda orden y pestaña oculta.",
     "expected_evidence": "evidence/H0.12-e5c.md",
-    "acceptance": "Identificar control real y contrastar selector y estado antes de modificar código."
+    "acceptance": "Entrega exacta única y reutilización sin reinstalar; luego entrega en pestaña oculta."
   },
-  "last_confirmed_base": "f5ef06a66fc8b371e70c7c4ecd0094b5d41a4828",
-  "last_change": "0.1.7 negativa reportada; diagnóstico DOM manual pendiente.",
+  "last_confirmed_base": "b02293bdcf8bea16538e49896de605ae923b4d38",
+  "last_change": "0.1.8: selector comprobado por inspección manual, 61 aserciones mock y regresión negativa reproducida; validación real pendiente.",
   "updated_at": "2026-12-02"
 }
