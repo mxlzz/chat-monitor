@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.MARKER.OBSERVATION.REAL",
+  "task": "H0.12.E11.MARKER.VISUAL.CONFIRM",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -61,7 +61,8 @@
     "H0.12.E10.STOP.SELECTOR.PREP",
     "H0.12.E10.STOP.SELECTOR.REAL.REPORTED",
     "H0.12.E11.REPORT.CONTRACT",
-    "H0.12.E11.MARKER.OBSERVATION.PREP"
+    "H0.12.E11.MARKER.OBSERVATION.PREP",
+    "H0.12.E11.MARKER.OBSERVATION.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -122,7 +123,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.3.0 prueba puntual de atributo preparada, 28/28 fixture y 5/5 mock de exposición. Falta comprobar atributos reales de botones deliberados; no acreditado fin terminal ni correlación real. Sin autoenvío ni notificación de escritorio."
+    "E11 0.3.0 devuelve cero coincidencias exactas para ambos marcadores. Falta confirmar renderizado visual real; resultado negativo de consulta, no prueba general de ausencia de atributos. Autoenvío y notificaciones de escritorio no habilitados."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -130,12 +131,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.MARKER.OBSERVATION.REAL",
-    "description": "Propietario usa chat descartable, solicita dos botones sintéticos exactos CM-READY-SYNTH00000001 y CM-WAITING-SYNTH00000002, confirma que ambos se renderizan como botones, carga 0.3.0 y pulsa Comprobar marcadores tras finalizar. No pulsa botones del chat, comparte solo conteos. Si ambos aparecen pero atributo ausente, no leer texto/HTML ni ampliar captura; si no aparecen botones, ensayo inconcluso. Observación voluntaria únicamente.",
+    "task": "H0.12.E11.MARKER.VISUAL.CONFIRM",
+    "description": "Confirmación humana única: ¿aparecieron ambos marcadores como botones interactivos reales antes de ejecutar el diagnóstico? Si sí, cerrar resultado negativo del selector y evaluar canal deliberado alternativo o aclaración específica de lectura del marcador; si no, ensayo inconcluso. Sin ampliar extracción ni repetir instalación.",
     "expected_evidence": "evidence/H0.12-e11-marker.md",
-    "acceptance": "Comprobar exposición exacta de atributo de control real para ambas clases con referencia humana; no inferir correlación por turno ni fin certificado, no enviar ni aprobar."
+    "acceptance": "Referencia visual del propietario, decisión fundada sobre resultado cero y siguiente vía; mantener UNKNOWN y sin envío."
   },
-  "last_confirmed_base": "d1367420f378d1314a8448e94a52828721a67462",
-  "last_change": "E11 marcador READY/WAITING sintético validado, diagnóstico puntual 0.3.0 preparado; WAITING exposición real de atributos.",
+  "last_confirmed_base": "a50b16213da29b6afa90f4f1deaa01eb197f5e76",
+  "last_change": "E11 diagnóstico de atributos devuelve cero en ambos marcadores; falta referencia visual.",
   "updated_at": "2026-12-02"
 }
