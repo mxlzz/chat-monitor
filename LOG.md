@@ -229,3 +229,6 @@ El propietario confirma envío correcto a ambas pestañas de prueba. Se conserva
 
 ## 2026-12-02 — E7.BROWSER controles finales positivos reportados
 Propietario confirma conciliación pendiente, rechazo de pestaña cambiada y cerrada. E7.BROWSER cerrado para alcance local, con limitaciones de evidencia reportada; no repetir. Próxima unidad E8.PERMISSION, revisión de alcance antes de adaptar a ChatGPT real. [Evidencia](evidence/H0.12-e7.md).
+
+## 2026-12-02 — E8.PERMISSION revisión concluida
+Términos vigentes reconsultados; no autorización expresa multidestino hallada. Se delimita ensayo a dos órdenes explícitas secuenciales, análogas al alcance personal preencolado reportado. No inferir permiso general; falta confirmación de alcance y consentimiento específico del propietario antes de adaptar. Sin implementación ni acceso real. [Evidencia](evidence/H0.12-e8-permission.md).
