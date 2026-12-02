@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E5c.0.1.8.REAL",
+  "task": "H0.12.E5c.BACKGROUND.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -36,7 +36,8 @@
     "H0.12.E5c.PREP",
     "H0.12.E5c.0.1.7.PREP",
     "H0.12.E5c.DOM_DIAG",
-    "H0.12.E5c.0.1.8.PREP"
+    "H0.12.E5c.0.1.8.PREP",
+    "H0.12.E5c.0.1.8.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -82,7 +83,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "Inspección manual del propietario confirma botón type=submit aria-label=Enviar sin id ni data-testid; selector ausente en 0.1.7 y añadido en 0.1.8. Entrega real pendiente."
+    "0.1.8: propietario confirma funcionamiento tras corrección del selector observado; falta comprobar reutilización y envío con pestaña oculta en esta versión. No se ha medido de forma independiente."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -90,12 +91,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E5c.0.1.8.REAL",
-    "description": "Actualizar archivos de E5c y recargar extensión. Probar orden explícita en chat descartable visible, compositor vacío. Tras confirmar entrega, probar segunda orden y pestaña oculta.",
+    "task": "H0.12.E5c.BACKGROUND.REAL",
+    "description": "Conservar 0.1.8 instalada. Tras finalizar respuesta anterior y con compositor vacío, autorizar una nueva orden de texto distinguible en chat descartable existente, cambiar inmediatamente a otra pestaña durante al menos 10 s, regresar y verificar indicador OCULTA, mensaje exacto único y nueva respuesta. No repetir entrega incierta.",
     "expected_evidence": "evidence/H0.12-e5c.md",
-    "acceptance": "Entrega exacta única y reutilización sin reinstalar; luego entrega en pestaña oculta."
+    "acceptance": "Propietario confirma reutilización sin reinstalación, indicador OCULTA, mensaje exacto único y nueva respuesta sin interferencia. Escritura iniciada en pestaña visible; no acredita armado remoto ni ciclos."
   },
-  "last_confirmed_base": "b02293bdcf8bea16538e49896de605ae923b4d38",
-  "last_change": "0.1.8: selector comprobado por inspección manual, 61 aserciones mock y regresión negativa reproducida; validación real pendiente.",
+  "last_confirmed_base": "50a930ec9a08de1472c63d3b7c76439639c3f05a",
+  "last_change": "0.1.8 funcionamiento real reportado; próxima prueba reutilización y envío en pestaña oculta, sin cambios de código.",
   "updated_at": "2026-12-02"
 }
