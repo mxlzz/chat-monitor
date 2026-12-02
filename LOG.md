@@ -193,3 +193,6 @@ El propietario reporta repetición del fallo E5b y elimina el requisito experime
 
 ## 2026-12-02 — E5c 0.1.7
 Diagnóstico real reportado: ningún botón reconocido. Revisión de alternativas identifica data-testid composer-send-button ausente del código. Parche focalizado, regresión reproducida en mock y 51 aserciones positivas. Validación real pendiente. [Evidencia](evidence/H0.12-e5c.md).
+
+## 2026-12-02 — 0.1.7 negativa reportada
+La corrección del selector no resuelve el fallo comunicado. Diagnóstico del botón real pendiente; se suspenden parches por aproximación. [Evidencia](evidence/H0.12-e5c.md).
