@@ -238,3 +238,6 @@ Propietario confirma alcance y dos órdenes independientes. Extensión 0.1.9 sep
 
 ## 2026-12-02 — E8 multidestino positivo reportado
 Propietario confirma éxito del ensayo en ChatGPT. Recepción y respuesta de un marcador sintético observadas; no hay medición independiente de ambos acuses, foco, multiplicidad o conciliación. Se conserva 0.1.9, sin repetir ni ampliar alcance. Próxima revisión E9.REMOTE.REVIEW según prioridad de PLAN: control manual privado desde iPhone, alternativas y permisos. [Evidencia](evidence/H0.12-e8.md).
+
+## 2026-12-02 — Prioridad local y acceso remoto diferido
+Propietario solicita posponer control iPhone; el producto local PC ya le resulta útil. E9.REMOTE.REVIEW diferida, R5 permanece pendiente. Siguiente E10.LOCAL.SIGNAL.REVIEW: señal fiable de finalización y READY, autorización y prueba sintética antes de continuación automática. Se conserva 0.1.9 y objetivo completo. [Plan](PLAN.md).
