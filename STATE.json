@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E8.PERMISSION",
+  "task": "H0.12.E8.CONSENT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -46,7 +46,8 @@
     "H0.12.E7.FIXTURE",
     "H0.12.E7.BROWSER.DELIVERY.REPORTED",
     "H0.12.E7.BROWSER.CONTROLS.REPORTED",
-    "H0.12.E7.BROWSER"
+    "H0.12.E7.BROWSER",
+    "H0.12.E8.PERMISSION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -75,7 +76,8 @@
     "evidence/H0.12-e5b.md",
     "evidence/H0.12-e5c.md",
     "evidence/H0.12-e6.md",
-    "evidence/H0.12-e7.md"
+    "evidence/H0.12-e7.md",
+    "evidence/H0.12-e8-permission.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -94,7 +96,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E7 entrega multidestino local y controles de conciliación pendiente, pestaña modificada y cerrada positivos según propietario. No validado multidestino ChatGPT ni autorización específica para ampliar alcance; E8.PERMISSION debe revisar esta puerta.",
+    "E7 local completado según propietario; E8 revisión documental permite proponer dos órdenes manuales secuenciales bajo alcance previo comunicado, sin permiso oficial independiente. Pendiente confirmación de alcance y consentimiento específico del propietario; no adaptación real hasta entonces.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación."
   ],
   "risks": [
@@ -103,12 +105,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E8.PERMISSION",
-    "description": "Revisar evidencia de autorización existente y alcance exacto de un ensayo multidestino manual acotado en chats normales, sin extracción ni automatización autónoma. Delimitar prueba de dos chats descartables registrados explícitamente, orden manual por destino y conciliación; establecer si hace falta autorización adicional antes de implementar adaptación real. Mantener 0.1.8 intacta.",
+    "task": "H0.12.E8.CONSENT",
+    "description": "Confirmación explícita del propietario de que el alcance favorable ya comunicado comprende dos órdenes manuales independientes en dos chats descartables registrados, y autorización para preparar y probar personalmente E8 conforme al protocolo. Si se confirma, E8.PREP; si no, aclarar permiso antes de adaptar.",
     "expected_evidence": "evidence/H0.12-e8-permission.md",
-    "acceptance": "Decisión fundamentada sobre permiso aplicable, alcance, límites y criterios de ensayo; si no se establece permiso suficiente, dejar bloqueada adaptación real."
+    "acceptance": "Confirmación de alcance y consentimiento específico, no autorización general ni ciclos. Preservar 0.1.8 y permisos actuales."
   },
-  "last_confirmed_base": "5ce8ed3edb7a344864c84ecde2d2fc7d16d0e345",
-  "last_change": "E7.BROWSER cerrado con entrega local y controles finales positivos reportados; siguiente revisión de permiso E8.",
+  "last_confirmed_base": "7e5ca9713e5dbf2e602cd3b984f6d9cac1a1102a",
+  "last_change": "E8.PERMISSION revisión documental concluida, resultado condicionado; WAITING por confirmación específica antes de adaptación real.",
   "updated_at": "2026-12-02"
 }
