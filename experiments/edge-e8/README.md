@@ -1,0 +1,9 @@
+# E8 — dos órdenes manuales en conversaciones de prueba
+Consentimiento explícito comunicado por propietario el 2026-12-02; limitado a dos envíos independientes. Sin autorización oficial verificada independientemente. No usar en investigaciones ni para ciclos.
+
+No requiere Python, servidor local ni nuevos permisos. Cargar extension como extensión descomprimida aparte; deshabilitar temporalmente E5c 0.1.8 y E6/E7 para evitar confusión, no eliminarlas.
+1. Abrir dos chats descartables existentes, uno de proyecto si es posible. Deben haber terminado de responder, sin borradores ni bloqueos. Elegir A en el popup E8 de la primera pestaña y registrar; elegir B en la segunda y registrar. No compartir URLs ni identificadores.
+2. Abrir tercera pestaña (cualquier página normal). Elegir A, escribir E8-A, armar y confirmar la orden. Mantener tercera pestaña activa al menos 10 segundos. Si no aparece ARMADO o aparece error, detener y comprobar, sin reintentar.
+3. Abrir A manualmente: verificar indicador INTENTO ÚNICO — pestaña OCULTA, un único mensaje E8-A y nueva respuesta. Si hay cancelación, duda, fallo o borrador remanente, detener y reportar, sin enviar B. Si todo fue correcto, elegir A y conciliar. Regresar a tercera pestaña.
+4. Elegir B, escribir E8-B, armar y confirmar una orden. Repetir verificación y conciliación. Compartir únicamente indicadores, cantidad de mensajes de prueba y si hubo nueva respuesta y foco conservado.
+La reserva de incertidumbre en storage.local no expira automáticamente, incluso si se reinicia el navegador; registros de pestañas en storage.session se pierden al reiniciar. No borrar datos ni reinstalar para desbloquear una incertidumbre. Si se reinicia, verificar resultados manualmente y no reanudar el ensayo sin revisión. No existe límite permanente por instalación, pero este ensayo autoriza exclusivamente las dos órdenes descritas. No ejecutar ciclos. Enviar no equivale a entrega confirmada.
