@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.MARKER.VISUAL.CONFIRM",
+  "task": "H0.12.E11.MARKER.LABEL.PERMISSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -62,7 +62,8 @@
     "H0.12.E10.STOP.SELECTOR.REAL.REPORTED",
     "H0.12.E11.REPORT.CONTRACT",
     "H0.12.E11.MARKER.OBSERVATION.PREP",
-    "H0.12.E11.MARKER.OBSERVATION.REAL.REPORTED"
+    "H0.12.E11.MARKER.OBSERVATION.REAL.REPORTED",
+    "H0.12.E11.MARKER.VISUAL.CONFIRM.PARTIAL"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -123,7 +124,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.3.0 devuelve cero coincidencias exactas para ambos marcadores. Falta confirmar renderizado visual real; resultado negativo de consulta, no prueba general de ausencia de atributos. Autoenvío y notificaciones de escritorio no habilitados."
+    "E11: propietario aporta estructura de un botón WAITING regenerado, sin aria-label; data-d-component genérico y etiqueta dentro de span. Falta alcance específico para leer exclusivamente etiqueta voluntaria de control. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -131,12 +132,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.MARKER.VISUAL.CONFIRM",
-    "description": "Confirmación humana única: ¿aparecieron ambos marcadores como botones interactivos reales antes de ejecutar el diagnóstico? Si sí, cerrar resultado negativo del selector y evaluar canal deliberado alternativo o aclaración específica de lectura del marcador; si no, ensayo inconcluso. Sin ampliar extracción ni repetir instalación.",
+    "task": "H0.12.E11.MARKER.LABEL.PERMISSION",
+    "description": "Aclarar permiso aplicable a lectura automatizada únicamente de etiqueta visible de controles voluntarios READY/WAITING, sin lectura del resto de la respuesta ni historial. Si se confirma, preparar fixture sintético y diagnóstico mínimo de etiquetas, sin envío. Si no, evaluar canal externo deliberado.",
     "expected_evidence": "evidence/H0.12-e11-marker.md",
-    "acceptance": "Referencia visual del propietario, decisión fundada sobre resultado cero y siguiente vía; mantener UNKNOWN y sin envío."
+    "acceptance": "Alcance de permiso específico establecido o bloqueo documentado; no implementar extracción real ni ampliar permisos sin autorización."
   },
-  "last_confirmed_base": "a50b16213da29b6afa90f4f1deaa01eb197f5e76",
-  "last_change": "E11 diagnóstico de atributos devuelve cero en ambos marcadores; falta referencia visual.",
+  "last_confirmed_base": "bbfc8358934737c9bca37afdeaaa3a38a8bb74ad",
+  "last_change": "E11 estructura de botón WAITING aportada; selector anterior no corresponde a esa estructura; aclaración de alcance para etiqueta.",
   "updated_at": "2026-12-02"
 }
