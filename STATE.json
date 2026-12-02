@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E10.OBSERVATION.REAL",
+  "task": "H0.12.E10.CONTROL.DIAG.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -54,7 +54,8 @@
     "H0.12.E10.LOCAL.SIGNAL.REVIEW",
     "H0.12.E10.SIGNAL.FIXTURE",
     "H0.12.E10.OBSERVATION.PERMISSION",
-    "H0.12.E10.OBSERVATION.PREP"
+    "H0.12.E10.OBSERVATION.PREP",
+    "H0.12.E10.OBSERVATION.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -111,7 +112,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 observador 0.2.0 preparado: 31/31 mocks; fixture Chromium no ejecutado por fallo de arranque. Falta contraste humano de generación normal/cancelación en ChatGPT; fuente terminal real no acreditada. Autoenvío no habilitado."
+    "E10 observador 0.2.0: dos registros reales reportados sin gaps, stop nunca reconocido; adquisición parcial, final UNKNOWN. Falta identificar control real y discriminante fiable. Autoenvío no habilitado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -119,12 +120,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.OBSERVATION.REAL",
-    "description": "Propietario carga experiments/edge-e10-observer/extension como extensión aparte, deshabilita 0.1.9 temporalmente sin eliminarla. Ejecuta dos observaciones voluntarias en chat descartable: respuesta normal y cancelación manual, detiene y comparte únicamente registros diagnósticos sin contenido ni identificadores. Si error/pausa ocurre naturalmente, informar; no provocar restricciones. No envíos por extensión.",
-    "expected_evidence": "evidence/H0.12-e10-observation.md",
-    "acceptance": "Adquisición de transiciones reales correlacionada con referencia humana; distinguir observación de fin certificado. Si faltan discriminantes, UNKNOWN; sin extracción ni envío."
+    "task": "H0.12.E10.CONTROL.DIAG.PREP",
+    "description": "Preparar diagnóstico pasivo focalizado de atributos técnicos de controles visibles del compositor durante generación, sin extraer mensajes, editor, historial, HTML completo, red ni clic automatizado. Conservar versiones, minimizar datos, validar fixture; si no se puede delimitar zona segura, pedir inspección humana del botón específico. No repetir 0.2.0 ni adivinar selectores.",
+    "expected_evidence": "evidence/H0.12-e10-control-diag.md",
+    "acceptance": "Diagnóstico acotado reproducible, pruebas de privacidad y adquisición, ruta para identificar control real; no afirmar finalización ni habilitar autoenvío."
   },
-  "last_confirmed_base": "a47619762cdcd37cb0545d8be316218d1da56389",
-  "last_change": "E10 observador pasivo 0.2.0 preparado, 31/31 mocks, prueba navegador real pendiente; autoenvío deshabilitado.",
+  "last_confirmed_base": "be96a3cb014e15d3a061520ba2174afcd14869b7",
+  "last_change": "E10 observaciones reales reportadas: adquisición parcial, stop no reconocido, UNKNOWN; siguiente diagnóstico de controles.",
   "updated_at": "2026-12-02"
 }
