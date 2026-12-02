@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Monitor E7 — formularios locales",
+  "version": "0.1.0",
+  "description": "Prueba de órdenes manuales exclusivamente en formularios locales sintéticos.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
