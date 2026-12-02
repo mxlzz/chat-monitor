@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E5c.BACKGROUND.REAL",
+  "task": "H0.12.E6.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -37,7 +37,8 @@
     "H0.12.E5c.0.1.7.PREP",
     "H0.12.E5c.DOM_DIAG",
     "H0.12.E5c.0.1.8.PREP",
-    "H0.12.E5c.0.1.8.REAL.REPORTED"
+    "H0.12.E5c.0.1.8.REAL.REPORTED",
+    "H0.12.E5c.BACKGROUND.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -83,7 +84,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "0.1.8: propietario confirma funcionamiento tras corrección del selector observado; falta comprobar reutilización y envío con pestaña oculta en esta versión. No se ha medido de forma independiente."
+    "0.1.8: propietario confirma armado y cambio a otra pestaña, con envío en segundo plano. Sin verificación independiente de indicador OCULTA, duplicados, nueva respuesta ni reutilización. Armado en pestaña ya inactiva, múltiples destinos y ciclos no acreditados."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -91,12 +92,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E5c.BACKGROUND.REAL",
-    "description": "Conservar 0.1.8 instalada. Tras finalizar respuesta anterior y con compositor vacío, autorizar una nueva orden de texto distinguible en chat descartable existente, cambiar inmediatamente a otra pestaña durante al menos 10 s, regresar y verificar indicador OCULTA, mensaje exacto único y nueva respuesta. No repetir entrega incierta.",
-    "expected_evidence": "evidence/H0.12-e5c.md",
-    "acceptance": "Propietario confirma reutilización sin reinstalación, indicador OCULTA, mensaje exacto único y nueva respuesta sin interferencia. Escritura iniciada en pestaña visible; no acredita armado remoto ni ciclos."
+    "task": "H0.12.E6.PREP",
+    "description": "Preparar y verificar diseño mínimo de registro de destinos y exclusión de órdenes por chat para múltiples conversaciones, mediante fixtures sintéticos. Evaluar si el mecanismo actual de armado desde pestaña activa permite selección múltiple sin cambio de foco, y límites de permisos antes de ampliar integración. Conservar 0.1.8 sin cambios; no iniciar dashboard, extracción ni ciclos.",
+    "expected_evidence": "evidence/H0.12-e6.md",
+    "acceptance": "Contrato explícito de identidad, aislamiento entre destinos, exclusión, cancelación y conciliación de entrega; pruebas sintéticas y brechas de permisos documentadas."
   },
-  "last_confirmed_base": "50a930ec9a08de1472c63d3b7c76439639c3f05a",
-  "last_change": "0.1.8 funcionamiento real reportado; próxima prueba reutilización y envío en pestaña oculta, sin cambios de código.",
+  "last_confirmed_base": "7357e72b2b0976f0e3d5e81eabcc038d7801585e",
+  "last_change": "Propietario aclara que 0.1.8 se envió con pestaña inactiva. Cierre funcional reportado E5c; E6.PREP siguiente, sin repetir ensayo.",
   "updated_at": "2026-12-02"
 }
