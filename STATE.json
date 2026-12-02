@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E10.CONTROL.DIAG.REAL",
+  "task": "H0.12.E10.STOP.SELECTOR.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -56,7 +56,8 @@
     "H0.12.E10.OBSERVATION.PERMISSION",
     "H0.12.E10.OBSERVATION.PREP",
     "H0.12.E10.OBSERVATION.REAL.REPORTED",
-    "H0.12.E10.CONTROL.DIAG.PREP"
+    "H0.12.E10.CONTROL.DIAG.PREP",
+    "H0.12.E10.CONTROL.DIAG.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -114,7 +115,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 diagnóstico 0.2.1 preparado: 17/17 aserciones mock; falta identificar control real de generación mediante ensayo pasivo. Finalización y autoenvío no habilitados."
+    "E10 diagnóstico 0.2.1 identifica botón con aria-label normalizado detener y registra clic manual y transición de cancelación, según propietario. Falta corregir reconocimiento, contrastar fin normal y validar discriminante terminal. Autoenvío deshabilitado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -122,12 +123,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.CONTROL.DIAG.REAL",
-    "description": "Propietario carga experiments/edge-e10-control-diag/extension aparte, deshabilita temporalmente variantes anteriores y realiza una observación voluntaria en chat descartable. Envía consulta manual, pulsa Detener durante generación, detiene observador y comparte diagnóstico sanitizado. Si no alcanzó a cancelar o scope no acotado, informar sin repetir ciegamente.",
-    "expected_evidence": "evidence/H0.12-e10-control-diag.md",
-    "acceptance": "Identificar atributos técnicos del control real y su interacción humana, sin extracción de conversaciones ni envío; no inferir fin certificado."
+    "task": "H0.12.E10.STOP.SELECTOR.PREP",
+    "description": "Corregir reconocimiento del botón type=button aria-label=Detener insensible a mayúsculas y acotado al compositor; conservar evidencia de cancelación humana e invalidar turno ante intervención. Ensayar regresión sintética y preparar contraste pasivo de fin normal. No repetir identificación positiva ni modificar 0.1.9, no ampliar permisos o habilitar envío.",
+    "expected_evidence": "evidence/H0.12-e10-stop-selector.md",
+    "acceptance": "Selector fundamentado en diagnóstico reportado, regresión sintética y ensayo de fin normal delimitado. Mantener UNKNOWN si no hay evidencia discriminante de éxito; no inferir fin certificado."
   },
-  "last_confirmed_base": "2b56aa8e5b781ff3a413d96bf36c2dcd01859b8b",
-  "last_change": "E10 diagnóstico 0.2.1 preparado, 17/17 mocks verificados; WAITING ensayo pasivo único.",
+  "last_confirmed_base": "b21a4dd287983774bcced622844fd779220392a3",
+  "last_change": "E10 diagnóstico de control positivo reportado; próxima corrección focalizada y contraste de fin normal.",
   "updated_at": "2026-12-02"
 }
