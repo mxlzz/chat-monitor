@@ -244,3 +244,6 @@ Propietario solicita posponer control iPhone; el producto local PC ya le resulta
 
 ## 2026-12-02 — E10 revisión de señales locales
 Se distingue READY del agente y fin de transporte; tab.status no detecta respuesta, GitHub no acredita fin, controles UI candidatos heurísticos sin permiso específico de observación continua. Reutilizar reportes deliberados cuando sea posible, correlación por turno y rechazo ante incertidumbre. No extraer texto ni activar ciclos. Próxima unidad E10.SIGNAL.FIXTURE sobre páginas propias, sin envío. [Evidencia](evidence/H0.12-e10-signal.md).
+
+## 2026-12-02 — E10 prueba de correlación y ambigüedad
+38 escenarios en V8 y repetición de archivo publicado: heurístico 3 FP, estricto 0 FP y 1 FN conservador. Cuatro trazas idénticas de observación con distintas verdades; no extrapolar a UI real. Modelo en memoria, no navegador; la fuente terminal independiente es ficticia. No repetir simulaciones equivalentes ni habilitar ciclos. Próxima E10.OBSERVATION.PERMISSION, aclarar alcance de diagnóstico pasivo sin extracción ni envío. [Evidencia](evidence/H0.12-e10-fixture.md).
