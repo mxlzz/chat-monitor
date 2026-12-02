@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E10.OBSERVATION.PERMISSION",
+  "task": "H0.12.E10.OBSERVATION.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -52,7 +52,8 @@
     "H0.12.E8.PREP",
     "H0.12.E8.REAL.REPORTED",
     "H0.12.E10.LOCAL.SIGNAL.REVIEW",
-    "H0.12.E10.SIGNAL.FIXTURE"
+    "H0.12.E10.SIGNAL.FIXTURE",
+    "H0.12.E10.OBSERVATION.PERMISSION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -85,7 +86,8 @@
     "evidence/H0.12-e8-permission.md",
     "evidence/H0.12-e8.md",
     "evidence/H0.12-e10-signal.md",
-    "evidence/H0.12-e10-fixture.md"
+    "evidence/H0.12-e10-fixture.md",
+    "evidence/H0.12-e10-observation-permission.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -107,7 +109,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 fixture 38 escenarios: heurística 3 falsos positivos, estricto 0 con fuente terminal ficticia; 1 falso negativo conservador. No se acreditó fuente terminal real ni permiso de observación continua. Pendiente aclarar alcance de diagnóstico pasivo; autoenvío bloqueado."
+    "E10 fixture: 3 FP heurísticos, 0 estrictos con fuente terminal ficticia; falta fin real discriminante. Propietario aporta aclaración favorable a observación de controles y autoenvío acotado, sin verificación independiente. Próximo diagnóstico pasivo; autoenvío real pendiente de fiabilidad y consentimiento específico."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -115,12 +117,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.OBSERVATION.PERMISSION",
-    "description": "Aclarar si la autorización favorable previamente comunicada comprende observación local de indicadores no textuales de controles en chats de prueba registrados, sin extraer historial/respuestas/red, sin clic ni envío. Si alcance aplicable confirmado, preparar diagnóstico pasivo con referencia humana y contraste éxito/cancelación/pausa/error; si no, obtener aclaración o limitarse a observación humana. No inferir permiso para ciclos; preservar 0.1.9.",
-    "expected_evidence": "evidence/H0.12-e10-observation-permission.md",
-    "acceptance": "Alcance documental y consentimiento específico del diagnóstico pasivo establecidos antes de adaptación real; si insuficientes mantener bloqueo. No afirmar finalización fiable a partir de heurística."
+    "task": "H0.12.E10.OBSERVATION.PREP",
+    "description": "Preparar observador pasivo separado para chats descartables registrados explícitamente: indicadores de controles, identidad documental, continuidad, transiciones, referencia humana; sin leer respuestas/historial, sin red privada, clic ni envío. Probar adquisición en fixture propio y delimitar ensayo real voluntario (fin normal/cancelación, fallos naturales). Mantener 0.1.9 y permisos actuales.",
+    "expected_evidence": "evidence/H0.12-e10-observation.md",
+    "acceptance": "Diagnóstico reproducible y pruebas sintéticas; distinguir muestras de estados de inferencia de fin. Si no hay indicador discriminante, UNKNOWN; ningún envío ni permiso nuevo."
   },
-  "last_confirmed_base": "3395d21e6e54694f87f9e4c7ca32b1b4a6d1ca5e",
-  "last_change": "E10 fixture lógico completado: 38 escenarios, 3 FP heurísticos y 0 estrictos bajo fuente terminal sintética. Adquisición real pendiente; WAITING aclaración alcance de observación pasiva.",
+  "last_confirmed_base": "65a07b3103d717b9dec9fe9d7711a85af7a87293",
+  "last_change": "Aclaración favorable comunicada sobre observación de controles y autoenvío acotado; E10.OBSERVATION.PREP siguiente, sin activar ciclos.",
   "updated_at": "2026-12-02"
 }
