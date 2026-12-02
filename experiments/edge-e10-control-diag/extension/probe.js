@@ -14,7 +14,7 @@ function observe(action,expectedUrl){
   if(action!=="start"||document.visibilityState!=="visible"||!navigator.onLine||document.prerendering)return {error:"NO INICIADA"};
   if(previous?.active)return {error:"OBSERVACIÓN YA ACTIVA"};
   const selectors={
-    stop:'button[data-testid="stop-button"],button[aria-label="Stop generating" i],button[aria-label="Stop streaming" i],button[aria-label="Detener generación" i],button[aria-label="Detener respuesta" i],button[aria-label="Parar geração" i]',
+    stop:'button[data-testid="stop-button"],button[aria-label="Stop generating" i],button[aria-label="Stop streaming" i],button[aria-label="Detener generación" i],button[aria-label="Detener respuesta" i],button[aria-label="Parar geração" i],button[type="button"][aria-label="Detener" i]',
     send:'button#composer-submit-button,button[data-testid="send-button"],button[data-testid="composer-submit-button"],button[data-testid="composer-send-button"],button[data-composer-submit],button[aria-label="Send prompt" i],button[aria-label="Send message" i],button[type="submit"][aria-label="Send" i],button[type="submit"][aria-label="Enviar" i],button[aria-label="Enviar mensaje" i],button[aria-label="Enviar mensagem" i]',
     editor:'#prompt-textarea,textarea[data-testid="prompt-textarea"],#mobile-composer-prompt,textarea.wm-composer-textarea,[data-composer-markdown][contenteditable="true"][role="textbox"]',
     pause:'[data-testid="pause-button"],button[aria-label="Pause generating" i],button[aria-label="Pausar generación" i]',
@@ -70,7 +70,7 @@ function observe(action,expectedUrl){
   }
 
   const started=Date.now(), mono=performance.now(), limit=180000, trace=[];
-  let timer=null, last=mono,lastSignature="", gaps=0, reason="", ended=false;
+  let timer=null, last=mono,lastSignature="", gaps=0, reason="", ended=false, invalidated=false, seenGenerating=false, previousStop=false, transitionObserved=false;
   const session={url:expectedUrl,active:true,stop,sample,report};
   globalThis[key]=session;
   function add(kind,detail){
@@ -80,15 +80,17 @@ function observe(action,expectedUrl){
   function readControls(){
     const c={};
     for(const [name,selector] of Object.entries(selectors)){
-      const els=matches(selector);
+      const root=name==="stop"?composerScope():null;
+      const els=name==="stop"?(root?[...root.querySelectorAll(selector)].filter(visible):[]):matches(selector);
       c[name]=Math.min(els.length,9);
+      if(name==="stop")c.stopEnabled=Math.min(els.filter(enabled).length,9);
       if(name==="send")c.sendEnabled=Math.min(els.filter(enabled).length,9);
     }
     c.visibility=document.visibilityState==="hidden"?"OCULTA":"VISIBLE";
     // This is a description of control evidence, never an assertion of completion.
     c.observation=c.loggedout||c.error||c.pause||c.approval||c.followup||c.resume?"BLOQUEO_VISIBLE":
-      c.stop===1&&c.editor===1?"GENERACIÓN_APARENTE":
-      c.stop>1||c.editor!==1||c.send>1||c.busy?"INDETERMINADO":
+      c.stop===1&&c.stopEnabled===1&&c.editor===1?"GENERACIÓN_APARENTE":
+      c.stop>0||c.editor!==1||c.send>1||c.busy?"INDETERMINADO":
       "SIN_DETENER";
     return c;
   }
@@ -101,10 +103,17 @@ function observe(action,expectedUrl){
     if(now-last>2500||Math.abs((wall-started)-(now-mono))>2500){
       gaps++;add("GAP",{msGap:Math.round(now-last)});
       if(ended)return;
+      invalidated=true;
     }
     last=now;
     try{
-      const c={...readControls(),...inventory()},sig=JSON.stringify(c);
+      const c={...readControls(),...inventory()};
+      if(c.scope!=="COMPOSITOR"||c.stop>1||c.observation==="BLOQUEO_VISIBLE"||c.editor!==1)invalidated=true;
+      if(c.observation==="GENERACIÓN_APARENTE"){if(transitionObserved)invalidated=true;seenGenerating=true;}
+      if(previousStop&&c.stop===0&&seenGenerating&&c.scope==="COMPOSITOR")transitionObserved=true;
+      previousStop=c.stop>0;
+      c.turnInvalidated=invalidated;c.transitionObserved=transitionObserved;
+      const sig=JSON.stringify(c);
       if(sig!==lastSignature){lastSignature=sig;add("CONTROLES",c);}
     }catch{stop("ERROR DE OBSERVACIÓN");}
   }
@@ -113,10 +122,13 @@ function observe(action,expectedUrl){
     // Record only explicit interaction with recognized controls or scoped composer buttons.
     // No keyboard, message, DOM target or event payload is retained.
     const target=e.target;
-    if(target?.closest?.(selectors.stop))add("DETENER_MANUAL",{});
-    else if(target?.closest?.(selectors.resume))add("REANUDAR_MANUAL",{});
     const root=composerScope(),control=target?.closest?.('button,[role="button"]');
-    if(!ended&&root&&control&&root.contains(control)&&visible(control))add("CONTROL_MANUAL",{control:describe(control)});
+    if(!ended&&root&&control&&root.contains(control)&&visible(control)){
+      if(control.matches(selectors.stop)){invalidated=true;add("DETENER_MANUAL",{});}
+      else if(control.matches(selectors.resume)){invalidated=true;add("REANUDAR_MANUAL",{});}
+      else if(seenGenerating||transitionObserved)invalidated=true;
+      if(!ended)add("CONTROL_MANUAL",{control:describe(control)});
+    }
   }
   function onVisibility(){sample();}
   function onPageHide(){stop("DOCUMENTO ABANDONADO");}
@@ -125,6 +137,7 @@ function observe(action,expectedUrl){
   function stop(why){
     if(ended)return;
     ended=true;session.active=false;reason=why;clearInterval(timer);
+    if(why!=="DETENIDA POR USUARIO")invalidated=true;
     document.removeEventListener("click",onClick,true);
     document.removeEventListener("visibilitychange",onVisibility);
     document.removeEventListener("freeze",onFreeze);
@@ -133,7 +146,7 @@ function observe(action,expectedUrl){
   }
   function report(){
     return {active:session.active,reason:reason||"OBSERVANDO",gaps,
-      conclusion:"FIN NO CERTIFICADO / UNKNOWN",trace:trace.slice()};
+      conclusion:"FIN NO CERTIFICADO / UNKNOWN",invalidated,transitionObserved,trace:trace.slice()};
   }
   document.addEventListener("click",onClick,true);
   document.addEventListener("visibilitychange",onVisibility);
