@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.TEXT.MARKER.REAL",
+  "task": "H0.12.E11.UPSTREAM.ADAPTER.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -68,7 +68,9 @@
     "H0.12.E11.MARKER.LABEL.PREP",
     "H0.12.E11.MARKER.LABEL.REAL.REPORTED",
     "H0.12.E11.TEXT.MARKER.PERMISSION",
-    "H0.12.E11.TEXT.MARKER.PREP"
+    "H0.12.E11.TEXT.MARKER.PREP",
+    "H0.12.E11.TEXT.MARKER.REAL.REPORTED",
+    "H0.12.E11.UPSTREAM.REVIEW"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -109,7 +111,8 @@
     "evidence/H0.12-e11-report-contract.md",
     "evidence/H0.12-e11-marker.md",
     "evidence/H0.12-e11-marker-label.md",
-    "evidence/H0.12-e11-text-marker.md"
+    "evidence/H0.12-e11-text-marker.md",
+    "evidence/H0.12-e11-upstream-review.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -131,7 +134,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.4.0 diagnóstico de marcador final preparado, 25/25 mocks; selectores reales, correlación temporal, duplicados entre párrafos y fin certificado pendientes. Sin autoenvío."
+    "E11 0.4.0 falla selección de turno en ambas pruebas reportadas; revisión de código existente realizada. Falta adaptar y verificar adquisición y fin fiable; sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -139,12 +142,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.TEXT.MARKER.REAL",
-    "description": "Cargar 0.4.0, chat nuevo descartable, emitir manualmente instrucción para respuesta con marcador final plano READY:SYNTH00000003, comprobar Prueba 1 después de fin visual. Solo si positivo, repetir en mismo chat con WAITING:SYNTH00000004 y Prueba 2. Compartir solo diagnósticos, detener ante fallo. No envío desde extensión.",
-    "expected_evidence": "evidence/H0.12-e11-text-marker.md",
-    "acceptance": "Adquisición real puntual diferenciada de ambos marcadores finales reportada por propietario. No afirmar correlación temporal, autenticidad ni fin certificado."
+    "task": "H0.12.E11.UPSTREAM.ADAPTER.PREP",
+    "description": "Adaptar localizador de turno con variantes estructurales documentadas en upstream review y correlación de turno/desafío, diagnóstico de conteos sin datos privados. Contrastar acción de respuesta completada del mismo turno como señal candidata. Fixture representativo, preservar alcance y permisos, no enviar. Entregar ZIP solo de versión cuando verificado.",
+    "expected_evidence": "evidence/H0.12-e11-upstream-adapter.md",
+    "acceptance": "Regresiones de selección por variantes, rechazo de turno antiguo/ambiguo, marcador acotado y acción de turno correcto. No afirmar éxito terminal ni habilitar envío. Paquete de versión aislado verificable."
   },
-  "last_confirmed_base": "27cdbc7385f8dc1ca4ed9ca1196c0b3d79ce0e15",
-  "last_change": "E11 0.4.0 diagnóstico textual preparado, 25/25 mocks repetidos; WAITING comprobación real.",
+  "last_confirmed_base": "d26764107c8710533d1e593f53608f200bfaad59",
+  "last_change": "0.4.0 negativo; cinco implementaciones inspeccionadas; READY adaptación basada en evidencia. ZIP de versión únicamente.",
   "updated_at": "2026-12-02"
 }
