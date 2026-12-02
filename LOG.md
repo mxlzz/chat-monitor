@@ -301,3 +301,6 @@ Documentación Chrome/MDN/OpenAI revisada: documento principal frente a contexto
 
 ## 2026-12-02 — Prioridad de marcador textual deliberado
 Propietario propone simplificar señal de estado mediante texto. Se prioriza alternativa condicionada a aclaración específica de permiso, se difiere diagnóstico de botones, se mantiene calibración de controles y todas las puertas R4. E11.TEXT.MARKER.PERMISSION, WAITING. Sin código ni ampliación de permisos. [Contrato](evidence/H0.12-e11-report-contract.md).
+
+## 2026-12-02 — E11 aclaración de alcance de marcador textual
+Propietario comunica respuesta favorable específica para detección de marcador de estado deliberado al final de respuesta, sin almacenar conversación ni extraer historial. Sin verificación independiente ni autorización general. Próximo E11.TEXT.MARKER.PREP, fixture y diagnóstico mínimo acotado; no enviar, no ampliar permisos ni modificar otros repos. [Contrato](evidence/H0.12-e11-report-contract.md).
