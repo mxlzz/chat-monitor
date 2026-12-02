@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.MARKER.LABEL.PERMISSION",
+  "task": "H0.12.E11.MARKER.LABEL.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -63,7 +63,8 @@
     "H0.12.E11.REPORT.CONTRACT",
     "H0.12.E11.MARKER.OBSERVATION.PREP",
     "H0.12.E11.MARKER.OBSERVATION.REAL.REPORTED",
-    "H0.12.E11.MARKER.VISUAL.CONFIRM.PARTIAL"
+    "H0.12.E11.MARKER.VISUAL.CONFIRM.PARTIAL",
+    "H0.12.E11.MARKER.LABEL.PERMISSION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -124,7 +125,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11: propietario aporta estructura de un botón WAITING regenerado, sin aria-label; data-d-component genérico y etiqueta dentro de span. Falta alcance específico para leer exclusivamente etiqueta voluntaria de control. Sin autoenvío."
+    "E11: aclaración favorable comunicada por propietario para etiquetas deliberadas, sin verificación independiente; falta fixture y comprobación real de etiqueta visible, correlación y fin confirmado. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -132,12 +133,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.MARKER.LABEL.PERMISSION",
-    "description": "Aclarar permiso aplicable a lectura automatizada únicamente de etiqueta visible de controles voluntarios READY/WAITING, sin lectura del resto de la respuesta ni historial. Si se confirma, preparar fixture sintético y diagnóstico mínimo de etiquetas, sin envío. Si no, evaluar canal externo deliberado.",
-    "expected_evidence": "evidence/H0.12-e11-marker.md",
-    "acceptance": "Alcance de permiso específico establecido o bloqueo documentado; no implementar extracción real ni ampliar permisos sin autorización."
+    "task": "H0.12.E11.MARKER.LABEL.PREP",
+    "description": "Preparar fixture sintético y variante diagnóstica separada que reconoce únicamente etiquetas visibles exactas READY/WAITING en controles deliberados de estructura observada; comprobar ausencia, duplicados y contradicción, sin lectura del resto de respuestas, historial ni manejadores. No enviar, pulsar botones ni ampliar permisos; preparar una prueba voluntaria acotada.",
+    "expected_evidence": "evidence/H0.12-e11-marker-label.md",
+    "acceptance": "Regresiones sintéticas verificadas y diagnóstico puntual preparado, que devuelve solo conteos/estados; UNKNOWN ante ambigüedad, sin autoenvío ni aprobación automática."
   },
-  "last_confirmed_base": "bbfc8358934737c9bca37afdeaaa3a38a8bb74ad",
-  "last_change": "E11 estructura de botón WAITING aportada; selector anterior no corresponde a esa estructura; aclaración de alcance para etiqueta.",
+  "last_confirmed_base": "386ba78c3fe6bec2f9b200c38c48ccf5eaa4b371",
+  "last_change": "E11 aclaración favorable comunicada para etiquetas deliberadas; READY preparación del diagnóstico.",
   "updated_at": "2026-12-02"
 }
