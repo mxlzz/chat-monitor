@@ -129,11 +129,11 @@
   ],
   "next_action": {
     "task": "H0.12.E11.MARKER.OBSERVATION.PREP",
-    "description": "Preparar diagnóstico aislado de presencia de control voluntario con atributo de etiqueta exacta y desafío único sintético, baseline y aparición en turno. Sin leer texto de respuesta, historial ni pulsar controles. Validar fixture propio y revisar alcance comunicado; si no hay atributo utilizable o permiso aplicable, no usar fallback textual y considerar reporte externo. No habilitar envío.",
+    "description": "Preparar diagnóstico aislado de presencia de control voluntario con atributo de etiqueta exacta y desafío único sintético, baseline y aparición en turno. Sin leer texto de respuesta, historial ni pulsar controles. Validar fixture propio y revisar alcance comunicado; si no hay atributo utilizable o permiso aplicable, no usar fallback textual y considerar reporte externo. No habilitar envío. Incluir dos clases de marcador deliberado READY y WAITING (aprobación humana), rechazo de ambigüedad y estados no READY; simular aviso deduplicado sin conceder permisos de notificaciones ni realizar aprobaciones.",
     "expected_evidence": "evidence/H0.12-e11-marker.md",
-    "acceptance": "Prueba de adquisición sintética, delimitación de permiso y ensayo voluntario mínimo para comprobar exposición de atributo; no inferir finalización certificada."
+    "acceptance": "Prueba de adquisición sintética, delimitación de permiso y ensayo voluntario mínimo para comprobar exposición de atributo; no inferir finalización certificada. Diferenciar READY de WAITING y rechazar duplicados/contradicciones; notificación solo propuesta/sintética."
   },
-  "last_confirmed_base": "1c6fc10472818c6f81ec8d7d38f68c9c4043b010",
-  "last_change": "E11 contrato comparado y probado; priorizar control voluntario como marcador local, sin extracción; siguiente diagnóstico de atributo.",
+  "last_confirmed_base": "6d2d21a252aabe0192ac89716425327cb11e66f3",
+  "last_change": "E11 incorpora distinción solicitada entre continuación y aprobación humana; preparación diagnóstica sigue pendiente.",
   "updated_at": "2026-12-02"
 }
