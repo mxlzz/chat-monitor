@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E9.REMOTE.REVIEW",
+  "task": "H0.12.E10.LOCAL.SIGNAL.REVIEW",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -93,7 +93,8 @@
     "LOG.md#2026-11-25--cierre-h0",
     "LOG.md#2026-11-25--rechazo-de-prototipo-parcial",
     "LOG.md#2026-11-25--alcance-de-envio-y-ensayo",
-    "LOG.md#2026-11-25--envío-como-condición-previa"
+    "LOG.md#2026-11-25--envío-como-condición-previa",
+    "LOG.md#2026-12-02--prioridad-local-y-acceso-remoto-diferido"
   ],
   "blockers": [
     "E1 automático sin entrega y control manual positivo, según propietario; no se conoce causa interna ni se ha establecido una vía alternativa de activación desatendida sin eludir controles.",
@@ -109,12 +110,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E9.REMOTE.REVIEW",
-    "description": "Evaluar vías de control remoto privado desde iPhone para las órdenes manuales ya probadas, conforme a la prioridad del PLAN. Comparar soluciones existentes, mínimo privilegio, coste cero, autenticación, revocación y ausencia de exposición pública; definir alcance de permiso y ensayo sintético antes de cualquier integración real. No modificar 0.1.9 ni habilitar ciclos.",
-    "expected_evidence": "evidence/H0.12-e9-remote.md",
-    "acceptance": "Alternativas comparadas con evidencia actual, recomendación justificada, límites de autorización, criterios de prueba privada y bloqueos explícitos; no instalar ni ampliar permisos."
+    "task": "H0.12.E10.LOCAL.SIGNAL.REVIEW",
+    "description": "Retomar continuidad local: revisar alternativas existentes y permisos para obtener una señal fiable de finalización, correlacionada con READY explícito por conversación/turno, sin extracción de historial ni respuestas. Reusar evidencia H0.05/H0.06, E1/E8, considerar reportes deliberados y distinguir disponibilidad del compositor de fin confirmado. Delimitar ensayos sintéticos y permiso necesario antes de implementar o ejecutar automatización real. Mantener 0.1.9 intacta.",
+    "expected_evidence": "evidence/H0.12-e10-signal.md",
+    "acceptance": "Comparación fundada de señales candidatas, límites de fiabilidad/permiso, contrato de correlación y próximo ensayo mínimo. Si no hay vía autorizada para fin confirmado, mantener autoenvío bloqueado."
   },
-  "last_confirmed_base": "87c208169392e1d5bece57581998a26b8cc11ea9",
-  "last_change": "E8 resultado funcional positivo reportado por propietario; siguiente revisión de control remoto privado E9.",
+  "last_confirmed_base": "c1e553050bc8f810dc3c4c933c8baadba627e704",
+  "last_change": "Propietario difiere temporalmente control iPhone/remoto; prioridad continuidad automática local desde PC. R5 se conserva pendiente, no se declara cumplido.",
   "updated_at": "2026-12-02"
 }
