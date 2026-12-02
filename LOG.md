@@ -217,3 +217,6 @@ Propietario informa ausencia de Python. Se añade lanzador nativo Windows PowerS
 
 ## 2026-12-02 — E6.BROWSER acceso multidestino positivo
 Propietario reporta acceso a A/B ocultas con mismo documento y foco C conservado, en páginas locales y sin Python. Se registra como resultado real reportado; pendientes controles de navegación y cierre antes de cerrar E6.BROWSER. No modificar extensión funcional. [Evidencia](evidence/H0.12-e6.md).
+
+## 2026-12-02 — E6.BROWSER controles finales reportados
+A2 y A3 detectados como identidad cambiada; B accesible mientras registrada y rechazada al cerrarla; foco C conservado. Cambio de puerto no impide acceso diagnóstico, negativo específico de revocación. E6.BROWSER se cierra con limitación documentada, sin extrapolar a otro host ni a envío real. E7.FIXTURE siguiente: combinar registro y orden explícita en páginas propias, sin ampliar permisos. [Evidencia](evidence/H0.12-e6.md).
