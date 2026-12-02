@@ -137,11 +137,11 @@
   ],
   "next_action": {
     "task": "H0.12.E11.MARKER.PIPELINE.DIAG.PREP",
-    "description": "Instrumentar adquisición actual con conteos por etapa y diagnóstico mínimo de contexto documental permitido; revisar hipótesis de marcos y documentación/permisos antes de cualquier acceso adicional. Reusar fixtures, no ampliar lectura ni permisos ni cambiar selectores sin evidencia. Integrar concepto de calibración futura, sin dashboard ni envío.",
+    "description": "Instrumentar adquisición actual con conteos por etapa y diagnóstico mínimo de contexto documental permitido; revisar hipótesis de marcos y documentación/permisos antes de cualquier acceso adicional. Reusar fixtures, no ampliar lectura ni permisos ni cambiar selectores sin evidencia. Integrar concepto de calibración futura, sin dashboard ni envío. Priorizar comprobación dirigida de raíz/documento del botón sintético, sin registrar URL ni contenido. Si acceso permitido no es estable, evaluar reporte externo deliberado.",
     "expected_evidence": "evidence/H0.12-e11-marker-pipeline.md",
     "acceptance": "Diagnóstico por etapas reproducible, con casos sintéticos de fallo diferenciados y una prueba real focalizada preparada; no registrar etiquetas ajenas, datos privados ni declarar adquisición o fin confirmado."
   },
-  "last_confirmed_base": "c3efe651bfc631e323ffb7c0de01c70108b8bfa3",
-  "last_change": "E11 0.3.1 negativo reportado; siguiente diagnóstico causal por etapas, sin cambiar alcance.",
+  "last_confirmed_base": "2840dd36b1bc5099025ba874a3bbb845823ac3dc",
+  "last_change": "Revisión causal documentada: priorizar ubicación DOM del marcador antes de modificar selectores; no implementación.",
   "updated_at": "2026-12-02"
 }
