@@ -211,3 +211,6 @@ Revisión de documentación Chrome confirma el carácter temporal de activeTab y
 
 ## 2026-12-02 — E6.BROWSER: diagnóstico preparado, ejecución interactiva pendiente
 El entorno no permitió completar el arranque del navegador gráfico virtual; no se obtuvo evidencia de permisos simultáneos. Extensión experimental separada, servidor local y protocolo manual publicados en experiments/edge-e6-browser. Lógica del popup verificada con 8/8 comprobaciones simuladas; no prueba navegador real. 0.1.8 intacta, sin acceso a ChatGPT ni permisos nuevos. Esperar resultados del propietario en páginas A/B/C. [Evidencia](evidence/H0.12-e6.md).
+
+## 2026-12-02 — E6 sin dependencia de Python
+Propietario informa ausencia de Python. Se añade lanzador nativo Windows PowerShell para las mismas páginas locales, sin cambiar extensión ni protocolo. Ejecución Windows y permisos reales pendientes. [Evidencia](evidence/H0.12-e6.md).
