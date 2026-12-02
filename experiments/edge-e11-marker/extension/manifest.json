@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Monitor E11 — Marcadores",
+  "version": "0.3.0",
+  "description": "Comprueba únicamente atributos de dos controles sintéticos. Sin lectura de mensajes ni envío.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
