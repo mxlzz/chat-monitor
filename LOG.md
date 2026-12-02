@@ -262,3 +262,6 @@ Variante separada, inventario acotado al compositor y atributos sanitizados; 17/
 
 ## 2026-12-02 — E10 identificación de control positiva reportada
 Diagnóstico 0.2.1 identifica botón visible de compositor con etiqueta normalizada detener y type=button, sin id/testid. Registra clic humano; transición posterior con detener deshabilitado y busy, desaparición y recuperación de controles. Contador anterior stop=0 por selector incompleto. Se cumple identificación reportada, no se certifica fin. Próxima E10.STOP.SELECTOR.PREP; no repetir diagnóstico ni habilitar autoenvío. [Evidencia](evidence/H0.12-e10-control-diag.md).
+
+## 2026-12-02 — E10 corrección de selector 0.2.2
+Selector observado de Detener acotado al compositor, total/habilitados, marca persistente de invalidación y transición sin certificar fin. 25/25 mocks repetidos; corregida expectativa inicial del test. No validación real de variante ni envío. Próximo contraste de finalización normal, sin repetir identificación/cancelación previa. [Evidencia](evidence/H0.12-e10-stop-selector.md).
