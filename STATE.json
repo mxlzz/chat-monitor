@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E7.BROWSER",
+  "task": "H0.12.E7.BROWSER.CONTROLS",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -43,7 +43,8 @@
     "H0.12.E6.BROWSER.ACCESS.REPORTED",
     "H0.12.E6.BROWSER.REVOCATION.REPORTED",
     "H0.12.E6.BROWSER",
-    "H0.12.E7.FIXTURE"
+    "H0.12.E7.FIXTURE",
+    "H0.12.E7.BROWSER.DELIVERY.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -91,7 +92,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "0.1.8 envío con pestaña inactiva reportado; E6 acceso multidestino local reportado; E7 candidato local preparado 22/22 mocks. Falta envío a destinos ya ocultos en navegador real y permiso específico para integración real multidestino.",
+    "E7 envío a ambas pestañas de prueba confirmado por propietario. Pendientes verificación explícita de acuse/visibilidad/foco, bloqueo de duplicados, conciliación y rechazo de destinos modificados/cerrados. No validado multidestino ChatGPT ni permiso específico.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación."
   ],
   "risks": [
@@ -100,12 +101,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E7.BROWSER",
-    "description": "Propietario ejecuta README de E7 con servidor E6 sin Python, extensión E7 separada y páginas locales A/B/C. Reportar acuses, foco, bloqueo y rechazo de destinos modificados/cerrados. No usar ChatGPT ni alterar 0.1.8.",
+    "task": "H0.12.E7.BROWSER.CONTROLS",
+    "description": "Sin reinstalar ni repetir entregas positivas, completar controles pendientes del README E7: si A sigue pendiente intentar orden sintética A (debe bloquearse), comprobar contadores y textos de A/B, conciliar explícitamente, navegar A a A2 y cerrar B, comprobar rechazo desde C. Reportar resultados; si ya se ejecutaron, informar sin repetir.",
     "expected_evidence": "evidence/H0.12-e7.md",
-    "acceptance": "Una entrega sintética exacta por destino ya oculto, foco C, bloqueo pendiente, conciliación explícita, rechazo de destino modificado/cerrado."
+    "acceptance": "Bloqueo de orden pendiente, entrega única por destino, conciliación explícita y rechazo de identidad alterada/cierre; registrar diagnóstico de foco/visibilidad si disponible."
   },
-  "last_confirmed_base": "b8f3966254f632d41b80ed9c6848d92f6cbe8d1b",
-  "last_change": "E7.FIXTURE: extensión local preparada y 22/22 mocks verificados; pendiente prueba real de navegador.",
+  "last_confirmed_base": "a8dc495fe8f1afea80974054581f18255ddff8a6",
+  "last_change": "E7.BROWSER entrega a A y B positiva reportada; controles finales pendientes.",
   "updated_at": "2026-12-02"
 }
