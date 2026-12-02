@@ -190,3 +190,6 @@ Resultado reportado en otra PC; cancelación previa al clic. Diagnóstico de hab
 
 ## 2026-12-02 — E5c reutilizable
 El propietario reporta repetición del fallo E5b y elimina el requisito experimental de una orden por instalación. E5c conserva controles y permite nuevas órdenes explícitas; 41 aserciones mock verificadas, causa de envío real no confirmada. Publicación interrumpida por límite de llamadas y recuperada por HEAD y lectura. [Evidencia](evidence/H0.12-e5c.md).
+
+## 2026-12-02 — E5c 0.1.7
+Diagnóstico real reportado: ningún botón reconocido. Revisión de alternativas identifica data-testid composer-send-button ausente del código. Parche focalizado, regresión reproducida en mock y 51 aserciones positivas. Validación real pendiente. [Evidencia](evidence/H0.12-e5c.md).
