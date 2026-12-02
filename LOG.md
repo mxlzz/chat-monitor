@@ -214,3 +214,6 @@ El entorno no permitió completar el arranque del navegador gráfico virtual; no
 
 ## 2026-12-02 — E6 sin dependencia de Python
 Propietario informa ausencia de Python. Se añade lanzador nativo Windows PowerShell para las mismas páginas locales, sin cambiar extensión ni protocolo. Ejecución Windows y permisos reales pendientes. [Evidencia](evidence/H0.12-e6.md).
+
+## 2026-12-02 — E6.BROWSER acceso multidestino positivo
+Propietario reporta acceso a A/B ocultas con mismo documento y foco C conservado, en páginas locales y sin Python. Se registra como resultado real reportado; pendientes controles de navegación y cierre antes de cerrar E6.BROWSER. No modificar extensión funcional. [Evidencia](evidence/H0.12-e6.md).
