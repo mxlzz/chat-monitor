@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.MARKER.LABEL.REAL",
+  "task": "H0.12.E11.MARKER.PIPELINE.DIAG.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -65,7 +65,8 @@
     "H0.12.E11.MARKER.OBSERVATION.REAL.REPORTED",
     "H0.12.E11.MARKER.VISUAL.CONFIRM.PARTIAL",
     "H0.12.E11.MARKER.LABEL.PERMISSION",
-    "H0.12.E11.MARKER.LABEL.PREP"
+    "H0.12.E11.MARKER.LABEL.PREP",
+    "H0.12.E11.MARKER.LABEL.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -127,7 +128,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.3.1 lectura exclusiva de etiquetas de controles de estructura observada, 13/13 mocks; pendiente comprobación real, correlación de turno, fin fiable. Sin autoenvío."
+    "E11 0.3.1 devuelve cero coincidencias reales reportadas; adquisición no acreditada y causa indeterminada. Diagnóstico por etapa pendiente. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -135,12 +136,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.MARKER.LABEL.REAL",
-    "description": "Reutilizar chat de prueba con botones sintéticos visibles; cargar 0.3.1 y deshabilitar variantes de envío, comprobar marcadores y compartir conteos. No pulsar botones de chat ni volver a inspeccionar. Dos marcadores juntos deben resultar UNKNOWN. Si hay cero o duplicados, evaluar sin ampliar extracción.",
-    "expected_evidence": "evidence/H0.12-e11-marker-label.md",
-    "acceptance": "Adquisición diferenciada de etiquetas exactas READY/WAITING reales reportada, sin envío ni afirmación de fin certificado."
+    "task": "H0.12.E11.MARKER.PIPELINE.DIAG.PREP",
+    "description": "Instrumentar adquisición actual con conteos por etapa y diagnóstico mínimo de contexto documental permitido; revisar hipótesis de marcos y documentación/permisos antes de cualquier acceso adicional. Reusar fixtures, no ampliar lectura ni permisos ni cambiar selectores sin evidencia. Integrar concepto de calibración futura, sin dashboard ni envío.",
+    "expected_evidence": "evidence/H0.12-e11-marker-pipeline.md",
+    "acceptance": "Diagnóstico por etapas reproducible, con casos sintéticos de fallo diferenciados y una prueba real focalizada preparada; no registrar etiquetas ajenas, datos privados ni declarar adquisición o fin confirmado."
   },
-  "last_confirmed_base": "45845c6e7663fd79e79bc5e23ac2f800bb534365",
-  "last_change": "Requisito de configuración/calibración incorporado a PLAN (H3/H5/H6); E11 0.3.1 espera resultado de prueba.",
+  "last_confirmed_base": "c3efe651bfc631e323ffb7c0de01c70108b8bfa3",
+  "last_change": "E11 0.3.1 negativo reportado; siguiente diagnóstico causal por etapas, sin cambiar alcance.",
   "updated_at": "2026-12-02"
 }
