@@ -83,7 +83,7 @@ async function send(a,text){
     const x=res?.result;
     if(res?.documentId!==row.documentId||!x)output="INCIERTO";
     else if(x.status==="REJECTED"){await save(a,{...row,pending:false});output="RECHAZADO: "+x.reason}
-    else if(x.status==="LOCAL_RECEIPT")output="ACUSE LOCAL "+x.count+" / "+x.visibility.toUpperCase()+"; conciliá";
+    else if(x.status==="LOCAL_RECEIPT")output="ACUSE LOCAL "+x.count+" / "+(x.visibility==="hidden"?"OCULTA":x.visibility.toUpperCase())+"; conciliá";
     else output="INCIERTO; conciliá";
   }catch{output="INCIERTO; conciliá"};
   const after=await current();
