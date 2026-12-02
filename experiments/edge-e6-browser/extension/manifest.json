@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Monitor E6 — prueba local",
+  "version": "0.1.0",
+  "description": "Diagnóstico de permisos sobre páginas locales de prueba. No interactúa con ChatGPT.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
