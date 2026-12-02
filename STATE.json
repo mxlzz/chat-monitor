@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E7.FIXTURE",
+  "task": "H0.12.E7.BROWSER",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -42,7 +42,8 @@
     "H0.12.E6.PREP",
     "H0.12.E6.BROWSER.ACCESS.REPORTED",
     "H0.12.E6.BROWSER.REVOCATION.REPORTED",
-    "H0.12.E6.BROWSER"
+    "H0.12.E6.BROWSER",
+    "H0.12.E7.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -70,7 +71,8 @@
     "evidence/H0.12-e5.md",
     "evidence/H0.12-e5b.md",
     "evidence/H0.12-e5c.md",
-    "evidence/H0.12-e6.md"
+    "evidence/H0.12-e6.md",
+    "evidence/H0.12-e7.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -89,7 +91,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "0.1.8 envío con pestaña inactiva confirmado por propietario; E6 acceso multidestino sobre páginas propias reportado positivo. No acreditado armado y envío en destino ya oculto, identidad real de conversaciones ni ciclos.",
+    "0.1.8 envío con pestaña inactiva reportado; E6 acceso multidestino local reportado; E7 candidato local preparado 22/22 mocks. Falta envío a destinos ya ocultos en navegador real y permiso específico para integración real multidestino.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación."
   ],
   "risks": [
@@ -98,12 +100,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E7.FIXTURE",
-    "description": "Preparar prueba aislada de órdenes manuales a destinos ya inactivos, combinando registro E6 y transporte de referencia 0.1.8 en formularios propios. Verificar aislamiento, identidad exacta inmediatamente antes de mutar y enviar, exclusión por destino, ausencia de reintentos y conservación del foco. Revisar permiso aplicable antes de cualquier adaptación a chats reales. Mantener 0.1.8 intacta.",
+    "task": "H0.12.E7.BROWSER",
+    "description": "Propietario ejecuta README de E7 con servidor E6 sin Python, extensión E7 separada y páginas locales A/B/C. Reportar acuses, foco, bloqueo y rechazo de destinos modificados/cerrados. No usar ChatGPT ni alterar 0.1.8.",
     "expected_evidence": "evidence/H0.12-e7.md",
-    "acceptance": "Candidato local sintético verificable, sin ChatGPT, sin nuevos permisos; rechazo de identidad cambiada/cierre, órdenes distintas por destino, intento único y conciliación explícita. No asumir éxito real."
+    "acceptance": "Una entrega sintética exacta por destino ya oculto, foco C, bloqueo pendiente, conciliación explícita, rechazo de destino modificado/cerrado."
   },
-  "last_confirmed_base": "6e77d63d2f072622afd4f2a936460f47a7d5f837",
-  "last_change": "E6.BROWSER cerrado con resultados reportados: acceso a dos pestañas ocultas, detección de identidad y cierre, cambio de puerto no revoca acceso observado. Próxima prueba E7.FIXTURE.",
+  "last_confirmed_base": "b8f3966254f632d41b80ed9c6848d92f6cbe8d1b",
+  "last_change": "E7.FIXTURE: extensión local preparada y 22/22 mocks verificados; pendiente prueba real de navegador.",
   "updated_at": "2026-12-02"
 }
