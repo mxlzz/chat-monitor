@@ -140,7 +140,7 @@
     "expected_evidence": "evidence/H0.12-e11-marker-label.md",
     "acceptance": "Adquisición diferenciada de etiquetas exactas READY/WAITING reales reportada, sin envío ni afirmación de fin certificado."
   },
-  "last_confirmed_base": "570b53c41a1b266f36395b1b049aa971725c195e",
-  "last_change": "E11 etiqueta diagnóstica 0.3.1 preparada, 13/13 mocks; WAITING ensayo puntual.",
+  "last_confirmed_base": "45845c6e7663fd79e79bc5e23ac2f800bb534365",
+  "last_change": "Requisito de configuración/calibración incorporado a PLAN (H3/H5/H6); E11 0.3.1 espera resultado de prueba.",
   "updated_at": "2026-12-02"
 }
