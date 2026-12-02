@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.MARKER.PIPELINE.DIAG.PREP",
+  "task": "H0.12.E11.TEXT.MARKER.PERMISSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -128,7 +128,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.3.1 devuelve cero coincidencias reales reportadas; adquisición no acreditada y causa indeterminada. Diagnóstico por etapa pendiente. Sin autoenvío."
+    "E11: adquisición de botones negativa; propietario prioriza alternativa textual deliberada. Falta aclaración específica de alcance para detectar solo marcador final. Fin confirmado y correlación real pendientes; sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -136,12 +136,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.MARKER.PIPELINE.DIAG.PREP",
-    "description": "Instrumentar adquisición actual con conteos por etapa y diagnóstico mínimo de contexto documental permitido; revisar hipótesis de marcos y documentación/permisos antes de cualquier acceso adicional. Reusar fixtures, no ampliar lectura ni permisos ni cambiar selectores sin evidencia. Integrar concepto de calibración futura, sin dashboard ni envío. Priorizar comprobación dirigida de raíz/documento del botón sintético, sin registrar URL ni contenido. Si acceso permitido no es estable, evaluar reporte externo deliberado.",
-    "expected_evidence": "evidence/H0.12-e11-marker-pipeline.md",
-    "acceptance": "Diagnóstico por etapas reproducible, con casos sintéticos de fallo diferenciados y una prueba real focalizada preparada; no registrar etiquetas ajenas, datos privados ni declarar adquisición o fin confirmado."
+    "task": "H0.12.E11.TEXT.MARKER.PERMISSION",
+    "description": "Aclarar permiso aplicable a detección automatizada exclusivamente de un marcador textual deliberado al final de una respuesta, con estado y desafío, sin conservar ni extraer el resto de la conversación o historial. Si favorable, preparar fixture y prueba puntual autorizada; si no, considerar reporte externo. Diferir diagnóstico de botones.",
+    "expected_evidence": "evidence/H0.12-e11-report-contract.md",
+    "acceptance": "Aclaración específica registrada o bloqueo documentado; sin implementación real, permisos adicionales ni cambio de condiciones R4."
   },
-  "last_confirmed_base": "2840dd36b1bc5099025ba874a3bbb845823ac3dc",
-  "last_change": "Revisión causal documentada: priorizar ubicación DOM del marcador antes de modificar selectores; no implementación.",
+  "last_confirmed_base": "8fe927e214f4aa36a7c4dbeb93061c64a6fe8302",
+  "last_change": "Priorizar marcador textual deliberado por simplicidad; diferir diagnóstico de botones; WAITING aclaración de alcance.",
   "updated_at": "2026-12-02"
 }
