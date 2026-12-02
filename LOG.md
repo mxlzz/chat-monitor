@@ -268,3 +268,6 @@ Selector observado de Detener acotado al compositor, total/habilitados, marca pe
 
 ## 2026-12-02 — E10 contraste normal positivo reportado
 0.2.2 reconoce transición stop=0/0 → 1/1 → 0/0, sin gaps registrados ni invalidación. Contraste con cancelación previa favorable; no certifica éxito ni ausencia de fallos silenciosos, ni fondo real. No repetir ensayos visibles. Próximo E11.REPORT.CONTRACT (retoma H0.06): READY deliberado y correlación de turno, sin activar ciclos. [Evidencia](evidence/H0.12-e10-stop-selector.md).
+
+## 2026-12-02 — E11 contrato de READY y marcador local
+Propietario plantea tag generado por respuesta. Se prioriza investigar control deliberado de etiqueta exacta por turno, sin lectura de output ni clic; GitHub queda alternativa si correlación explícita. 26 escenarios, 52/52 aserciones sintéticas repetidas desde archivo publicado. No se acredita atributo real, autorización de extracción textual ni fin certificado. Próximo E11.MARKER.OBSERVATION.PREP. [Evidencia](evidence/H0.12-e11-report-contract.md).
