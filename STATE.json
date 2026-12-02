@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E6.PREP",
+  "task": "H0.12.E6.BROWSER",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -38,7 +38,8 @@
     "H0.12.E5c.DOM_DIAG",
     "H0.12.E5c.0.1.8.PREP",
     "H0.12.E5c.0.1.8.REAL.REPORTED",
-    "H0.12.E5c.BACKGROUND.REAL.REPORTED"
+    "H0.12.E5c.BACKGROUND.REAL.REPORTED",
+    "H0.12.E6.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -65,7 +66,8 @@
     "evidence/H0.12-e4.md",
     "evidence/H0.12-e5.md",
     "evidence/H0.12-e5b.md",
-    "evidence/H0.12-e5c.md"
+    "evidence/H0.12-e5c.md",
+    "evidence/H0.12-e6.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -84,7 +86,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "0.1.8: propietario confirma armado y cambio a otra pestaña, con envío en segundo plano. Sin verificación independiente de indicador OCULTA, duplicados, nueva respuesta ni reutilización. Armado en pestaña ya inactiva, múltiples destinos y ciclos no acreditados."
+    "0.1.8 envío con pestaña inactiva confirmado por propietario; E6 registro de tres destinos y exclusión aprobados solo en modelo. No acreditado armado en pestaña ya inactiva, permisos simultáneos, identidad real ni ciclos."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -92,12 +94,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E6.PREP",
-    "description": "Preparar y verificar diseño mínimo de registro de destinos y exclusión de órdenes por chat para múltiples conversaciones, mediante fixtures sintéticos. Evaluar si el mecanismo actual de armado desde pestaña activa permite selección múltiple sin cambio de foco, y límites de permisos antes de ampliar integración. Conservar 0.1.8 sin cambios; no iniciar dashboard, extracción ni ciclos.",
+    "task": "H0.12.E6.BROWSER",
+    "description": "Preparar y ejecutar, si el entorno permite gesto explícito real, una prueba de permisos activeTab y selección de documento con dos páginas propias, sin acceder a ChatGPT ni enviar mensajes. Comprobar selección posterior de destino sin activarlo y revocación por navegación/cierre. Si no se puede ejecutar, registrar limitación y preparar ensayo manual inocuo.",
     "expected_evidence": "evidence/H0.12-e6.md",
-    "acceptance": "Contrato explícito de identidad, aislamiento entre destinos, exclusión, cancelación y conciliación de entrega; pruebas sintéticas y brechas de permisos documentadas."
+    "acceptance": "Evidencia separada de permisos por pestaña, identidad documental y acceso posterior sin foco; si no se puede validar, documentar bloqueo. No ampliar permisos, no modificar 0.1.8."
   },
-  "last_confirmed_base": "7357e72b2b0976f0e3d5e81eabcc038d7801585e",
-  "last_change": "Propietario aclara que 0.1.8 se envió con pestaña inactiva. Cierre funcional reportado E5c; E6.PREP siguiente, sin repetir ensayo.",
+  "last_confirmed_base": "6dcab85a80c7b7b02663da33f08a3d9b15d2dbd8",
+  "last_change": "E6.PREP: 44/44 comprobaciones sintéticas, repetidas tras lectura de GitHub; hipótesis activeTab por destino pendiente de navegador real.",
   "updated_at": "2026-12-02"
 }
