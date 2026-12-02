@@ -277,3 +277,6 @@ Propietario plantea diferenciar botones de continuación y aprobación con aviso
 
 ## 2026-12-02 — E11 adquisición de marcadores preparada
 28/28 aserciones fixture y 5/5 comprobaciones mock de exposición. Variante 0.3.0 consulta solo dos atributos aria-label exactos sintéticos, no contenido, clic de chat, red ni permisos nuevos. HTML propio no ejecutado en navegador. WAITING comprobación voluntaria de dos botones reales en chat descartable. No confundir exposición con estado ni fin certificado. [Evidencia](evidence/H0.12-e11-marker.md).
+
+## 2026-12-02 — E11 atributos exactos sin coincidencias
+Propietario aporta diagnóstico cero para READY y WAITING. Falta confirmar renderizado visual; no inferir inexistencia general. No ampliar extracción ni repetir instalación. Siguiente E11.MARKER.VISUAL.CONFIRM, WAITING. [Evidencia](evidence/H0.12-e11-marker.md).
