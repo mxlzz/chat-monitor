@@ -295,3 +295,6 @@ Propietario solicita configuración para inspeccionar y corregir reconocimiento 
 
 ## 2026-12-02 — E11 etiquetas reales sin coincidencias
 0.3.1 devuelve SIN MARCADORES y UNKNOWN para ambos estados según propietario. Criterio de adquisición real no alcanzado; causa indeterminada. No repetir ni adivinar selector. Próximo E11.MARKER.PIPELINE.DIAG.PREP con conteos por filtros y revisión de contexto documental permitido, reutilizable en calibración futura. [Evidencia](evidence/H0.12-e11-marker-label.md).
+
+## 2026-12-02 — Revisión de causa y alternativas E11
+Documentación Chrome/MDN/OpenAI revisada: documento principal frente a contextos separados es hipótesis prioritaria, no confirmada para botones de respuesta. Proponer diagnóstico dirigido del elemento sintético y fallback de reporte deliberado externo si aislamiento impide acceso permitido. Sin código ni permisos nuevos; tarea de diagnóstico permanece READY. [Evidencia](evidence/H0.12-e11-marker-label.md).
