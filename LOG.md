@@ -187,3 +187,6 @@ Propietario reporta DESTINO NO ADMITIDO. Worker E4/E5 idéntico, filtro propio p
 
 ## 2026-12-02 — E5b escritura positiva, envío cancelado
 Resultado reportado en otra PC; cancelación previa al clic. Diagnóstico de habilitación pendiente. Sin cambios de código ni reintento. [Evidencia](evidence/H0.12-e5b.md).
+
+## 2026-12-02 — E5c reutilizable
+El propietario reporta repetición del fallo E5b y elimina el requisito experimental de una orden por instalación. E5c conserva controles y permite nuevas órdenes explícitas; 41 aserciones mock verificadas, causa de envío real no confirmada. Publicación interrumpida por límite de llamadas y recuperada por HEAD y lectura. [Evidencia](evidence/H0.12-e5c.md).
