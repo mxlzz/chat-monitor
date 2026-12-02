@@ -205,3 +205,6 @@ El propietario confirma funcionamiento tras incorporar el selector observado. Se
 
 ## 2026-12-02 — E5c envío en segundo plano confirmado por propietario
 El propietario aclara que la prueba positiva de 0.1.8 ya incluía cambio de pestaña después del armado y envío en segundo plano. Se corrige la interpretación anterior; no repetir el ensayo. E6.PREP siguiente: contrato y pruebas sintéticas para destinos múltiples, sin ampliar permisos ni modificar la versión funcional. [Evidencia](evidence/H0.12-e5c.md).
+
+## 2026-12-02 — E6.PREP aprobado en modelo
+Revisión de documentación Chrome confirma el carácter temporal de activeTab y la identificación de documentos. Preferencia experimental: registro explícito por pestaña, sin ampliar permisos. Worker 0.1.8 sigue limitado a pestaña activa y reserva global. Registro sintético: 44/44 comprobaciones, repetidas desde archivo publicado. No prueba permisos simultáneos, identidad canónica real, persistencia ni transporte. E6.BROWSER siguiente con páginas propias, sin acceder a ChatGPT. [Evidencia](evidence/H0.12-e6.md).
