@@ -226,3 +226,6 @@ Extensión separada, formularios locales y selección manual desde C; comprobaci
 
 ## 2026-12-02 — E7.BROWSER entrega positiva reportada
 El propietario confirma envío correcto a ambas pestañas de prueba. Se conserva resultado positivo; faltan controles negativos y conciliación. No repetir pruebas positivas ni extrapolar a ChatGPT. [Evidencia](evidence/H0.12-e7.md).
+
+## 2026-12-02 — E7.BROWSER controles finales positivos reportados
+Propietario confirma conciliación pendiente, rechazo de pestaña cambiada y cerrada. E7.BROWSER cerrado para alcance local, con limitaciones de evidencia reportada; no repetir. Próxima unidad E8.PERMISSION, revisión de alcance antes de adaptar a ChatGPT real. [Evidencia](evidence/H0.12-e7.md).
