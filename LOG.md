@@ -250,3 +250,6 @@ Se distingue READY del agente y fin de transporte; tab.status no detecta respues
 
 ## 2026-12-02 — E10 aclaración de permisos comunicada
 Propietario aporta respuesta favorable sobre observación automatizada de controles visibles y continuación automática preconfigurada bajo condiciones READY, demora, límites y cancelación. Se registra alcance comunicado sin verificación independiente de procedencia. Se habilita preparación de diagnóstico pasivo separado, sin extracción ni envío. Autoenvío real condicionado a fiabilidad y consentimiento específico; 0.1.9 intacta. [Evidencia](evidence/H0.12-e10-observation-permission.md).
+
+## 2026-12-02 — E10 observador pasivo preparado
+Extensión 0.2.0 separada, sin nuevos permisos, red, extracción ni envío. Registra transiciones de controles, clic manual de detener/reanudar y gaps, siempre UNKNOWN. 31/31 aserciones DOM/reloj simulados repetidas desde GitHub; Chromium headless no arrancó correctamente, fixture HTML no ejecutado. E10.OBSERVATION.REAL pendiente de dos observaciones voluntarias con referencia humana. 0.1.9 intacta. [Evidencia](evidence/H0.12-e10-observation.md).
