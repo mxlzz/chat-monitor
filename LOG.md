@@ -220,3 +220,6 @@ Propietario reporta acceso a A/B ocultas con mismo documento y foco C conservado
 
 ## 2026-12-02 — E6.BROWSER controles finales reportados
 A2 y A3 detectados como identidad cambiada; B accesible mientras registrada y rechazada al cerrarla; foco C conservado. Cambio de puerto no impide acceso diagnóstico, negativo específico de revocación. E6.BROWSER se cierra con limitación documentada, sin extrapolar a otro host ni a envío real. E7.FIXTURE siguiente: combinar registro y orden explícita en páginas propias, sin ampliar permisos. [Evidencia](evidence/H0.12-e6.md).
+
+## 2026-12-02 — E7.FIXTURE preparado
+Extensión separada, formularios locales y selección manual desde C; comprobación exacta de identidad, reserva por destino y conciliación. 22/22 pruebas mock repetidas tras lectura, corregido diagnóstico HIDDEN/OCULTA. No prueba Chromium real, no acceso a ChatGPT, 0.1.8 intacta. E7.BROWSER pendiente de ensayo del propietario. [Evidencia](evidence/H0.12-e7.md).
