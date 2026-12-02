@@ -271,3 +271,6 @@ Selector observado de Detener acotado al compositor, total/habilitados, marca pe
 
 ## 2026-12-02 — E11 contrato de READY y marcador local
 Propietario plantea tag generado por respuesta. Se prioriza investigar control deliberado de etiqueta exacta por turno, sin lectura de output ni clic; GitHub queda alternativa si correlación explícita. 26 escenarios, 52/52 aserciones sintéticas repetidas desde archivo publicado. No se acredita atributo real, autorización de extracción textual ni fin certificado. Próximo E11.MARKER.OBSERVATION.PREP. [Evidencia](evidence/H0.12-e11-report-contract.md).
+
+## 2026-12-02 — Distinción solicitada entre continuar y aprobar
+Propietario plantea diferenciar botones de continuación y aprobación con aviso humano. Se incorpora al diagnóstico E11: estados explícitos READY/WAITING/AUDIT_REQUIRED y demás existentes, abstención ante duda, nunca aprobar automáticamente, aviso deduplicado. Notificación de escritorio pendiente de consentimiento y permiso si corresponde; sin cambios de código ni automatización. [Contrato](evidence/H0.12-e11-report-contract.md).
