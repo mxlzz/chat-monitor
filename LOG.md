@@ -196,3 +196,6 @@ Diagnóstico real reportado: ningún botón reconocido. Revisión de alternativa
 
 ## 2026-12-02 — 0.1.7 negativa reportada
 La corrección del selector no resuelve el fallo comunicado. Diagnóstico del botón real pendiente; se suspenden parches por aproximación. [Evidencia](evidence/H0.12-e5c.md).
+
+## 2026-12-02 — E5c 0.1.8
+El propietario aporta atributos genéricos del botón real: type=submit, aria-label=Enviar, sin identificadores anteriores. Parche focalizado; 61 aserciones mock, regresión anterior reproducida. Pendiente entrega real. [Evidencia](evidence/H0.12-e5c.md).
