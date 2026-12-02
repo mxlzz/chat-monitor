@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.REPORT.CONTRACT",
+  "task": "H0.12.E11.MARKER.OBSERVATION.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -59,7 +59,8 @@
     "H0.12.E10.CONTROL.DIAG.PREP",
     "H0.12.E10.CONTROL.DIAG.REAL.REPORTED",
     "H0.12.E10.STOP.SELECTOR.PREP",
-    "H0.12.E10.STOP.SELECTOR.REAL.REPORTED"
+    "H0.12.E10.STOP.SELECTOR.REAL.REPORTED",
+    "H0.12.E11.REPORT.CONTRACT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -96,7 +97,8 @@
     "evidence/H0.12-e10-observation-permission.md",
     "evidence/H0.12-e10-observation.md",
     "evidence/H0.12-e10-control-diag.md",
-    "evidence/H0.12-e10-stop-selector.md"
+    "evidence/H0.12-e10-stop-selector.md",
+    "evidence/H0.12-e11-report-contract.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -118,7 +120,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 0.2.2 reconocimiento y transición normal positivos reportados, contraste con cancelación 0.2.1 favorable; no fuente terminal independiente, observación oculta ni discriminación de fallo silencioso acreditadas. Falta correlación READY real; autoenvío deshabilitado."
+    "E11: reporte deliberado y marcador de control correlacionados en 26 casos sintéticos (52/52 aserciones). Etiqueta accesible real y alcance aplicable pendientes; no leer output ni fallback textual. Fin independiente no acreditado; autoenvío deshabilitado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -126,12 +128,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.REPORT.CONTRACT",
-    "description": "Retomar H0.06 diferida: contrato de reportes READY deliberados, revisión/baseline, identidad de turno y fuente, caducidad y fallos. Examinar semántica de STATE.json y alternativas de señal independiente autorizada; validar adquisición/correlación con fixtures, no repetir H0.05. No modificar repos de investigaciones, no ampliar permisos ni activar envío. Preservar 0.1.9/0.2.2.",
-    "expected_evidence": "evidence/H0.12-e11-report-contract.md",
-    "acceptance": "Contrato mínimo y prueba focalizada de correlación, límites explícitos de reportes y fin visual, próximo ensayo material; si no hay confirmación de éxito fiable, mantener bloqueo de autoenvío real."
+    "task": "H0.12.E11.MARKER.OBSERVATION.PREP",
+    "description": "Preparar diagnóstico aislado de presencia de control voluntario con atributo de etiqueta exacta y desafío único sintético, baseline y aparición en turno. Sin leer texto de respuesta, historial ni pulsar controles. Validar fixture propio y revisar alcance comunicado; si no hay atributo utilizable o permiso aplicable, no usar fallback textual y considerar reporte externo. No habilitar envío.",
+    "expected_evidence": "evidence/H0.12-e11-marker.md",
+    "acceptance": "Prueba de adquisición sintética, delimitación de permiso y ensayo voluntario mínimo para comprobar exposición de atributo; no inferir finalización certificada."
   },
-  "last_confirmed_base": "05c1ffbfaa77f68874417c1c9138a7b6487ccc1d",
-  "last_change": "E10 reconocimiento de generación y contraste normal positivos reportados, fin certificado pendiente; siguiente contrato de reportes READY.",
+  "last_confirmed_base": "1c6fc10472818c6f81ec8d7d38f68c9c4043b010",
+  "last_change": "E11 contrato comparado y probado; priorizar control voluntario como marcador local, sin extracción; siguiente diagnóstico de atributo.",
   "updated_at": "2026-12-02"
 }
