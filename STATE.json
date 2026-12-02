@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E10.CONTROL.DIAG.PREP",
+  "task": "H0.12.E10.CONTROL.DIAG.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -55,7 +55,8 @@
     "H0.12.E10.SIGNAL.FIXTURE",
     "H0.12.E10.OBSERVATION.PERMISSION",
     "H0.12.E10.OBSERVATION.PREP",
-    "H0.12.E10.OBSERVATION.REAL.REPORTED"
+    "H0.12.E10.OBSERVATION.REAL.REPORTED",
+    "H0.12.E10.CONTROL.DIAG.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -90,7 +91,8 @@
     "evidence/H0.12-e10-signal.md",
     "evidence/H0.12-e10-fixture.md",
     "evidence/H0.12-e10-observation-permission.md",
-    "evidence/H0.12-e10-observation.md"
+    "evidence/H0.12-e10-observation.md",
+    "evidence/H0.12-e10-control-diag.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -112,7 +114,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 observador 0.2.0: dos registros reales reportados sin gaps, stop nunca reconocido; adquisición parcial, final UNKNOWN. Falta identificar control real y discriminante fiable. Autoenvío no habilitado."
+    "E10 diagnóstico 0.2.1 preparado: 17/17 aserciones mock; falta identificar control real de generación mediante ensayo pasivo. Finalización y autoenvío no habilitados."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -120,12 +122,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.CONTROL.DIAG.PREP",
-    "description": "Preparar diagnóstico pasivo focalizado de atributos técnicos de controles visibles del compositor durante generación, sin extraer mensajes, editor, historial, HTML completo, red ni clic automatizado. Conservar versiones, minimizar datos, validar fixture; si no se puede delimitar zona segura, pedir inspección humana del botón específico. No repetir 0.2.0 ni adivinar selectores.",
+    "task": "H0.12.E10.CONTROL.DIAG.REAL",
+    "description": "Propietario carga experiments/edge-e10-control-diag/extension aparte, deshabilita temporalmente variantes anteriores y realiza una observación voluntaria en chat descartable. Envía consulta manual, pulsa Detener durante generación, detiene observador y comparte diagnóstico sanitizado. Si no alcanzó a cancelar o scope no acotado, informar sin repetir ciegamente.",
     "expected_evidence": "evidence/H0.12-e10-control-diag.md",
-    "acceptance": "Diagnóstico acotado reproducible, pruebas de privacidad y adquisición, ruta para identificar control real; no afirmar finalización ni habilitar autoenvío."
+    "acceptance": "Identificar atributos técnicos del control real y su interacción humana, sin extracción de conversaciones ni envío; no inferir fin certificado."
   },
-  "last_confirmed_base": "be96a3cb014e15d3a061520ba2174afcd14869b7",
-  "last_change": "E10 observaciones reales reportadas: adquisición parcial, stop no reconocido, UNKNOWN; siguiente diagnóstico de controles.",
+  "last_confirmed_base": "2b56aa8e5b781ff3a413d96bf36c2dcd01859b8b",
+  "last_change": "E10 diagnóstico 0.2.1 preparado, 17/17 mocks verificados; WAITING ensayo pasivo único.",
   "updated_at": "2026-12-02"
 }
