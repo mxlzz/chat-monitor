@@ -178,3 +178,6 @@ Campo de texto elegido en popup, compositor inicialmente vacío, una entrega tem
 
 ## 2026-12-01 — E4 positivo comunicado
 El propietario confirma funcionamiento tras instrucciones de escritura y envío en chat normal. Resultado reportado, sin medición independiente. Se conserva E4 y se prepara E5: ensayo combinado con cambio de pestaña; posteriormente verificar fin de generación, READY correlacionado y tres chats. No habilitar ciclos ni dashboard todavía. [Evidencia](evidence/H0.12-e4.md).
+
+## 2026-12-01 — E5 preparado
+Variante mínima de E4 para una orden nueva, con indicador de visibilidad justo antes del clic. Ocho casos aislados aprobados, paquete íntegro, blobs contrastados. Escritura al armar en pestaña visible, envío posterior con pestaña oculta pendiente de prueba voluntaria. Sin permisos nuevos. [Evidencia](evidence/H0.12-e5.md).

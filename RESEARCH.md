@@ -76,3 +76,5 @@ Reevaluación E1/E3: mismo clic estándar sobre distintos controles. No hay evid
 [H0.12.E4](evidence/H0.12-e4.md): candidato de escritura de texto explícitamente elegido en compositor vacío; 25 casos/grupos aislados aprobados. No valida aceptación por ChatGPT ni fondo real. Mantener E3 y probar E4 primero en pestaña visible.
 
 E4: resultado real positivo reportado por propietario en escritura y envío. Falta ensayo combinado en pestaña inactiva, estabilidad y condiciones R4; E5.PREP es siguiente unidad. No confundir texto preencolado por usuario con autorización de ciclos autónomos.
+
+[H0.12.E5](evidence/H0.12-e5.md): copia de E4 con diagnóstico de visibilidad al envío. 8/8 casos aislados; visibilidad simulada, ensayo real pendiente. Mantener separación entre entrega y finalización.

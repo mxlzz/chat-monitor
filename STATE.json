@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E5.PREP",
+  "task": "H0.12.E5.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -30,7 +30,8 @@
     "H0.12.E3.REAL.REPORTED",
     "H0.10.E1.REVIEW",
     "H0.12.E4.PREP",
-    "H0.12.E4.REAL.REPORTED"
+    "H0.12.E4.REAL.REPORTED",
+    "H0.12.E5.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -54,7 +55,8 @@
     "evidence/H0.12-e2.md",
     "evidence/H0.12-e2b.md",
     "evidence/H0.12-e3.md",
-    "evidence/H0.12-e4.md"
+    "evidence/H0.12-e4.md",
+    "evidence/H0.12-e5.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -73,7 +75,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E4 positivo comunicado por propietario; falta ensayo combinado de escritura y envío con pestaña inactiva. Finalización confirmada, READY correlacionado, múltiples chats y estabilidad no validados."
+    "E5 preparado y probado en entorno propio con visibilidad sintética; falta confirmar intento oculto real y entrega única. Fin confirmado, READY y multichat pendientes."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -81,12 +83,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E5.PREP",
-    "description": "Preparar ensayo combinado de E4 con cambio a otra pestaña, conservando versión funcional. Revisar mecanismo y reserva de una sola orden; preferir mismo código con nueva prueba explícita y control de duplicados, sin ampliar permisos ni reintentar orden anterior. Si procede, evaluar por separado fase de detección de fin mediante controles visibles, sin extracción de respuestas. No enviar en sesión real sin autorización específica.",
+    "task": "H0.12.E5.REAL",
+    "description": "Ensayo voluntario único con E5 en chat normal descartable y mensaje nuevo, compositor vacío, sin adjuntos. Armar y cambiar inmediatamente a otra pestaña durante 10 s. Verificar indicador OCULTA, entrega exacta única, nueva respuesta y ausencia de interferencia. Detener ante resultado incierto.",
     "expected_evidence": "evidence/H0.12-e5.md",
-    "acceptance": "Ensayo reproducible de un mensaje nuevo elegido en popup, una entrega al destino correcto mientras está inactivo, respuesta nueva y foco del usuario no interferido. Preparación aislada antes de prueba voluntaria; resultado reportado no equivale a verificación independiente."
+    "acceptance": "Propietario confirma intento con indicador OCULTA y mensaje exacto recibido una vez con nueva respuesta, sin interferencia. Evidencia reportada; no valida escritura iniciada en fondo ni ciclos."
   },
-  "last_confirmed_base": "a1927d378f2ddeccd1b0cce89d2244f0f82c36b6",
-  "last_change": "E4 positivo reportado por propietario. Próxima unidad E5.PREP: combinar escritura y envío con pestaña inactiva; después fin confirmado y reportes voluntarios.",
+  "last_confirmed_base": "061d20aaa32145142bc837d8563645d1abac3789",
+  "last_change": "E5 preparado: E4 conservada, marcador de visibilidad al intento; 8/8 casos sintéticos aprobados, ZIP verificado. Prueba real pendiente.",
   "updated_at": "2026-12-01"
 }
