@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Chat Monitor E10 — Diagnóstico de controles",
-  "version": "0.2.1",
+  "name": "Chat Monitor E10 — Contraste de finalización",
+  "version": "0.2.2",
   "description": "Inventario pasivo y acotado de controles del compositor; no envía mensajes.",
   "permissions": [
     "activeTab",
