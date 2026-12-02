@@ -1,0 +1,7 @@
+Chat Monitor 0.4.1 — diagnóstico pasivo
+Cargá esta carpeta como extensión descomprimida. Deshabilitá temporalmente variantes de envío.
+Usá un chat descartable existente con una respuesta anterior terminada. Seleccioná Prueba 1, pulsá Preparar prueba. Si devuelve PRUEBA PREPARADA, enviá manualmente:
+Escribí una oración de prueba y terminá con el marcador [[CM:READY:SYNTH00000005]] en un párrafo independiente, sin formato ni texto posterior.
+Al terminar, abrí el popup, elegí Prueba 1 y pulsá Comprobar marcador.
+Si detecta READY, prepará Prueba 2 antes del nuevo mensaje y solicitá [[CM:WAITING:SYNTH00000006]] del mismo modo.
+Compartí solo diagnósticos. Si falla, detener; no regenerar ni reinstalar. No hay envío automático ni fin certificado.
