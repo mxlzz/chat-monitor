@@ -283,3 +283,6 @@ Propietario aporta diagnóstico cero para READY y WAITING. Falta confirmar rende
 
 ## 2026-12-02 — E11 estructura real de marcador aportada
 Propietario inspecciona un botón WAITING regenerado: data-d-component genérico, sin aria-label, etiqueta en span. Explica el negativo de la vía de atributo para esta estructura; no verifica ambos botones anteriores. Sin repetir inspección. Próximo E11.MARKER.LABEL.PERMISSION, aclaración específica para etiqueta deliberada; sin implementación real ni envío. [Evidencia](evidence/H0.12-e11-marker.md).
+
+## 2026-12-02 — E11 aclaración de alcance de etiqueta
+Propietario comunica aclaración favorable para lectura exclusiva de etiquetas de controles deliberados. Sin verificación independiente ni autorización general. Próximo E11.MARKER.LABEL.PREP: fixture y diagnóstico acotado, sin lectura del resto de respuesta, envío ni nuevos permisos. [Evidencia](evidence/H0.12-e11-marker.md).
