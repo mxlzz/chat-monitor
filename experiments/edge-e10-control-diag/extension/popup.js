@@ -3,9 +3,9 @@ function format(x){
   if(x?.error)return x.error;
   if(!x?.trace)return "RESULTADO NO DISPONIBLE";
   const rows=x.trace.map(e=>e.kind==="CONTROLES"?
-    [e.ms+"ms",e.observation,e.visibility,"stop="+e.stop,"send="+e.send+"/"+e.sendEnabled,"editor="+e.editor,"pause="+e.pause,"approval="+e.approval,"error="+e.error,"followup="+e.followup,"busy="+e.busy,"logout="+e.loggedout,"resume="+e.resume].join(" | ")+" | scope="+e.scope+"\n"+e.buttons.map(b=>JSON.stringify(b)).join("\n"):
+    [e.ms+"ms",e.observation,e.visibility,"stop="+e.stop+"/"+e.stopEnabled,"send="+e.send+"/"+e.sendEnabled,"editor="+e.editor,"pause="+e.pause,"approval="+e.approval,"error="+e.error,"followup="+e.followup,"busy="+e.busy,"logout="+e.loggedout,"resume="+e.resume].join(" | ")+" | scope="+e.scope+"\n"+e.buttons.map(b=>JSON.stringify(b)).join("\n"):
     e.ms+"ms | "+e.kind+(e.kind==="GAP"?" "+e.msGap+"ms":"")+(e.control?" "+JSON.stringify(e.control):""));
-  return [x.reason,"Gaps: "+x.gaps,x.conclusion,...rows].join("\n");
+  return [x.reason,"Gaps: "+x.gaps,x.conclusion,"Turno invalidado: "+(x.invalidated?"SÍ":"NO"),"Transición observada: "+(x.transitionObserved?"SÍ":"NO"),...rows].join("\n");
 }
 async function call(action){
   if(action==="start"&&!confirm("¿Autorizás observar únicamente controles en esta pestaña de prueba durante hasta tres minutos?"))return;
