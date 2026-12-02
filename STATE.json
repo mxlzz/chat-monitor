@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E10.STOP.SELECTOR.PREP",
+  "task": "H0.12.E10.STOP.SELECTOR.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -57,7 +57,8 @@
     "H0.12.E10.OBSERVATION.PREP",
     "H0.12.E10.OBSERVATION.REAL.REPORTED",
     "H0.12.E10.CONTROL.DIAG.PREP",
-    "H0.12.E10.CONTROL.DIAG.REAL.REPORTED"
+    "H0.12.E10.CONTROL.DIAG.REAL.REPORTED",
+    "H0.12.E10.STOP.SELECTOR.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -93,7 +94,8 @@
     "evidence/H0.12-e10-fixture.md",
     "evidence/H0.12-e10-observation-permission.md",
     "evidence/H0.12-e10-observation.md",
-    "evidence/H0.12-e10-control-diag.md"
+    "evidence/H0.12-e10-control-diag.md",
+    "evidence/H0.12-e10-stop-selector.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -115,7 +117,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10 diagnóstico 0.2.1 identifica botón con aria-label normalizado detener y registra clic manual y transición de cancelación, según propietario. Falta corregir reconocimiento, contrastar fin normal y validar discriminante terminal. Autoenvío deshabilitado."
+    "E10 0.2.2 incorpora selector observado, latch de invalidación y transición; 25/25 mocks. Pendiente contraste normal real y discriminante terminal fiable. Autoenvío deshabilitado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -123,12 +125,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.STOP.SELECTOR.PREP",
-    "description": "Corregir reconocimiento del botón type=button aria-label=Detener insensible a mayúsculas y acotado al compositor; conservar evidencia de cancelación humana e invalidar turno ante intervención. Ensayar regresión sintética y preparar contraste pasivo de fin normal. No repetir identificación positiva ni modificar 0.1.9, no ampliar permisos o habilitar envío.",
+    "task": "H0.12.E10.STOP.SELECTOR.REAL",
+    "description": "Recargar 0.2.2 y realizar una observación voluntaria de respuesta normal en chat descartable, sin interrumpir ni tocar compositor durante generación. Compartir registro sanitizado y confirmar fin normal. Comparar con cancelación ya reportada; no repetir identificación. No habilitar envío.",
     "expected_evidence": "evidence/H0.12-e10-stop-selector.md",
-    "acceptance": "Selector fundamentado en diagnóstico reportado, regresión sintética y ensayo de fin normal delimitado. Mantener UNKNOWN si no hay evidencia discriminante de éxito; no inferir fin certificado."
+    "acceptance": "Reconocimiento real de generación y transición normal reportados, contraste con cancelación; no certificar éxito sin evidencia discriminante."
   },
-  "last_confirmed_base": "b21a4dd287983774bcced622844fd779220392a3",
-  "last_change": "E10 diagnóstico de control positivo reportado; próxima corrección focalizada y contraste de fin normal.",
+  "last_confirmed_base": "faab5023261e2f381585f85615294d75ee5e2b94",
+  "last_change": "E10 selector corregido y 25/25 mocks; WAITING una observación de fin normal.",
   "updated_at": "2026-12-02"
 }
