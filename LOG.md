@@ -265,3 +265,6 @@ Diagnóstico 0.2.1 identifica botón visible de compositor con etiqueta normaliz
 
 ## 2026-12-02 — E10 corrección de selector 0.2.2
 Selector observado de Detener acotado al compositor, total/habilitados, marca persistente de invalidación y transición sin certificar fin. 25/25 mocks repetidos; corregida expectativa inicial del test. No validación real de variante ni envío. Próximo contraste de finalización normal, sin repetir identificación/cancelación previa. [Evidencia](evidence/H0.12-e10-stop-selector.md).
+
+## 2026-12-02 — E10 contraste normal positivo reportado
+0.2.2 reconoce transición stop=0/0 → 1/1 → 0/0, sin gaps registrados ni invalidación. Contraste con cancelación previa favorable; no certifica éxito ni ausencia de fallos silenciosos, ni fondo real. No repetir ensayos visibles. Próximo E11.REPORT.CONTRACT (retoma H0.06): READY deliberado y correlación de turno, sin activar ciclos. [Evidencia](evidence/H0.12-e10-stop-selector.md).
