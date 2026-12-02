@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E8.CONSENT",
+  "task": "H0.12.E8.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -47,7 +47,9 @@
     "H0.12.E7.BROWSER.DELIVERY.REPORTED",
     "H0.12.E7.BROWSER.CONTROLS.REPORTED",
     "H0.12.E7.BROWSER",
-    "H0.12.E8.PERMISSION"
+    "H0.12.E8.PERMISSION",
+    "H0.12.E8.CONSENT",
+    "H0.12.E8.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -77,7 +79,8 @@
     "evidence/H0.12-e5c.md",
     "evidence/H0.12-e6.md",
     "evidence/H0.12-e7.md",
-    "evidence/H0.12-e8-permission.md"
+    "evidence/H0.12-e8-permission.md",
+    "evidence/H0.12-e8.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -96,7 +99,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E7 local completado según propietario; E8 revisión documental permite proponer dos órdenes manuales secuenciales bajo alcance previo comunicado, sin permiso oficial independiente. Pendiente confirmación de alcance y consentimiento específico del propietario; no adaptación real hasta entonces.",
+    "E8 consentimiento acotado confirmado por propietario; candidato 0.1.9 preparado, 89/89 mocks. Pendiente ejecución personal de dos órdenes secuenciales en chats descartables; no permiso oficial independiente ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación."
   ],
   "risks": [
@@ -105,12 +108,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E8.CONSENT",
-    "description": "Confirmación explícita del propietario de que el alcance favorable ya comunicado comprende dos órdenes manuales independientes en dos chats descartables registrados, y autorización para preparar y probar personalmente E8 conforme al protocolo. Si se confirma, E8.PREP; si no, aclarar permiso antes de adaptar.",
-    "expected_evidence": "evidence/H0.12-e8-permission.md",
-    "acceptance": "Confirmación de alcance y consentimiento específico, no autorización general ni ciclos. Preservar 0.1.8 y permisos actuales."
+    "task": "H0.12.E8.REAL",
+    "description": "Propietario carga experiments/edge-e8/extension, conserva 0.1.8 deshabilitada durante ensayo. Registra dos chats descartables A/B; desde tercera pestaña arma E8-A, espera al menos 10 s, verifica entrega única, nueva respuesta e indicador OCULTA y concilia. Solo tras éxito A, repetir con E8-B. Detener ante rechazo, duda o fallo; no reintentar ni enviar B si A falla. Reportar indicadores sin datos privados.",
+    "expected_evidence": "evidence/H0.12-e8.md",
+    "acceptance": "Dos órdenes individuales exactas, una por destino ya oculto, nuevas respuestas, foco conservado, conciliación manual. Sin extracción, permisos nuevos, ciclos ni reintentos."
   },
-  "last_confirmed_base": "7e5ca9713e5dbf2e602cd3b984f6d9cac1a1102a",
-  "last_change": "E8.PERMISSION revisión documental concluida, resultado condicionado; WAITING por confirmación específica antes de adaptación real.",
+  "last_confirmed_base": "d592b770ab8f879451c72a849d0556f253427bb8",
+  "last_change": "E8 consentimiento confirmado; candidato 0.1.9 separado con 89/89 aserciones mock verificadas; prueba real pendiente.",
   "updated_at": "2026-12-02"
 }
