@@ -307,3 +307,6 @@ Propietario comunica respuesta favorable específica para detección de marcador
 
 ## 2026-12-02 — E11 marcador textual 0.4.0
 Variante separada, limita adquisición a nodo de texto final de último rol assistant y comparación de longitud/estado/desafío sintético. 25/25 mocks repetidos; sin navegador real. Diagnóstico no detecta duplicados en párrafos previos ni certifica fin; maySend=false. WAITING prueba voluntaria READY/WAITING en chat descartable. Sin cambios de permisos ni envío. [Evidencia](evidence/H0.12-e11-text-marker.md).
+
+## 2026-12-02 — E11 fallo textual y revisión de implementaciones
+Ambas pruebas 0.4.0 fallan en selección de rol. Inspección de código de cinco proyectos en commits fijados identifica estrategias de selección assistant/turno, baseline, acciones completadas y protocolo de estado. No adoptar extensiones enteras ni sus extracciones/privilegios. Siguiente adaptador multivariantes basado en evidencia, sin autoenvío. Usuario solicita ZIP solo de carpeta de versión en adelante. [Revisión](evidence/H0.12-e11-upstream-review.md).
