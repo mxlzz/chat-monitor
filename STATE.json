@@ -75,7 +75,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E5 preparado y probado en entorno propio con visibilidad sintética; falta confirmar intento oculto real y entrega única. Fin confirmado, READY y multichat pendientes."
+    "E5: DESTINO NO ADMITIDO reportado antes de inyección; filtro propio idéntico a E4, condición exacta desconocida. Ensayo pendiente en chat normal descartable admitido; si persiste, diagnóstico anonimizado de ruta."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -84,11 +84,11 @@
   ],
   "next_action": {
     "task": "H0.12.E5.REAL",
-    "description": "Ensayo voluntario único con E5 en chat normal descartable y mensaje nuevo, compositor vacío, sin adjuntos. Armar y cambiar inmediatamente a otra pestaña durante 10 s. Verificar indicador OCULTA, entrega exacta única, nueva respuesta y ausencia de interferencia. Detener ante resultado incierto.",
+    "description": "Si no hubo otro armado, usar E5 en el mismo chat normal descartable que funcionó con E4, compositor vacío y mensaje nuevo. Si persiste DESTINO NO ADMITIDO, identificar solo formato anonimizado de ruta y presencia de query/fragmento antes de corregir filtro. No repetir entrega incierta. Si admite destino, realizar ensayo E5 previsto y verificar OCULTA, entrega única y nueva respuesta.",
     "expected_evidence": "evidence/H0.12-e5.md",
     "acceptance": "Propietario confirma intento con indicador OCULTA y mensaje exacto recibido una vez con nueva respuesta, sin interferencia. Evidencia reportada; no valida escritura iniciada en fondo ni ciclos."
   },
-  "last_confirmed_base": "061d20aaa32145142bc837d8563645d1abac3789",
-  "last_change": "E5 preparado: E4 conservada, marcador de visibilidad al intento; 8/8 casos sintéticos aprobados, ZIP verificado. Prueba real pendiente.",
-  "updated_at": "2026-12-01"
+  "last_confirmed_base": "59b306b1de248be3dd9f5df8bbf3d6c154b49c28",
+  "last_change": "Rechazo propio de destino E5 reportado; worker idéntico a E4, preflight previo a consumo. Causa específica no verificada. E5 pendiente.",
+  "updated_at": "2026-12-02"
 }

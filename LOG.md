@@ -181,3 +181,6 @@ El propietario confirma funcionamiento tras instrucciones de escritura y envío 
 
 ## 2026-12-01 — E5 preparado
 Variante mínima de E4 para una orden nueva, con indicador de visibilidad justo antes del clic. Ocho casos aislados aprobados, paquete íntegro, blobs contrastados. Escritura al armar en pestaña visible, envío posterior con pestaña oculta pendiente de prueba voluntaria. Sin permisos nuevos. [Evidencia](evidence/H0.12-e5.md).
+
+## 2026-12-02 — E5 rechazo de destino previo al armado
+Propietario reporta DESTINO NO ADMITIDO. Worker E4/E5 idéntico, filtro propio previo a reserva e inyección, causa concreta desconocida. No se modifica código ni se declara entrega. Ensayo pendiente y diagnóstico anonimizado si persiste. [Evidencia](evidence/H0.12-e5.md).
