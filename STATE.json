@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E5b.REAL",
+  "task": "H0.12.E5b.DIAG",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -77,7 +77,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E5b: filtro rígido sustituido por origen HTTPS exacto, preflight DOM y comprobación de URL exacta; pruebas sintéticas 20/20, destino original del fallo desconocido, pendiente ensayo voluntario real con chat existente seleccionado."
+    "E5b: escritura positiva y cancelación previa al clic reportadas en otra PC; causa no verificada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -85,12 +85,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E5b.REAL",
-    "description": "Desactivar E4/E5, cargar E5b 0.1.5 y ejecutar una orden nueva autorizada en chat de prueba existente, compositor vacío y sin adjuntos. Cambiar de pestaña tras armar; volver tras 10 s. No repetir intento incierto.",
+    "task": "H0.12.E5b.DIAG",
+    "description": "Observar botón de envío con borrador restante, sin pulsarlo; si deshabilitado, comprobar si una edición manual mínima lo habilita. No repetir intento consumido.",
     "expected_evidence": "evidence/H0.12-e5b.md",
-    "acceptance": "Propietario observa OCULTA y un único mensaje exacto con nueva respuesta, sin interferencia."
+    "acceptance": "Distinguir estado de habilitación y acotar reconocimiento o sincronización."
   },
-  "last_confirmed_base": "992044ea41882fb8429506dd32e536624c1c3622",
-  "last_change": "E5b preparada; elimina filtro de rutas, conserva controles y un intento por instalación; 20/20 pruebas sintéticas, no validación real.",
+  "last_confirmed_base": "c7ff9edac712afa8eaf1308298ff18d0211d8a25",
+  "last_change": "E5b: cancelación antes del clic reportada; diagnóstico pendiente.",
   "updated_at": "2026-12-02"
 }
