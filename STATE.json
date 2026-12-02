@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E10.SIGNAL.FIXTURE",
+  "task": "H0.12.E10.OBSERVATION.PERMISSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -51,7 +51,8 @@
     "H0.12.E8.CONSENT",
     "H0.12.E8.PREP",
     "H0.12.E8.REAL.REPORTED",
-    "H0.12.E10.LOCAL.SIGNAL.REVIEW"
+    "H0.12.E10.LOCAL.SIGNAL.REVIEW",
+    "H0.12.E10.SIGNAL.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -83,7 +84,8 @@
     "evidence/H0.12-e7.md",
     "evidence/H0.12-e8-permission.md",
     "evidence/H0.12-e8.md",
-    "evidence/H0.12-e10-signal.md"
+    "evidence/H0.12-e10-signal.md",
+    "evidence/H0.12-e10-fixture.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -105,7 +107,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E10: no señal de fin de turno real acreditada; READY de GitHub no basta y controles de interfaz son heurísticos. Observación real y ciclos sin permiso específico establecido. Solo prueba sintética habilitada."
+    "E10 fixture 38 escenarios: heurística 3 falsos positivos, estricto 0 con fuente terminal ficticia; 1 falso negativo conservador. No se acreditó fuente terminal real ni permiso de observación continua. Pendiente aclarar alcance de diagnóstico pasivo; autoenvío bloqueado."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -113,12 +115,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E10.SIGNAL.FIXTURE",
-    "description": "Preparar fixture local con eventos de generación y finalización verdaderos conocidos, transiciones engañosas y reportes READY sintéticos independientes. Validar correlación de turno, rechazo por ambigüedad y falsos positivos; diagnóstico únicamente, sin transporte ni acceso ChatGPT. No repetir política H0.05 ni modificar 0.1.9.",
-    "expected_evidence": "evidence/H0.12-e10-fixture.md",
-    "acceptance": "Cero positivos incorrectos en casos definidos, positivos inequívocos reconocidos, limitaciones explícitas; no inferir fin real ni permiso."
+    "task": "H0.12.E10.OBSERVATION.PERMISSION",
+    "description": "Aclarar si la autorización favorable previamente comunicada comprende observación local de indicadores no textuales de controles en chats de prueba registrados, sin extraer historial/respuestas/red, sin clic ni envío. Si alcance aplicable confirmado, preparar diagnóstico pasivo con referencia humana y contraste éxito/cancelación/pausa/error; si no, obtener aclaración o limitarse a observación humana. No inferir permiso para ciclos; preservar 0.1.9.",
+    "expected_evidence": "evidence/H0.12-e10-observation-permission.md",
+    "acceptance": "Alcance documental y consentimiento específico del diagnóstico pasivo establecidos antes de adaptación real; si insuficientes mantener bloqueo. No afirmar finalización fiable a partir de heurística."
   },
-  "last_confirmed_base": "1f16860139c42bd8d24b0d04f3bec83603cba231",
-  "last_change": "E10 revisión de señales concluida: READY deliberado + fin independiente; fixture de adquisición/correlación siguiente. Autoenvío real bloqueado.",
+  "last_confirmed_base": "3395d21e6e54694f87f9e4c7ca32b1b4a6d1ca5e",
+  "last_change": "E10 fixture lógico completado: 38 escenarios, 3 FP heurísticos y 0 estrictos bajo fuente terminal sintética. Adquisición real pendiente; WAITING aclaración alcance de observación pasiva.",
   "updated_at": "2026-12-02"
 }
