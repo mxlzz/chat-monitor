@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.MARKER.OBSERVATION.PREP",
+  "task": "H0.12.E11.MARKER.OBSERVATION.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -60,7 +60,8 @@
     "H0.12.E10.CONTROL.DIAG.REAL.REPORTED",
     "H0.12.E10.STOP.SELECTOR.PREP",
     "H0.12.E10.STOP.SELECTOR.REAL.REPORTED",
-    "H0.12.E11.REPORT.CONTRACT"
+    "H0.12.E11.REPORT.CONTRACT",
+    "H0.12.E11.MARKER.OBSERVATION.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -98,7 +99,8 @@
     "evidence/H0.12-e10-observation.md",
     "evidence/H0.12-e10-control-diag.md",
     "evidence/H0.12-e10-stop-selector.md",
-    "evidence/H0.12-e11-report-contract.md"
+    "evidence/H0.12-e11-report-contract.md",
+    "evidence/H0.12-e11-marker.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -120,7 +122,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11: reporte deliberado y marcador de control correlacionados en 26 casos sintéticos (52/52 aserciones). Etiqueta accesible real y alcance aplicable pendientes; no leer output ni fallback textual. Fin independiente no acreditado; autoenvío deshabilitado."
+    "E11 0.3.0 prueba puntual de atributo preparada, 28/28 fixture y 5/5 mock de exposición. Falta comprobar atributos reales de botones deliberados; no acreditado fin terminal ni correlación real. Sin autoenvío ni notificación de escritorio."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -128,12 +130,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.MARKER.OBSERVATION.PREP",
-    "description": "Preparar diagnóstico aislado de presencia de control voluntario con atributo de etiqueta exacta y desafío único sintético, baseline y aparición en turno. Sin leer texto de respuesta, historial ni pulsar controles. Validar fixture propio y revisar alcance comunicado; si no hay atributo utilizable o permiso aplicable, no usar fallback textual y considerar reporte externo. No habilitar envío. Incluir dos clases de marcador deliberado READY y WAITING (aprobación humana), rechazo de ambigüedad y estados no READY; simular aviso deduplicado sin conceder permisos de notificaciones ni realizar aprobaciones.",
+    "task": "H0.12.E11.MARKER.OBSERVATION.REAL",
+    "description": "Propietario usa chat descartable, solicita dos botones sintéticos exactos CM-READY-SYNTH00000001 y CM-WAITING-SYNTH00000002, confirma que ambos se renderizan como botones, carga 0.3.0 y pulsa Comprobar marcadores tras finalizar. No pulsa botones del chat, comparte solo conteos. Si ambos aparecen pero atributo ausente, no leer texto/HTML ni ampliar captura; si no aparecen botones, ensayo inconcluso. Observación voluntaria únicamente.",
     "expected_evidence": "evidence/H0.12-e11-marker.md",
-    "acceptance": "Prueba de adquisición sintética, delimitación de permiso y ensayo voluntario mínimo para comprobar exposición de atributo; no inferir finalización certificada. Diferenciar READY de WAITING y rechazar duplicados/contradicciones; notificación solo propuesta/sintética."
+    "acceptance": "Comprobar exposición exacta de atributo de control real para ambas clases con referencia humana; no inferir correlación por turno ni fin certificado, no enviar ni aprobar."
   },
-  "last_confirmed_base": "6d2d21a252aabe0192ac89716425327cb11e66f3",
-  "last_change": "E11 incorpora distinción solicitada entre continuación y aprobación humana; preparación diagnóstica sigue pendiente.",
+  "last_confirmed_base": "d1367420f378d1314a8448e94a52828721a67462",
+  "last_change": "E11 marcador READY/WAITING sintético validado, diagnóstico puntual 0.3.0 preparado; WAITING exposición real de atributos.",
   "updated_at": "2026-12-02"
 }
