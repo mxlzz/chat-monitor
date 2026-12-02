@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.UPSTREAM.ADAPTER.PREP",
+  "task": "H0.12.E11.UPSTREAM.ADAPTER.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -70,7 +70,9 @@
     "H0.12.E11.TEXT.MARKER.PERMISSION",
     "H0.12.E11.TEXT.MARKER.PREP",
     "H0.12.E11.TEXT.MARKER.REAL.REPORTED",
-    "H0.12.E11.UPSTREAM.REVIEW"
+    "H0.12.E11.UPSTREAM.REVIEW",
+    "H0.12.E11.UPSTREAM.ADAPTER.PREP",
+    "H0.12.E11.UPSTREAM.ADAPTER.NATIVE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -112,7 +114,8 @@
     "evidence/H0.12-e11-marker.md",
     "evidence/H0.12-e11-marker-label.md",
     "evidence/H0.12-e11-text-marker.md",
-    "evidence/H0.12-e11-upstream-review.md"
+    "evidence/H0.12-e11-upstream-review.md",
+    "evidence/H0.12-e11-upstream-adapter.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -134,7 +137,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.4.0 falla selección de turno en ambas pruebas reportadas; revisión de código existente realizada. Falta adaptar y verificar adquisición y fin fiable; sin autoenvío."
+    "E11 0.4.1 adaptador preparado, 59/59 aserciones en Chromium sobre HTML sintético; pendiente adquisición real, seguimiento temporal y fin fiable. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -142,12 +145,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.UPSTREAM.ADAPTER.PREP",
-    "description": "Adaptar localizador de turno con variantes estructurales documentadas en upstream review y correlación de turno/desafío, diagnóstico de conteos sin datos privados. Contrastar acción de respuesta completada del mismo turno como señal candidata. Fixture representativo, preservar alcance y permisos, no enviar. Entregar ZIP solo de versión cuando verificado.",
+    "task": "H0.12.E11.UPSTREAM.ADAPTER.REAL",
+    "description": "Una instalación de ZIP 0.4.1. En chat descartable existente con respuesta anterior, seleccionar Prueba 1 y Preparar prueba antes de solicitar marcador final READY:SYNTH00000005. Comprobar tras terminar. Solo si positivo y newTurn=true, preparar Prueba 2 y solicitar WAITING:SYNTH00000006; comprobar. Compartir solo diagnósticos y detener ante fallo.",
     "expected_evidence": "evidence/H0.12-e11-upstream-adapter.md",
-    "acceptance": "Regresiones de selección por variantes, rechazo de turno antiguo/ambiguo, marcador acotado y acción de turno correcto. No afirmar éxito terminal ni habilitar envío. Paquete de versión aislado verificable."
+    "acceptance": "Adquisición diferenciada de estados con baseline nuevo reportada; conteos de perfil, Copiar del turno y Detener; no certificar fin ni habilitar envío."
   },
-  "last_confirmed_base": "d26764107c8710533d1e593f53608f200bfaad59",
-  "last_change": "0.4.0 negativo; cinco implementaciones inspeccionadas; READY adaptación basada en evidencia. ZIP de versión únicamente.",
+  "last_confirmed_base": "3b5be45294a7fc93ff0c1ba46b38d90236f90801",
+  "last_change": "E11 0.4.1 publicado y probado en Chromium sintético, ZIP aislado verificado; WAITING ensayo real agrupado.",
   "updated_at": "2026-12-02"
 }
