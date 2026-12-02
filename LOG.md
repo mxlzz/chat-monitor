@@ -292,3 +292,6 @@ Variante separada, compara etiquetas visibles de controles de estructura aportad
 
 ## 2026-12-02 — Calibración de compatibilidad solicitada
 Propietario solicita configuración para inspeccionar y corregir reconocimiento de controles al cambiar de PC. Se incorpora a PLAN como requisito de entrega R6, modo pasivo guiado, reglas restringidas, perfiles locales, prueba previa, restauración y pausa ante incompatibilidad. Implementación H3 y validación H5/H6; no adelantar panel, no ampliar permisos ni lectura, no desactivar puertas R4. E11 0.3.1 sigue WAITING.
+
+## 2026-12-02 — E11 etiquetas reales sin coincidencias
+0.3.1 devuelve SIN MARCADORES y UNKNOWN para ambos estados según propietario. Criterio de adquisición real no alcanzado; causa indeterminada. No repetir ni adivinar selector. Próximo E11.MARKER.PIPELINE.DIAG.PREP con conteos por filtros y revisión de contexto documental permitido, reutilizable en calibración futura. [Evidencia](evidence/H0.12-e11-marker-label.md).
