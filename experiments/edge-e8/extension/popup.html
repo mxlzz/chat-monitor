@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>E8</title>
+<style>body{font:14px system-ui;width:350px;padding:12px}button,textarea,select{margin:5px 0;padding:8px;width:100%;box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:60px}</style>
+<h2>Chat Monitor E8</h2><p>Registrá dos chats descartables. Enviá desde una tercera pestaña.</p>
+<label for="alias">Destino</label><select id="alias"><option>A</option><option>B</option></select>
+<button id="register">Registrar chat activo como destino</button>
+<label for="text">Mensaje de prueba</label><textarea id="text" maxlength="2000"></textarea>
+<button id="send">Armar envío en 5 segundos</button>
+<button id="reconcile">Conciliar resultado del destino</button>
+<pre id="output" role="status">Consultando registros...</pre><script src="popup.js"></script></html>
