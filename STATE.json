@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E5c.0.1.7.REAL",
+  "task": "H0.12.E5c.DOM_DIAG",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -80,7 +80,7 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "E5c 0.1.6: ningún botón reconocido, reportado por propietario. 0.1.7 añade composer-send-button documentado externamente; falta confirmar variante y entrega real."
+    "0.1.7 sigue sin funcionar según propietario; diagnóstico exacto de esta versión no confirmado. Se requiere identificación manual del control real, sin lectura de historial."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -88,12 +88,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E5c.0.1.7.REAL",
-    "description": "Actualizar archivos de E5c y recargar extensión. Probar orden explícita en chat descartable visible, compositor vacío. Si vuelve a faltar botón, inspección manual de atributos del botón en esta PC (sin contenido del chat).",
+    "task": "H0.12.E5c.DOM_DIAG",
+    "description": "Obtener únicamente atributos HTML del botón de envío normal mediante inspección manual del propietario en chat descartable. No ampliar selectores ni repetir intentos a ciegas.",
     "expected_evidence": "evidence/H0.12-e5c.md",
-    "acceptance": "Entrega exacta única; si falla, identificar atributos reales y estado del botón."
+    "acceptance": "Identificar control real y contrastar selector y estado antes de modificar código."
   },
-  "last_confirmed_base": "f239234551092d6b2139485e5ad68a2383499c8e",
-  "last_change": "0.1.7: selector explícito adicional, 51 aserciones mock y regresión negativa reproducida; validación real pendiente.",
+  "last_confirmed_base": "f5ef06a66fc8b371e70c7c4ecd0094b5d41a4828",
+  "last_change": "0.1.7 negativa reportada; diagnóstico DOM manual pendiente.",
   "updated_at": "2026-12-02"
 }
