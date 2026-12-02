@@ -289,3 +289,6 @@ Propietario comunica aclaración favorable para lectura exclusiva de etiquetas d
 
 ## 2026-12-02 — E11 diagnóstico de etiquetas 0.3.1
 Variante separada, compara etiquetas visibles de controles de estructura aportada, descarta valores no coincidentes localmente; solo conteos, sin lectura de cuerpo, envío ni permisos nuevos. 13/13 mocks repetidos, no navegador real. WAITING comprobación puntual reutilizando botones sintéticos existentes. [Evidencia](evidence/H0.12-e11-marker-label.md).
+
+## 2026-12-02 — Calibración de compatibilidad solicitada
+Propietario solicita configuración para inspeccionar y corregir reconocimiento de controles al cambiar de PC. Se incorpora a PLAN como requisito de entrega R6, modo pasivo guiado, reglas restringidas, perfiles locales, prueba previa, restauración y pausa ante incompatibilidad. Implementación H3 y validación H5/H6; no adelantar panel, no ampliar permisos ni lectura, no desactivar puertas R4. E11 0.3.1 sigue WAITING.
