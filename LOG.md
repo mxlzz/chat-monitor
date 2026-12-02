@@ -298,3 +298,6 @@ Propietario solicita configuración para inspeccionar y corregir reconocimiento 
 
 ## 2026-12-02 — Revisión de causa y alternativas E11
 Documentación Chrome/MDN/OpenAI revisada: documento principal frente a contextos separados es hipótesis prioritaria, no confirmada para botones de respuesta. Proponer diagnóstico dirigido del elemento sintético y fallback de reporte deliberado externo si aislamiento impide acceso permitido. Sin código ni permisos nuevos; tarea de diagnóstico permanece READY. [Evidencia](evidence/H0.12-e11-marker-label.md).
+
+## 2026-12-02 — Prioridad de marcador textual deliberado
+Propietario propone simplificar señal de estado mediante texto. Se prioriza alternativa condicionada a aclaración específica de permiso, se difiere diagnóstico de botones, se mantiene calibración de controles y todas las puertas R4. E11.TEXT.MARKER.PERMISSION, WAITING. Sin código ni ampliación de permisos. [Contrato](evidence/H0.12-e11-report-contract.md).
