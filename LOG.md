@@ -274,3 +274,6 @@ Propietario plantea tag generado por respuesta. Se prioriza investigar control d
 
 ## 2026-12-02 — Distinción solicitada entre continuar y aprobar
 Propietario plantea diferenciar botones de continuación y aprobación con aviso humano. Se incorpora al diagnóstico E11: estados explícitos READY/WAITING/AUDIT_REQUIRED y demás existentes, abstención ante duda, nunca aprobar automáticamente, aviso deduplicado. Notificación de escritorio pendiente de consentimiento y permiso si corresponde; sin cambios de código ni automatización. [Contrato](evidence/H0.12-e11-report-contract.md).
+
+## 2026-12-02 — E11 adquisición de marcadores preparada
+28/28 aserciones fixture y 5/5 comprobaciones mock de exposición. Variante 0.3.0 consulta solo dos atributos aria-label exactos sintéticos, no contenido, clic de chat, red ni permisos nuevos. HTML propio no ejecutado en navegador. WAITING comprobación voluntaria de dos botones reales en chat descartable. No confundir exposición con estado ni fin certificado. [Evidencia](evidence/H0.12-e11-marker.md).
