@@ -1,0 +1,2 @@
+# E11 — Etiquetas 0.3.1
+Cargar extension desde esta carpeta descomprimida. En chat de prueba donde ya existan dos botones visibles CM-READY-SYNTH00000001 y CM-WAITING-SYNTH00000002, abrir popup, pulsar Comprobar marcadores y confirmar. Compartir solo resultado de conteos. No hace falta regenerar si ya están presentes. Si hay más de un par por pruebas previas, los conteos pueden exceder uno; no es un estado operativo. No pulsar los botones del chat. Deshabilitar variantes de envío durante el ensayo. La extensión no envía ni certifica finalización.
