@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.MARKER.LABEL.PREP",
+  "task": "H0.12.E11.MARKER.LABEL.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -64,7 +64,8 @@
     "H0.12.E11.MARKER.OBSERVATION.PREP",
     "H0.12.E11.MARKER.OBSERVATION.REAL.REPORTED",
     "H0.12.E11.MARKER.VISUAL.CONFIRM.PARTIAL",
-    "H0.12.E11.MARKER.LABEL.PERMISSION"
+    "H0.12.E11.MARKER.LABEL.PERMISSION",
+    "H0.12.E11.MARKER.LABEL.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -103,7 +104,8 @@
     "evidence/H0.12-e10-control-diag.md",
     "evidence/H0.12-e10-stop-selector.md",
     "evidence/H0.12-e11-report-contract.md",
-    "evidence/H0.12-e11-marker.md"
+    "evidence/H0.12-e11-marker.md",
+    "evidence/H0.12-e11-marker-label.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -125,7 +127,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11: aclaración favorable comunicada por propietario para etiquetas deliberadas, sin verificación independiente; falta fixture y comprobación real de etiqueta visible, correlación y fin confirmado. Sin autoenvío."
+    "E11 0.3.1 lectura exclusiva de etiquetas de controles de estructura observada, 13/13 mocks; pendiente comprobación real, correlación de turno, fin fiable. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -133,12 +135,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.MARKER.LABEL.PREP",
-    "description": "Preparar fixture sintético y variante diagnóstica separada que reconoce únicamente etiquetas visibles exactas READY/WAITING en controles deliberados de estructura observada; comprobar ausencia, duplicados y contradicción, sin lectura del resto de respuestas, historial ni manejadores. No enviar, pulsar botones ni ampliar permisos; preparar una prueba voluntaria acotada.",
+    "task": "H0.12.E11.MARKER.LABEL.REAL",
+    "description": "Reutilizar chat de prueba con botones sintéticos visibles; cargar 0.3.1 y deshabilitar variantes de envío, comprobar marcadores y compartir conteos. No pulsar botones de chat ni volver a inspeccionar. Dos marcadores juntos deben resultar UNKNOWN. Si hay cero o duplicados, evaluar sin ampliar extracción.",
     "expected_evidence": "evidence/H0.12-e11-marker-label.md",
-    "acceptance": "Regresiones sintéticas verificadas y diagnóstico puntual preparado, que devuelve solo conteos/estados; UNKNOWN ante ambigüedad, sin autoenvío ni aprobación automática."
+    "acceptance": "Adquisición diferenciada de etiquetas exactas READY/WAITING reales reportada, sin envío ni afirmación de fin certificado."
   },
-  "last_confirmed_base": "386ba78c3fe6bec2f9b200c38c48ccf5eaa4b371",
-  "last_change": "E11 aclaración favorable comunicada para etiquetas deliberadas; READY preparación del diagnóstico.",
+  "last_confirmed_base": "570b53c41a1b266f36395b1b049aa971725c195e",
+  "last_change": "E11 etiqueta diagnóstica 0.3.1 preparada, 13/13 mocks; WAITING ensayo puntual.",
   "updated_at": "2026-12-02"
 }
