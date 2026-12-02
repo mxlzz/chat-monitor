@@ -38,8 +38,8 @@ function observe(action,expectedUrl){
     "voice mode","modo de voz","dictar","dictate","adjuntar","attach","add files","agregar archivos","tools","herramientas",
     "cancelar","cancel","stop generating response","detener generación de respuesta"]);
   // Permit conventional control names only, not arbitrary user/content strings or opaque identifiers.
-  const safeToken=v=>v==null?null:/^(?:[a-z]{2,18}-){0,5}[a-z]{2,18}$/i.test(v)&&
-    /(?:^|-)(?:composer|prompt|send|submit|stop|pause|resume|voice|dictate|speech|attach|upload|tool|button|control|generate|generating|cancel|audio|mic)(?:-|$)/i.test(v)?v:"[otro]";
+  const controlWords=new Set("composer prompt send submit stop pause resume voice dictate dictation speech attach upload tool tools button control generate generating generation cancel audio mic microphone input mode add file files chat message response streaming toggle action primary secondary open close plus menu".split(" "));
+  const safeToken=v=>v==null?null:/^[a-z-]{2,90}$/i.test(v)&&v.toLowerCase().split("-").every(w=>controlWords.has(w))?v.toLowerCase():"[otro]";
   const safeLabel=v=>v==null?null:allowedLabels.has(v.trim().toLowerCase())?v.trim().toLowerCase():"[otro]";
   const safeType=v=>["button","submit","reset"].includes(v)?v:null;
   function composerScope(){
@@ -110,13 +110,13 @@ function observe(action,expectedUrl){
   }
   function onClick(e){
     if(ended||!e.isTrusted||location.href!==expectedUrl)return;
-    // Record only explicit interaction with a recognised stop/resume control.
-    // No generic click, keyboard, message, DOM target or event payload is retained.
+    // Record only explicit interaction with recognized controls or scoped composer buttons.
+    // No keyboard, message, DOM target or event payload is retained.
     const target=e.target;
     if(target?.closest?.(selectors.stop))add("DETENER_MANUAL",{});
     else if(target?.closest?.(selectors.resume))add("REANUDAR_MANUAL",{});
     const root=composerScope(),control=target?.closest?.('button,[role="button"]');
-    if(root&&control&&root.contains(control)&&visible(control))add("CONTROL_MANUAL",{control:describe(control)});
+    if(!ended&&root&&control&&root.contains(control)&&visible(control))add("CONTROL_MANUAL",{control:describe(control)});
   }
   function onVisibility(){sample();}
   function onPageHide(){stop("DOCUMENTO ABANDONADO");}
