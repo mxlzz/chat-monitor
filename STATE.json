@@ -3,7 +3,7 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
   "task": "H0.12.E6.BROWSER",
   "completed_tasks": [
@@ -86,7 +86,8 @@
     "H0.09 suspendida por bloqueo previo al montaje, H0.08 diferida, H0.07 bloqueada.",
     "H0.11: el propietario observó el fallo de apertura del control estático de la versión 5 en Chat normal. Se cierra esta línea de pruebas.",
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
-    "0.1.8 envío con pestaña inactiva confirmado por propietario; E6 registro de tres destinos y exclusión aprobados solo en modelo. No acreditado armado en pestaña ya inactiva, permisos simultáneos, identidad real ni ciclos."
+    "0.1.8 envío con pestaña inactiva confirmado por propietario; E6 registro de tres destinos y exclusión aprobados solo en modelo. No acreditado armado en pestaña ya inactiva, permisos simultáneos, identidad real ni ciclos.",
+    "E6.BROWSER: arranque interactivo no completado en entorno de prueba; extensión de diagnóstico preparada y lógica mock 8/8, pendiente ejecución manual en navegador del propietario."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -95,11 +96,11 @@
   ],
   "next_action": {
     "task": "H0.12.E6.BROWSER",
-    "description": "Preparar y ejecutar, si el entorno permite gesto explícito real, una prueba de permisos activeTab y selección de documento con dos páginas propias, sin acceder a ChatGPT ni enviar mensajes. Comprobar selección posterior de destino sin activarlo y revocación por navegación/cierre. Si no se puede ejecutar, registrar limitación y preparar ensayo manual inocuo.",
+    "description": "Propietario ejecuta prueba local inocua de experiments/edge-e6-browser/README.md, con la extensión separada y Python ya disponible; reporta diagnóstico A/B/C, cambio A2, navegación A3 y cierre B. No usar chats reales ni modificar 0.1.8.",
     "expected_evidence": "evidence/H0.12-e6.md",
-    "acceptance": "Evidencia separada de permisos por pestaña, identidad documental y acceso posterior sin foco; si no se puede validar, documentar bloqueo. No ampliar permisos, no modificar 0.1.8."
+    "acceptance": "Evidencia real de permisos independientes, acceso a ambas pestañas sin foco, rechazo de documento obsoleto, revocación por otro origen y cierre. Si difiere, registrar resultado sin ampliar permisos."
   },
-  "last_confirmed_base": "6dcab85a80c7b7b02663da33f08a3d9b15d2dbd8",
-  "last_change": "E6.PREP: 44/44 comprobaciones sintéticas, repetidas tras lectura de GitHub; hipótesis activeTab por destino pendiente de navegador real.",
+  "last_confirmed_base": "dd55eadfeb1e4ce75e5cc1756dc44cb55660fffb",
+  "last_change": "E6.BROWSER: diagnóstico local preparado; pruebas mock 8/8, sin evidencia de permisos reales. WAITING por ensayo manual.",
   "updated_at": "2026-12-02"
 }
