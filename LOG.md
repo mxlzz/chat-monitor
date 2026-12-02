@@ -175,3 +175,6 @@ Comparación directa E1/E3 confirma el mismo método DOM de clic, con controles 
 
 ## 2026-12-01 — E4 preparado
 Campo de texto elegido en popup, compositor inicialmente vacío, una entrega temporizada por mecanismo E3. Pruebas reales en HTML propio 19/19 y worker mock 6/6, paquete y fuentes contrastados. Sin nuevos permisos ni acceso a ChatGPT. Interpretación acotada del permiso comunicado: texto explícitamente preencolado, no generación autónoma. Ensayo real voluntario pendiente. [Evidencia](evidence/H0.12-e4.md).
+
+## 2026-12-01 — E4 positivo comunicado
+El propietario confirma funcionamiento tras instrucciones de escritura y envío en chat normal. Resultado reportado, sin medición independiente. Se conserva E4 y se prepara E5: ensayo combinado con cambio de pestaña; posteriormente verificar fin de generación, READY correlacionado y tres chats. No habilitar ciclos ni dashboard todavía. [Evidencia](evidence/H0.12-e4.md).
