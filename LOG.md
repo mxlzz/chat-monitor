@@ -286,3 +286,6 @@ Propietario inspecciona un botón WAITING regenerado: data-d-component genérico
 
 ## 2026-12-02 — E11 aclaración de alcance de etiqueta
 Propietario comunica aclaración favorable para lectura exclusiva de etiquetas de controles deliberados. Sin verificación independiente ni autorización general. Próximo E11.MARKER.LABEL.PREP: fixture y diagnóstico acotado, sin lectura del resto de respuesta, envío ni nuevos permisos. [Evidencia](evidence/H0.12-e11-marker.md).
+
+## 2026-12-02 — E11 diagnóstico de etiquetas 0.3.1
+Variante separada, compara etiquetas visibles de controles de estructura aportada, descarta valores no coincidentes localmente; solo conteos, sin lectura de cuerpo, envío ni permisos nuevos. 13/13 mocks repetidos, no navegador real. WAITING comprobación puntual reutilizando botones sintéticos existentes. [Evidencia](evidence/H0.12-e11-marker-label.md).
