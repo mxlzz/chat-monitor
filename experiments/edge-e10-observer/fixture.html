@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>E10 controles propios</title>
+<h1>Fixture local E10</h1><p>No contiene conversaciones ni servicios externos.</p>
+<textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Enviar" disabled>Enviar (inactivo)</button>
+<button id="generate">Simular generación</button><button id="finish">Simular final normal</button><button id="error">Simular error</button>
+<div id="controls"></div><script>
+const c=document.getElementById('controls');
+document.getElementById('generate').onclick=()=>{c.replaceChildren();const b=document.createElement('button');b.dataset.testid='stop-button';b.textContent='Detener';b.onclick=()=>c.replaceChildren();c.append(b);};
+document.getElementById('finish').onclick=()=>c.replaceChildren();
+document.getElementById('error').onclick=()=>{c.replaceChildren();const d=document.createElement('div');d.dataset.testid='conversation-turn-error-message';d.textContent='Error ficticio';c.append(d);};
+</script></html>
