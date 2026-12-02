@@ -247,3 +247,6 @@ Se distingue READY del agente y fin de transporte; tab.status no detecta respues
 
 ## 2026-12-02 — E10 prueba de correlación y ambigüedad
 38 escenarios en V8 y repetición de archivo publicado: heurístico 3 FP, estricto 0 FP y 1 FN conservador. Cuatro trazas idénticas de observación con distintas verdades; no extrapolar a UI real. Modelo en memoria, no navegador; la fuente terminal independiente es ficticia. No repetir simulaciones equivalentes ni habilitar ciclos. Próxima E10.OBSERVATION.PERMISSION, aclarar alcance de diagnóstico pasivo sin extracción ni envío. [Evidencia](evidence/H0.12-e10-fixture.md).
+
+## 2026-12-02 — E10 aclaración de permisos comunicada
+Propietario aporta respuesta favorable sobre observación automatizada de controles visibles y continuación automática preconfigurada bajo condiciones READY, demora, límites y cancelación. Se registra alcance comunicado sin verificación independiente de procedencia. Se habilita preparación de diagnóstico pasivo separado, sin extracción ni envío. Autoenvío real condicionado a fiabilidad y consentimiento específico; 0.1.9 intacta. [Evidencia](evidence/H0.12-e10-observation-permission.md).
