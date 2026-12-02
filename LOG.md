@@ -202,3 +202,6 @@ El propietario aporta atributos genéricos del botón real: type=submit, aria-la
 
 ## 2026-12-02 — 0.1.8 positiva reportada
 El propietario confirma funcionamiento tras incorporar el selector observado. Se conserva versión 0.1.8 como referencia funcional reportada. Falta validar reutilización y envío con pestaña oculta, sin nueva instalación ni cambios de código. [Evidencia](evidence/H0.12-e5c.md).
+
+## 2026-12-02 — E5c envío en segundo plano confirmado por propietario
+El propietario aclara que la prueba positiva de 0.1.8 ya incluía cambio de pestaña después del armado y envío en segundo plano. Se corrige la interpretación anterior; no repetir el ensayo. E6.PREP siguiente: contrato y pruebas sintéticas para destinos múltiples, sin ampliar permisos ni modificar la versión funcional. [Evidencia](evidence/H0.12-e5c.md).
