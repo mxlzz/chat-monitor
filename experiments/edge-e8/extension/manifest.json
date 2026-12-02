@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Monitor E8 — ensayo de dos chats",
+  "version": "0.1.9",
+  "description": "Órdenes manuales independientes en dos conversaciones de prueba; sin lectura de historial.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
