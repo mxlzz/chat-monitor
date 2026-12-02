@@ -58,3 +58,6 @@ Primera entrega con texto introducido y confirmado por el propietario en composi
 
 ### H0.12.E4
 Tras E2b y E3 positivos reportados, aislar escritura autorizada en compositor vacío: primero pestaña visible, luego fondo si corresponde. Mantener un solo intento, detener ante negativa o entrega incierta; no habilitar ciclos hasta confirmar READY, finalización y transporte. Ver evidencia H0.12-e4.
+
+### H0.12.E5c — decisión operativa 2026-12-02
+Por instrucción explícita del propietario, las versiones futuras no limitarán el uso a una orden por instalación. Cada nueva orden manual requiere pulsación explícita, exclusión mientras exista una pendiente y conciliación del resultado anterior; sin reintentos automáticos ni ciclos. No amplía permisos ni modifica R4. Ver evidence/H0.12-e5c.md.
