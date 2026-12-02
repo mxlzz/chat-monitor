@@ -256,3 +256,6 @@ Extensión 0.2.0 separada, sin nuevos permisos, red, extracción ni envío. Regi
 
 ## 2026-12-02 — E10 observaciones reales reportadas
 Dos registros aportados por propietario, normal e interrumpida. Observador registra cambios, no gaps detectados, stop=0 en ambas, sin marca manual; busy transitorio en segunda. No se confirma causa ni fin fiable. Resultado parcial negativo para reconocimiento de generación. Siguiente diagnóstico focalizado de controles, sin extracción ni envío, no repetir versión previa. [Evidencia](evidence/H0.12-e10-observation.md).
+
+## 2026-12-02 — E10 diagnóstico focalizado 0.2.1
+Variante separada, inventario acotado al compositor y atributos sanitizados; 17/17 aserciones mock repetidas desde GitHub. Publicación interrumpida por límite y recuperada; fixture corregido por fallo del mock. Sin validación de navegador real ni envío. Próximo ensayo voluntario único para identificar control de generación. [Evidencia](evidence/H0.12-e10-control-diag.md).
