@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Monitor E11 — Marcador textual",
+  "version": "0.4.0",
+  "description": "Prueba puntual de marcador sintético final, sin envío ni historial.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
