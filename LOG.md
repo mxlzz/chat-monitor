@@ -310,3 +310,6 @@ Variante separada, limita adquisición a nodo de texto final de último rol assi
 
 ## 2026-12-02 — E11 fallo textual y revisión de implementaciones
 Ambas pruebas 0.4.0 fallan en selección de rol. Inspección de código de cinco proyectos en commits fijados identifica estrategias de selección assistant/turno, baseline, acciones completadas y protocolo de estado. No adoptar extensiones enteras ni sus extracciones/privilegios. Siguiente adaptador multivariantes basado en evidencia, sin autoenvío. Usuario solicita ZIP solo de carpeta de versión en adelante. [Revisión](evidence/H0.12-e11-upstream-review.md).
+
+## 2026-12-02 — E11 adaptador 0.4.1, preparación y pruebas agrupadas
+Se implementan perfiles de turno basados en código existente, baseline de nuevo turno, marcador final y conteos de Copiar/Detener. 59/59 aserciones con Chromium/Playwright en HTML sintético local (location simulado), dos ejecuciones positivas; no acceso a ChatGPT ni prueba de APIs reales. Archivos verificados por blob, ZIP aislado de versión. Sin nuevos permisos ni autoenvío. WAITING ensayo de dos estados en una instalación. [Evidencia](evidence/H0.12-e11-upstream-adapter.md).
