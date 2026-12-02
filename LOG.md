@@ -253,3 +253,6 @@ Propietario aporta respuesta favorable sobre observación automatizada de contro
 
 ## 2026-12-02 — E10 observador pasivo preparado
 Extensión 0.2.0 separada, sin nuevos permisos, red, extracción ni envío. Registra transiciones de controles, clic manual de detener/reanudar y gaps, siempre UNKNOWN. 31/31 aserciones DOM/reloj simulados repetidas desde GitHub; Chromium headless no arrancó correctamente, fixture HTML no ejecutado. E10.OBSERVATION.REAL pendiente de dos observaciones voluntarias con referencia humana. 0.1.9 intacta. [Evidencia](evidence/H0.12-e10-observation.md).
+
+## 2026-12-02 — E10 observaciones reales reportadas
+Dos registros aportados por propietario, normal e interrumpida. Observador registra cambios, no gaps detectados, stop=0 en ambas, sin marca manual; busy transitorio en segunda. No se confirma causa ni fin fiable. Resultado parcial negativo para reconocimiento de generación. Siguiente diagnóstico focalizado de controles, sin extracción ni envío, no repetir versión previa. [Evidencia](evidence/H0.12-e10-observation.md).
