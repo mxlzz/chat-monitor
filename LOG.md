@@ -184,3 +184,6 @@ Variante mínima de E4 para una orden nueva, con indicador de visibilidad justo 
 
 ## 2026-12-02 — E5 rechazo de destino previo al armado
 Propietario reporta DESTINO NO ADMITIDO. Worker E4/E5 idéntico, filtro propio previo a reserva e inyección, causa concreta desconocida. No se modifica código ni se declara entrega. Ensayo pendiente y diagnóstico anonimizado si persiste. [Evidencia](evidence/H0.12-e5.md).
+
+## 2026-12-02 — E5b escritura positiva, envío cancelado
+Resultado reportado en otra PC; cancelación previa al clic. Diagnóstico de habilitación pendiente. Sin cambios de código ni reintento. [Evidencia](evidence/H0.12-e5b.md).
