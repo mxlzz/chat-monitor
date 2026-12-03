@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.DOM.REFERENCE",
+  "task": "H0.12.E11.COMPATIBILITY.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -73,7 +73,9 @@
     "H0.12.E11.UPSTREAM.REVIEW",
     "H0.12.E11.UPSTREAM.ADAPTER.PREP",
     "H0.12.E11.UPSTREAM.ADAPTER.NATIVE",
-    "H0.12.E11.UPSTREAM.ADAPTER.REAL.REPORTED"
+    "H0.12.E11.UPSTREAM.ADAPTER.REAL.REPORTED",
+    "H0.12.E11.COMPATIBILITY.PREP",
+    "H0.12.E11.COMPATIBILITY.NATIVE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -116,7 +118,8 @@
     "evidence/H0.12-e11-marker-label.md",
     "evidence/H0.12-e11-text-marker.md",
     "evidence/H0.12-e11-upstream-review.md",
-    "evidence/H0.12-e11-upstream-adapter.md"
+    "evidence/H0.12-e11-upstream-adapter.md",
+    "evidence/H0.12-e11-compatibility.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -138,7 +141,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.4.1 negativo reportado: cero roles y turnos en main, un iframe; ubicación real indeterminada. Falta referencia estructural del marcador seleccionado. Sin autoenvío."
+    "E11: 0.4.1 no identificó roles/turnos en main; 0.4.2 diagnóstico estructural preparado, 37/37 pruebas nativas sintéticas. Falta informe real y adquisición de marcador, correlación y fin fiable. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -146,12 +149,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.DOM.REFERENCE",
-    "description": "Obtener una sola referencia estructural voluntaria del marcador sintético ya visible mediante Inspeccionar/$0: raíz, marco principal, pertenencia a main, rol/turno de ancestros. Sin texto, HTML, URLs, historial ni otros frames; no desactivar protecciones. No repetir versión 0.4.1. Decidir adaptación según evidencia o canal externo.",
-    "expected_evidence": "evidence/H0.12-e11-upstream-adapter.md",
-    "acceptance": "Identificar contexto y estructura del marcador real mediante metadatos sanitizados, o documentar imposibilidad; no ampliar permisos ni certificar fin."
+    "task": "H0.12.E11.COMPATIBILITY.REAL",
+    "description": "Cargar ZIP 0.4.2 en PC actual y diagnosticar interfaz en chat descartable con marcador visible; compartir informe. Si hace falta, selección guiada del marcador sin clic y Alt+Shift+K. Comparar misma versión en otra PC cuando disponible; no repetir 0.4.1 ni afirmar diferencia sin evidencia.",
+    "expected_evidence": "evidence/H0.12-e11-compatibility.md",
+    "acceptance": "Informe estructural sanitizado que permita ubicar contenedores y controles en el entorno actual o documentar inaccesibilidad; comparación entre PC cuando haya dos informes equivalentes."
   },
-  "last_confirmed_base": "48d3beccd5413db4260f120ad934ccf82d92b843",
-  "last_change": "0.4.1 negativo reportado; diagnóstico dirigido sin instalación, WAITING referencia.",
+  "last_confirmed_base": "d6f5ce1f505ae461e52942f36c34ce4530ccbc0c",
+  "last_change": "0.4.2 diagnóstico pasivo y selección guiada preparados; 37/37 pruebas Chromium sintéticas y ZIP aislado verificados. WAITING informe de PC actual.",
   "updated_at": "2026-12-03"
 }
