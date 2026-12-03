@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.COMPATIBILITY.REAL",
+  "task": "H0.12.E11.COMPATIBILITY.PICKER.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -75,7 +75,8 @@
     "H0.12.E11.UPSTREAM.ADAPTER.NATIVE",
     "H0.12.E11.UPSTREAM.ADAPTER.REAL.REPORTED",
     "H0.12.E11.COMPATIBILITY.PREP",
-    "H0.12.E11.COMPATIBILITY.NATIVE"
+    "H0.12.E11.COMPATIBILITY.NATIVE",
+    "H0.12.E11.COMPATIBILITY.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -141,7 +142,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11: 0.4.1 no identificó roles/turnos en main; 0.4.2 diagnóstico estructural preparado, 37/37 pruebas nativas sintéticas. Falta informe real y adquisición de marcador, correlación y fin fiable. Sin autoenvío."
+    "0.4.2: compositor reconocido, cero coincidencias de turnos/roles/contenido en documento principal según propietario. Falta selección estructural del marcador; sin prueba de diferencia entre PC, adquisición o fin fiable. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -149,12 +150,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.COMPATIBILITY.REAL",
-    "description": "Cargar ZIP 0.4.2 en PC actual y diagnosticar interfaz en chat descartable con marcador visible; compartir informe. Si hace falta, selección guiada del marcador sin clic y Alt+Shift+K. Comparar misma versión en otra PC cuando disponible; no repetir 0.4.1 ni afirmar diferencia sin evidencia.",
+    "task": "H0.12.E11.COMPATIBILITY.PICKER.REAL",
+    "description": "Reutilizar 0.4.2 en chat descartable con marcador sintético visible. Marcador textual > Seleccionar elemento, puntero sobre marcador, Alt+Shift+K sin clicar; reabrir extensión, Ver selección y compartir diagnóstico. Si no captura, comunicar estado exacto. No reinstalar ni ampliar permisos.",
     "expected_evidence": "evidence/H0.12-e11-compatibility.md",
-    "acceptance": "Informe estructural sanitizado que permita ubicar contenedores y controles en el entorno actual o documentar inaccesibilidad; comparación entre PC cuando haya dos informes equivalentes."
+    "acceptance": "Referencia estructural sanitizada de elemento y ancestros, o inaccesibilidad documentada; decidir adaptación según evidencia, no certificar fin ni habilitar envío."
   },
-  "last_confirmed_base": "d6f5ce1f505ae461e52942f36c34ce4530ccbc0c",
-  "last_change": "0.4.2 diagnóstico pasivo y selección guiada preparados; 37/37 pruebas Chromium sintéticas y ZIP aislado verificados. WAITING informe de PC actual.",
+  "last_confirmed_base": "d5d91723bbc0e1041569e16ead64c78f62539c10",
+  "last_change": "Diagnóstico de PC actual recibido; siguiente selección guiada de marcador con 0.4.2.",
   "updated_at": "2026-12-03"
 }
