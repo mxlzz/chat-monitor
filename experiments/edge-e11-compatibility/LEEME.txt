@@ -1,0 +1,6 @@
+Chat Monitor 0.4.2 — Diagnóstico de compatibilidad (sin envío)
+1. Descomprimir y cargar esta carpeta como extensión descomprimida. Deshabilitar temporalmente variantes de envío durante la prueba.
+2. Abrir una conversación de prueba donde ya se vea una respuesta con marcador textual. No hace falta generar otra respuesta.
+3. Abrir la extensión y pulsar Diagnosticar interfaz. Copiar el informe o seleccionar el JSON y copiarlo manualmente.
+4. Si se necesita la estructura del marcador: elegir Marcador textual, pulsar Seleccionar elemento, mover el puntero sobre el marcador y presionar Alt+Shift+K sin hacer clic. Reabrir la extensión y pulsar Ver selección. Copiar el informe. Se puede cancelar y repetir la selección durante 2 minutos.
+El informe solo contiene conteos y atributos técnicos de una lista permitida. No lee texto, URLs de marcos ni valores de edición. No se accede a marcos separados ni se modifica el sitio. No configura todavía el transporte ni certifica finalización. Si el diagnóstico no funciona, no ampliar permisos ni desactivar protecciones.
