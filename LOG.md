@@ -319,3 +319,6 @@ Diagnóstico aportado: un main y un iframe, cero roles/turnos dentro de main, re
 
 ## 2026-12-03 — Diagnóstico de compatibilidad adelantado
 Propietario cambia de PC y solicita diagnóstico de interfaz/configuración. 0.4.2 compara documento/main y ofrece selección guiada pasiva de atributos sanitizados sin DevTools, mismo permiso, sin envío. 37/37 aserciones en Chromium sintético, ZIP aislado y fuentes verificadas. No demuestra diferencia entre PC; falta informe real y aplicación de perfiles. WAITING. [Evidencia](evidence/H0.12-e11-compatibility.md).
+
+## 2026-12-03 — E11 diagnóstico de compatibilidad recibido
+0.4.2 reconoce compositor, pero cero selectores de turno/rol/contenido en documento completo. Dos main, uno visible; iframe único no demuestra ubicación de respuestas. Sin comparación equivalente de otra PC. Siguiente selección guiada del marcador sintético con la misma extensión, sin nueva instalación ni envío. WAITING. [Evidencia](evidence/H0.12-e11-compatibility.md).
