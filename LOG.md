@@ -313,3 +313,6 @@ Ambas pruebas 0.4.0 fallan en selección de rol. Inspección de código de cinco
 
 ## 2026-12-02 — E11 adaptador 0.4.1, preparación y pruebas agrupadas
 Se implementan perfiles de turno basados en código existente, baseline de nuevo turno, marcador final y conteos de Copiar/Detener. 59/59 aserciones con Chromium/Playwright en HTML sintético local (location simulado), dos ejecuciones positivas; no acceso a ChatGPT ni prueba de APIs reales. Archivos verificados por blob, ZIP aislado de versión. Sin nuevos permisos ni autoenvío. WAITING ensayo de dos estados en una instalación. [Evidencia](evidence/H0.12-e11-upstream-adapter.md).
+
+## 2026-12-03 — E11 0.4.1 adquisición real negativa
+Diagnóstico aportado: un main y un iframe, cero roles/turnos dentro de main, retorno previo a lectura del marcador. No demuestra ubicación en iframe. Suspender iteraciones de selector, solicitar referencia estructural puntual sobre marcador seleccionado en DevTools, sin reinstalar, datos privados ni eludir aislamiento. E11.DOM.REFERENCE, WAITING. [Evidencia](evidence/H0.12-e11-upstream-adapter.md).
