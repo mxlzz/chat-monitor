@@ -316,3 +316,6 @@ Se implementan perfiles de turno basados en código existente, baseline de nuevo
 
 ## 2026-12-03 — E11 0.4.1 adquisición real negativa
 Diagnóstico aportado: un main y un iframe, cero roles/turnos dentro de main, retorno previo a lectura del marcador. No demuestra ubicación en iframe. Suspender iteraciones de selector, solicitar referencia estructural puntual sobre marcador seleccionado en DevTools, sin reinstalar, datos privados ni eludir aislamiento. E11.DOM.REFERENCE, WAITING. [Evidencia](evidence/H0.12-e11-upstream-adapter.md).
+
+## 2026-12-03 — Diagnóstico de compatibilidad adelantado
+Propietario cambia de PC y solicita diagnóstico de interfaz/configuración. 0.4.2 compara documento/main y ofrece selección guiada pasiva de atributos sanitizados sin DevTools, mismo permiso, sin envío. 37/37 aserciones en Chromium sintético, ZIP aislado y fuentes verificadas. No demuestra diferencia entre PC; falta informe real y aplicación de perfiles. WAITING. [Evidencia](evidence/H0.12-e11-compatibility.md).
