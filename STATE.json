@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.UPSTREAM.ADAPTER.REAL",
+  "task": "H0.12.E11.DOM.REFERENCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -72,7 +72,8 @@
     "H0.12.E11.TEXT.MARKER.REAL.REPORTED",
     "H0.12.E11.UPSTREAM.REVIEW",
     "H0.12.E11.UPSTREAM.ADAPTER.PREP",
-    "H0.12.E11.UPSTREAM.ADAPTER.NATIVE"
+    "H0.12.E11.UPSTREAM.ADAPTER.NATIVE",
+    "H0.12.E11.UPSTREAM.ADAPTER.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -137,7 +138,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "E11 0.4.1 adaptador preparado, 59/59 aserciones en Chromium sobre HTML sintético; pendiente adquisición real, seguimiento temporal y fin fiable. Sin autoenvío."
+    "E11 0.4.1 negativo reportado: cero roles y turnos en main, un iframe; ubicación real indeterminada. Falta referencia estructural del marcador seleccionado. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -145,12 +146,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.UPSTREAM.ADAPTER.REAL",
-    "description": "Una instalación de ZIP 0.4.1. En chat descartable existente con respuesta anterior, seleccionar Prueba 1 y Preparar prueba antes de solicitar marcador final READY:SYNTH00000005. Comprobar tras terminar. Solo si positivo y newTurn=true, preparar Prueba 2 y solicitar WAITING:SYNTH00000006; comprobar. Compartir solo diagnósticos y detener ante fallo.",
+    "task": "H0.12.E11.DOM.REFERENCE",
+    "description": "Obtener una sola referencia estructural voluntaria del marcador sintético ya visible mediante Inspeccionar/$0: raíz, marco principal, pertenencia a main, rol/turno de ancestros. Sin texto, HTML, URLs, historial ni otros frames; no desactivar protecciones. No repetir versión 0.4.1. Decidir adaptación según evidencia o canal externo.",
     "expected_evidence": "evidence/H0.12-e11-upstream-adapter.md",
-    "acceptance": "Adquisición diferenciada de estados con baseline nuevo reportada; conteos de perfil, Copiar del turno y Detener; no certificar fin ni habilitar envío."
+    "acceptance": "Identificar contexto y estructura del marcador real mediante metadatos sanitizados, o documentar imposibilidad; no ampliar permisos ni certificar fin."
   },
-  "last_confirmed_base": "3b5be45294a7fc93ff0c1ba46b38d90236f90801",
-  "last_change": "E11 0.4.1 publicado y probado en Chromium sintético, ZIP aislado verificado; WAITING ensayo real agrupado.",
-  "updated_at": "2026-12-02"
+  "last_confirmed_base": "48d3beccd5413db4260f120ad934ccf82d92b843",
+  "last_change": "0.4.1 negativo reportado; diagnóstico dirigido sin instalación, WAITING referencia.",
+  "updated_at": "2026-12-03"
 }
