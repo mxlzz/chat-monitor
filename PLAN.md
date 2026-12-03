@@ -76,3 +76,6 @@ Este requisito no altera el objetivo ni autoriza nuevas operaciones; implementac
 
 ## 2026-12-02 — Agrupar avances verificables y entregas
 Por solicitud del propietario, encadenar unidades dependientes que puedan completarse y verificarse en una activación, agrupando adaptación, regresiones y paquete; detenerse cuando falte evidencia real, permiso o intervención. No agrupar ensayos reales de forma que se ignore un resultado negativo ni eliminar puertas R4. Entregar solamente carpeta/ZIP de la versión correspondiente, contrastada con fuentes publicadas, sin descargar el repositorio completo.
+
+## 2026-12-03 — Adelanto focalizado del diagnóstico R6
+Por solicitud del propietario tras cambio de PC, adelantar el núcleo pasivo de compatibilidad a H0/E11 para localizar la estructura real de interfaz y evitar parches sucesivos. No adelantar panel operativo ni automatización. Comparar informes sanitizados de documento/main y calibración guiada, sin código arbitrario ni ampliar permisos. Aplicación de perfiles, restauración y pruebas de compatibilidad en H3/H5/H6 siguen pendientes. Las dos PC pueden compararse con la misma versión cuando estén disponibles; no presumir que el cambio de PC implica cambio de DOM.
