@@ -37,6 +37,12 @@ function verifyPolicy(create){
  ok(p.reserve("A",{...proof(A),draftEmpty:false})===null&&!p.view("A").armed,"preflight draft");
  now=0;p=make();setup(p);p.observe(snap(A));p.terminal(term(A));now=100;
  ok(p.human("A")&&p.reserve("A",proof(A))===null,"human at deadline");
+ ok(p.arm("A",cfg,true)&&p.view("A").invalidated,"rearm only future turn");
+ ok(p.observe(snap(A,2))&&!p.terminal(term(A)),"cannot revive canceled turn with fresh sequence");
+ now=300;ok(p.reserve("A",proof(A))===null,"no canceled turn replay");
+ const a3={...A,job:"AFTER-HUMAN"};ok(p.begin(a3)&&!p.view("A").invalidated,"new turn clears invalidation");
+ ok(p.observe(snap(a3))&&p.terminal(term(a3)),"new turn accepts evidence");
+ now=400;ok(p.reserve("A",proof(a3))?.job==="AFTER-HUMAN","new turn only");
  now=0;p=make();setup(p,A);setup(p,B);p.observe(snap(A));p.terminal(term(A));p.observe(snap(B));p.terminal(term(B));p.pause("A");now=100;
  ok(p.reserve("A",proof(A))===null&&p.reserve("B",proof(B))?.alias==="B","per chat pause");
  now=0;p=make();setup(p);p.observe(snap(A));p.terminal(term(A));p.pauseAll();p.resumeAll();now=100;

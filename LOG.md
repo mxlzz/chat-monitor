@@ -376,3 +376,6 @@ Acceso directo local a fuentes fallido por DNS; se prepara harness Chrome con DO
 
 ## 2026-12-05 — E13 F1 nativa positiva y F3 núcleo independiente
 Run 47579161692 / job 145859383866 success, 41/41 worker/perfiles y 28/28 DOM nativo Chrome; APIs MV3/reloj/identidad simuladas, no host real. Cierra F1 en fixture. Se adelanta módulo puro de política F3, 99/99 aserciones V8, sin transportes o verificador terminal real; CI de regresión pendiente. Revisión de procedencia no acredita autorización oficial, F2 sigue bloqueada para integración real. No repetir pruebas aisladas ni diseñar UI. [F1](evidence/H0.12-e13-f1-native.md), [F3](evidence/H0.12-e13-f3-policy.md).
+
+## 2026-12-05 — Cierre de regresión F3
+CI previa 47579503303 / job 145860469312 success: 41+99+28. Autoauditoría corrige replay del mismo job tras invalidación y rearme, seis aserciones nuevas, 105 continuation policy assertions passed en V8. Pendiente confirmar regresión final. Sin host ni transporte real.

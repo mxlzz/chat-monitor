@@ -203,8 +203,8 @@
     "expected_evidence": "evidence/H0.12-e13-f3-policy.md (resultado CI)",
     "acceptance": "Resultado CI confirmado, F1/F3 offline cerrados, bloqueo F2 explícito, no integración real ni permisos nuevos."
   },
-  "last_confirmed_base": "7747183e5fa39227ba38761dd8a1caf549c9ae81",
-  "last_change": "F1 nativa 28/28 y worker 41/41 CI success; F3 política pura preparada; F2 espera autorización/discriminante, UI congelada.",
+  "last_confirmed_base": "4b03b30c3105fe7eebad8d6dfa9149790198664d",
+  "last_change": "F3 CI positiva 99; corrección de invalidación por turno y 105 aserciones verificadas desde fuente. Pendiente última regresión CI.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "F1": {
