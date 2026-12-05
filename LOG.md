@@ -331,3 +331,6 @@ Propietario reporta primer acierto 0.4.3 sin informe recuperable y posteriores e
 
 ## 2026-12-05 — 0.4.4 reconocimiento real positivo
 Propietario aporta resultados READY y WAITING con coincidencia exacta en perfil component. Se cierra adquisición puntual en alcance reportado; no repetir pruebas exitosas. Persistencia real, perfil legacy, autoría/correlación y fin aún no acreditados independientemente. Siguiente E11.LOCAL.OBSERVER.PREP: integrar reconocimiento y observación pasiva con regresiones agrupadas, sin autoenvío. [Evidencia](evidence/H0.12-e11-repeatable.md).
+
+## 2026-12-05 — 0.4.5 observación integrada, regresiones y paquete
+Se conserva 0.4.4 y se agrupa lector de marcador fresco, controles E10, observación temporal y recuperación local. 85/85 aserciones en Chromium sintético y APIs/reloj simulados (38 manuales, 33 observador, 14 panel). ZIP aislado y fuentes/tests contrastados. Sin permisos nuevos ni envío, autor/fin UNKNOWN. WAITING un ciclo real observado sin repetir reconocimiento manual. [Evidencia](evidence/H0.12-e11-local-observer.md).
