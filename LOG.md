@@ -322,3 +322,6 @@ Propietario cambia de PC y solicita diagnóstico de interfaz/configuración. 0.4
 
 ## 2026-12-03 — E11 diagnóstico de compatibilidad recibido
 0.4.2 reconoce compositor, pero cero selectores de turno/rol/contenido en documento completo. Dos main, uno visible; iframe único no demuestra ubicación de respuestas. Sin comparación equivalente de otra PC. Siguiente selección guiada del marcador sintético con la misma extensión, sin nueva instalación ni envío. WAITING. [Evidencia](evidence/H0.12-e11-compatibility.md).
+
+## 2026-12-05 — Calibración positiva y adaptación 0.4.3 agrupadas
+Propietario aporta selección del marcador en documento principal, main, span/p con data-d-component; sin atributos de autor conocidos en ancestros. Variante de diagnóstico con baseline estructural, desafío local y último párrafo candidato nuevo, conserva calibración 0.4.2. 66/66 aserciones Chromium sintético repetidas, ZIP aislado y fuentes contrastadas. Autor y fin UNKNOWN, maySend=false. WAITING prueba READY/WAITING manual agrupada. [Evidencia](evidence/H0.12-e11-component-marker.md).
