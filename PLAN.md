@@ -91,3 +91,6 @@ El propietario aprueba líneas A y B en paralelo. A: prototipo local parcial, re
 
 ## 2026-12-05 — E13 cierre funcional antes de interfaz
 Por instrucción del propietario se congela 0.5.0 y toda mejora de UI/remoto hasta cerrar funcionamiento. Sustituir secuencia de diagnósticos por ruta crítica F1–F5 definida en evidence/H0.12-e13-functional-route.md. Reutilizar E8 y 0.4.8; agrupar en núcleo único, validar integración en fixture propio, cerrar finalización fiable y permiso antes de ciclos, una prueba de aceptación agrupada autorizada y paquete mínimo; luego interfaz. No repetir positivos ni exigir perfección no comprobable, pero no relajar R4/OBJECTIVE ni ampliar permiso. Paralelización selectiva continúa solo para tareas funcionales independientes. No prometer cierre hoy si faltan pruebas o autorización.
+
+### E13 — Paralelización de núcleo independiente F3
+Adelantar únicamente módulo puro de política de continuación en fixture, sin transporte ni autoridad terminal, en paralelo con F2. Esta preparación no depende de permiso de operación real ni permite activarla. F1 nativa se cierra con CI; F3 integración real, persistencia y carrera de envío siguen sujetos a F2. No duplicar ensayos sintéticos ya positivos, congelar UI.

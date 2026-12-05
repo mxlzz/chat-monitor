@@ -25,4 +25,5 @@ jobs:
           node --version
           google-chrome --version
           node experiments/e13-functional-core-offline/test-core.cjs
+          node experiments/e13-functional-core-offline/test-continuation.cjs
           CHROME_BIN=google-chrome node experiments/e13-functional-core-offline/test-native.cjs

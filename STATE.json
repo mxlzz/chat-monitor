@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F1.NATIVE.CI.RESULT",
+  "task": "H0.12.E13.F3.POLICY.CI.RESULT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -105,7 +105,9 @@
     "H0.12.E12.A.PANEL.VALIDATION",
     "H0.12.E12.B.NATIVE.TERMINAL.REVIEW",
     "H0.12.E13.FUNCTIONAL.ROUTE",
-    "H0.12.E13.F1.OFFLINE"
+    "H0.12.E13.F1.OFFLINE",
+    "H0.12.E13.F1.NATIVE",
+    "H0.12.E13.F3.POLICY.PREP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -164,7 +166,8 @@
     "evidence/H0.12-e12-terminal-native.md",
     "evidence/H0.12-e13-functional-route.md",
     "evidence/H0.12-e13-f1-offline.md",
-    "evidence/H0.12-e13-f1-native.md"
+    "evidence/H0.12-e13-f1-native.md",
+    "evidence/H0.12-e13-f3-policy.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -195,26 +198,31 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F1.NATIVE.CI.RESULT",
-    "description": "Consultar resultado CI del commit que añade test-native.cjs, verificar log exacto y corregir únicamente defectos reales. Si no se crea run o permiso de workflow denegado, registrar bloqueo y ruta de ejecución del mismo test en entorno con acceso al repo. No crear variantes ni tocar UI.",
-    "expected_evidence": "evidence/H0.12-e13-f1-native.md (resultado)",
-    "acceptance": "Ejecución nativa de formulario/engine/worker con APIs MV3 simuladas y resultado verificable; no declarar extensión real ni R4. Mantener límites."
+    "task": "H0.12.E13.F3.POLICY.CI.RESULT",
+    "description": "Verificar CI de módulo de política y regresiones. Si positivo, detenerse en puerta F2: requiere aclaración oficial verificable del alcance aplicable y discriminante terminal; no seguir generando fixtures equivalentes ni interfaz. Cualquier ensayo real solo después de resolver puerta.",
+    "expected_evidence": "evidence/H0.12-e13-f3-policy.md (resultado CI)",
+    "acceptance": "Resultado CI confirmado, F1/F3 offline cerrados, bloqueo F2 explícito, no integración real ni permisos nuevos."
   },
-  "last_confirmed_base": "c1963f6cb58221f48afab92d2aff76ef654f389d",
-  "last_change": "Preparación de harness nativo de núcleo E13 y CI sin coste; pendiente comprobar ejecución.",
+  "last_confirmed_base": "7747183e5fa39227ba38761dd8a1caf549c9ae81",
+  "last_change": "F1 nativa 28/28 y worker 41/41 CI success; F3 política pura preparada; F2 espera autorización/discriminante, UI congelada.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "F1": {
-      "status": "ready",
-      "next": "H0.12.E13.F1.NATIVE.CI.RESULT"
+      "status": "completed",
+      "evidence": "evidence/H0.12-e13-f1-native.md"
     },
     "F2": {
-      "status": "blocked",
-      "reason": "No se ha establecido fuente terminal discriminante y permiso aplicable a ciclos; no repetir búsqueda de notificación/API sin nueva evidencia."
+      "status": "waiting",
+      "reason": "Falta fuente terminal discriminante autorizada y aclaración oficial verificable para marcador/autoenvío; no reintentar integración real."
     },
     "UI": {
       "status": "deferred",
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
+    },
+    "F3": {
+      "status": "ready",
+      "next": "H0.12.E13.F3.POLICY.CI.RESULT",
+      "scope": "Núcleo de política puro, sin transporte"
     }
   }
 }

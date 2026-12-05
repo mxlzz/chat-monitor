@@ -373,3 +373,6 @@ Propietario prioriza funcionamiento y cierre antes de interfaz. Se congela 0.5.0
 
 ## 2026-12-05 — E13 F1 preparación nativa sin intervención
 Acceso directo local a fuentes fallido por DNS; se prepara harness Chrome con DOM real, worker/engine publicados, APIs MV3 simuladas y runner estándar gratuito del repo público, sin secretos, artefactos, permisos ni cron. Pendiente resultado CI; no se declara prueba aprobada. [Evidencia](evidence/H0.12-e13-f1-native.md).
+
+## 2026-12-05 — E13 F1 nativa positiva y F3 núcleo independiente
+Run 47579161692 / job 145859383866 success, 41/41 worker/perfiles y 28/28 DOM nativo Chrome; APIs MV3/reloj/identidad simuladas, no host real. Cierra F1 en fixture. Se adelanta módulo puro de política F3, 99/99 aserciones V8, sin transportes o verificador terminal real; CI de regresión pendiente. Revisión de procedencia no acredita autorización oficial, F2 sigue bloqueada para integración real. No repetir pruebas aisladas ni diseñar UI. [F1](evidence/H0.12-e13-f1-native.md), [F3](evidence/H0.12-e13-f3-policy.md).
