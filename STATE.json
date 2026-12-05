@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E12.PARALLEL.NEXT",
+  "task": "H0.12.E12.PARALLEL.FOLLOWUP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -101,7 +101,9 @@
     "H0.12.E11.LOCAL.ADAPTER.FIXTURE",
     "H0.12.E11.LOCAL.SCOPE.DECISION",
     "H0.12.E12.A.PANEL.PREP",
-    "H0.12.E12.B.NOTIFICATION.REVIEW"
+    "H0.12.E12.B.NOTIFICATION.REVIEW",
+    "H0.12.E12.A.PANEL.VALIDATION",
+    "H0.12.E12.B.NATIVE.TERMINAL.REVIEW"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -155,7 +157,9 @@
     "evidence/H0.12-e11-local-adapter.md",
     "evidence/H0.12-e11-local-scope.md",
     "evidence/H0.12-e12-local-panel.md",
-    "evidence/H0.12-e12-notification.md"
+    "evidence/H0.12-e12-notification.md",
+    "evidence/H0.12-e12-local-panel-validation.md",
+    "evidence/H0.12-e12-terminal-native.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -186,22 +190,23 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E12.PARALLEL.NEXT",
-    "description": "A: validar UI offline de panel 0.5.0 y empaquetar carpeta aislada tras verificación; preparar ensayo local voluntario sin nuevos envíos. B: verificar notificación terminal nativa Windows/web y contrato autorizado; descartar si no hay discriminante. Avanzar cada línea independiente, preservar R4.",
-    "expected_evidence": "evidence/H0.12-e12-local-panel-validation.md; evidence/H0.12-e12-terminal-native.md",
-    "acceptance": "Panel UI funcional en prueba offline y ZIP verificado; evidencia primaria de señal terminal o descarte justificado, sin host real ni permisos nuevos."
+    "task": "H0.12.E12.PARALLEL.FOLLOWUP",
+    "description": "A espera contraste real de panel local 0.5.0; B sigue revisión focalizada de reporte deliberado y observable terminal independiente autorizado, sin duplicar revisión de notificaciones ni pruebas de selectores. Mantener límites y R4.",
+    "expected_evidence": "evidence/H0.12-e12-terminal-independent.md; evidence/H0.12-e12-local-panel-validation.md (anexo contraste si aportado)",
+    "acceptance": "Resultado de revisión B con discriminante nuevo o bloqueo justificado y alcance del siguiente ensayo; A valida usabilidad local si propietario aporta informe."
   },
-  "last_confirmed_base": "0dfbb58dae860a78130f05628fbddbc9a4eeeeff",
-  "last_change": "Paralelización aprobada y formalizada; panel 0.5.0 preparado, revisión de señal nativa macOS/Windows; READY para UI/paquete y revisión terminal focalizada.",
+  "last_confirmed_base": "373063afdf55abe6fdf80bf0e9193c7f7da10042",
+  "last_change": "0.5.0 panel parcial empaquetado y validado en mocks; A espera contraste local, B notificaciones descartadas y continúa revisión independiente.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "A": {
-      "status": "ready",
-      "next": "H0.12.E12.A.PANEL.VALIDATION"
+      "status": "waiting",
+      "next": "H0.12.E12.A.PANEL.REAL.REPORTED",
+      "intervention": "Contrastar panel 0.5.0 en instalación local usando informes existentes, sin nuevos envíos ni permisos."
     },
     "B": {
       "status": "ready",
-      "next": "H0.12.E12.B.NATIVE.TERMINAL.REVIEW",
+      "next": "H0.12.E12.B.INDEPENDENT.TERMINAL.REVIEW",
       "blocked_capability": "R4"
     }
   }
