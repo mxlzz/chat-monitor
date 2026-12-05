@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.LOCAL.ADAPTER.FIXTURE",
+  "task": "H0.12.E11.LOCAL.SCOPE.DECISION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -97,7 +97,8 @@
     "H0.12.E11.GENERATION.STOP.DEFAULT.PREP",
     "H0.12.E11.GENERATION.STOP.DEFAULT.SYNTHETIC",
     "H0.12.E11.GENERATION.STOP.DEFAULT.REAL.REPORTED",
-    "H0.12.E11.TERMINAL.GATE.REVIEW"
+    "H0.12.E11.TERMINAL.GATE.REVIEW",
+    "H0.12.E11.LOCAL.ADAPTER.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -147,7 +148,8 @@
     "evidence/H0.12-e11-local-observer.md",
     "evidence/H0.12-e11-usability-integration.md",
     "evidence/H0.12-e11-generation-compatibility.md",
-    "evidence/H0.12-e11-terminal-gate.md"
+    "evidence/H0.12-e11-terminal-gate.md",
+    "evidence/H0.12-e11-local-adapter.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -178,12 +180,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.LOCAL.ADAPTER.FIXTURE",
-    "description": "Preparar adaptador de snapshots 0.4.8 y registro multidestino exclusivamente sintéticos, reutilizando E8 y contratos H0.05/E10/E11. Separar estado lógico, fin aparente, recepción y terminal; nunca promover UNKNOWN a autorización. No construir panel operativo ni activar transporte.",
-    "expected_evidence": "evidence/H0.12-e11-local-adapter.md",
-    "acceptance": "Regresiones focalizadas de integración: identidad/aislamiento por destino, documento reemplazado, estados explícitos, antigüedad, orden humana distinta de elegibilidad automática, deduplicación y ausencia de autoenvío con terminal UNKNOWN. Sin host real ni nuevos permisos."
+    "task": "H0.12.E11.LOCAL.SCOPE.DECISION",
+    "description": "Intervención del propietario: decidir si aprueba prototipo local parcial de supervisión y órdenes explícitas, manteniendo R4 pendiente, o prioriza exclusivamente resolver fuente terminal y permiso. No integrar panel operativo ni autoenvío sin revisión y aprobación.",
+    "expected_evidence": "evidence/H0.12-e11-local-scope.md",
+    "acceptance": "Decisión explícita de alcance; conservar OBJECTIVE y límites, reexaminar H0/H1 antes de integración real."
   },
-  "last_confirmed_base": "6ff348354588695eeb7d670a677ea13f2d887ca9",
-  "last_change": "Revisión de puerta terminal cerrada; READY para adaptador sintético focalizado, no repetir selectores; R4 bloqueado.",
+  "last_confirmed_base": "b4f88d585bcd434f2ece972da06dbe4d58487f88",
+  "last_change": "Adaptador multidestino sintético aprobado; WAITING decisión de alcance local parcial, R4 bloqueado.",
   "updated_at": "2026-12-05"
 }

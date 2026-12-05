@@ -358,3 +358,6 @@ Informe del propietario acredita en alcance reportado aparición/habilitación d
 
 ## 2026-12-05 — Revisión de puerta terminal E11
 0.4.8 conserva adquisición positiva reportada; comparación con H0.05/E10/E11 y código confirma que READY + Stop desaparecido no acredita terminal independiente. Reconsulta términos y documentación no establece permiso nuevo. R4 real bloqueado; no repetir selectores, no nueva versión ni panel operativo. Próximo adaptador sintético de snapshots y registro multidestino reutilizando contratos y transporte de referencia, sin envío ni acceso real. Panel parcial requiere decisión del propietario. [Evidencia](evidence/H0.12-e11-terminal-gate.md).
+
+## 2026-12-05 — Adaptador local sintético y punto de decisión
+81/81 aserciones V8 de integración de contratos 0.4.8/E8, aislamiento, antigüedad, estados, avisos, reserva humana ficticia y conciliación; terminal UNKNOWN, autoEligible=false. Sin host, transporte ni persistencia real. No se crea versión de extensión. WAITING aprobación de alcance parcial o priorización exclusiva de puerta terminal; no más fixtures redundantes. [Evidencia](evidence/H0.12-e11-local-adapter.md).
