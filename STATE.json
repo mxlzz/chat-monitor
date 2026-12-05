@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.LOCAL.SCOPE.DECISION",
+  "task": "H0.12.E12.PARALLEL.NEXT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -98,7 +98,10 @@
     "H0.12.E11.GENERATION.STOP.DEFAULT.SYNTHETIC",
     "H0.12.E11.GENERATION.STOP.DEFAULT.REAL.REPORTED",
     "H0.12.E11.TERMINAL.GATE.REVIEW",
-    "H0.12.E11.LOCAL.ADAPTER.FIXTURE"
+    "H0.12.E11.LOCAL.ADAPTER.FIXTURE",
+    "H0.12.E11.LOCAL.SCOPE.DECISION",
+    "H0.12.E12.A.PANEL.PREP",
+    "H0.12.E12.B.NOTIFICATION.REVIEW"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -149,7 +152,10 @@
     "evidence/H0.12-e11-usability-integration.md",
     "evidence/H0.12-e11-generation-compatibility.md",
     "evidence/H0.12-e11-terminal-gate.md",
-    "evidence/H0.12-e11-local-adapter.md"
+    "evidence/H0.12-e11-local-adapter.md",
+    "evidence/H0.12-e11-local-scope.md",
+    "evidence/H0.12-e12-local-panel.md",
+    "evidence/H0.12-e12-notification.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -172,7 +178,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.8 ciclo integrado positivo reportado; revisión terminal insuficiente para R4. Autor/terminal independiente UNKNOWN; permiso específico no verificado independientemente. Preparación sintética posible, panel parcial requiere aprobación y autoenvío real bloqueado."
+    "R4 terminal/autor UNKNOWN y permiso específico no verificado independientemente. Panel parcial aprobado; funciones locales independientes pueden avanzar. No nuevo envío desde panel sin revisar alcance."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -180,12 +186,23 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.LOCAL.SCOPE.DECISION",
-    "description": "Intervención del propietario: decidir si aprueba prototipo local parcial de supervisión y órdenes explícitas, manteniendo R4 pendiente, o prioriza exclusivamente resolver fuente terminal y permiso. No integrar panel operativo ni autoenvío sin revisión y aprobación.",
-    "expected_evidence": "evidence/H0.12-e11-local-scope.md",
-    "acceptance": "Decisión explícita de alcance; conservar OBJECTIVE y límites, reexaminar H0/H1 antes de integración real."
+    "task": "H0.12.E12.PARALLEL.NEXT",
+    "description": "A: validar UI offline de panel 0.5.0 y empaquetar carpeta aislada tras verificación; preparar ensayo local voluntario sin nuevos envíos. B: verificar notificación terminal nativa Windows/web y contrato autorizado; descartar si no hay discriminante. Avanzar cada línea independiente, preservar R4.",
+    "expected_evidence": "evidence/H0.12-e12-local-panel-validation.md; evidence/H0.12-e12-terminal-native.md",
+    "acceptance": "Panel UI funcional en prueba offline y ZIP verificado; evidencia primaria de señal terminal o descarte justificado, sin host real ni permisos nuevos."
   },
-  "last_confirmed_base": "b4f88d585bcd434f2ece972da06dbe4d58487f88",
-  "last_change": "Adaptador multidestino sintético aprobado; WAITING decisión de alcance local parcial, R4 bloqueado.",
-  "updated_at": "2026-12-05"
+  "last_confirmed_base": "0dfbb58dae860a78130f05628fbddbc9a4eeeeff",
+  "last_change": "Paralelización aprobada y formalizada; panel 0.5.0 preparado, revisión de señal nativa macOS/Windows; READY para UI/paquete y revisión terminal focalizada.",
+  "updated_at": "2026-12-05",
+  "parallel_tracks": {
+    "A": {
+      "status": "ready",
+      "next": "H0.12.E12.A.PANEL.VALIDATION"
+    },
+    "B": {
+      "status": "ready",
+      "next": "H0.12.E12.B.NATIVE.TERMINAL.REVIEW",
+      "blocked_capability": "R4"
+    }
+  }
 }

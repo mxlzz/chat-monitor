@@ -1,0 +1,12 @@
+// Local projection of existing reports, no host interaction.
+function panelModel(){
+ const states=new Set(["READY","WAITING","AUDIT_REQUIRED","BLOCKED","ERROR","COMPLETED"]);
+ function parse(raw){if(typeof raw!=="string")return null;const m=raw.trim().match(/^https:\/\/chatgpt\.com(\/(?:g\/[A-Za-z0-9_-]+\/)?c\/([A-Za-z0-9_-]+))\/?(?:[?#][^\s]*)?$/);return m?{chat:m[2],url:"https://chatgpt.com"+m[1]}:null;}
+ function add(rows,name,url,message="Continuá"){const dest=parse(url);name=String(name).trim();if(!dest||!name||name.length>120||typeof message!=="string")throw Error("Indicá un nombre y la URL de un chat existente.");if(rows.some(r=>r.chat===dest.chat))throw Error("Ese chat ya está registrado.");return [...rows,{...dest,name,message}];}
+ function update(rows,id,fields){if(!rows.some(r=>r.chat===id))throw Error("Chat no registrado.");const name=String(fields.name).trim();if(!name||name.length>120||typeof fields.message!=="string")throw Error("Nombre o mensaje inválido.");return rows.map(r=>r.chat===id?{...r,name,message:fields.message}:r);}
+ function summarize(row,jobs){const list=jobs.filter(j=>j?.job?.chat===row.chat&&j.job.id===j.id).sort((a,b)=>{const time=v=>Number.isFinite(Date.parse(v))?Date.parse(v):-Infinity;return time(b.job.date)-time(a.job.date);});const latest=list[0],r=latest?.report,cap=r?.captured;const clean=r&&r.ambiguous===false&&r.interrupted===false&&r.gaps===0&&r.storageError===false&&!r.archived;const marker=r&&r.match===true&&r.ambiguous===false&&states.has(r.state)?r.state:"UNKNOWN";const stable=clean&&r.active===false&&r.status==="RESULTADO GUARDADO"&&cap?.match===true&&cap.ambiguous===false&&cap.state===marker&&cap.scope===true&&cap.stop===0&&cap.busy===0&&cap.block===0&&cap.correlationCandidate===true&&cap.continuityUncertain===false&&r.observedGeneration===true&&r.observedStopDisappearance===true;
+ const pending=list.some(j=>j.job.mode==="send"&&(!j.report||j.report.active===true||["RESERVED","ATTEMPTED","UNCERTAIN","GENERATION_OBSERVED"].includes(j.report.delivery)));
+ return {status:"UNKNOWN",last:stable?"FIN_APARENTE":r?.observedGeneration===true?"GENERACIÓN OBSERVADA":r?"SIN FIN CONFIRMADO":"SIN INFORMES",marker,receipt:r?.receipt==="MARKER_RECEIVED"?"MARKER_RECEIVED":"UNKNOWN",date:latest?.job.date||null,pending,notice:clean&&["WAITING","AUDIT_REQUIRED","BLOCKED","ERROR"].includes(marker),terminal:"UNKNOWN",autoEligible:false};}
+ return {parse,add,update,summarize};
+}
+globalThis.CMPanel=panelModel();

@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Chat Monitor — Panel local","version":"0.5.0","permissions":["activeTab","scripting","storage"],"background":{"service_worker":"worker.js"},"action":{"default_popup":"popup.html"}}

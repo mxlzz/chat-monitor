@@ -361,3 +361,6 @@ Informe del propietario acredita en alcance reportado aparición/habilitación d
 
 ## 2026-12-05 — Adaptador local sintético y punto de decisión
 81/81 aserciones V8 de integración de contratos 0.4.8/E8, aislamiento, antigüedad, estados, avisos, reserva humana ficticia y conciliación; terminal UNKNOWN, autoEligible=false. Sin host, transporte ni persistencia real. No se crea versión de extensión. WAITING aprobación de alcance parcial o priorización exclusiva de puerta terminal; no más fixtures redundantes. [Evidencia](evidence/H0.12-e11-local-adapter.md).
+
+## 2026-12-05 — Paralelización selectiva E12 y preparación de dos líneas
+Propietario aprueba A+B. Se formaliza en PLAN/METHODOLOGY, R4 sigue pendiente. A: 0.5.0 panel local parcial preparado, 28/28 aserciones V8 y sintaxis JS; conserva motor/perfiles/worker 0.4.8. Registro manual, informes históricos, abrir/copiar; no nuevo envío ni permisos. B: señal de notificación de fin documentada macOS, no acreditada fuente programática Windows/web ni permiso; revisión focalizada sin repetir selectores. READY validación UI/paquete y evaluación terminal nativa. [Alcance](evidence/H0.12-e11-local-scope.md), [A](evidence/H0.12-e12-local-panel.md), [B](evidence/H0.12-e12-notification.md).

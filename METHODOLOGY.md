@@ -12,3 +12,6 @@ Simulador de eventos y reloj controlado primero: chat equivocado, respuesta inco
 
 ## Auditoría
 En cada hito contrastar evidencia con criterio y objetivo; decidir aceptar, corregir, replantear o detener. Si es autoevaluación, identificarla como tal. Registrar negativos y cambios. No declarar prueba real a partir de simulador. No contar documentación como producto implementado.
+
+## Paralelización selectiva aprobada 2026-12-05
+Mantener estado por línea y dependencia explícita; agrupar unidades independientes en una activación. Una línea bloqueada no congela otras tareas permitidas. Compartir contratos y regresiones, evitar duplicación y escrituras concurrentes sobre mismos archivos; verificar HEAD y cierre por unidad. No presentar planificación paralela como ejecución simultánea ni eliminar puertas de autorización o aceptación. No actividad en segundo plano.
