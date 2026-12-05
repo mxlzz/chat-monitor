@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.COMPATIBILITY.PICKER.REAL",
+  "task": "H0.12.E11.COMPONENT.MARKER.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -76,7 +76,10 @@
     "H0.12.E11.UPSTREAM.ADAPTER.REAL.REPORTED",
     "H0.12.E11.COMPATIBILITY.PREP",
     "H0.12.E11.COMPATIBILITY.NATIVE",
-    "H0.12.E11.COMPATIBILITY.REAL.REPORTED"
+    "H0.12.E11.COMPATIBILITY.REAL.REPORTED",
+    "H0.12.E11.COMPATIBILITY.PICKER.REAL.REPORTED",
+    "H0.12.E11.COMPONENT.MARKER.PREP",
+    "H0.12.E11.COMPONENT.MARKER.NATIVE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -120,7 +123,8 @@
     "evidence/H0.12-e11-text-marker.md",
     "evidence/H0.12-e11-upstream-review.md",
     "evidence/H0.12-e11-upstream-adapter.md",
-    "evidence/H0.12-e11-compatibility.md"
+    "evidence/H0.12-e11-compatibility.md",
+    "evidence/H0.12-e11-component-marker.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -142,7 +146,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.2: compositor reconocido, cero coincidencias de turnos/roles/contenido en documento principal según propietario. Falta selección estructural del marcador; sin prueba de diferencia entre PC, adquisición o fin fiable. Sin autoenvío."
+    "0.4.2 selección guiada reportada positiva: marcador accesible en documento/main con p[data-d-component]/span, sin roles conocidos. 0.4.3 preparado y 66/66 aserciones sintéticas; falta adquisición real, autoría/correlación y fin fiable. Sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -150,12 +154,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.COMPATIBILITY.PICKER.REAL",
-    "description": "Reutilizar 0.4.2 en chat descartable con marcador sintético visible. Marcador textual > Seleccionar elemento, puntero sobre marcador, Alt+Shift+K sin clicar; reabrir extensión, Ver selección y compartir diagnóstico. Si no captura, comunicar estado exacto. No reinstalar ni ampliar permisos.",
-    "expected_evidence": "evidence/H0.12-e11-compatibility.md",
-    "acceptance": "Referencia estructural sanitizada de elemento y ancestros, o inaccesibilidad documentada; decidir adaptación según evidencia, no certificar fin ni habilitar envío."
+    "task": "H0.12.E11.COMPONENT.MARKER.REAL",
+    "description": "Cargar ZIP 0.4.3 en chat descartable con respuesta previa. READY > Preparar prueba > Copiar instrucción > enviar manualmente > Comprobar marcador tras fin visual. Si match=true/state READY, repetir WAITING con nueva instrucción. Compartir resultados; detener ante fallo, sin reinstalaciones ni ampliación de alcance.",
+    "expected_evidence": "evidence/H0.12-e11-component-marker.md",
+    "acceptance": "Adquisición puntual diferenciada de marcador nuevo con desafío reportada, author/terminal UNKNOWN y maySend=false. Sin certificar correlación real o fin ni habilitar envío."
   },
-  "last_confirmed_base": "d5d91723bbc0e1041569e16ead64c78f62539c10",
-  "last_change": "Diagnóstico de PC actual recibido; siguiente selección guiada de marcador con 0.4.2.",
-  "updated_at": "2026-12-03"
+  "last_confirmed_base": "de575ca710f2b39429aab29ad6d3aa60c12a55f9",
+  "last_change": "Selección guiada positiva reportada; 0.4.3 publicado, 66/66 pruebas nativas sintéticas y ZIP verificado; WAITING ensayo real.",
+  "updated_at": "2026-12-05"
 }
