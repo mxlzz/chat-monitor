@@ -328,3 +328,6 @@ Propietario aporta selección del marcador en documento principal, main, span/p 
 
 ## 2026-12-05 — 0.4.4: repetición y recuperación local
 Propietario reporta primer acierto 0.4.3 sin informe recuperable y posteriores errores de sesión/DOM/caducidad y chat vacío. Se eliminan restricciones innecesarias del diagnóstico, se conserva perfil anterior y actual con opción automática, se agrega historial y pruebas persistentes locales mediante storage. 38/38 aserciones Chromium DOM + APIs de extensión simuladas repetidas; fuentes y ZIP aislado contrastados. Sin autor/fin certificado ni envío. WAITING prueba real libremente repetible. [Evidencia](evidence/H0.12-e11-repeatable.md).
+
+## 2026-12-05 — 0.4.4 reconocimiento real positivo
+Propietario aporta resultados READY y WAITING con coincidencia exacta en perfil component. Se cierra adquisición puntual en alcance reportado; no repetir pruebas exitosas. Persistencia real, perfil legacy, autoría/correlación y fin aún no acreditados independientemente. Siguiente E11.LOCAL.OBSERVER.PREP: integrar reconocimiento y observación pasiva con regresiones agrupadas, sin autoenvío. [Evidencia](evidence/H0.12-e11-repeatable.md).
