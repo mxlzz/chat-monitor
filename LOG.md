@@ -355,3 +355,6 @@ Nuevo informe del propietario: MARKER_RECEIVED, READY guardado, Stop visible apa
 
 ## 2026-12-05 — 0.4.8 ciclo integrado positivo
 Informe del propietario acredita en alcance reportado aparición/habilitación de Stop, READY fresco, desaparición de Stop y captura estable guardada; recepción positiva, sin incidencias reportadas. Se cierra corrección de compatibilidad, no repetir adquisiciones. author/terminal UNKNOWN y sin continuación autónoma. Siguiente revisión focalizada de puerta terminal/R4 y ruta de entrega local mínima, reutilizando evidencias y política existente. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).
+
+## 2026-12-05 — Revisión de puerta terminal E11
+0.4.8 conserva adquisición positiva reportada; comparación con H0.05/E10/E11 y código confirma que READY + Stop desaparecido no acredita terminal independiente. Reconsulta términos y documentación no establece permiso nuevo. R4 real bloqueado; no repetir selectores, no nueva versión ni panel operativo. Próximo adaptador sintético de snapshots y registro multidestino reutilizando contratos y transporte de referencia, sin envío ni acceso real. Panel parcial requiere decisión del propietario. [Evidencia](evidence/H0.12-e11-terminal-gate.md).
