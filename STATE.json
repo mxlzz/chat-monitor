@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.COMPONENT.MARKER.REAL",
+  "task": "H0.12.E11.REPEATABLE.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -79,7 +79,10 @@
     "H0.12.E11.COMPATIBILITY.REAL.REPORTED",
     "H0.12.E11.COMPATIBILITY.PICKER.REAL.REPORTED",
     "H0.12.E11.COMPONENT.MARKER.PREP",
-    "H0.12.E11.COMPONENT.MARKER.NATIVE"
+    "H0.12.E11.COMPONENT.MARKER.NATIVE",
+    "H0.12.E11.COMPONENT.MARKER.REAL.REPORTED",
+    "H0.12.E11.REPEATABLE.PREP",
+    "H0.12.E11.REPEATABLE.NATIVE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -124,7 +127,8 @@
     "evidence/H0.12-e11-upstream-review.md",
     "evidence/H0.12-e11-upstream-adapter.md",
     "evidence/H0.12-e11-compatibility.md",
-    "evidence/H0.12-e11-component-marker.md"
+    "evidence/H0.12-e11-component-marker.md",
+    "evidence/H0.12-e11-repeatable.md"
   ],
   "audits": [
     "audits/A-H0.md"
@@ -146,7 +150,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.2 selección guiada reportada positiva: marcador accesible en documento/main con p[data-d-component]/span, sin roles conocidos. 0.4.3 preparado y 66/66 aserciones sintéticas; falta adquisición real, autoría/correlación y fin fiable. Sin autoenvío."
+    "0.4.3 primer acierto reportado sin informe recuperado; 0.4.4 corrige repetibilidad, chat vacío, perfiles e historial (38/38 pruebas sintéticas). Falta validación real de 0.4.4, autoría/correlación y fin fiable; sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -154,12 +158,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.COMPONENT.MARKER.REAL",
-    "description": "Cargar ZIP 0.4.3 en chat descartable con respuesta previa. READY > Preparar prueba > Copiar instrucción > enviar manualmente > Comprobar marcador tras fin visual. Si match=true/state READY, repetir WAITING con nueva instrucción. Compartir resultados; detener ante fallo, sin reinstalaciones ni ampliación de alcance.",
-    "expected_evidence": "evidence/H0.12-e11-component-marker.md",
-    "acceptance": "Adquisición puntual diferenciada de marcador nuevo con desafío reportada, author/terminal UNKNOWN y maySend=false. Sin certificar correlación real o fin ni habilitar envío."
+    "task": "H0.12.E11.REPEATABLE.REAL",
+    "description": "Usar 0.4.4 libremente en chats de prueba nuevos o existentes; preparar, copiar instrucción, enviar manualmente, comprobar y recuperar historial. Repetir sin reinstalar ni orden obligatorio. Compartir resultado cuando convenga; investigar incompatibilidad si ocurre.",
+    "expected_evidence": "evidence/H0.12-e11-repeatable.md",
+    "acceptance": "Adquisición puntual y repetición sin reinstalación reportadas, recuperación local de resultado; sin certificar autor/fin ni habilitar envío."
   },
-  "last_confirmed_base": "de575ca710f2b39429aab29ad6d3aa60c12a55f9",
-  "last_change": "Selección guiada positiva reportada; 0.4.3 publicado, 66/66 pruebas nativas sintéticas y ZIP verificado; WAITING ensayo real.",
+  "last_confirmed_base": "29a5bd3ad8947018cb372ca2b45290af8bde80bc",
+  "last_change": "0.4.4 corrección de repetibilidad e historial, perfiles preservados, 38/38 pruebas y ZIP verificado; WAITING resultado real.",
   "updated_at": "2026-12-05"
 }
