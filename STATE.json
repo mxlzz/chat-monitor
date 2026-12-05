@@ -168,7 +168,8 @@
     "evidence/H0.12-e13-functional-route.md",
     "evidence/H0.12-e13-f1-offline.md",
     "evidence/H0.12-e13-f1-native.md",
-    "evidence/H0.12-e13-f3-policy.md"
+    "evidence/H0.12-e13-f3-policy.md",
+    "evidence/H0.12-e13-f2-authority-terminal.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -201,12 +202,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
-    "description": "Intervención mínima: recuperar o aportar aclaración verificable de OpenAI aplicable a observación de controles, marcador voluntario y envío automático acotado; preguntar por señal terminal documentada en Chat normal. Si hay permiso aplicable, evaluar discriminante y ejecutar único ensayo focalizado autorizado; si no, mantener bloqueo R4. No más UI ni fixtures repetidos.",
-    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md",
-    "acceptance": "Fuente primaria verificable con alcance claro y evidencia discriminante terminal o bloqueo explícito. No inferir permiso de respuestas de IA, viabilidad técnica ni consentimiento del propietario."
+    "description": "Titular: enviar consulta preparada por canal oficial de soporte y aportar respuesta verificable. Evaluar alcance y señal terminal; si no se autoriza, mantener bloqueo R4. Sin nueva implementación real, UI o fixtures redundantes.",
+    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (respuesta verificada y evaluación)",
+    "acceptance": "Aclaración aplicable de fuente primaria y evidencia discriminante terminal, o cierre negativo explícito."
   },
-  "last_confirmed_base": "c87b466cd1a24be337cb28b90b99cf739da4e8ef",
-  "last_change": "CI final success y autoauditoría E13: F1/F3 offline cerrados; WAITING autorización verificable y señal terminal F2; no versión instalable final.",
+  "last_confirmed_base": "0f0718a185da3009209acbc76913489f13c97765",
+  "last_change": "Canal oficial verificado y consulta preparada; no enviada. WAITING respuesta verificable F2.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "F1": {

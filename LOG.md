@@ -382,3 +382,6 @@ CI previa 47579503303 / job 145860469312 success: 41+99+28. Autoauditoría corri
 
 ## 2026-12-05 — E13 cierre de preparación funcional
 CI final run 47579590641 / job 145860739189 success; 41+105+28 aserciones, fuente exacta c87b466cd1a24be337cb28b90b99cf739da4e8ef. Autoauditoría A-E13: F1/F3 offline cerrados, R4 sigue bloqueado por permiso verificable y terminal discriminante; no integrar host ni hacer otra UI/fixture redundante. WAITING intervención mínima de aclaración oficial. [Auditoría](audits/A-E13-functional.md).
+
+## 2026-12-05 — E13 F2 consulta oficial preparada
+Se verifica canal de soporte y términos vigentes; no nueva evidencia de permiso o evento terminal. Consulta acotada preparada, no enviada ni caso abierto. No repetir pruebas ni interfaz. WAITING intervención del titular. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
