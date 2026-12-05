@@ -349,3 +349,6 @@ Variante focalizada conserva transporte/perfiles de 0.4.6, distingue recepción 
 
 ## 2026-12-05 — 0.4.7 identifica control Stop
 Informe del propietario: aria-label=Stop dentro del compositor, visible, pasa de disabled/busy a habilitado; selector predeterminado no lo reconoce. Diagnóstico aporta discriminante técnico. Observación termina por cambio de contexto antes del marcador, recepción desconocida. Usar ajuste Etiqueta de Detener=Stop existente, conservar perfiles, conciliar solo tras revisar entrega, ensayo en chat de prueba ya existente. Sin nueva instalación ni ampliación de permisos. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).
+
+## 2026-12-05 — Recepción real positiva y Stop predeterminado 0.4.8
+Nuevo informe del propietario: MARKER_RECEIVED, READY guardado, Stop visible aparece y desaparece en inventario, pero no reconocido por selector operativo. Configuración aplicada desconocida. Añadir Stop exacto al selector existente sin cambiar transporte, motor, permisos, almacenamiento ni perfiles; 156/156 aserciones sintéticas (147+9). WAITING un ensayo integrado con 0.4.8. Autor/fin UNKNOWN, sin continuación autónoma. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).

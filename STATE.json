@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.GENERATION.PROFILE.REAL",
+  "task": "H0.12.E11.GENERATION.STOP.DEFAULT.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -92,7 +92,10 @@
     "H0.12.E11.USABILITY.INTEGRATION.REAL.REPORTED",
     "H0.12.E11.GENERATION.COMPATIBILITY.PREP",
     "H0.12.E11.GENERATION.COMPATIBILITY.SYNTHETIC",
-    "H0.12.E11.GENERATION.COMPATIBILITY.REAL.REPORTED"
+    "H0.12.E11.GENERATION.COMPATIBILITY.REAL.REPORTED",
+    "H0.12.E11.GENERATION.PROFILE.REAL.REPORTED",
+    "H0.12.E11.GENERATION.STOP.DEFAULT.PREP",
+    "H0.12.E11.GENERATION.STOP.DEFAULT.SYNTHETIC"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -164,7 +167,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.7 identifica aria-label Stop visible en compositor según informe; falta validar ajuste de perfil y transición completa. Observación terminó por cambio de URL no caracterizado antes de marcador; entrega incierta hasta revisión. Autor/fin fiable y continuación autónoma pendientes."
+    "0.4.7 recepción y captura READY positivas reportadas, Stop exacto inventariado durante ciclo, no reconocido operacionalmente. 0.4.8 añade selector exacto y 156/156 aserciones sintéticas; falta secuencia real reconocida y autoría/fin fiable. Sin continuación autónoma."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -172,12 +175,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.GENERATION.PROFILE.REAL",
-    "description": "Sin reinstalar 0.4.7: guardar Etiqueta de Detener=Stop en perfil de la interfaz actual, revisar entrega previa y conciliar si procede; ejecutar una prueba en conversación descartable ya existente, esperar resultado y aportar informe. Si cambia contexto otra vez, caracterizar transición sin URLs ni IDs privados antes de adaptar identidad.",
+    "task": "H0.12.E11.GENERATION.STOP.DEFAULT.REAL",
+    "description": "Actualizar archivos a 0.4.8 y Recargar sin eliminar extensión; no modificar configuración. Ejecutar prueba en chat descartable existente, esperar resultado guardado y compartir informe. Verificar observedGeneration, observedStopDisappearance, receipt y correlationCandidate. Si cambia URL, caracterizar transición sin publicar datos privados. Sin autoenvío autónomo.",
     "expected_evidence": "evidence/H0.12-e11-generation-compatibility.md",
-    "acceptance": "Control Stop reconocido en perfil ajustado, observar aparición/desaparición y recepción del marcador o documentar causa restante; no atribuir autoría/fin certificado ni habilitar ciclos."
+    "acceptance": "Aparición/desaparición de Stop reconocidas y captura del marcador reportadas, o limitación explícita. No certificar fin ni autoría por transición, no habilitar ciclos."
   },
-  "last_confirmed_base": "0fcf4be4a791e7897911a2f6c8ed4ed6767cdbea",
-  "last_change": "Stop exacto identificado por inventario real; cambio de contexto interrumpió captura. WAITING ensayo con perfil ajustado sin reinstalar.",
+  "last_confirmed_base": "565f5ee5828c9dd4b5b69a1e24008bd7fa51dcad",
+  "last_change": "0.4.7 recepción real positiva, selector Stop no aplicado; 0.4.8 incorpora Stop exacto y 156/156 comprobaciones sintéticas, WAITING ensayo real.",
   "updated_at": "2026-12-05"
 }
