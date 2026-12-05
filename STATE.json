@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.GENERATION.STOP.DEFAULT.REAL",
+  "task": "H0.12.E11.TERMINAL.GATE.REVIEW",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -95,7 +95,8 @@
     "H0.12.E11.GENERATION.COMPATIBILITY.REAL.REPORTED",
     "H0.12.E11.GENERATION.PROFILE.REAL.REPORTED",
     "H0.12.E11.GENERATION.STOP.DEFAULT.PREP",
-    "H0.12.E11.GENERATION.STOP.DEFAULT.SYNTHETIC"
+    "H0.12.E11.GENERATION.STOP.DEFAULT.SYNTHETIC",
+    "H0.12.E11.GENERATION.STOP.DEFAULT.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -167,7 +168,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.7 recepción y captura READY positivas reportadas, Stop exacto inventariado durante ciclo, no reconocido operacionalmente. 0.4.8 añade selector exacto y 156/156 aserciones sintéticas; falta secuencia real reconocida y autoría/fin fiable. Sin continuación autónoma."
+    "0.4.8 ciclo de generación, READY, desaparición de Stop y captura guardada positivo reportado. Autor/éxito terminal independiente aún UNKNOWN; falta revisión de suficiencia y permiso R4, integración multidestino de supervisión y continuación. No repetir reconocimiento."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -175,12 +176,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.GENERATION.STOP.DEFAULT.REAL",
-    "description": "Actualizar archivos a 0.4.8 y Recargar sin eliminar extensión; no modificar configuración. Ejecutar prueba en chat descartable existente, esperar resultado guardado y compartir informe. Verificar observedGeneration, observedStopDisappearance, receipt y correlationCandidate. Si cambia URL, caracterizar transición sin publicar datos privados. Sin autoenvío autónomo.",
-    "expected_evidence": "evidence/H0.12-e11-generation-compatibility.md",
-    "acceptance": "Aparición/desaparición de Stop reconocidas y captura del marcador reportadas, o limitación explícita. No certificar fin ni autoría por transición, no habilitar ciclos."
+    "task": "H0.12.E11.TERMINAL.GATE.REVIEW",
+    "description": "Evaluar la secuencia real 0.4.8 frente a H0.05, E10 y requisitos R4; determinar evidencia residual, permisos aplicables y vía de entrega local mínima. Agrupar preparación sintética de componentes independientes cuando proceda, preservar 0.4.8. No repetir selectores ni habilitar ciclos sin criterio de finalización fiable y autorización.",
+    "expected_evidence": "evidence/H0.12-e11-terminal-gate.md",
+    "acceptance": "Decisión justificada sobre suficiencia/insuficiencia de señal terminal, próximos pasos mínimos y alternativas parciales; distinguir final aparente de éxito confirmado, no ampliar alcance ni inventar validación."
   },
-  "last_confirmed_base": "565f5ee5828c9dd4b5b69a1e24008bd7fa51dcad",
-  "last_change": "0.4.7 recepción real positiva, selector Stop no aplicado; 0.4.8 incorpora Stop exacto y 156/156 comprobaciones sintéticas, WAITING ensayo real.",
+  "last_confirmed_base": "47a95f58194c4f592d423e7ab5d468a62f6192a8",
+  "last_change": "0.4.8 ciclo integrado positivo comunicado; READY revisión de puerta terminal y ruta local.",
   "updated_at": "2026-12-05"
 }
