@@ -340,3 +340,6 @@ Propietario solicita explicar por qué no se envía el prompt y revisar restricc
 
 ## 2026-12-05 — 0.4.6 integración de auditoría
 Se implementa prueba de un clic con transporte explícito y observación unificados, seis estados/expectedMatch, captura automática, perfiles por base editables y exportables, historial previo y borrador propio recuperable. 119/119 aserciones (61 DOM, 37 worker mock, 21 panel mock); intento de MV3 real local sin arranque de service worker, no acreditado. Sin nuevos permisos ni ciclos autónomos; 0.4.4/0.4.5/0.1.9 preservadas. WAITING un ensayo real de un clic, no repetir 0.4.5. [Evidencia](evidence/H0.12-e11-usability-integration.md).
+
+## 2026-12-05 — 0.4.6: dos resultados positivos de un clic, generación no reconocida
+Dos informes READY aportados por propietario: clic y marcador fresco coincidente, captura automática y resultado guardado. Stop y acciones Copiar no reconocidos; entrega etiquetada UNCERTAIN por dependencia de detector de generación. No se acredita unicidad de entrega ni autoría/fin. Siguiente E11.GENERATION.COMPATIBILITY.PREP: separar recepción de generación/fin, inventario pasivo acotado y calibración, conservar perfiles y evitar repetir ensayos exitosos. [Evidencia](evidence/H0.12-e11-usability-integration.md).
