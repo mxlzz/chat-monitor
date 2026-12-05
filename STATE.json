@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.POLICY.CI.RESULT",
+  "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -107,7 +107,8 @@
     "H0.12.E13.FUNCTIONAL.ROUTE",
     "H0.12.E13.F1.OFFLINE",
     "H0.12.E13.F1.NATIVE",
-    "H0.12.E13.F3.POLICY.PREP"
+    "H0.12.E13.F3.POLICY.PREP",
+    "H0.12.E13.F3.POLICY.CI.RESULT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -171,7 +172,8 @@
   ],
   "audits": [
     "audits/A-H0.md",
-    "audits/A-E11-045.md"
+    "audits/A-E11-045.md",
+    "audits/A-E13-functional.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -190,7 +192,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "R4 finalización/autor UNKNOWN y permiso específico no verificado independientemente; F1 candidato integrado offline preparado, falta validación nativa. Interfaz congelada, no nuevo envío real sin revisar alcance."
+    "F1/F3 offline verificados (41 worker/perfiles + 105 política + 28 DOM nativo). R4 bloqueado: terminal/autor UNKNOWN, sin fuente discriminante ni permiso oficial verificable; falta integración real, persistencia/temporizador y aceptación. Interfaz congelada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -198,13 +200,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.POLICY.CI.RESULT",
-    "description": "Verificar CI de módulo de política y regresiones. Si positivo, detenerse en puerta F2: requiere aclaración oficial verificable del alcance aplicable y discriminante terminal; no seguir generando fixtures equivalentes ni interfaz. Cualquier ensayo real solo después de resolver puerta.",
-    "expected_evidence": "evidence/H0.12-e13-f3-policy.md (resultado CI)",
-    "acceptance": "Resultado CI confirmado, F1/F3 offline cerrados, bloqueo F2 explícito, no integración real ni permisos nuevos."
+    "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
+    "description": "Intervención mínima: recuperar o aportar aclaración verificable de OpenAI aplicable a observación de controles, marcador voluntario y envío automático acotado; preguntar por señal terminal documentada en Chat normal. Si hay permiso aplicable, evaluar discriminante y ejecutar único ensayo focalizado autorizado; si no, mantener bloqueo R4. No más UI ni fixtures repetidos.",
+    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md",
+    "acceptance": "Fuente primaria verificable con alcance claro y evidencia discriminante terminal o bloqueo explícito. No inferir permiso de respuestas de IA, viabilidad técnica ni consentimiento del propietario."
   },
-  "last_confirmed_base": "4b03b30c3105fe7eebad8d6dfa9149790198664d",
-  "last_change": "F3 CI positiva 99; corrección de invalidación por turno y 105 aserciones verificadas desde fuente. Pendiente última regresión CI.",
+  "last_confirmed_base": "c87b466cd1a24be337cb28b90b99cf739da4e8ef",
+  "last_change": "CI final success y autoauditoría E13: F1/F3 offline cerrados; WAITING autorización verificable y señal terminal F2; no versión instalable final.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "F1": {
@@ -213,16 +215,16 @@
     },
     "F2": {
       "status": "waiting",
-      "reason": "Falta fuente terminal discriminante autorizada y aclaración oficial verificable para marcador/autoenvío; no reintentar integración real."
+      "reason": "Aclaración oficial verificable de alcance y discriminante terminal real faltantes; sin permiso no integrar host ni automatizar."
     },
     "UI": {
       "status": "deferred",
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "next": "H0.12.E13.F3.POLICY.CI.RESULT",
-      "scope": "Núcleo de política puro, sin transporte"
+      "status": "completed",
+      "scope": "Política pura offline; integración real no aprobada",
+      "evidence": "evidence/H0.12-e13-f3-policy.md"
     }
   }
 }

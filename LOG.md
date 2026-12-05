@@ -379,3 +379,6 @@ Run 47579161692 / job 145859383866 success, 41/41 worker/perfiles y 28/28 DOM na
 
 ## 2026-12-05 — Cierre de regresión F3
 CI previa 47579503303 / job 145860469312 success: 41+99+28. Autoauditoría corrige replay del mismo job tras invalidación y rearme, seis aserciones nuevas, 105 continuation policy assertions passed en V8. Pendiente confirmar regresión final. Sin host ni transporte real.
+
+## 2026-12-05 — E13 cierre de preparación funcional
+CI final run 47579590641 / job 145860739189 success; 41+105+28 aserciones, fuente exacta c87b466cd1a24be337cb28b90b99cf739da4e8ef. Autoauditoría A-E13: F1/F3 offline cerrados, R4 sigue bloqueado por permiso verificable y terminal discriminante; no integrar host ni hacer otra UI/fixture redundante. WAITING intervención mínima de aclaración oficial. [Auditoría](audits/A-E13-functional.md).
