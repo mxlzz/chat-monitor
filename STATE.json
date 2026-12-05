@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.REPEATABLE.REAL",
+  "task": "H0.12.E11.LOCAL.OBSERVER.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -82,7 +82,8 @@
     "H0.12.E11.COMPONENT.MARKER.NATIVE",
     "H0.12.E11.COMPONENT.MARKER.REAL.REPORTED",
     "H0.12.E11.REPEATABLE.PREP",
-    "H0.12.E11.REPEATABLE.NATIVE"
+    "H0.12.E11.REPEATABLE.NATIVE",
+    "H0.12.E11.REPEATABLE.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -150,7 +151,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.3 primer acierto reportado sin informe recuperado; 0.4.4 corrige repetibilidad, chat vacío, perfiles e historial (38/38 pruebas sintéticas). Falta validación real de 0.4.4, autoría/correlación y fin fiable; sin autoenvío."
+    "0.4.4 reconoce READY y WAITING en perfil component según dos resultados aportados por propietario. Falta correlación/autoría y fin fiable, persistencia real e interfaz legacy no confirmadas; sin autoenvío."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -158,12 +159,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.REPEATABLE.REAL",
-    "description": "Usar 0.4.4 libremente en chats de prueba nuevos o existentes; preparar, copiar instrucción, enviar manualmente, comprobar y recuperar historial. Repetir sin reinstalar ni orden obligatorio. Compartir resultado cuando convenga; investigar incompatibilidad si ocurre.",
-    "expected_evidence": "evidence/H0.12-e11-repeatable.md",
-    "acceptance": "Adquisición puntual y repetición sin reinstalación reportadas, recuperación local de resultado; sin certificar autor/fin ni habilitar envío."
+    "task": "H0.12.E11.LOCAL.OBSERVER.PREP",
+    "description": "Agrupar preparación de observador pasivo que reutilice 0.4.4 y controles E10, con señales de generación, marcador fresco, estabilidad, cancelación y acciones de respuesta cuando disponibles. Validar fixtures y paquete aislado. Mantener diagnóstico manual repetible, perfiles e historial; no certificar autor/fin sin evidencia ni habilitar envío.",
+    "expected_evidence": "evidence/H0.12-e11-local-observer.md",
+    "acceptance": "Integración pasiva y regresiones reproducibles, reconocimiento separado de finalización, brechas explícitas ante incertidumbre; no repetir READY/WAITING manual ya validados ni ampliar permisos sensibles."
   },
-  "last_confirmed_base": "29a5bd3ad8947018cb372ca2b45290af8bde80bc",
-  "last_change": "0.4.4 corrección de repetibilidad e historial, perfiles preservados, 38/38 pruebas y ZIP verificado; WAITING resultado real.",
+  "last_confirmed_base": "e94cd783ada504326f78a889fa5ef8608285a57d",
+  "last_change": "READY y WAITING reconocidos en 0.4.4 según resultados aportados; siguiente preparación de observación integrada.",
   "updated_at": "2026-12-05"
 }
