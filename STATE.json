@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.USABILITY.INTEGRATION.REAL",
+  "task": "H0.12.E11.GENERATION.COMPATIBILITY.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -88,7 +88,8 @@
     "H0.12.E11.LOCAL.OBSERVER.NATIVE",
     "H0.12.E11.045.USABILITY.AUDIT",
     "H0.12.E11.USABILITY.INTEGRATION.PREP",
-    "H0.12.E11.USABILITY.INTEGRATION.SYNTHETIC"
+    "H0.12.E11.USABILITY.INTEGRATION.SYNTHETIC",
+    "H0.12.E11.USABILITY.INTEGRATION.REAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -159,7 +160,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.6 prueba de un clic preparada, 119/119 aserciones sintéticas; service worker no arrancó en Chromium aislado, falta ensayo real integrado, identidad de autor y fin fiable. Sin autoenvío autónomo."
+    "0.4.6 dos ensayos de un clic positivos reportados (clic, marcador READY y captura guardada); generación y acciones de respuesta no reconocidas, entrega UNCERTAIN por acoplamiento de detector. Faltan discriminantes de recepción/autoría/fin y contraste de perfiles; sin continuación autónoma."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -167,12 +168,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.USABILITY.INTEGRATION.REAL",
-    "description": "Actualizar 0.4.6 y Recargar sin eliminar. Chat de prueba > Ejecutar prueba una vez; verificar una entrega y resultado automático guardado. Consultar informe; repetir voluntariamente sin reinstalar, conciliar solo entrega incierta. Si nueva conversación pierde documento, comprobar marcador manual del mismo desafío sin reenviar. Sin autoenvío autónomo.",
-    "expected_evidence": "evidence/H0.12-e11-usability-integration.md",
-    "acceptance": "Un envío explícito exacto y resultado guardado reportados por propietario; secuencia/diagnóstico y limitaciones distinguidos. No certificar autoría o éxito terminal ni habilitar ciclos."
+    "task": "H0.12.E11.GENERATION.COMPATIBILITY.PREP",
+    "description": "Agrupar corrección focalizada de clasificación de recepción por marcador fresco y diagnóstico automatizado de controles durante generación, reutilizando inventario E10 y calibración 0.4.6; preservar perfiles, historial y flujo de un clic. Diferenciar ausencia/oculto/ámbito/transición perdida, pruebas sintéticas y ZIP aislado. No repetir adquisiciones exitosas ni habilitar ciclos.",
+    "expected_evidence": "evidence/H0.12-e11-generation-compatibility.md",
+    "acceptance": "Recepción diagnóstica separada de generación y fin, inventario técnico acotado y regresiones de clasificación/seguridad/repetición; mantener UNKNOWN si no hay señal fiable, sin autoenvío autónomo."
   },
-  "last_confirmed_base": "24fd5c5d806b35a184c612076b92e5821644a271",
-  "last_change": "0.4.6 correcciones agrupadas preparadas, 119/119 sintéticas; WAITING prueba real de un clic.",
+  "last_confirmed_base": "3bea280674881acf324f97611f0727fbc793e3dd",
+  "last_change": "Dos resultados de 0.4.6 comunicados, flujo de un clic positivo; READY preparación de compatibilidad de generación.",
   "updated_at": "2026-12-05"
 }
