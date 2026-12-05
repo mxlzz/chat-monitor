@@ -370,3 +370,6 @@ A: 28/28 modelo repetido y 11/11 UI simulada; filtro nulo y actualización autom
 
 ## 2026-12-05 — E13 convergencia funcional
 Propietario prioriza funcionamiento y cierre antes de interfaz. Se congela 0.5.0, se contrasta informe positivo con E11 sin subir traza ni duplicar prueba. Auditoría de brechas: E8 multidestino/entrada libre, 0.4.8 prompt fijo/activo/observador de un turno y ausencia de cierre sin marcador. Ruta F1–F5 en evidencia; no rebajar R4. F1 núcleo integrado restringido a fixture.invalid, 41/41 aserciones de worker/perfiles reales con APIs simuladas, sin host/manifest ni autoenvío, falta prueba navegador. F2 sin nuevo discriminante en documentación, mantener bloqueo y no repetir búsquedas. READY F1.NATIVE. [Ruta](evidence/H0.12-e13-functional-route.md), [F1](evidence/H0.12-e13-f1-offline.md).
+
+## 2026-12-05 — E13 F1 preparación nativa sin intervención
+Acceso directo local a fuentes fallido por DNS; se prepara harness Chrome con DOM real, worker/engine publicados, APIs MV3 simuladas y runner estándar gratuito del repo público, sin secretos, artefactos, permisos ni cron. Pendiente resultado CI; no se declara prueba aprobada. [Evidencia](evidence/H0.12-e13-f1-native.md).

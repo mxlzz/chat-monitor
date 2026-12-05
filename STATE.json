@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F1.NATIVE",
+  "task": "H0.12.E13.F1.NATIVE.CI.RESULT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -163,7 +163,8 @@
     "evidence/H0.12-e12-local-panel-validation.md",
     "evidence/H0.12-e12-terminal-native.md",
     "evidence/H0.12-e13-functional-route.md",
-    "evidence/H0.12-e13-f1-offline.md"
+    "evidence/H0.12-e13-f1-offline.md",
+    "evidence/H0.12-e13-f1-native.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -194,18 +195,18 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F1.NATIVE",
-    "description": "Validar en navegador/fixture propio núcleo integrado E13 (worker/engine real, fuentes exactas, sin ChatGPT) y agrupar regresiones; contrastar entrega única, estados, destino, cancelación y recuperación. F2: solo investigar discriminante terminal si hay evidencia nueva, sin autoenvío ni ampliar permisos. Congelar interfaz hasta cierre funcional.",
-    "expected_evidence": "evidence/H0.12-e13-f1-native.md",
-    "acceptance": "Recorrido integral real en formulario de fixture con registro, envío explícito exacto, observación de respuesta/estado, sin marcador, aislamiento, cancelación y no duplicados; no host real. Registrar brechas y próximo paso sin repetir selectores."
+    "task": "H0.12.E13.F1.NATIVE.CI.RESULT",
+    "description": "Consultar resultado CI del commit que añade test-native.cjs, verificar log exacto y corregir únicamente defectos reales. Si no se crea run o permiso de workflow denegado, registrar bloqueo y ruta de ejecución del mismo test en entorno con acceso al repo. No crear variantes ni tocar UI.",
+    "expected_evidence": "evidence/H0.12-e13-f1-native.md (resultado)",
+    "acceptance": "Ejecución nativa de formulario/engine/worker con APIs MV3 simuladas y resultado verificable; no declarar extensión real ni R4. Mantener límites."
   },
-  "last_confirmed_base": "e6803f697048cb8b4487c4321484616f65701e52",
-  "last_change": "Ruta funcional crítica aprobada por propietario, F1 núcleo integrado restringido a fixture preparado y verificado en mocks; UI diferida; R4 bloqueado.",
+  "last_confirmed_base": "c1963f6cb58221f48afab92d2aff76ef654f389d",
+  "last_change": "Preparación de harness nativo de núcleo E13 y CI sin coste; pendiente comprobar ejecución.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "F1": {
       "status": "ready",
-      "next": "H0.12.E13.F1.NATIVE"
+      "next": "H0.12.E13.F1.NATIVE.CI.RESULT"
     },
     "F2": {
       "status": "blocked",
