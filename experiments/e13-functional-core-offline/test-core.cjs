@@ -1,0 +1,73 @@
+// Test actual offline candidate worker and profile functions; DOM injection mocked.
+async function verify(profiles,engine,worker){
+ let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x)),local={},session={};
+ let ctr=0;
+ const fakeGlobal={};
+ new Function("globalThis","crypto",profiles)(fakeGlobal,{getRandomValues:a=>{a.fill(++ctr);return a;}});
+ const CM46=fakeGlobal.CM46;
+ ok(CM46.route("https://chatgpt.com/c/synthetic")===null,"real host forbidden");
+ ok(CM46.route("https://fixture.invalid/g/P/c/B").chat==="B","fixture project");
+ ok(CM46.route("https://fixture.invalid.evil/c/A")===null,"wrong origin");
+ ok(CM46.prompt({text:"  Continuá\nAhora  ",challenge:"SYNTH0"})==="  Continuá\nAhora  ","exact text");
+ ok(CM46.prompt({text:"state {{CM_NONCE}}",challenge:"SYNTH0"})==="state SYNTH0","explicit placeholder only");
+ const calm={scope:true,stop:0,block:0,busy:0};
+ ok(CM46.endCandidate(calm,{match:false},true,true),"finish apparent without marker");
+ ok(!CM46.endCandidate(calm,{match:false},false,false),"idle alone not finish");
+ ok(!CM46.endCandidate({...calm,busy:1},{match:true},true,true),"busy");
+ ok(!CM46.endCandidate({...calm,block:1},{match:true},true,true),"block");
+ ok(!CM46.endCandidate({...calm,stop:1},{match:true},true,true),"stop");
+ ok(!CM46.endCandidate({...calm,scope:false},{match:true},true,true),"missing scope");
+ ok(engine.includes("const calm=endCandidate(c,m,seen,disappeared);")&&engine.includes("FIN APARENTE SIN MARCADOR"),"actual engine uses classification");
+ ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
+ const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
+ const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>Object.assign(store,clone(v)),remove:async k=>{delete store[k];}});
+ let listener;const starts=[],running=new Map();
+ const chrome={storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
+   const t=tabs.get(spec.target.tabId);if(!t||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc");
+   if(spec.files)return [{documentId:t.doc,frameId:0}];
+   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:spec.args[0]===t.url}];
+   const [action,url,j]=spec.args;if(url!==t.url)throw Error("url");
+   let r;if(action==="start"){starts.push({tab:t.id,job:j.id,doc:t.doc,text:j.mode==="send"?CM46.prompt(j):null});ok(local["cm046-report-"+j.id].delivery===(j.mode==="send"?"RESERVED":"MANUAL"),"durable reservation before injection");r={status:"OBSERVANDO",active:true,delivery:j.mode==="send"?"GENERATION_OBSERVED":"MANUAL",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
+   else if(action==="read")r=running.get(j.id)||{status:"SIN OBSERVACIÓN VIVA",active:false};
+   else if(action==="stop"){r={...(running.get(j.id)||{}),active:false,status:"DETENIDA POR USUARIO",delivery:"UNCERTAIN",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
+   else throw Error("unexpected action");
+   return [{documentId:t.doc,frameId:0,result:clone(r)}];
+ }}};
+ const boot=()=>new Function("chrome","CM46","importScripts",worker+"\nreturn dispatch;")(chrome,CM46,()=>{});
+ let dispatch=boot();
+ const reg=(alias,tabId)=>dispatch({type:"registerTarget",alias,tabId,url:tabs.get(tabId).url,explicit:true});
+ const send=(alias,text="Continuá",extra={})=>dispatch({type:"sendTarget",alias,text,explicit:true,...extra});
+ const status=alias=>dispatch({type:"statusTarget",alias});
+ const finish=(j,delivery,state)=>{const r={active:false,delivery,state,status:state==="UNKNOWN"?"FIN APARENTE SIN MARCADOR":"RESULTADO GUARDADO",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);};
+ ok((await reg("A",1)).status==="REGISTRADA","register A");
+ ok((await reg("B",2)).status==="REGISTRADA","register B");
+ ok((await reg("C",3)).status==="REGISTRADA","register C");
+ ok((await reg("X",4)).status==="DESTINO NO DISPONIBLE","reject host");
+ ok((await reg("D",5)).status==="DESTINO DUPLICADO","duplicate logical chat");
+ ok((await reg("A",2)).status==="ALIAS YA ASIGNADO","alias immutable");
+ tabs.get(1).active=false;tabs.get(2).active=false;
+ ok((await send("A","x",{explicit:false})).status.includes("NO AUTORIZADA"),"explicit user intent");
+ ok((await dispatch({type:"send",tabId:1,url:tabs.get(1).url,expected:"READY"})).status==="DESTINO NO REGISTRADO","old direct path closed");
+ ok((await send("A"," ")).status.includes("TEXTO VACÍO"),"empty");
+ const a=await send("A","  Continuá A  ");ok(a.report.active&&starts.at(-1).text==="  Continuá A  "&&starts.at(-1).tab===1,"exact inactive destination");
+ ok((await send("A")).status.includes("OBSERVACIÓN ACTIVA"),"same destination pending");
+ const b=await send("B","Continuá B; {{CM_NONCE}}");ok(b.report.active&&starts.at(-1).tab===2&&starts.at(-1).text.endsWith(b.job.challenge),"independent B and template");
+ ok((await status("A")).job.id===a.job.id,"isolated status");
+ finish(a.job,"UNCERTAIN","UNKNOWN");
+ ok((await status("A")).report.archived===true,"archive distinction");
+ ok((await send("A")).status.includes("INCIERTA"),"no automatic retry without marker");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",humanVerified:false})).status.includes("NO CONFIRMADA"),"human reconciliation required");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",humanVerified:true})).status==="ENTREGA CONCILIADA","reconcile only explicit");
+ const a2=await send("A","Otro");ok(a2.report.active&&a2.job.id!==a.job.id,"repeat new order");
+ finish(b.job,"MARKER_RECEIVED","WAITING");
+ ok((await status("B")).report.state==="WAITING","WAITING preserved");
+ tabs.get(1).doc="D1new";ok((await send("A")).status.includes("DESTINO CAMBIÓ"),"document replacement blocks");
+ tabs.get(1).active=true;ok((await reg("A",1)).status==="REGISTRADA","explicit revalidation");
+ ok((await send("A")).status.includes("INCIERTA"),"revalidation not clear pending");
+ dispatch=boot();ok((await send("A")).status.includes("INCIERTA"),"worker restart preserves uncertain order");
+ const old=starts.length;ok((await dispatch({type:"auto",alias:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
+ ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
+ return n;
+}
+const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,2 @@
+# Núcleo E13, exclusivamente offline
+No es una extensión instalable. No hay manifest; profiles.route rechaza ChatGPT y otros orígenes, solo admite fixture.invalid/c/... o ruta de proyecto ficticia. Reutiliza motor de 0.4.8 y registro E8. Ejecutar node test-core.cjs. Prueba APIs/inyección simuladas; no acceder a cuenta real. Mantener R4 deshabilitado. Próximo: harness Chromium en formulario propio, contrastar recorrido completo. No instalar ni cambiar origen para usar con chats reales.

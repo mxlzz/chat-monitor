@@ -15,3 +15,6 @@ En cada hito contrastar evidencia con criterio y objetivo; decidir aceptar, corr
 
 ## Paralelización selectiva aprobada 2026-12-05
 Mantener estado por línea y dependencia explícita; agrupar unidades independientes en una activación. Una línea bloqueada no congela otras tareas permitidas. Compartir contratos y regresiones, evitar duplicación y escrituras concurrentes sobre mismos archivos; verificar HEAD y cierre por unidad. No presentar planificación paralela como ejecución simultánea ni eliminar puertas de autorización o aceptación. No actividad en segundo plano.
+
+## Prioridad funcional E13
+No crear nueva versión por cada ajuste ni repetir pruebas positivas aisladas. Auditar código y brechas del flujo integral, reutilizar componentes existentes, agrupar cambios y regresiones en candidato único; detener líneas de investigación sin evidencia nueva. Criterios de aceptación operativos verificables y no garantías universales. No confundir objetivo de cierre rápido con autorización o validación. Interfaz congelada hasta cierre funcional.

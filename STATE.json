@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E12.PARALLEL.FOLLOWUP",
+  "task": "H0.12.E13.F1.NATIVE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -103,7 +103,9 @@
     "H0.12.E12.A.PANEL.PREP",
     "H0.12.E12.B.NOTIFICATION.REVIEW",
     "H0.12.E12.A.PANEL.VALIDATION",
-    "H0.12.E12.B.NATIVE.TERMINAL.REVIEW"
+    "H0.12.E12.B.NATIVE.TERMINAL.REVIEW",
+    "H0.12.E13.FUNCTIONAL.ROUTE",
+    "H0.12.E13.F1.OFFLINE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -159,7 +161,9 @@
     "evidence/H0.12-e12-local-panel.md",
     "evidence/H0.12-e12-notification.md",
     "evidence/H0.12-e12-local-panel-validation.md",
-    "evidence/H0.12-e12-terminal-native.md"
+    "evidence/H0.12-e12-terminal-native.md",
+    "evidence/H0.12-e13-functional-route.md",
+    "evidence/H0.12-e13-f1-offline.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -182,7 +186,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "R4 terminal/autor UNKNOWN y permiso específico no verificado independientemente. Panel parcial aprobado; funciones locales independientes pueden avanzar. No nuevo envío desde panel sin revisar alcance."
+    "R4 finalización/autor UNKNOWN y permiso específico no verificado independientemente; F1 candidato integrado offline preparado, falta validación nativa. Interfaz congelada, no nuevo envío real sin revisar alcance."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -190,24 +194,26 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E12.PARALLEL.FOLLOWUP",
-    "description": "A espera contraste real de panel local 0.5.0; B sigue revisión focalizada de reporte deliberado y observable terminal independiente autorizado, sin duplicar revisión de notificaciones ni pruebas de selectores. Mantener límites y R4.",
-    "expected_evidence": "evidence/H0.12-e12-terminal-independent.md; evidence/H0.12-e12-local-panel-validation.md (anexo contraste si aportado)",
-    "acceptance": "Resultado de revisión B con discriminante nuevo o bloqueo justificado y alcance del siguiente ensayo; A valida usabilidad local si propietario aporta informe."
+    "task": "H0.12.E13.F1.NATIVE",
+    "description": "Validar en navegador/fixture propio núcleo integrado E13 (worker/engine real, fuentes exactas, sin ChatGPT) y agrupar regresiones; contrastar entrega única, estados, destino, cancelación y recuperación. F2: solo investigar discriminante terminal si hay evidencia nueva, sin autoenvío ni ampliar permisos. Congelar interfaz hasta cierre funcional.",
+    "expected_evidence": "evidence/H0.12-e13-f1-native.md",
+    "acceptance": "Recorrido integral real en formulario de fixture con registro, envío explícito exacto, observación de respuesta/estado, sin marcador, aislamiento, cancelación y no duplicados; no host real. Registrar brechas y próximo paso sin repetir selectores."
   },
-  "last_confirmed_base": "373063afdf55abe6fdf80bf0e9193c7f7da10042",
-  "last_change": "0.5.0 panel parcial empaquetado y validado en mocks; A espera contraste local, B notificaciones descartadas y continúa revisión independiente.",
+  "last_confirmed_base": "e6803f697048cb8b4487c4321484616f65701e52",
+  "last_change": "Ruta funcional crítica aprobada por propietario, F1 núcleo integrado restringido a fixture preparado y verificado en mocks; UI diferida; R4 bloqueado.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
-    "A": {
-      "status": "waiting",
-      "next": "H0.12.E12.A.PANEL.REAL.REPORTED",
-      "intervention": "Contrastar panel 0.5.0 en instalación local usando informes existentes, sin nuevos envíos ni permisos."
-    },
-    "B": {
+    "F1": {
       "status": "ready",
-      "next": "H0.12.E12.B.INDEPENDENT.TERMINAL.REVIEW",
-      "blocked_capability": "R4"
+      "next": "H0.12.E13.F1.NATIVE"
+    },
+    "F2": {
+      "status": "blocked",
+      "reason": "No se ha establecido fuente terminal discriminante y permiso aplicable a ciclos; no repetir búsqueda de notificación/API sin nueva evidencia."
+    },
+    "UI": {
+      "status": "deferred",
+      "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     }
   }
 }
