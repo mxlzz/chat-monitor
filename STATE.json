@@ -202,12 +202,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
-    "description": "Verificar procedencia de aclaración favorable aportada por propietario (captura redactada o referencia oficial sin datos personales), sin repetir consulta. Después, si alcance acreditado y consentimiento específico, contrastar cancelación en 0.4.8 con referencia humana, reutilizando positivo previo; mantener R4 bloqueado hasta discriminante suficiente.",
-    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y contraste discriminante)",
-    "acceptance": "Procedencia y alcance comprobables, y contraste terminal sin confundir fin aparente con éxito; si falta discriminante, conservar bloqueo."
+    "description": "Confirmar procedencia de captura del soporte (recorte sin encabezado), y si se acredita alcance, propietario puede ejecutar contraste manual de cancelación con observador 0.4.8, sin nueva versión ni autoenvío. Evaluar informe frente a positivo previo, mantener R4 condicionado a discriminante suficiente.",
+    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y resultado de contraste)",
+    "acceptance": "Procedencia acreditada y cancelación reconocida sin clasificar éxito; documentar incertidumbre residual de terminal. No activar ciclos por un único negativo."
   },
-  "last_confirmed_base": "1341b2badc13e17fdd3acce447b5004a69cdbd88",
-  "last_change": "Respuesta favorable comunicada por propietario; preparada ruta de contraste negativo con 0.4.8, sin nueva versión. WAITING procedencia y contraste terminal.",
+  "last_confirmed_base": "e3a3d5c266500b932372eef3ab1ffc3d9a86e3bb",
+  "last_change": "Captura favorable revisada, origen no visible; protocolo manual de cancelación con 0.4.8, sin nueva versión. WAITING.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "F1": {
@@ -216,7 +216,7 @@
     },
     "F2": {
       "status": "waiting",
-      "reason": "Aclaración favorable comunicada; falta verificar procedencia y discriminante terminal. Protocolo de cancelación preparado, no ejecutado."
+      "reason": "Contenido favorable revisado en captura; origen no visible. Contraste manual de cancelación preparado, falta evidencia del propietario."
     },
     "UI": {
       "status": "deferred",

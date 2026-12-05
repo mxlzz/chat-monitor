@@ -388,3 +388,6 @@ Se verifica canal de soporte y términos vigentes; no nueva evidencia de permiso
 
 ## 2026-12-05 — E13 F2 respuesta favorable comunicada
 Propietario comunica aclaración favorable para uso personal sobre la consulta previa; procedencia/contexto no verificados, no publicar correspondencia. Preparado contraste de cancelación visible con 0.4.8 reutilizando positivo previo, condicionado a alcance y consentimiento específico; no acredita fallos silenciosos ni habilita autoenvío. Sin código, instalación, UI ni nuevos ensayos. WAITING verificación de procedencia. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-05 — E13 F2 captura de aclaración revisada
+El cuerpo de la captura confirma alcance favorable personal y afirma ausencia de mecanismo oficial; origen no visible. No subir captura. Se concreta contraste manual de cancelación con observador 0.4.8, reutilizando positivo previo, condicionado a permiso aplicable y decisión del propietario. Sin autoenvío ni nuevo código. WAITING. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
