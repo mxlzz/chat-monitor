@@ -334,3 +334,6 @@ Propietario aporta resultados READY y WAITING con coincidencia exacta en perfil 
 
 ## 2026-12-05 — 0.4.5 observación integrada, regresiones y paquete
 Se conserva 0.4.4 y se agrupa lector de marcador fresco, controles E10, observación temporal y recuperación local. 85/85 aserciones en Chromium sintético y APIs/reloj simulados (38 manuales, 33 observador, 14 panel). ZIP aislado y fuentes/tests contrastados. Sin permisos nuevos ni envío, autor/fin UNKNOWN. WAITING un ciclo real observado sin repetir reconocimiento manual. [Evidencia](evidence/H0.12-e11-local-observer.md).
+
+## 2026-12-05 — Autoauditoría de 0.4.5 y simplificación
+Propietario solicita explicar por qué no se envía el prompt y revisar restricciones. ZIP completo auditado, contraste 0.1.9; 5/5 defectos reproducidos en Chromium sintético. Separar orden explícita de continuación autónoma, corregir pérdida de estado/resultado, identidad DOM y ciclo de vida; priorizar flujo de un clic con historial y perfiles. No se modifica código ni se exige repetir 0.4.5 antes de corregir. Próximo E11.USABILITY.INTEGRATION.PREP, sujeto a permisos/consentimiento aplicables para ensayo real. [Auditoría](audits/A-E11-045.md).
