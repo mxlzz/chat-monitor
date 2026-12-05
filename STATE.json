@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E11.LOCAL.OBSERVER.REAL",
+  "task": "H0.12.E11.USABILITY.INTEGRATION.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -85,7 +85,8 @@
     "H0.12.E11.REPEATABLE.NATIVE",
     "H0.12.E11.REPEATABLE.REAL.REPORTED",
     "H0.12.E11.LOCAL.OBSERVER.PREP",
-    "H0.12.E11.LOCAL.OBSERVER.NATIVE"
+    "H0.12.E11.LOCAL.OBSERVER.NATIVE",
+    "H0.12.E11.045.USABILITY.AUDIT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -135,7 +136,8 @@
     "evidence/H0.12-e11-local-observer.md"
   ],
   "audits": [
-    "audits/A-H0.md"
+    "audits/A-H0.md",
+    "audits/A-E11-045.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -154,7 +156,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.4 reconocimiento positivo reportado. 0.4.5 observador pasivo integrado 85/85 aserciones sintéticas; falta ciclo real correlacionado y discriminante fiable de autor/fin, sin autoenvío."
+    "0.4.5 autoauditada: falta transporte de orden explícita y cinco defectos reproducidos; ensayo real integrado no realizado. Corregir flujo y mantener separado autoenvío autónomo, autoría/fin fiables pendientes."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -162,12 +164,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.LOCAL.OBSERVER.REAL",
-    "description": "Actualizar archivos y recargar 0.4.5. Chat descartable existente, READY o WAITING > Preparar y observar > copiar instrucción > enviar manualmente > dejar terminar > Detener observación y copiar informe. Se puede cambiar pestaña para observar fondo, repetir libremente. No repetir prueba manual ya validada. Analizar señales y gaps; sin envío automático.",
-    "expected_evidence": "evidence/H0.12-e11-local-observer.md",
-    "acceptance": "Informe real de secuencia integrada generación/marcador/desaparición de Detener y estabilidad o diagnóstico de incertidumbre; autor/terminal UNKNOWN y maySend=false, sin certificar finalización."
+    "task": "H0.12.E11.USABILITY.INTEGRATION.PREP",
+    "description": "Preparar variante 0.4.6 con flujo de prueba de un clic reutilizando transporte de orden explícita, observación y estado unificados, reconocimiento de seis estados sin confundir expectativa, resultados históricos automáticos, perfiles preservados. Regresiones de auditoría y E2E sintético; revisar alcance de consentimiento antes de ensayo real; no habilitar ciclos autónomos ni relajar R4.",
+    "expected_evidence": "evidence/H0.12-e11-usability-integration.md",
+    "acceptance": "Cinco defectos corregidos con regresiones, prueba de flujo integral sintético de una orden explícita, repetición, guardado y recuperación, cancelación/doble clic/destino/borrador/entrega incierta. ZIP solo versión; conservar fuentes y pruebas previas."
   },
-  "last_confirmed_base": "4f4156267505cc0fd332d19076fc91f65e7ec04d",
-  "last_change": "0.4.5 observación integrada, 85/85 pruebas sintéticas, ZIP aislado y fuentes verificados; WAITING ciclo real.",
+  "last_confirmed_base": "d7cd5af74da0dad4e187816e0d9db96e33096fa1",
+  "last_change": "Autoauditoría 0.4.5: 5 defectos reproducidos; READY preparación corrección de flujo.",
   "updated_at": "2026-12-05"
 }
