@@ -1,0 +1,5 @@
+Chat Monitor 0.4.3 — prueba de adquisición del marcador
+Cargar esta carpeta como extensión descomprimida; deshabilitar temporalmente variantes de envío.
+En un chat descartable existente con respuesta anterior visible, abrir extensión, elegir READY y Preparar prueba. Copiar instrucción, pegarla y enviarla manualmente. No escribir el marcador completo en el mensaje del usuario.
+Cuando termine la respuesta, abrir extensión y pulsar Comprobar marcador. Compartir solo el resultado. Si reconoce READY, elegir WAITING y preparar otra prueba; repetir con su propia instrucción. Si falla, compartir diagnóstico sin repetir instalación.
+El código de prueba se genera localmente cada vez. El informe reconoce solo el último párrafo candidato nuevo; no certifica autor ni finalización. No envía mensajes automáticamente. La calibración 0.4.2 permanece disponible.
