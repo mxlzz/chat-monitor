@@ -352,3 +352,6 @@ Informe del propietario: aria-label=Stop dentro del compositor, visible, pasa de
 
 ## 2026-12-05 — Recepción real positiva y Stop predeterminado 0.4.8
 Nuevo informe del propietario: MARKER_RECEIVED, READY guardado, Stop visible aparece y desaparece en inventario, pero no reconocido por selector operativo. Configuración aplicada desconocida. Añadir Stop exacto al selector existente sin cambiar transporte, motor, permisos, almacenamiento ni perfiles; 156/156 aserciones sintéticas (147+9). WAITING un ensayo integrado con 0.4.8. Autor/fin UNKNOWN, sin continuación autónoma. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).
+
+## 2026-12-05 — 0.4.8 ciclo integrado positivo
+Informe del propietario acredita en alcance reportado aparición/habilitación de Stop, READY fresco, desaparición de Stop y captura estable guardada; recepción positiva, sin incidencias reportadas. Se cierra corrección de compatibilidad, no repetir adquisiciones. author/terminal UNKNOWN y sin continuación autónoma. Siguiente revisión focalizada de puerta terminal/R4 y ruta de entrega local mínima, reutilizando evidencias y política existente. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).
