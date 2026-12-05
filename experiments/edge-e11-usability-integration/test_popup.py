@@ -1,0 +1,34 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import copy
+base=Path(__file__).resolve().parent.parent/'chat-monitor-0.4.6'
+if not base.exists():base=Path(__file__).resolve().parent
+store={'cm044Profile':'legacy','cm044History':[{'date':'synthetic','report':{'status':'OLD MANUAL','state':'READY'}}],'cm045History':[{'id':'OBSOLD','date':'synthetic','state':'WAITING'}],'cm045-report-OBSOLD':{'status':'OLD OBSERVER','state':'WAITING'}};calls=[];tab={'id':7,'url':'https://chatgpt.com/c/synthetic','active':True};n=0;counter=0
+
+def ok(v,m):
+ global n
+ if not v:raise AssertionError(m)
+ n+=1
+
+def get(k):return {x:copy.deepcopy(store[x]) for x in ([k] if isinstance(k,str) else k) if x in store}
+def setv(o):store.update(copy.deepcopy(o))
+def message(m):
+ global counter
+ calls.append(copy.deepcopy(m));t=m['type'];j=store.get('job')
+ if t=='history':return {'index':store.get('cm046Index',[]),'oldManual':store['cm044History'],'oldObservers':store['cm045History']}
+ if t=='report':return store.get('cm046-report-'+m['id'])
+ if t=='status':return {'job':j,'report':store.get('cm046-report-'+j['id']) if j else {'status':'SIN PRUEBA'}}
+ if t in ['send','manual','observe']:
+  counter+=1;j={'id':'OBS'+str(counter),'challenge':'SYNTH0123456789ABCDEF','expected':m['expected'],'mode':t,'cfg':m['cfg']};r={'status':'OBSERVANDO' if t!='manual' else 'PREPARADA','active':t!='manual','delivery':'GENERATION_OBSERVED' if t=='send' else 'MANUAL','state':'UNKNOWN','maySend':False};store['job']=j;store['cm046-report-'+j['id']]=r;store.setdefault('cm046Index',[]).append({'id':j['id'],'date':'2026-12-05T00:00:00Z','expected':j['expected'],'mode':t});return {'job':j,'report':r}
+ if t=='stop':r={'status':'DETENIDA POR USUARIO','active':False,'delivery':'GENERATION_OBSERVED','maySend':False};store['cm046-report-'+j['id']]=r;return r
+ if t=='scan':return {'status':'DIAGNÓSTICO','component':1,'scope':True}
+ if t=='check':return {'status':'MARCADOR DETECTADO','state':'READY','match':True,'expectedMatch':True,'maySend':False}
+ return {'status':'OK'}
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process','--disable-gpu','--disable-background-networking'],timeout=8000);ctx=b.new_context()
+ def open_popup():
+  p=ctx.new_page();p.set_default_timeout(5000);p.expose_function('mockGet',get);p.expose_function('mockSet',setv);p.expose_function('mockTab',lambda:tab.copy());p.expose_function('mockMessage',message);p.set_content((base/'popup.html').read_text().split('<script src=')[0]);p.evaluate('''()=>{window.storageListeners=[];window.chrome={storage:{local:{get:mockGet,set:mockSet},onChanged:{addListener:f=>storageListeners.push(f)}},tabs:{query:async()=>[await mockTab()],get:mockTab},runtime:{sendMessage:mockMessage}}}''');p.add_script_tag(content=(base/'profiles.js').read_text());p.add_script_tag(content=(base/'popup.js').read_text());p.wait_for_function("document.getElementById('history').options.length>=2");return p
+ p=open_popup();ok(p.locator('#base').input_value()=='legacy','old profile restored');ok(p.locator('#history option').count()==2,'old history visible');p.evaluate('()=>{document.getElementById("run").click();document.getElementById("run").click()}');p.wait_for_function("document.querySelector('#summary').textContent.includes('OBSERVANDO')");ok(len([m for m in calls if m['type']=='send'])==1,'one click handler despite duplicate');ok(p.locator('#prompt').input_value().startswith('Prueba de marcador.'),'prompt available');jid=store['job']['id'];r={'status':'RESULTADO GUARDADO','active':False,'delivery':'GENERATION_OBSERVED','observedGeneration':True,'state':'WAITING','captured':{'state':'WAITING','match':True,'expectedMatch':False},'terminal':'UNKNOWN','maySend':False};store['cm046-report-'+jid]=r;p.evaluate('([k,r])=>storageListeners.forEach(f=>f({[k]:{newValue:r}},"local"))',['cm046-report-'+jid,r]);ok('WAITING (reconocido)' in p.locator('#summary').inner_text(),'live state update');ok('no coincide' in p.locator('#summary').inner_text(),'expected vs actual');ok('Requiere intervención' in p.locator('#summary').inner_text(),'state hint');p.close()
+ p=open_popup();ok('RESULTADO GUARDADO' in p.locator('#summary').inner_text(),'restore after close');p.select_option('#expected','WAITING');p.click('#run');p.wait_for_function("document.querySelector('#summary').textContent.includes('OBSERVANDO')");ok(len([m for m in calls if m['type']=='send'])==2,'repeat');ok(store['job']['expected']=='WAITING','new expected');p.locator('details').filter(has_text='Configuración y calibración').locator('summary').click();p.select_option('#base','component');p.fill('#paragraphComponent','paragraph');p.click('#saveConfig');p.wait_for_function("document.querySelector('#notice').textContent.includes('Perfil guardado')");ok(any(m['type']=='stop' for m in calls),'config change stops observation');ok(store['cm046Profiles']['legacy']['base']=='legacy','prior profile kept');ok(store['cm046Profiles']['component']['paragraphComponent']=='paragraph','custom saved');p.select_option('#base','legacy');ok(p.locator('#paragraphComponent').input_value()=='','legacy distinct');p.select_option('#base','component');ok(p.locator('#paragraphComponent').input_value()=='paragraph','component distinct');p.click('#exportConfig');ok('paragraphComponent' in p.locator('#configJSON').input_value(),'export');p.fill('#configJSON','{"schema":1,"profile":{"base":"legacy","sendLabel":"Enviar mensaje"}}');p.click('#importConfig');p.wait_for_function("document.getElementById('sendLabel').value==='Enviar mensaje'");ok(store['cm046Profiles']['legacy']['sendLabel']=='Enviar mensaje','import valid');p.fill('#configJSON','{"schema":1,"profile":{"base":"legacy","sendTestId":"x],body"}}');p.click('#importConfig');p.wait_for_function("document.querySelector('#notice').textContent.includes('inválido')");ok(store['cm046Profiles']['legacy']['sendLabel']=='Enviar mensaje','invalid import not saved');p.close()
+ p=open_popup();ok(p.locator('#sendLabel').input_value()=='Enviar mensaje','profile persisted');p.locator('details').filter(has_text='Historial y diagnóstico').locator('summary').click();p.select_option('#history','old:OBSOLD');p.click('#load');p.wait_for_function("document.querySelector('#summary').textContent.includes('OLD OBSERVER')");ok('Informe guardado' in p.locator('#summary').inner_text(),'old observer restored');p.select_option('#history','manual:0');p.click('#load');p.wait_for_function("document.querySelector('#summary').textContent.includes('OLD MANUAL')");ok('OLD MANUAL' in p.locator('#summary').inner_text(),'old manual restored');p.close();b.close()
+print(n,'popup native DOM assertions passed with mocked extension APIs')
