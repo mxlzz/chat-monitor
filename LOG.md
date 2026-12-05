@@ -343,3 +343,6 @@ Se implementa prueba de un clic con transporte explícito y observación unifica
 
 ## 2026-12-05 — 0.4.6: dos resultados positivos de un clic, generación no reconocida
 Dos informes READY aportados por propietario: clic y marcador fresco coincidente, captura automática y resultado guardado. Stop y acciones Copiar no reconocidos; entrega etiquetada UNCERTAIN por dependencia de detector de generación. No se acredita unicidad de entrega ni autoría/fin. Siguiente E11.GENERATION.COMPATIBILITY.PREP: separar recepción de generación/fin, inventario pasivo acotado y calibración, conservar perfiles y evitar repetir ensayos exitosos. [Evidencia](evidence/H0.12-e11-usability-integration.md).
+
+## 2026-12-05 — 0.4.7: recepción separada y diagnóstico automático de generación
+Variante focalizada conserva transporte/perfiles de 0.4.6, distingue recepción del desafío tras clic y generación, evita conciliación redundante ante captura estable sin incidencias, conserva UNCERTAIN si falta evidencia. Inventario sanitizado de controles y cambios por mutación, sin promover selectores no confirmados. 147/147 aserciones (88 DOM, 38 worker mock, 21 panel mock), ZIP aislado y blobs contrastados. Sin permisos nuevos ni continuación autónoma; autor y fin UNKNOWN. WAITING ensayo de un clic que aporte inventario real. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).

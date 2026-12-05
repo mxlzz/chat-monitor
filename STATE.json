@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E11.GENERATION.COMPATIBILITY.PREP",
+  "task": "H0.12.E11.GENERATION.COMPATIBILITY.REAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -89,7 +89,9 @@
     "H0.12.E11.045.USABILITY.AUDIT",
     "H0.12.E11.USABILITY.INTEGRATION.PREP",
     "H0.12.E11.USABILITY.INTEGRATION.SYNTHETIC",
-    "H0.12.E11.USABILITY.INTEGRATION.REAL.REPORTED"
+    "H0.12.E11.USABILITY.INTEGRATION.REAL.REPORTED",
+    "H0.12.E11.GENERATION.COMPATIBILITY.PREP",
+    "H0.12.E11.GENERATION.COMPATIBILITY.SYNTHETIC"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -137,7 +139,8 @@
     "evidence/H0.12-e11-component-marker.md",
     "evidence/H0.12-e11-repeatable.md",
     "evidence/H0.12-e11-local-observer.md",
-    "evidence/H0.12-e11-usability-integration.md"
+    "evidence/H0.12-e11-usability-integration.md",
+    "evidence/H0.12-e11-generation-compatibility.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -160,7 +163,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.4.6 dos ensayos de un clic positivos reportados (clic, marcador READY y captura guardada); generación y acciones de respuesta no reconocidas, entrega UNCERTAIN por acoplamiento de detector. Faltan discriminantes de recepción/autoría/fin y contraste de perfiles; sin continuación autónoma."
+    "0.4.6 dos pruebas positivas de un clic sin Detener reconocido. 0.4.7 separa recepción y generación e incorpora inventario, 147/147 regresiones sintéticas. Falta diagnóstico real de control y fin fiable; sin continuación autónoma."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -168,12 +171,12 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E11.GENERATION.COMPATIBILITY.PREP",
-    "description": "Agrupar corrección focalizada de clasificación de recepción por marcador fresco y diagnóstico automatizado de controles durante generación, reutilizando inventario E10 y calibración 0.4.6; preservar perfiles, historial y flujo de un clic. Diferenciar ausencia/oculto/ámbito/transición perdida, pruebas sintéticas y ZIP aislado. No repetir adquisiciones exitosas ni habilitar ciclos.",
+    "task": "H0.12.E11.GENERATION.COMPATIBILITY.REAL",
+    "description": "Actualizar 0.4.7 y Recargar. Un clic Ejecutar prueba en chat descartable, dejar terminar y recuperar informe con controlTrace. Si bloqueo por entrega antigua 0.4.6, revisar y conciliar una vez. Analizar inventario y recepción, usar ajuste de perfil si evidencia lo permite, sin repetir adquisiciones aisladas ni adivinar selectores.",
     "expected_evidence": "evidence/H0.12-e11-generation-compatibility.md",
-    "acceptance": "Recepción diagnóstica separada de generación y fin, inventario técnico acotado y regresiones de clasificación/seguridad/repetición; mantener UNKNOWN si no hay señal fiable, sin autoenvío autónomo."
+    "acceptance": "Informe real con recepción separada y cambios de controles durante ciclo, identificar discriminante técnico o registrar ausencia/limitación; no certificar autoría o fin ni habilitar ciclos."
   },
-  "last_confirmed_base": "3bea280674881acf324f97611f0727fbc793e3dd",
-  "last_change": "Dos resultados de 0.4.6 comunicados, flujo de un clic positivo; READY preparación de compatibilidad de generación.",
+  "last_confirmed_base": "1bfec34754da6a2fcc5a0c4a5f07dcf67d4f5016",
+  "last_change": "0.4.7 recepción independiente, inventario y 147/147 pruebas; WAITING ensayo real de generación.",
   "updated_at": "2026-12-05"
 }
