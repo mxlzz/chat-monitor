@@ -385,3 +385,6 @@ CI final run 47579590641 / job 145860739189 success; 41+105+28 aserciones, fuent
 
 ## 2026-12-05 — E13 F2 consulta oficial preparada
 Se verifica canal de soporte y términos vigentes; no nueva evidencia de permiso o evento terminal. Consulta acotada preparada, no enviada ni caso abierto. No repetir pruebas ni interfaz. WAITING intervención del titular. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-05 — E13 F2 respuesta favorable comunicada
+Propietario comunica aclaración favorable para uso personal sobre la consulta previa; procedencia/contexto no verificados, no publicar correspondencia. Preparado contraste de cancelación visible con 0.4.8 reutilizando positivo previo, condicionado a alcance y consentimiento específico; no acredita fallos silenciosos ni habilita autoenvío. Sin código, instalación, UI ni nuevos ensayos. WAITING verificación de procedencia. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).

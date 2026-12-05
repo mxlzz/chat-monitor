@@ -202,12 +202,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
-    "description": "Titular: enviar consulta preparada por canal oficial de soporte y aportar respuesta verificable. Evaluar alcance y señal terminal; si no se autoriza, mantener bloqueo R4. Sin nueva implementación real, UI o fixtures redundantes.",
-    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (respuesta verificada y evaluación)",
-    "acceptance": "Aclaración aplicable de fuente primaria y evidencia discriminante terminal, o cierre negativo explícito."
+    "description": "Verificar procedencia de aclaración favorable aportada por propietario (captura redactada o referencia oficial sin datos personales), sin repetir consulta. Después, si alcance acreditado y consentimiento específico, contrastar cancelación en 0.4.8 con referencia humana, reutilizando positivo previo; mantener R4 bloqueado hasta discriminante suficiente.",
+    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y contraste discriminante)",
+    "acceptance": "Procedencia y alcance comprobables, y contraste terminal sin confundir fin aparente con éxito; si falta discriminante, conservar bloqueo."
   },
-  "last_confirmed_base": "0f0718a185da3009209acbc76913489f13c97765",
-  "last_change": "Canal oficial verificado y consulta preparada; no enviada. WAITING respuesta verificable F2.",
+  "last_confirmed_base": "1341b2badc13e17fdd3acce447b5004a69cdbd88",
+  "last_change": "Respuesta favorable comunicada por propietario; preparada ruta de contraste negativo con 0.4.8, sin nueva versión. WAITING procedencia y contraste terminal.",
   "updated_at": "2026-12-05",
   "parallel_tracks": {
     "F1": {
@@ -216,7 +216,7 @@
     },
     "F2": {
       "status": "waiting",
-      "reason": "Aclaración oficial verificable de alcance y discriminante terminal real faltantes; sin permiso no integrar host ni automatizar."
+      "reason": "Aclaración favorable comunicada; falta verificar procedencia y discriminante terminal. Protocolo de cancelación preparado, no ejecutado."
     },
     "UI": {
       "status": "deferred",
