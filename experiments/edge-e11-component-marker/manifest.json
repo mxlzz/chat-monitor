@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Chat Monitor — Marcador y calibración","version":"0.4.3","permissions":["activeTab","scripting"],"action":{"default_popup":"popup.html"}}
