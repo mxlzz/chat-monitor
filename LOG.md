@@ -346,3 +346,6 @@ Dos informes READY aportados por propietario: clic y marcador fresco coincidente
 
 ## 2026-12-05 — 0.4.7: recepción separada y diagnóstico automático de generación
 Variante focalizada conserva transporte/perfiles de 0.4.6, distingue recepción del desafío tras clic y generación, evita conciliación redundante ante captura estable sin incidencias, conserva UNCERTAIN si falta evidencia. Inventario sanitizado de controles y cambios por mutación, sin promover selectores no confirmados. 147/147 aserciones (88 DOM, 38 worker mock, 21 panel mock), ZIP aislado y blobs contrastados. Sin permisos nuevos ni continuación autónoma; autor y fin UNKNOWN. WAITING ensayo de un clic que aporte inventario real. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).
+
+## 2026-12-05 — 0.4.7 identifica control Stop
+Informe del propietario: aria-label=Stop dentro del compositor, visible, pasa de disabled/busy a habilitado; selector predeterminado no lo reconoce. Diagnóstico aporta discriminante técnico. Observación termina por cambio de contexto antes del marcador, recepción desconocida. Usar ajuste Etiqueta de Detener=Stop existente, conservar perfiles, conciliar solo tras revisar entrega, ensayo en chat de prueba ya existente. Sin nueva instalación ni ampliación de permisos. [Evidencia](evidence/H0.12-e11-generation-compatibility.md).
