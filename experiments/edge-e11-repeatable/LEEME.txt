@@ -1,0 +1,4 @@
+Chat Monitor 0.4.4
+Extraer y cargar esta carpeta como extensión descomprimida (o reemplazar los archivos de 0.4.3 y recargarla). No hace falta eliminarla para repetir pruebas.
+Abrí ChatGPT, incluso un chat nuevo. Elegí READY o WAITING y Preparar prueba. Copiá la instrucción, enviala manualmente y pulsá Comprobar marcador. Podés preparar otra prueba o comprobar la misma todas las veces que quieras. No hay vencimiento de prueba ni requisito de una respuesta anterior. El resultado queda en Historial local, aunque cierres el popup. Copiar resultado permite copiarlo nuevamente; si falla, selecciona el texto para Ctrl+C.
+Automático prueba el perfil de componentes de la interfaz actual y el perfil anterior de roles/turnos. También podés seleccionarlos manualmente. Se conserva la calibración de 0.4.2. El permiso storage guarda localmente pruebas, perfil e historial; no hay red ni envío automático. No certifica autor ni finalización. Borrar historial es opcional.
