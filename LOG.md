@@ -493,3 +493,6 @@ Run 47646881517 dos fallos de arranque Chromium en regresión MV3 anterior; 677 
 
 ## 2026-12-06 — E13 corrección suspensión 0.7.5
 Aviso suspensión reportado, flag concreto desconocido. Prueba pasiva acotada del documento en lugar de veto frozen; descarte real y falta de respuesta siguen bloqueados. Worker fixture 66 positivo. Sin despertar pestañas ni cambios de permisos. CI pendiente.
+
+## 2026-12-06 — E13 paquete 0.7.5
+Run 47648590067 timeout Chromium de regresión antigua. Reordenamiento sin omitir pruebas; run 47648726805/job 146079621157 success, 875 aserciones (677+66+97+24+11). ZIP 76542 bytes, blob c3febaec42e164bfcd685dc962552cfc6781d9a3, SHA/CRC verificados. Motor y permisos intactos. WAITING registro local, no repetir ciclo positivo.

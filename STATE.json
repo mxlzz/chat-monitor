@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.REGISTRATION.PROBE.CI",
+  "task": "H0.12.E13.F3.REGISTRATION.PROBE.LOCAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -133,7 +133,8 @@
     "H0.12.E13.F3.PILOT.SEED.LOCAL.REPORTED",
     "H0.12.E13.F3.PILOT.COUNTDOWN.DIAG",
     "H0.12.E13.F3.PILOT.DOM.CI",
-    "H0.12.E13.F3.PILOT.DOM.LOCAL.SENDS.REPORTED"
+    "H0.12.E13.F3.PILOT.DOM.LOCAL.SENDS.REPORTED",
+    "H0.12.E13.F3.REGISTRATION.PROBE.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -223,7 +224,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.7.3 tres envíos piloto positivos reportados; último marcador incorrecto por asistente, cierre final no acreditado. 0.7.4 corrige veto de foco, 64/64 worker; CI integral inconclusa por infraestructura, registro local pendiente. R4 definitivo y R5 pendientes."
+    "Tres envíos reales positivos 0.7.3, último marcador incorrecto del asistente. 0.7.5 prueba directa de documento y CI 875 positiva; registro local pendiente. R4 configurable/multidestino y R5 pendientes."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -231,13 +232,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.REGISTRATION.PROBE.CI",
-    "description": "Verificar corrección de registro/revalidación 0.7.5 en CI; no repetir piloto positivo. Empaquetar tras validación focalizada y regresiones.",
+    "task": "H0.12.E13.F3.REGISTRATION.PROBE.LOCAL",
+    "description": "Titular recarga 0.7.5 y registra pestañas antes rechazadas. Si falla, aviso específico; no repetir ciclo automático positivo. Tras aceptación, preparar configuración multidestino dentro del alcance autorizado.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Flag frozen no rechaza documento responsivo; sin permiso, descargado, no responde o cambia identidad se bloquea; timeout no autoriza acciones tardías; sin reactivar pestañas."
+    "acceptance": "Registro real mediante prueba directa; distinguir falta de acceso y suspensión real. CI 875 positiva, sin nuevos permisos."
   },
-  "last_confirmed_base": "87b6019d26437d32b3f2db4000cad90be9f9832a",
-  "last_change": "0.7.4 aviso suspensión comunicado; se separa descarte real de frozen y se verifica documento con plazo acotado. Fixture específico positivo.",
+  "last_confirmed_base": "1f681e106b1c2e0c5ba27f0ef9ed7a48886fb0f8",
+  "last_change": "875 CI positivas; 0.7.5 empaquetada; WAITING aceptación de registro.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -256,9 +257,10 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "0.7.3 tres envíos reales positivos; 0.7.4 aviso suspensión; prueba directa 0.7.5 preparada",
-      "next": "H0.12.E13.F3.REGISTRATION.PROBE.CI"
+      "status": "waiting",
+      "scope": "0.7.5 prueba directa, CI 875 positiva; 0.7.3 transporte automático positivo, registro local pendiente",
+      "next": "H0.12.E13.F3.REGISTRATION.PROBE.LOCAL",
+      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
     },
     "F4": {
       "status": "completed",
