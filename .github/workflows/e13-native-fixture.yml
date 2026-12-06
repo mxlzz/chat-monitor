@@ -59,6 +59,7 @@ jobs:
         test:
           - experiments/e13-pilot-adapter/test-mv3.cjs
           - experiments/edge-e13-multi-fixture/test-mv3-storage.cjs
+          - experiments/edge-e13-local-candidate-0110/test-mv3-history.cjs
     steps:
       - name: Fetch exact public commit (no credentials)
         shell: bash

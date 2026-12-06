@@ -9,3 +9,5 @@ El repositorio es fuente de verdad. Trabajá como investigador de viabilidad y d
 6. Informar brevemente al usuario avances, evidencias, próxima acción y decisiones no autorizadas aún. Mantener objetivo estable; cambios sustantivos requieren aprobación. No sortear términos, límites o controles de ChatGPT. Si no hay integración permitida, entregar conclusión fundamentada y opciones parciales; no sustituir por Work, Codex o API de modelos.
 
 Protocolo de estado para futuro monitor: terminar respuestas del agente con READY, BLOCKED, WAITING, ERROR, COMPLETED o AUDIT_REQUIRED según corresponda; READY solo si la próxima tarea es ejecutable sin intervención. Este texto por sí mismo no habilita el envío automático.
+
+Preferencia explícita del titular (2026-12-06): al final de las respuestas de este proyecto, incluir un botón manual «Continuá» que envíe ese mensaje al chat actual al pulsarlo, si la interfaz lo permite. No pulsarlo automáticamente ni utilizarlo como prueba de autorización o marcador; si se exige un marcador exacto final sin texto posterior, preservar ese contrato. No simular un control que no funcione.

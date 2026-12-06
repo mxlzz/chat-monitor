@@ -183,7 +183,8 @@
     "H0.12.E13.F6.AUDIT.RELEASE.0101",
     "H0.12.E13.F6.HISTORY.CONTRACT.FIXTURE",
     "H0.12.E13.F6.HISTORY.UI.RETENTION.FIXTURE",
-    "H0.12.E13.F6.EDITOR.RICH.FIXTURE"
+    "H0.12.E13.F6.EDITOR.RICH.FIXTURE",
+    "H0.12.E13.F6.CANDIDATE.011.CI.CONTRAST"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -289,12 +290,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F6.CANDIDATE.011.CI",
-    "description": "Verificar CI exacta de candidata y regresiones DOM; contraste MV3 de historial y versión mínima del navegador; empaquetar conjuntamente solo si validado.",
+    "description": "Verificar nueva CI del caso rich pre-wrap, negativo normal y MV3 history restart; si positiva, revisar manifiesto y empaquetar. Si falla, conservar exactitud y corregir o retirar fallback.",
     "expected_evidence": "evidence/H0.12-e13-f6-history-011.md",
     "acceptance": "CI positiva, persistencia y fallos MV3 contrastados; sin nuevos permisos ni normalización. Aceptación real 0.10.1 aún pendiente."
   },
-  "last_confirmed_base": "70b0a7d15b3dd02ca49663f2e4bb536104dd109b",
-  "last_change": "0.11.0 candidata: 35 historia/97 popup/201 worker V8, retención opt-in y editor rico, CI pendiente.",
+  "last_confirmed_base": "92d8a8e90536c6b309be4af4363b6800b59f145b",
+  "last_change": "CI 47690395714: 3 jobs previos positivos, candidata falla rich fallback exact text. Fixture pre-wrap y negativo de espacios, nuevo MV3 history pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
