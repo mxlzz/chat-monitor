@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F5.LOCAL.PANEL.CI",
+  "task": "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -145,7 +145,9 @@
     "H0.12.E13.F3.MULTI.CONFIG.PACKAGE",
     "H0.12.E13.F3.MULTI.CONFIG.LOCAL.REPORTED",
     "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
-    "H0.12.E13.F5.LOCAL.PANEL.FIXTURE"
+    "H0.12.E13.F5.LOCAL.PANEL.FIXTURE",
+    "H0.12.E13.F5.LOCAL.PANEL.CI",
+    "H0.12.E13.F5.LOCAL.RELEASE.SCOPE.REVIEW"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -245,13 +247,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F5.LOCAL.PANEL.CI",
-    "description": "Verificar CI exacta de panel/protocolo fixture; revisar operaciones de panel, una sola candidata local posterior con alcance personal supervisado explícito, sin permisos adicionales; no activar host fuera del piloto hasta decisión del titular.",
+    "task": "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
+    "description": "Titular decide ampliar del piloto 0.8.0 al uso personal local supervisado de chats expresamente elegidos, con texto, demora y límite finito por sesión configurables, opt-in, marcador voluntario, pausa/cancelación y criterio de cierre observable residual. No nuevos permisos, lectura de cuerpos, remoto ni uso desatendido fuera de alcance. Tras aceptación preparar única candidata 0.9.0 con panel, sin topes específicos de ensayo y sin repetir pruebas positivas.",
     "expected_evidence": "evidence/H0.12-e13-f5-local-release.md",
-    "acceptance": "Panel único con registro compartido, sin host real, control por identidad, protocolo añadido voluntariamente al texto visible, informes históricos y estado de sesión diferenciados, sin envíos por actualización ni cambio de configuración. R4 residual y R5 pendientes."
+    "acceptance": "Alcance explícito del titular compatible con aclaración personal atestiguada, misma identidad/permiso/guardias y motor de 0.8.0, configuración libre finita, no reanudación implícita, panel de registro único. Validar cambios específicos y paquete, no certificar R4 universal."
   },
-  "last_confirmed_base": "9dcb76d0befe72b9e48b1b588d02912609bbf70f",
-  "last_change": "Panel fixture 42 popup V8 positivas; corrección de pausa independiente durante operación UI. CI exacta pendiente. 0.8.0 intacta.",
+  "last_confirmed_base": "600909f229d455ea2a3fe3a335425f1fe9a0cb01",
+  "last_change": "CI 47657757734 success (1208 aserciones acumuladas); motor SHA idéntico a 0.8.0. Panel y protocolo listos en fixture; decisión del titular pendiente para retirar restricciones numéricas de ensayo en candidata real de uso personal local.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -266,9 +268,8 @@
       "evidence": "evidence/H0.12-e13-f2-rollout-terminal.md"
     },
     "UI": {
-      "status": "ready",
-      "scope": "Reutilización mínima de layout 0.5.0 en fixture, sin nuevo registro",
-      "next": "H0.12.E13.F5.LOCAL.PANEL.CI"
+      "status": "completed",
+      "scope": "Panel compartido y protocolo fixture CI positivo; aceptación en extensión real pendiente"
     },
     "F3": {
       "status": "completed",
@@ -282,9 +283,9 @@
       "evidence": "evidence/H0.12-e13-f4-explicit-candidate.md"
     },
     "F5": {
-      "status": "ready",
-      "scope": "Panel compartido/protocolo fixture preparados, CI pendiente; ampliación de uso real no autorizada implícitamente",
-      "next": "H0.12.E13.F5.LOCAL.PANEL.CI",
+      "status": "waiting",
+      "scope": "CI positiva; candidata local de uso cotidiano pendiente de consentimiento acotado.",
+      "next": "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
       "evidence": "evidence/H0.12-e13-f5-local-release.md"
     }
   }

@@ -535,3 +535,6 @@ Revisión de brechas R1–R6, reutilización popup y layout 0.5.0 sin registro d
 
 ## 2026-12-06 — F5 pausa accesible durante operación de panel
 Se mantiene disponible pausa de tarjeta y global mientras controles ordinarios están bloqueados por una orden; se conserva estado disabled previo. 42 popup V8 positivas. CI pendiente, sin host real.
+
+## 2026-12-06 — F5 panel validado y decisión de alcance
+Run 47657630279/job 146107611076 falla en arranque Chromium de regresión anterior tras funcionales positivas. Run 47657757734/job 146108018199 success: 1208 acumuladas, 42 popup, 87 worker, 129 DOM, 20 storage MV3 multidestino. Motor idéntico 0.8.0. Preparación local convergente lista, WAITING consentimiento para uso personal local supervisado configurable fuera de piloto. Sin ZIP ni cambio de permisos. [Evidencia](evidence/H0.12-e13-f5-local-release.md).

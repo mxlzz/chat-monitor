@@ -115,3 +115,6 @@ Titular aprueba dos chats descartables, 4 s/1 y 7 s/2 continuaciones; aceptació
 
 ### E13 F5 — Convergencia local
 Reutilizar popup y layout 0.5.0 como página propia con registro único, resumen histórico y sesión, protocolo de marcador visible voluntario. Preparar fixture y CI, luego candidata única de alcance personal explícito; no trasladar límites numéricos de ensayo ni cambiar guardias materiales. R5 tras local.
+
+### E13 F5 — Panel validado, candidata local 0.9.0
+CI 47657757734 positiva. Propuesta de candidata única con motor intacto, panel compartido y configuración finita libre de topes de ensayo; alcance personal local supervisado sujeto a decisión explícita, sin permisos nuevos ni remoto. No repetir piloto. Después de aceptación local focalizada, evaluar acceso privado iPhone. No cambiar OBJECTIVE.
