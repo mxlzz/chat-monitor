@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.AUDIT.CANDIDATE.REVIEW",
+  "task": "H0.12.E13.F6.AUDIT.RELEASE.REVIEW",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -175,7 +175,10 @@
     "H0.12.E13.F6.RECONNECT.IDENTITY.FIXTURE",
     "H0.12.E13.F6.RECONNECT.DOM.REVIEW",
     "H0.12.E13.F6.EDITOR.CONTEXT.FIXTURE",
-    "H0.12.E13.F6.UI.REVIEW.STORAGE.FIXTURE"
+    "H0.12.E13.F6.UI.REVIEW.STORAGE.FIXTURE",
+    "H0.12.E13.F6.EDITOR.DOM.REVIEW",
+    "H0.12.E13.F6.CLOSURE.PENDING.FIXTURE",
+    "H0.12.E13.F6.CI.ISOLATION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -277,13 +280,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.AUDIT.CANDIDATE.REVIEW",
-    "description": "Contrastar CI de editor/UX y revisar correcciones restantes A05/A06/A08/A09/A10/A18/A23/A24/A26/A27. Priorizar entrega agrupada: resolver defectos demostrados, mantener límites externos y cierre observable; no cambiar permiso ni borrar historial. Verificar suite MV3 sin ocultar fallos de arranque. Preparar candidata si procede.",
+    "task": "H0.12.E13.F6.AUDIT.RELEASE.REVIEW",
+    "description": "Verificar CI DOM y dos trabajos MV3 independientes. Si casos nuevos positivos, auditar alcance residual (no borrar historial existente, 2s estabilidad y 8s disponibilidad pre-clic no son vencimiento de sesión por mero atraso); empaquetar candidata agrupada con mejoras ya verificadas y pedir aceptación real focalizada. Si prueba falla, corregir.",
     "expected_evidence": "audits/A-E13-010-restrictions.md",
-    "acceptance": "Regresiones pertinentes y criterios de continuidad/identidad/entrega intactos, sin vetos arbitrarios añadidos; limitaciones explícitas, paquete revisado antes de entregar."
+    "acceptance": "Cierre pendiente no expira por reloj y no autoriza sin evidencia, fragmentación exacta válida, fases sin intervención real no cancelan; protecciones materiales, regresiones y paquete verificados."
   },
-  "last_confirmed_base": "eb2b6b28f0dba47cb620c1ba8966039674be537d",
-  "last_change": "CI identidad 165 DOM positivos; setter nativo, intervención acotada, conciliación contextual, indicador, latch por identidad, limpieza y nombres libres; 180 worker/81 popup V8, CI pendiente.",
+  "last_confirmed_base": "6f1f3eaca43f1d46dc04888eb341c6afc0002554",
+  "last_change": "CI 176 DOM positivo; sin plazo máximo de footer válido pendiente ni cap de fragmentos; fases y menor diagnóstico, 181 worker/81 popup V8, nueva CI separada pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -324,8 +327,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Continuidad e identidad DOM positiva, editor/UX/storage/limpieza fixture V8, CI nativa y revisión final pendientes.",
-      "next": "H0.12.E13.F6.AUDIT.CANDIDATE.REVIEW",
+      "scope": "Correcciones de continuidad, identidad, storage, editor, UX y cierre pendiente; CI final de fixture y revisión de candidata.",
+      "next": "H0.12.E13.F6.AUDIT.RELEASE.REVIEW",
       "evidence": "audits/A-E13-010-restrictions.md"
     }
   }

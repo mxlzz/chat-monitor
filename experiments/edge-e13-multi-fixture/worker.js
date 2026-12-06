@@ -150,10 +150,11 @@ chrome.notifications?.onClicked?.addListener(async id=>{
  if(row&&CMF4.route(row.url)?.chat===chat)await openTarget({chat,explicit:true});
 });
 chrome.permissions?.onAdded?.addListener(p=>{if(p.permissions?.includes('notifications'))refreshBadge();});
-let badgeQueue=Promise.resolve();
+let badgeRunning=false,badgeDirty=false;
 function refreshBadge(){
  if(!chrome.action?.setBadgeText)return;
- badgeQueue=badgeQueue.catch(()=>{}).then(async()=>{const entries=(await alertList()).entries,n=entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(Math.min(n,999)):''});await nativeNotices(entries);}).catch(()=>{});
+ badgeDirty=true;if(badgeRunning)return;badgeRunning=true;
+ (async()=>{try{while(badgeDirty){badgeDirty=false;const entries=(await alertList()).entries,n=entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(n):''});await nativeNotices(entries);}}catch{}finally{badgeRunning=false;if(badgeDirty)refreshBadge();}})();
 }
 chrome.storage.onChanged?.addListener((changes,area)=>{
  if(!['local','session'].includes(area))return;
@@ -395,8 +396,8 @@ async function endedReport(p){
  return typeof r.status==='string'?r.status:'OBSERVACIÓN TERMINADA';
 }
 async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};
- const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token));
- return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+(p.delayMs/1000)+' S':p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
+ const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token)),stored=p.job?await get(reportKey(p.job)):null,pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE'].includes(stored.status)?stored.status:null;
+ return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+(p.delayMs/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));

@@ -33,7 +33,7 @@ async function phase(hash){
  let errors='';child.stderr.on('data',b=>{errors=(errors+b.toString()).slice(-2000);});
  let ws,bs;
  try{
-  const port=await wait(()=>{if(child.exitCode!==null)throw Error('browser exited '+child.exitCode);return fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];});
+  const port=await wait(()=>{if(child.exitCode!==null)throw Error('browser exited '+child.exitCode);return fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];},45000);
   const http='http://127.0.0.1:'+port;
   const target=await wait(async()=>{const a=await (await fetch(http+'/json/list')).json();return a.find(t=>t.type==='page'&&t.url==='about:blank');});
   ws=await socket(target.webSocketDebuggerUrl);

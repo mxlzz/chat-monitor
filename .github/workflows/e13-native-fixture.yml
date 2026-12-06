@@ -49,11 +49,28 @@ jobs:
           CHROME_BIN=google-chrome node experiments/edge-e13-multi-fixture/test-native.cjs
           node experiments/edge-e13-multi-fixture/test-popup.cjs
           node experiments/edge-e13-multi-fixture/test-projects.cjs
-      - name: Verify earlier standalone MV3 lifecycle regression
+  mv3-lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        test:
+          - experiments/e13-pilot-adapter/test-mv3.cjs
+          - experiments/edge-e13-multi-fixture/test-mv3-storage.cjs
+    steps:
+      - name: Fetch exact public commit (no credentials)
         shell: bash
         run: |
-          CHROMIUM_BIN=chromium node experiments/e13-pilot-adapter/test-mv3.cjs
-      - name: Verify multidestination real storage and restart (owned fixture)
+          git init .
+          git remote add origin https://github.com/mxlzz/chat-monitor.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify actual MV3 lifecycle in isolated runner
         shell: bash
+        env:
+          TEST_FILE: ${{ matrix.test }}
         run: |
-          CHROMIUM_BIN=chromium node experiments/edge-e13-multi-fixture/test-mv3-storage.cjs
+          chromium --version
+          CHROMIUM_BIN=chromium node "$TEST_FILE"

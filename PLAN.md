@@ -160,3 +160,6 @@ Distinguir probe inconcluso de pérdida verificada; preservar misma identidad l�
 
 ### F6 — Compatibilidad y UX
 Setter nativo, intervención material, latch por chat, conciliación contextual, uso storage, nombres libres y código muerto; revisar CI y candidata agrupada.
+
+### F6 — Cierre pendiente y CI aislada
+No expirar un cierre READY plausible por falta temporal de footer; no autorizar sin evidencia; marcador exacto sin cap arbitrario, fases e inventario, CI MV3 independiente. Revisión final y entrega si validada.

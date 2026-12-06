@@ -255,6 +255,7 @@ async function verify(profiles,engine,worker){
  const oldLatch=local['cm046-latch-41'];ok(!!oldLatch,'prior latch exists');await dispatch({type:'pilotPause',chat:'RECHECK',explicit:true});delete session.cmF4Targets.RECHECK;delete local.cmF4Preferences.RECHECK;tabs.get(41).url='https://fixture.invalid/c/OTHERCHAT';tabs.get(41).doc='D41OTHER';
  ok((await reg('OTHERCHAT',41)).status==='REGISTRADA','new independent chat in reused tab');const otherSend=await send('OTHERCHAT','Mensaje distinto');ok(otherSend.report?.active&&!!local['cm046-report-'+oldLatch],'old other-chat latch does not block independent send or erase history');
  ok((await dispatch({type:'deleteHistory'})).status==='ACCIÓN NO ADMITIDA','no destructive history route');
+ ok(!engine.includes('now-calmSince<8000')&&!engine.includes('d>3||e.childNodes.length>32'),'no arbitrary footer timeout or marker node cap');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

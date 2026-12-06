@@ -129,7 +129,7 @@ async function nativeFixture(src){
  }
  const d1=await send("D","modern {{CM_NONCE}}");const dmark=modern(d,d1.job.challenge);
  r=await tick(d,"D",350);ok(r.active&&r.match,"modern marker during generation");
- end(d);await tick(d,"D",350);r=await tick(d,"D",2000);ok(r.active,"bounded wait for new footer");
+ end(d);await tick(d,"D",350);r=await tick(d,"D",2000);ok(r.active&&r.status==="ESPERANDO CONTROL DE CIERRE","pending fresh footer");
  dmark.footer();await tick(d,"D",350);r=await tick(d,"D",2000);
  ok(!r.active&&r.captured?.closeSignal?.candidate===true,"fresh owned footer after stop");
  const compact=local['cm046-report-'+d1.job.id];ok(compact.diagnosticFormat===2&&compact.captured.closeSignal.candidate&&compact.controlTrace.every(x=>!Object.hasOwn(x,'buttons')),'persisted compact evidence');
@@ -144,7 +144,7 @@ async function nativeFixture(src){
  const ee=makeTab(5,"https://fixture.invalid/c/E");ok((await reg("E",ee)).status==="REGISTRADA","register E");
  const prior=modern(ee,"SYNTH0000000000000000");prior.footer();
  const e1=await send("E","no footer {{CM_NONCE}}");modern(ee,e1.job.challenge);end(ee);await tick(ee,"E",350);for(let i=0;i<5;i++)r=await tick(ee,"E",2000);
- ok(!r.active&&!r.captured.closeSignal.candidate&&r.captured.closeSignal.copyCount===0,"previous footer ignored");
+ ok(r.active&&r.status==="ESPERANDO CONTROL DE CIERRE","previous footer ignored; pending remains");await dispatch({type:"stopTarget",alias:"E",chat:"E"});
  // Actual candidate coordinator and document lease, synthetic host and timer.
  let nextTab=10;
  const template="Three sentences. [[CM:READY:{{CM_NONCE}}]]";
@@ -227,6 +227,15 @@ async function nativeFixture(src){
  await leaseTick(readTab,4000);ok(readTab.w.sent.length===2,'read and copy do not veto same turn');await finishPilot(readTab,'READONLY');
  const manualTab=await seed('MANUALCONTROL',{delayMs:4000,limit:1});await finishPilot(manualTab,'MANUALCONTROL');
  manualTab.w.fixtureClick({isTrusted:true,type:'click',target:manualTab.w.document.querySelector('form button[type="submit"]')});await drain();await leaseTick(manualTab,4000);ok(manualTab.w.sent.length===1&&!(await pilotStatus('MANUALCONTROL')).active,'manual submit control still vetoes');
+ const frag=await seed('FRAGMENTED',{delayMs:4000,limit:1}),fm=modern(frag,job('FRAGMENTED').challenge),value=fm.p.textContent;fm.p.replaceChildren();
+ let parent=fm.p;for(let i=0;i<6;i++){const span=frag.w.document.createElement('span');parent.append(span);parent=span;}
+ for(const c of value){const span=frag.w.document.createElement('span');span.textContent=c;parent.append(span);}
+ await tick(frag,'FRAGMENTED',350);end(frag);fm.footer();await tick(frag,'FRAGMENTED',350);let fr=await tick(frag,'FRAGMENTED',2000);ok(fr.captured?.closeSignal?.candidate,'exact marker fragmented into many nested spans');
+ await drain();await leaseTick(frag,4000);ok(frag.w.sent.length===2,'fragmented marker authorizes single next order');await finishPilot(frag,'FRAGMENTED');
+ const phase=await seed('PHASE',{delayMs:4000,limit:1});end(phase);await tick(phase,'PHASE',60000);await tick(phase,'PHASE',2000);
+ ok((await pilotStatus('PHASE')).status==='ESPERANDO MARCADOR O CIERRE'&&phase.w.sent.length===1,'idle interphase does not infer completion');
+ const stopPhase=phase.w.document.createElement('button');stopPhase.id='stop';stopPhase.type='button';stopPhase.setAttribute('aria-label','Stop');phase.w.document.querySelector('form').append(stopPhase);await tick(phase,'PHASE',350);
+ await finishPilot(phase,'PHASE');await leaseTick(phase,4000);ok(phase.w.sent.length===2,'observed generation phase transition with fresh final evidence');await finishPilot(phase,'PHASE');
  const paused=await seed("PAUSE");await finishPilot(paused,"PAUSE");await leaseTick(paused,5000);
  await dispatch({type:"pilotPause",chat:selectedPilot,explicit:true});await leaseTick(paused,10000);
  ok(paused.w.sent.length===1&&!(await pilotStatus()).active,"pause before due");
@@ -248,8 +257,9 @@ async function nativeFixture(src){
  await finishPilot(wait,'WAIT');await leaseTick(wait,4000);
  ok(wait.w.sent.length===3&&wait.w.sent.at(-1)===CMF4.prompt({text:template,challenge:job('WAIT').challenge}),'next continuation returns to recurring message');
  await finishPilot(wait,'WAIT');ok((await pilotStatus('WAIT')).status==='PILOTO COMPLETADO','resumed session respects finite limit');
- const nofooter=await seed("NOFOOTER");await finishPilot(nofooter,"NOFOOTER","READY",false);
- await leaseTick(nofooter,10000);ok(nofooter.w.sent.length===1&&!(await pilotStatus()).active,"no footer veto");
+ const nofooter=await seed("NOFOOTER");const lateFooter=await finishPilot(nofooter,"NOFOOTER","READY",false);
+ await leaseTick(nofooter,180000);ok(nofooter.w.sent.length===1&&(await pilotStatus()).status==="ESPERANDO CONTROL DE CIERRE","no footer no send even after 3 minutes");
+ lateFooter.m.footer();await tick(nofooter,"NOFOOTER",350);await tick(nofooter,"NOFOOTER",2000);await drain();await leaseTick(nofooter,10000);ok(nofooter.w.sent.length===2,"late genuine footer enables only the scheduled continuation");await finishPilot(nofooter,"NOFOOTER");await dispatch({type:"pilotPause",chat:"NOFOOTER",explicit:true});
  const q=makeTab(++nextTab,"https://fixture.invalid/c/QUEUED");ok((await reg("QUEUED",q)).status==="REGISTRADA","register queued");
  const queued=dispatch({type:"pilotStart",alias:"QUEUED",chat:"QUEUED",text:template,explicit:true,supervised:true,auto:{delayMs:10000,limit:2}});selectedPilot="QUEUED";
  const stopQueued=dispatch({type:"pilotPause",chat:selectedPilot,explicit:true});
