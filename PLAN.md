@@ -166,3 +166,6 @@ No expirar un cierre READY plausible por falta temporal de footer; no autorizar 
 
 ### F6 — Candidata corregida 0.10.1
 CI integral de fixture positiva, paquete agrupado después de auditorías. Aceptación real focalizada; límites residuales y almacenamiento histórico explícitos. Sin permisos nuevos ni borrado, iPhone pausado.
+
+### F6 — Mejoras selectivas 0.11.0
+Gestión explícita de historial, exportación y protección referencial en candidata separada; validar UI, concurrencia y MV3 antes de publicar. Retención configurable opt-in y editor rico después de contraste; no límites arbitrarios ni permisos nuevos. Aceptación 0.10.1 independiente.

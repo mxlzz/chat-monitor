@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
+  "task": "H0.12.E13.F6.HISTORY.INTEGRATION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -180,7 +180,8 @@
     "H0.12.E13.F6.CLOSURE.PENDING.FIXTURE",
     "H0.12.E13.F6.CI.ISOLATION",
     "H0.12.E13.F6.AUDIT.CI.COMPLETE",
-    "H0.12.E13.F6.AUDIT.RELEASE.0101"
+    "H0.12.E13.F6.AUDIT.RELEASE.0101",
+    "H0.12.E13.F6.HISTORY.CONTRACT.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -251,7 +252,8 @@
     "evidence/H0.12-e13-f5-local-release.md",
     "evidence/H0.12-e13-f6-local-management.md",
     "audits/A-E13-010-restrictions.md",
-    "audits/A-E13-CLAUDE-011-comparison.md"
+    "audits/A-E13-CLAUDE-011-comparison.md",
+    "evidence/H0.12-e13-f6-history-011.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -284,13 +286,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
-    "description": "Titular instala 0.10.1 sobre misma carpeta tras pausar; reconecta si navegador perdió permiso. Uso normal en un chat elegido y observar continuidad en segundo plano/recarga, estado de entrega y almacenamiento. Informar resultado, sin repetir ensayos positivos. Si almacenamiento está cerca de cuota, evaluar exportación y retención explícita antes de borrar; si DOM real falla, contrastar síntoma con traza mínima privada no publicada.",
-    "expected_evidence": "audits/A-E13-010-restrictions.md",
-    "acceptance": "Titular confirma comportamiento real o incidencia concreta de continuidad y reconexión; no exigir batería redundante ni certificar ProseMirror/Deep Research universal."
+    "task": "H0.12.E13.F6.HISTORY.INTEGRATION",
+    "description": "Contrastar candidata 0.11.0 con nuevos controles popup, concurrencia y MV3; luego retención opt-in y editor rico sin normalización. No instalar todavía.",
+    "expected_evidence": "evidence/H0.12-e13-f6-history-011.md",
+    "acceptance": "Pruebas integradas positivas y regresiones, sin pérdida de entregas ni referencias; aceptación real 0.10.1 sigue pendiente."
   },
-  "last_confirmed_base": "e89f57aaff025dff983cc2f35be12554b6dca04a",
-  "last_change": "0.10.1 agrupada: CI 47687529005 success (181 worker,185 DOM,81 popup,21 contrato,20+11 MV3), candidata 201 worker/81 popup V8; ZIP 4f02df27a60ae8197442fed4431ffd3f94fcafb4, aceptación real focalizada pendiente.",
+  "last_confirmed_base": "b9d0b7cc32041760cacd69ad40402ea73714bdc7",
+  "last_change": "Candidata 0.11.0: gestión de historial y pruebas sintéticas modelo/worker positivas; nuevas pruebas UI y MV3 pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -334,6 +336,11 @@
       "scope": "0.10.1 candidata agrupada, CI fixture integral positiva, aceptación real focalizada; sin nuevos permisos ni borrado.",
       "next": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
       "evidence": "audits/A-E13-010-restrictions.md"
+    },
+    "HISTORY": {
+      "status": "ready",
+      "evidence": "evidence/H0.12-e13-f6-history-011.md",
+      "next": "H0.12.E13.F6.HISTORY.INTEGRATION"
     }
   }
 }
