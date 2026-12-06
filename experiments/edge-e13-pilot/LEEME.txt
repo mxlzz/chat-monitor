@@ -1,0 +1,9 @@
+Chat Monitor 0.7.0 — piloto supervisado, no versión definitiva.
+Se preserva 0.6.1 y los permisos activeTab, scripting, storage. No endpoints privados, ni keepalive artificial, ni reintentos.
+1. Reemplazá archivos de la carpeta anterior y pulsá Recargar. Conservá respaldo 0.6.1. Reconectá un chat descartable existente con su alias (no una investigación activa).
+2. Escribí en Mensaje: Escribí tres oraciones breves de prueba. Terminá con este marcador exacto en un párrafo independiente, sin formato ni texto posterior: [[CM:READY:{{CM_NONCE}}]]
+3. Pulsá Iniciar piloto (envío inicial + 2) y confirmá. Dejá el chat abierto y supervisá sin intervenir. El mensaje elegido se repite con un desafío nuevo en cada envío. No hace falta volver a pulsar el botón.
+4. Esperá hasta tres respuestas (una inicial y hasta dos continuaciones). La demora se cuenta desde el cierre observable estable, no desde el marcador durante generación. Si se detiene antes, no reintentes a ciegas. Actualizar estado muestra informe y situación del piloto.
+5. Pausar piloto / pausa global cancela el piloto, no deshace un envío ya efectuado. También se detiene ante interacción humana, estado no READY, pérdida de continuidad, error, cambio de documento o reinicio. Si no se confirma pausa, cerrá el chat de prueba. No recuperar órdenes pendientes automáticamente. Conciliar solo tras revisar el chat.
+6. Pasá resultado: número de envíos, si se detuvo al límite, si hubo duplicados y último informe si se detuvo antes. No usar en chats reales de trabajo en esta fase.
+El cierre observable (marcador fresco, control de respuesta y Stop ausente) no certifica éxito interno; fallo silencioso idéntico puede ser indistinguible. El modo piloto se inicia solo por acción explícita, un chat y dos continuaciones máximo. Estos son límites del piloto, no del producto final.
