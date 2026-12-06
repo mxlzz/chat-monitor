@@ -70,6 +70,20 @@ async function verifyPopup(profileSource,popupSource){
  ok(!livePause.disabled&&idlePause.disabled&&!els.pilotPauseAll.disabled,'busy UI keeps available pauses and inactive pause disabled');
  release();await opening;blockOpen=null;
  ok(!livePause.disabled&&idlePause.disabled,'unlock preserves prior disabled state');
+ const getCard=name=>els.overviewCards.children.find(c=>c.children[0].textContent===name);
+ const manage=c=>c.children.at(-2);
+ const menu=manage(getCard('B'));menu.open=true;menu.ontoggle();menu.children[1].value='Nombre nuevo B';menu.children[1].oninput();
+ await els.overviewRefresh.onclick();const refreshed=manage(getCard('B'));
+ ok(refreshed.open&&refreshed.children[1].value==='Nombre nuevo B','preserve card rename draft and expanded state');
+ const oldSelection=els.target.value;await refreshed.children[2].onclick();
+ ok(rows.some(r=>r.chat==='B'&&r.alias==='Nombre nuevo B')&&els.target.value===oldSelection,'rename nonselected exact chat without switching selected target');
+ ok(calls.some(m=>m.type==='renameTarget'&&m.chat==='B'&&m.alias==='B'&&m.name==='Nombre nuevo B'),'card rename stable identity');
+ confirmed=false;const countBefore=calls.length;await manage(getCard('Nombre nuevo B')).children[3].onclick();
+ ok(calls.length===countBefore&&rows.some(r=>r.chat==='B'),'remove canceled');
+ confirmed=true;await manage(getCard('Nombre nuevo B')).children[3].onclick();
+ ok(!rows.some(r=>r.chat==='B')&&rows.some(r=>r.chat==='F'),'card remove exact target only');
+ ok(calls.some(m=>m.type==='forgetTarget'&&m.chat==='B'&&m.alias==='Nombre nuevo B'&&m.explicit),'card removal uses existing confirmed path');
+ ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'management does not send');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),db=chrome.storage.local;
-let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;
+let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;const cardNames=new Map(),cardExpanded=new Set();
 const draftKey=chat=>'cm071-draft-'+chat, selectionKey='cm071-selected-chat';
 function localRead(key){try{return localStorage.getItem(key);}catch{return null;}}
 function localWrite(key,value){try{localStorage.setItem(key,value);return true;}catch{return false;}}
@@ -20,6 +20,19 @@ function requireTarget(){if(!selected())throw Error('Seleccioná un destino.');r
 $('target').onchange=lock(async()=>{keep();choose($('target').value);if(chosen)renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
 $('openPanel').onclick=lock(async()=>{await chrome.tabs.create({url:chrome.runtime.getURL('popup.html')});});
 $('addProtocol').onclick=lock(async()=>{const previous=$('message').value;const next=CMF4.withContinuationProtocol(previous);$('message').value=next;keep();tell(next===previous?'El mensaje ya tiene marcador READY.':'Protocolo añadido al mensaje. Revisalo antes de iniciar.');});
+async function renameRow(row,name){
+ if(!CMF4.validAlias(name))throw Error('Ingresá un nombre válido.');
+ keep();const current=selected()?.chat===row.chat;
+ const r=await call('renameTarget',{alias:row.alias,chat:row.chat,name,explicit:true});
+ if(r.status==='NOMBRE ACTUALIZADO'){cardNames.delete(row.chat);await load(current?name:chosen);await refreshPilot();}
+ tell(r.status);
+}
+async function removeRow(row){
+ if(!confirm('¿Quitar «'+row.alias+'» del monitor? No elimina el chat de ChatGPT. Los informes y entregas inciertas se conservan.'))return;
+ keep();const r=await call('forgetTarget',{alias:row.alias,chat:row.chat,explicit:true});
+ if(r.status==='ACCESO RETIRADO'){cardNames.delete(row.chat);cardExpanded.delete(row.chat);localRemove(draftKey(row.chat));if(localRead(selectionKey)===row.chat)localRemove(selectionKey);await load('');await refreshPilot();}
+ tell(r.status);
+}
 function overviewNode(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 async function refreshOverview(){
  const rev=++overviewRevision;
@@ -40,15 +53,22 @@ async function refreshOverview(){
    const select=overviewNode('button','Seleccionar');select.onclick=lock(async()=>{keep();await load(row.alias);if(selected()?.chat!==row.chat){tell('El destino cambió; actualizá el panel.');return;}renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
    actions.append(select);
    const pause=overviewNode('button','Pausar','overview-pause');pause.disabled=!session?.active;pause.onclick=async()=>{try{const result=await call('pilotPause',{chat:row.chat,explicit:true});tell(result.status);await refreshPilot();}catch{tell('No se confirmó la pausa; revisá el chat.');}};
-   actions.append(pause);card.append(actions);cards.append(card);
+   actions.append(pause);
+   const management=overviewNode('details',undefined,'card-management');
+   management.open=cardExpanded.has(row.chat);management.ontoggle=()=>{if(management.open)cardExpanded.add(row.chat);else cardExpanded.delete(row.chat);};
+   management.append(overviewNode('summary','Administrar'));
+   const name=overviewNode('input');name.value=cardNames.get(row.chat)??row.alias;name.oninput=()=>cardNames.set(row.chat,name.value);name.maxLength=120;name.setAttribute?.('aria-label','Nuevo nombre de '+row.alias);
+   const rename=overviewNode('button','Renombrar');rename.onclick=lock(()=>renameRow(row,name.value.trim()));
+   const remove=overviewNode('button','Quitar del monitor');remove.onclick=lock(()=>removeRow(row));
+   management.append(name);management.append(rename);management.append(remove);card.append(management);card.append(actions);cards.append(card);
   }
   if(!items.length)cards.append(overviewNode('p','Todavía no hay destinos registrados.','muted'));
  }catch{if(rev===overviewRevision){$('overviewCards').replaceChildren();$('overviewCount').textContent='No se pudo actualizar el resumen; estado desconocido.';}}
 }
 $('overviewRefresh').onclick=()=>refreshOverview();
-chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;refreshOverview();},750);});
+chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;if(!busy&&!document.activeElement?.closest?.('.card-management'))refreshOverview();},750);});
 $('register').onclick=lock(async()=>{tell('Registrando chat…');keep();const [tab]=await chrome.tabs.query({active:true,currentWindow:true});const route=CMF4.route(tab?.url);if(!route)throw Error('Abrí un chat existente de ChatGPT.');const prior=rows.find(r=>r.chat===route.chat);const alias=$('alias').value.trim()||prior?.alias||'';if(!CMF4.validAlias(alias))throw Error('Ingresá un nombre de hasta 120 caracteres, sin saltos de línea ni caracteres de control.');if(prior&&prior.alias!==alias)throw Error('Este chat ya tiene el alias '+prior.alias+'. Usá ese nombre para reconectarlo.');$('alias').value=alias;const r=await call('registerTarget',{alias,tabId:tab.id,url:tab.url,explicit:true});tell(r.status||'No se confirmó el registro.');if(r.status==='REGISTRADA'){await load(alias);tell('Destino registrado: '+alias);await refreshOverview();}});
-$('rename').onclick=lock(async()=>{requireTarget();keep();const name=$('renameName').value.trim();if(!CMF4.validAlias(name))throw Error('Ingresá un nombre válido.');const r=await call('renameTarget',{alias:chosen,name,explicit:true});if(r.status==='NOMBRE ACTUALIZADO'){await load(name);await refreshPilot();}tell(r.status);});
+$('rename').onclick=lock(async()=>{requireTarget();await renameRow(selected(),$('renameName').value.trim());});
 $('send').onclick=lock(async()=>{requireTarget();keep();const v=settings();const saved=await call('saveTarget',v);if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);renderReport(await call('sendTarget',v));});
 async function refreshPilot(){const r=await call('pilotStatus');const sessions=(r.sessions||[]).filter(p=>p.alias||p.chat);$('pilotStatus').textContent=sessions.length?sessions.map(p=>(p.alias||p.chat)+' · '+p.status+' · '+(p.attempt||0)+'/'+(p.limit||'—')+(p.reason?' · '+p.reason:'')).join('\n'):'Sin sesiones';await refreshOverview();}
 $('pilotStart').onclick=lock(async()=>{requireTarget();keep();const v={...settings(),auto:automaticSettings()};if(!v.text.includes('[[CM:READY:{{CM_NONCE}}]]'))throw Error('Incluí el marcador READY con {{CM_NONCE}} en el mensaje.');if(!confirm('Confirmá sesión automática personal supervisada: '+v.auto.limit+' continuaciones, demora de '+v.auto.delayMs/1000+' s.'))return;const saved=await call('saveTarget',v);if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);renderReport(await call('pilotStart',{...v,supervised:true}));await refreshPilot();});
@@ -59,7 +79,7 @@ $('refresh').onclick=lock(async()=>{requireTarget();renderReport(await call('sta
 $('stop').onclick=lock(async()=>{requireTarget();renderReport(await call('stopTarget',{alias:chosen}));});
 $('reconcile').onclick=lock(async()=>{requireTarget();if(confirm('Confirmá que revisaste el chat original y que no hay un envío en curso. Esto no reenvía nada.'))renderReport(await call('reconcileTarget',{alias:chosen,humanVerified:true}));});
 $('save').onclick=lock(async()=>{requireTarget();keep();const r=await call('saveTarget',{...settings(),auto:automaticSettings()});tell(r.status);await refreshPilot();});
-$('forget').onclick=lock(async()=>{requireTarget();if(!confirm('¿Quitar este acceso? Los informes y entregas inciertas se conservan.'))return;const r=await call('forgetTarget',{alias:chosen,explicit:true});if(r.status==='ACCESO RETIRADO'){const removed=selected();if(removed){localRemove(draftKey(removed.chat));if(localRead(selectionKey)===removed.chat)localRemove(selectionKey);}await load('');await refreshOverview();}tell(r.status);});
+$('forget').onclick=lock(async()=>{requireTarget();await removeRow(selected());});
 $('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');await chrome.tabs.create({url:r.url});});
 $('latest').onclick=lock(async()=>{requireTarget();renderReport(await call('latestTarget',{alias:chosen}));});
 $('copy').onclick=lock(async()=>{const v=$('report');v.focus();v.select();try{await navigator.clipboard.writeText(v.value);tell('Informe copiado.');}catch{tell('Texto seleccionado: Ctrl+C.');}});

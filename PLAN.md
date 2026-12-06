@@ -121,3 +121,6 @@ CI 47657757734 positiva. Propuesta de candidata única con motor intacto, panel 
 
 ### E13 F5 — Uso local personal supervisado aprobado
 0.9.0 empaquetada con configuración finita libre de restricciones de ensayo, panel/protocolo y guardias existentes. Aceptación focalizada en nuevas capacidades, no repetir A/B; luego evaluar R5. No autorización desatendida general ni cambio de objetivo.
+
+### E13 F6 — Prioridad local y pausa R5 (2026-12-06)
+Por decisión del titular se pausa iPhone/remoto sin eliminar R5 del objetivo. Avanzar gestión por tarjeta, contrato de proyectos y reemplazo de conversación, novedades individuales y generales, avisos Windows. Reutilizar registro y guardias; separar eventos operativos de informes sustantivos, no ampliar extracción; permiso notifications sujeto a aprobación antes de activar. Agrupar una sola candidata, aceptación F5 independiente pendiente.

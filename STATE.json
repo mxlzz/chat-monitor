@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F5.LOCAL.RELEASE.ACCEPTANCE",
+  "task": "H0.12.E13.F6.PROJECTS.CONTRACT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -149,7 +149,9 @@
     "H0.12.E13.F5.LOCAL.PANEL.CI",
     "H0.12.E13.F5.LOCAL.RELEASE.SCOPE.REVIEW",
     "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
-    "H0.12.E13.F5.LOCAL.RELEASE.PACKAGE"
+    "H0.12.E13.F5.LOCAL.RELEASE.PACKAGE",
+    "H0.12.E13.F6.LOCAL.PRIORITIES",
+    "H0.12.E13.F6.CARD.MANAGEMENT.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -217,7 +219,8 @@
     "evidence/H0.12-e13-f3-pilot-adapter.md",
     "evidence/H0.12-e13-f3-pilot-real-candidate.md",
     "evidence/H0.12-e13-f3-multidestination.md",
-    "evidence/H0.12-e13-f5-local-release.md"
+    "evidence/H0.12-e13-f5-local-release.md",
+    "evidence/H0.12-e13-f6-local-management.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -249,13 +252,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F5.LOCAL.RELEASE.ACCEPTANCE",
-    "description": "Titular pausa pilotos, actualiza misma carpeta a 0.9.0, abre panel, verifica registros y protocolo añadido, elige configuración propia y activa una sesión supervisada. Informar si funciona, sin repetir A/B ni exigir conteos de ensayos previos. Luego evaluar R5 privado.",
-    "expected_evidence": "evidence/H0.12-e13-f5-local-release.md",
-    "acceptance": "Panel y popup comparten destinos, mensaje/protocolo editable, demora y límite finito elegidos sin cupos de ensayo, inicio explícito y pausa disponible; resultado reportado y límites conocidos. No certificar R4 universal."
+    "task": "H0.12.E13.F6.PROJECTS.CONTRACT",
+    "description": "Diseñar y probar contrato de proyecto estable y sucesión de chats, migración no destructiva del registro 0.9.0, reemplazo explícito sin transferencia de sesiones/leases ni borrado de historial; agrupar UI y novedades operativas en candidata única tras CI. F5 aceptación 0.9.0 sigue independiente pendiente.",
+    "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
+    "acceptance": "Proyecto independiente de chat/alias, varias líneas activas, sucesor vinculado explícitamente, historial antiguo preservado, no reenvío/activación implícita, sin permiso nuevo."
   },
-  "last_confirmed_base": "8b0f3c7e04d44dc0e520314a8b5614dfad5d4071",
-  "last_change": "Uso personal local supervisado aprobado; 0.9.0 empaquetada, 107 worker y 42 popup V8; ZIP c80463c1fdcb69e09bc6560d6e0196ecae42b704; aceptación local focalizada pendiente.",
+  "last_confirmed_base": "0533993aac1694da03b1e8049db595c4922ebaaa",
+  "last_change": "iPhone/R5 pausado por titular; gestión desde tarjetas en fixture 49 popup positivas; novedades y avisos planificados con alcance separado; 0.9.0 aceptación real pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -289,6 +292,16 @@
       "next": "H0.12.E13.F5.LOCAL.RELEASE.ACCEPTANCE",
       "scope": "0.9.0 empaquetada, uso personal local supervisado aprobado; aceptación focalizada pendiente.",
       "evidence": "evidence/H0.12-e13-f5-local-release.md"
+    },
+    "R5": {
+      "status": "deferred",
+      "scope": "Pausado explícitamente por titular el 2026-12-06; no desarrollar remoto ni push iPhone hasta nueva decisión."
+    },
+    "F6": {
+      "status": "ready",
+      "scope": "Gestión local, proyectos, novedades y avisos; tarjeta fixture positiva, contrato de proyecto/reemplazo siguiente; sin permisos nuevos.",
+      "next": "H0.12.E13.F6.PROJECTS.CONTRACT",
+      "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }
 }

@@ -38,3 +38,6 @@ Autoevaluación: run 47657757734 success, 1208 aserciones acumuladas; engine fix
 
 ## Adenda — candidata 0.9.0
 Autoevaluación: titular aprueba alcance local supervisado configurable; fuente fixture CI 47657757734 (1208 acumuladas), 107 worker y 42 popup V8 de candidata con ruta aislada, permisos idénticos y ZIP verificado. No CI integral exacta de variante ni prueba real 0.9.0. R4 residual, R5 pendiente. WAITING aceptación focalizada.
+
+## Adenda — F6 gestión local
+Autoevaluación: R5 diferido por titular; tarjeta renombrar/quitar reutiliza operaciones verificadas, 49 popup V8, CI pendiente. No borrar chat ni informes, no modificar worker ni permisos. Novedades sustantivas no autorizadas por permiso de marcador; alternativa manual, avisos nativos requieren permiso opcional. Proyecto/sucesión siguiente. F5 aceptación real pendiente. READY.
