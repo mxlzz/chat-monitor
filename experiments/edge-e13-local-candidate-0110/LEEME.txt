@@ -19,3 +19,5 @@ ALCANCE Y VALIDACIÓN
 Sin permisos de host nuevos, extracción de cuerpos, endpoints privados, keepalive artificial, reintentos automáticos, servicio remoto o coste. Uso local supervisado. Cierre observable no certifica éxito interno de ChatGPT frente a fallos silenciosos. Pruebas aisladas y DOM sintético de retardos, fases, cierre tardío, editor, identidad y almacenamiento; el navegador real de ChatGPT, incluidos ProseMirror y Deep Research, requiere contraste de uso. iPhone pausado.
 
 CANDIDATA EN DESARROLLO (no instalar): gestión de historial explícita, pendiente de pruebas nativas e integración final. Exportación privada local; registros activos, inciertos y referenciados protegidos. No retención automática.
+
+Retención automática opcional: cantidad elegida, confirmación y revocación. Editor rico: alternativa sintética local ante rechazo completo; conserva exactitud y no cambia foco.

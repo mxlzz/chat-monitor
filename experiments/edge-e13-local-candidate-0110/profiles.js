@@ -54,7 +54,7 @@ function groups(state,rows){
 return {empty,addProject,renameProject,attach,replace,inheritedSettings,groups};})();
 
  const history=(()=>{
- const index='cm046Index',journal='cmF8HistoryCleanup',readKey='cmF8NewsRead';
+ const index='cm046Index',journal='cmF8HistoryCleanup',readKey='cmF8NewsRead',policyKey='cmF8HistoryPolicy';
  const terminal=new Set(['MARKER_RECEIVED','NOT_SENT','RECONCILED','MANUAL']);
  const idOk=id=>typeof id==='string'&&/^OBS[A-F0-9]+$/.test(id);
  const jk=id=>'cm046-job-'+id,rk=id=>'cm046-report-'+id,ck=id=>'cm046-cancel-'+id;
@@ -98,7 +98,14 @@ return {empty,addProject,renameProject,attach,replace,inheritedSettings,groups};
   if(!Array.isArray(idx)||p.ids.some(id=>refs.has(id)||idx.some(x=>x.id===id)||data[rk(id)]&&(data[rk(id)].active!==false||!terminal.has(data[rk(id)].delivery))))throw Error('LIMPIEZA PROTEGIDA; REVISÁ');
   return p.ids.flatMap(id=>[jk(id),rk(id),ck(id)]);
  }
- return {entries,selection,exportEntries,plan,cleanup,journal};
+ function policy(data){const p=data[policyKey];return p?.enabled===true&&Number.isSafeInteger(p.keepPerChat)&&p.keepPerChat>0?{enabled:true,keepPerChat:p.keepPerChat}:{enabled:false,keepPerChat:Number.isSafeInteger(p?.keepPerChat)&&p.keepPerChat>0?p.keepPerChat:null};}
+ function retention(data){
+  const p=policy(data);if(!p.enabled||data[journal])return [];
+  const counts=new Map(),result=[];
+  for(const x of entries(data)){if(!x.chat)continue;const count=(counts.get(x.chat)||0)+1;counts.set(x.chat,count);if(count>p.keepPerChat&&x.eligible)result.push({id:x.id,signature:x.signature});}
+  return result;
+ }
+ return {entries,selection,exportEntries,plan,cleanup,journal,policyKey,policy,retention};
  })();
  return {history,compactReport,projects,states,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,withContinuationProtocol};
 })();

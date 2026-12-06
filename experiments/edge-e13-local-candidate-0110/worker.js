@@ -160,9 +160,10 @@ function refreshBadge(){
 }
 chrome.storage.onChanged?.addListener((changes,area)=>{
  if(!['local','session'].includes(area))return;
+ if(area==='local'&&Object.entries(changes).some(([k,v])=>k.startsWith('cm046-report-')&&v.newValue?.active===false&&v.oldValue?.active!==false))scheduleHistoryRetention();
  if(Object.keys(changes).some(k=>k===prefsKey||k===alertsReadKey||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))refreshBadge();
 });
-chrome.runtime.onStartup?.addListener(()=>refreshBadge());
+chrome.runtime.onStartup?.addListener(()=>{refreshBadge();scheduleHistoryRetention();});
 chrome.runtime.onInstalled?.addListener(()=>refreshBadge());
 // Reconnect only the already selected logical chat in its original tab, with existing browser access.
 async function reconnectTarget(m){
@@ -309,6 +310,23 @@ async function reconcileTarget(m,t,tab){
  }finally{locks.delete(tab.id);}
 }
 
+let historyScheduled=false,historyDirty=false;
+function scheduleHistoryRetention(){
+ historyDirty=true;if(historyScheduled)return;historyScheduled=true;
+ (async()=>{try{while(historyDirty){historyDirty=false;await runHistoryRetention();}}catch{}finally{historyScheduled=false;if(historyDirty)scheduleHistoryRetention();}})();
+}
+async function runHistoryRetention(){
+ return indexTxn(async()=>{
+  const H=CMF4.history,policy=await get(H.policyKey);
+  if(policy?.enabled!==true)return {count:0};
+  const data=await db.get(null),items=H.retention(data);
+  if(!items.length)return {count:0};
+  await db.set(H.plan(data,items).write);
+  const keys=H.cleanup(await db.get(null));
+  try{await db.remove(keys);await db.remove(H.journal);}catch{return err('LIMPIEZA PENDIENTE; REVISÁ HISTORIAL');}
+  refreshBadge();return {count:items.length};
+ });
+}
 async function historyAction(m){
  if(m.explicit!==true)return err('ACCIÓN DE HISTORIAL NO CONFIRMADA');
  const scope={chat:typeof m.chat==='string'?m.chat:null,project:typeof m.project==='string'?m.project:null,before:typeof m.before==='string'?m.before:null};
@@ -316,7 +334,12 @@ async function historyAction(m){
  return indexTxn(async()=>{
   try{
    const data=await db.get(null),H=CMF4.history;
-   if(m.type==='historyPreview')return {entries:H.entries(data,scope),pending:!!data[H.journal]};
+   if(m.type==='historyPreview')return {entries:H.entries(data,scope),pending:!!data[H.journal],policy:H.policy(data),retentionCandidates:H.retention(data).length};
+   if(m.type==='historySavePolicy'){
+    if(typeof m.enabled!=='boolean'||(m.enabled&&(!Number.isSafeInteger(m.keepPerChat)||m.keepPerChat<1)))return err('POLÍTICA INVÁLIDA');
+    await db.set({[H.policyKey]:{enabled:m.enabled,keepPerChat:m.enabled?m.keepPerChat:H.policy(data).keepPerChat}});
+    return err(m.enabled?'RETENCIÓN AUTOMÁTICA HABILITADA':'RETENCIÓN AUTOMÁTICA DESACTIVADA');
+   }
    if(m.type==='historyExport')return {export:H.exportEntries(data,scope)};
    if(m.type==='historyDelete'){const plan=H.plan(data,m.items);await db.set(plan.write);}
    else if(m.type!=='historyFinishCleanup')return err('ACCIÓN NO ADMITIDA');
@@ -344,7 +367,7 @@ async function dispatch(m,pilot=null){
    }
   }
  }
- if(['historyPreview','historyExport','historyDelete','historyFinishCleanup'].includes(m.type))return historyAction(m);
+ if(['historyPreview','historyExport','historyDelete','historyFinishCleanup','historySavePolicy'].includes(m.type))return historyAction(m);
  if(['listProjects','createProject','renameProject','attachProject','replaceProjectChat'].includes(m.type))return projectAction(m);
  if(['targetNews','generalNews'].includes(m.type))return operationalNews({...m,allVersions:false});
  if(m.type==='ackNews')return acknowledgeNews(m);

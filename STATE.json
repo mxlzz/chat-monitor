@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.HISTORY.INTEGRATION",
+  "task": "H0.12.E13.F6.CANDIDATE.011.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -181,7 +181,9 @@
     "H0.12.E13.F6.CI.ISOLATION",
     "H0.12.E13.F6.AUDIT.CI.COMPLETE",
     "H0.12.E13.F6.AUDIT.RELEASE.0101",
-    "H0.12.E13.F6.HISTORY.CONTRACT.FIXTURE"
+    "H0.12.E13.F6.HISTORY.CONTRACT.FIXTURE",
+    "H0.12.E13.F6.HISTORY.UI.RETENTION.FIXTURE",
+    "H0.12.E13.F6.EDITOR.RICH.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -286,13 +288,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.HISTORY.INTEGRATION",
-    "description": "Contrastar candidata 0.11.0 con nuevos controles popup, concurrencia y MV3; luego retención opt-in y editor rico sin normalización. No instalar todavía.",
+    "task": "H0.12.E13.F6.CANDIDATE.011.CI",
+    "description": "Verificar CI exacta de candidata y regresiones DOM; contraste MV3 de historial y versión mínima del navegador; empaquetar conjuntamente solo si validado.",
     "expected_evidence": "evidence/H0.12-e13-f6-history-011.md",
-    "acceptance": "Pruebas integradas positivas y regresiones, sin pérdida de entregas ni referencias; aceptación real 0.10.1 sigue pendiente."
+    "acceptance": "CI positiva, persistencia y fallos MV3 contrastados; sin nuevos permisos ni normalización. Aceptación real 0.10.1 aún pendiente."
   },
-  "last_confirmed_base": "b9d0b7cc32041760cacd69ad40402ea73714bdc7",
-  "last_change": "Candidata 0.11.0: gestión de historial y pruebas sintéticas modelo/worker positivas; nuevas pruebas UI y MV3 pendientes.",
+  "last_confirmed_base": "70b0a7d15b3dd02ca49663f2e4bb536104dd109b",
+  "last_change": "0.11.0 candidata: 35 historia/97 popup/201 worker V8, retención opt-in y editor rico, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -340,7 +342,11 @@
     "HISTORY": {
       "status": "ready",
       "evidence": "evidence/H0.12-e13-f6-history-011.md",
-      "next": "H0.12.E13.F6.HISTORY.INTEGRATION"
+      "next": "H0.12.E13.F6.CANDIDATE.011.CI"
+    },
+    "EDITOR": {
+      "status": "ready",
+      "next": "H0.12.E13.F6.CANDIDATE.011.CI"
     }
   }
 }

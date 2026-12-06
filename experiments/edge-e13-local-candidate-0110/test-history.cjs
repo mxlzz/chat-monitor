@@ -10,7 +10,7 @@ async function verifyHistory(profiles,worker,Encoder){
  const plan=H.plan(data,[selected]);ok(plan.write.cm046Index.length===6,'index filtered');ok(plan.write.cmF8NewsRead.OBS02==='keep'&&!plan.write.cmF8NewsRead.OBS01,'cursor only selected');ok(data.cm046Index.length===7,'pure plan');const pending={...data,...plan.write};ok(H.cleanup(pending).length===3,'cleanup keys');rejects(()=>H.plan(pending,[selected]),'pending blocked');rejects(()=>H.cleanup({...pending,'cm046-tab-9':'OBS01'}),'new ref protected');rejects(()=>H.cleanup({...pending,'cm046-report-OBS01':{active:true,delivery:'MANUAL'}}),'active protected');ok(H.cleanup({...pending,'cm046-job-OBS01':undefined,'cm046-report-OBS01':undefined}).length===3,'partial cleanup repeat');
  const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));let failRemove=false,failSet=false;const db={get:async k=>k===null?clone(data):{[k]:clone(data[k])},set:async v=>{if(failSet){failSet=false;throw Error('fixture quota');}Object.assign(data,clone(v));},remove:async k=>{if(failRemove){failRemove=false;throw Error('fixture remove');}for(const key of Array.isArray(k)?k:[k])delete data[key];}};
  const chrome={storage:{local:db,session:{get:async()=>({})}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,onMessage:{addListener(){}}}};
- const dispatch=new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",worker+"\nreturn dispatch;")(chrome,H===undefined?null:g.CMF4,()=>{},()=>0,()=>{});
+ const {dispatch,runHistoryRetention}=new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",worker+"\nreturn {dispatch,runHistoryRetention};")(chrome,g.CMF4,()=>{},()=>0,()=>{});
  const call=(type,extra={})=>dispatch({type,explicit:true,...extra});
  ok((await dispatch({type:'historyDelete',items:[selected]})).status.includes('NO CONFIRMADA'),'explicit required');
  ok((await call('historyPreview')).entries.length===7,'preview worker');
@@ -20,6 +20,18 @@ async function verifyHistory(profiles,worker,Encoder){
  ok((await call('historyPreview')).pending,'pending visible');
  ok((await call('historyFinishCleanup')).count===1&&!data[H.journal]&&!data['cm046-report-OBS01']&&!data['cm046-job-OBS01'],'resume cleanup');
  ok(data['cm046-report-OBS02']&&data['cm046-tab-1']==='OBS03'&&data['cm046-latch-1']==='OBS05'&&data['cmF7Pilot-A'].job==='OBS07','protected unchanged');
+
+ add('OBS08','A','MARKER_RECEIVED');add('OBS09','A','MARKER_RECEIVED');add('OBS0A','A','MARKER_RECEIVED');
+ ok((await runHistoryRetention()).count===0&&data['cm046-report-OBS08'],'disabled default');
+ ok((await call('historySavePolicy',{enabled:true,keepPerChat:0})).status==='POLÍTICA INVÁLIDA','invalid count');
+ ok((await call('historySavePolicy',{enabled:true,keepPerChat:250})).status.includes('HABILITADA'),'no fixed upper count');
+ ok((await runHistoryRetention()).count===0,'user 250 retained');
+ await call('historySavePolicy',{enabled:true,keepPerChat:2});
+ ok(data['cm046-report-OBS08'],'save alone not delete');
+ ok((await runHistoryRetention()).count===1&&!data['cm046-report-OBS08']&&data['cm046-report-OBS09']&&data['cm046-report-OBS0A'],'retention keeps two most recent');
+ ok(data['cm046-report-OBS02']&&data['cm046-report-OBS04']&&data['cm046-report-OBS05'],'retention protects active uncertainty and latch');
+ await call('historySavePolicy',{enabled:false});add('OBS0B','A','MARKER_RECEIVED');ok((await runHistoryRetention()).count===0&&data['cm046-report-OBS09'],'revocation');
+ const candidate=H.entries(data).find(x=>x.id==='OBS09');const parallel=await Promise.all([call('historyDelete',{items:[candidate]}),call('historyDelete',{items:[candidate]})]);ok(parallel.filter(x=>x.count===1).length===1&&parallel.filter(x=>x.status.includes('CAMBIÓ')).length===1,'serialized competing deletions');
  return n;
 }
 

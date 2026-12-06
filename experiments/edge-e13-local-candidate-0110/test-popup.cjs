@@ -2,11 +2,16 @@
 async function verifyPopup(profileSource,popupSource){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
- const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol","generalNews","newsTitle","newsReport","projectName","createProject","projectHistory","ackNews","alertsCount","alertsList","ackAlerts","reconnectAll","enableNotifications","disableNotifications","storageUsage"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
- const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol","generalNews","newsTitle","newsReport","projectName","createProject","projectHistory","ackNews","alertsCount","alertsList","ackAlerts","reconnectAll","enableNotifications","disableNotifications","storageUsage","historyChat","historyProject","historyBefore","historyPreview","historyRows","historySummary","historyExport","historyDelete","historyFinish","historyAuto","historyKeep","historySavePolicy"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),createTextNode:s=>{const n=new El("#text");n.textContent=s;return n;},querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
  const g={};new Function("globalThis",profileSource)(g);
- let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let projectState=g.CMF4.projects.empty(),newsRead=false,alertRead=false,permissionRequests=0,permissionRemovals=0,reviewPending=1;let clip="",confirmed=true,registerReply="normal",blockOpen=null;
+ let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let projectState=g.CMF4.projects.empty(),newsRead=false,alertRead=false,permissionRequests=0,permissionRemovals=0,reviewPending=1;let clip="",confirmed=true,registerReply="normal",blockOpen=null;let historyPending=true,historyPolicy={enabled:false,keepPerChat:null};const historyRows=[{id:"OBS01",chat:"A",alias:"Chat A",project:"P",projectName:"Project",date:"2026-01-01T00:00:00Z",delivery:"MARKER_RECEIVED",bytes:1500,eligible:true,signature:"one"},{id:"OBS02",chat:"B",alias:"Chat B",project:null,projectName:"Sin proyecto",date:"2026-01-02T00:00:00Z",delivery:"UNCERTAIN",bytes:500,eligible:false,reason:"ENTREGA NO RESUELTA",signature:"two"}];
  const chrome={permissions:{request:async p=>{permissionRequests++;return p.permissions[0]==='notifications';},remove:async()=>{permissionRemovals++;return true;}},storage:{local:{QUOTA_BYTES:10485760,getBytesInUse:async()=>2097152}},tabs:{query:async()=>[tab],create:async x=>{opened.push(x.url);if(blockOpen)await blockOpen;}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
+ if(m.type==='historyPreview')return {entries:historyRows.filter(x=>(!m.chat||x.chat===m.chat)&&(!m.project||x.project===m.project)&&(!m.before||Date.parse(x.date)<Date.parse(m.before))),pending:historyPending,policy:historyPolicy};
+ if(m.type==='historyExport')return {export:{format:1,records:historyRows.filter(x=>!m.chat||x.chat===m.chat)}};
+ if(m.type==='historyDelete'){for(const x of m.items){const i=historyRows.findIndex(y=>y.id===x.id&&y.signature===x.signature&&y.eligible);if(i>=0)historyRows.splice(i,1);}return {status:'HISTORIAL ELIMINADO'};}
+ if(m.type==='historyFinishCleanup'){historyPending=false;return {status:'HISTORIAL ELIMINADO'};}
+ if(m.type==='historySavePolicy'){historyPolicy={enabled:m.enabled,keepPerChat:m.keepPerChat||historyPolicy.keepPerChat};return {status:'POLÍTICA GUARDADA'};}
  const row=rows.find(r=>r.alias===m.alias);
  if(m.type==='reconnectTarget')return {status:'RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR'};
  if(m.type==='reconnectAll')return {results:rows.map(x=>({chat:x.chat,alias:x.alias,status:'CONEXIÓN VERIFICADA'}))};
@@ -31,7 +36,7 @@ async function verifyPopup(profileSource,popupSource){
  return {status:m.type,active:false,terminal:"UNKNOWN"};}}};
  const navigator={clipboard:{writeText:async s=>{clip=s;}}};
  const savedDrafts=new Map(),localStorage={getItem:k=>savedDrafts.get(k)??null,setItem:(k,v)=>savedDrafts.set(k,String(v)),removeItem:k=>savedDrafts.delete(k)};
- const reopen=()=>new Function("chrome","document","navigator","confirm","CMF4","localStorage",popupSource)(chrome,document,navigator,()=>confirmed,g.CMF4,localStorage);reopen();
+ const downloads=[];const fixtureUrl={createObjectURL:b=>{downloads.push(b);return "blob:fixture";},revokeObjectURL(){}};class FixtureBlob{constructor(parts){this.parts=parts;}};El.prototype.click=function(){};const reopen=()=>new Function("chrome","document","navigator","confirm","CMF4","localStorage","URL","Blob","setTimeout",popupSource)(chrome,document,navigator,()=>confirmed,g.CMF4,localStorage,fixtureUrl,FixtureBlob,()=>0);reopen();
  for(let i=0;i<12;i++)await Promise.resolve();
  ok(calls[0].type==="listTargets"&&!calls.some(x=>x.type==="sendTarget"),"no automatic action");
  els.alias.value="A";registerReply="missing";await els.register.onclick();ok(els.notice.textContent.includes("no respondió")&&rows.length===0,"missing worker reply visible");
@@ -146,6 +151,23 @@ async function verifyPopup(profileSource,popupSource){
  ok(permissionRequests===0,'no permission requested automatically');await els.enableNotifications.onclick();ok(permissionRequests===1,'optional permission via gesture');await els.disableNotifications.onclick();ok(permissionRemovals===1,'permission revocable');
  ok(calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length===beforeReconnect,'reconnect and permission controls no sends');
  reviewPending=1;await els.overviewRefresh.onclick();ok(els.reconcile.hidden===false,'unresolved reconciliation visible');reviewPending=0;await els.overviewRefresh.onclick();ok(els.reconcile.hidden===true,'no unnecessary reconcile button');
+
+ const priorHistoryCalls=calls.filter(x=>x.type==='historyDelete').length;
+ ok(priorHistoryCalls===0,'no implicit history removal');
+ await els.historyPreview.onclick();ok(els.historyRows.children.length===2,'preview two entries');
+ ok(els.historyRows.children[0].children[0].disabled===false&&els.historyRows.children[1].children[0].disabled===true,'protected disabled');
+ ok(els.historySummary.textContent.includes('2 informes')&&els.historyFinish.hidden===false,'summary and pending');
+ els.historyRows.children[0].children[0].checked=true;confirmed=false;await els.historyDelete.onclick();ok(calls.filter(x=>x.type==='historyDelete').length===priorHistoryCalls,'cancel no delete');
+ confirmed=true;els.historyChat.value='B';await els.historyDelete.onclick();ok(calls.filter(x=>x.type==='historyDelete').length===priorHistoryCalls,'changed scope requires refresh');
+ await els.historyPreview.onclick();ok(els.historyRows.children.length===1&&els.historyRows.children[0].children[0].disabled,'chat filter');
+ await els.historyExport.onclick();ok(downloads.length===1&&JSON.parse(downloads[0].parts[0]).records[0].id==='OBS02','local filtered export');
+ els.historyChat.value='A';await els.historyPreview.onclick();els.historyRows.children[0].children[0].checked=true;await els.historyDelete.onclick();ok(calls.findLast(x=>x.type==='historyDelete').items[0].signature==='one'&&historyRows.length===1,'confirmed exact selection');
+ await els.historyFinish.onclick();ok(historyPending===false&&els.historyFinish.hidden===true,'explicit cleanup finalization');
+ ok(!els.historyAuto.checked,'retention off default');els.historyAuto.checked=true;els.historyKeep.value='';await els.historySavePolicy.onclick();ok(!calls.some(x=>x.type==='historySavePolicy'),'no implicit limit');
+ els.historyKeep.value='250';confirmed=false;await els.historySavePolicy.onclick();ok(!calls.some(x=>x.type==='historySavePolicy'),'policy cancel');
+ confirmed=true;await els.historySavePolicy.onclick();ok(historyPolicy.enabled&&historyPolicy.keepPerChat===250,'user chosen count');
+ els.historyAuto.checked=false;await els.historySavePolicy.onclick();ok(!historyPolicy.enabled,'revocable');
+ ok(calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length===beforeReconnect,'history operations do not send');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
