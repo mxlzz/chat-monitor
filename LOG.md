@@ -406,3 +406,6 @@ Run 47634299912 / job 146033749290 success: 41+105+40, 12 nuevas aserciones nati
 
 ## 2026-12-06 — E13 alcance personal confirmado y reanudación independiente
 Titular confirma procedencia del soporte de aclaración favorable; se acepta atestación específica, sin autenticación independiente ni publicación de correspondencia. No pedir nueva consulta. R4 mantiene bloqueo técnico de finalización; se retoma R3 explícito conforme paralelización aprobada, núcleo E13 y permisos existentes, sin UI nueva ni ciclos. READY F4.EXPLICIT.CANDIDATE. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-06 — E13 F4 candidato explícito 0.6.0
+Se adapta núcleo E13 corregido, permisos idénticos, registro/reconexión por alias y documento, popup mínimo, texto elegido, informes y conciliación, sin R4. 41 aserciones de modelo y siete rutas reales puras; CI nativa pendiente y paquete no publicado. No acceso real desde agente. [Evidencia](evidence/H0.12-e13-f4-explicit-candidate.md).

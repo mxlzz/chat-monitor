@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F4.EXPLICIT.CANDIDATE",
+  "task": "H0.12.E13.F4.EXPLICIT.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -204,13 +204,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F4.EXPLICIT.CANDIDATE",
-    "description": "Preparar una única integración candidata de órdenes explícitas multidestino reutilizando E13, perfiles y permisos temporales existentes. Validar identidad, reserva, texto elegido, cancelación y recuperación en fixture/CI; no activar R4, no instalar ni acceder a cuenta real desde agente. Agrupar antes de prueba local del propietario. Mantener UI congelada y R4 pendiente de discriminante nuevo.",
-    "expected_evidence": "evidence/H0.12-e13-f4-explicit-candidate.md",
-    "acceptance": "Candidato funcional R3 con acción humana por orden, destino y documento verificados, no duplicados, incertidumbre conservada, no transporte autónomo ni permisos nuevos; pruebas de regresión y alcance explícito. No declarar cumplimiento total."
+    "task": "H0.12.E13.F4.EXPLICIT.CI",
+    "description": "Verificar CI del candidato explícito, comprobar controles del popup y empaquetar exclusivamente carpeta de versión si pasa. Mantener no autoenvío y no probar en cuenta real desde agente.",
+    "expected_evidence": "evidence/H0.12-e13-f4-explicit-candidate.md (validación y paquete)",
+    "acceptance": "Regresiones candidato, controles funcionales, ZIP comprobado y ensayo agrupado local pendiente. Sin permisos nuevos, sin R4."
   },
-  "last_confirmed_base": "54f98f1705785c64322c4b76a7523455c950e171",
-  "last_change": "Procedencia favorable confirmada por titular; se cierra solicitud de permiso acotado. READY integración R3 explícita independiente; R4 bloqueado por suficiencia terminal.",
+  "last_confirmed_base": "3316f2e7fe9a411de812ebc4b1ee7dc8de6be40a",
+  "last_change": "Candidato 0.6.0 explícito preparado; CI y paquete pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -234,8 +234,8 @@
     },
     "F4": {
       "status": "ready",
-      "scope": "Integración funcional de R3 explícito, sin ciclos, sin interfaz nueva, alcance personal previamente consultado",
-      "next": "H0.12.E13.F4.EXPLICIT.CANDIDATE"
+      "next": "H0.12.E13.F4.EXPLICIT.CI",
+      "scope": "Candidato 0.6.0 explícito, no R4"
     }
   }
 }

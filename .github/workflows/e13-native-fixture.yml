@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'experiments/e13-functional-core-offline/**'
+      - 'experiments/edge-e13-explicit/**'
       - '.github/workflows/e13-native-fixture.yml'
 permissions: {}
 jobs:
@@ -27,3 +28,5 @@ jobs:
           node experiments/e13-functional-core-offline/test-core.cjs
           node experiments/e13-functional-core-offline/test-continuation.cjs
           CHROME_BIN=google-chrome node experiments/e13-functional-core-offline/test-native.cjs
+          node experiments/edge-e13-explicit/test-core.cjs
+          CHROME_BIN=google-chrome node experiments/edge-e13-explicit/test-native.cjs
