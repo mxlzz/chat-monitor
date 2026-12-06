@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),db=chrome.storage.local;
-let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;const cardNames=new Map(),cardExpanded=new Set();
+let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;let projectData=CMF4.projects.empty();const cardNames=new Map(),cardExpanded=new Set();
 const draftKey=chat=>'cm071-draft-'+chat, selectionKey='cm071-selected-chat';
 function localRead(key){try{return localStorage.getItem(key);}catch{return null;}}
 function localWrite(key,value){try{localStorage.setItem(key,value);return true;}catch{return false;}}
@@ -45,18 +45,38 @@ async function prepareResume(row,state,session){
  tell(resumeAdvice(state,session)+' Preparación únicamente: todavía no se envió nada.');
  $('seedMessage').focus();
 }
+function formatNews(entries,general){
+ if(!entries.length)return 'Todavía no hay novedades operativas guardadas.';
+ const sections=new Map();
+ for(const x of entries){const key=general?(x.projectId||'ungrouped'):'chat';if(!sections.has(key))sections.set(key,{name:general?x.projectName:x.alias,items:[]});
+ const date=x.date&&Number.isFinite(Date.parse(x.date))?new Date(x.date).toLocaleString():'Fecha desconocida';
+ const state='Marcador '+x.marker+' · '+x.status+(x.storedActive?' · registro en curso, no confirmado en vivo':'');
+ sections.get(key).items.push((general?x.alias+' — ':'')+date+' — '+state+(general?'':' · entrega '+x.delivery));}
+ return [...sections.values()].map(x=>x.name+'\n'+x.items.join('\n')).join('\n\n');
+}
+async function showNews(row=null){
+ const r=await call(row?'targetNews':'generalNews',row?{alias:row.alias,chat:row.chat}:{});
+ $('newsTitle').textContent=row?'Novedades operativas · '+row.alias:'Novedades generales operativas';
+ $('newsReport').value=Array.isArray(r.entries)?formatNews(r.entries,!row):'No se pudo recuperar el informe: '+(r.status||'estado desconocido');
+ $('newsReport').focus();
+}
+$('generalNews').onclick=lock(()=>showNews());
+$('createProject').onclick=lock(async()=>{const name=$('projectName').value.trim();if(!CMF4.validAlias(name))throw Error('Ingresá un nombre de proyecto válido.');const r=await call('createProject',{name,explicit:true});if(r.status==='PROYECTO CREADO'){$('projectName').value='';await refreshOverview();}tell(r.status);});
 function overviewNode(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 async function refreshOverview(){
  const rev=++overviewRevision;
  try{
-  const list=await call('listTargets'),items=list.targets||[],r=await call('pilotStatus'),byChat=new Map((r.sessions||[]).filter(x=>x.chat).map(x=>[x.chat,x]));
+  const list=await call('listTargets'),items=list.targets||[],r=await call('pilotStatus'),projects=await call('listProjects'),byChat=new Map((r.sessions||[]).filter(x=>x.chat).map(x=>[x.chat,x]));
   const snapshots=await Promise.all(items.map(async row=>{try{return await call('latestTarget',{alias:row.alias,chat:row.chat});}catch{return null;}}));
   if(rev!==overviewRevision)return;
+  projectData=projects.projects||CMF4.projects.empty();
   const cards=$('overviewCards');cards.replaceChildren();
   $('overviewCount').textContent=items.length+' destinos · '+items.filter(x=>byChat.get(x.chat)?.active).length+' sesiones habilitadas';
   for(let i=0;i<items.length;i++){
    const row=items[i],session=byChat.get(row.chat),snap=snapshots[i],report=snap?.report,card=overviewNode('article',undefined,'overview-card');
    card.append(overviewNode('strong',row.alias));
+   const link=projectData.links.find(x=>x.chat===row.chat),project=projectData.projects.find(x=>x.id===link?.projectId);
+   card.append(overviewNode('small',project?'Proyecto: '+project.name:'Sin proyecto','muted'));
    card.append(overviewNode('p',row.registered?'Registro de sesión · acceso no verificado ahora':'Reconectar desde chat original','muted'));
    card.append(overviewNode('p',session?.active?'Sesión habilitada · '+session.status+' · '+(session.attempt||0)+'/'+session.limit:session?.status||'Sin sesión automática'));
    card.append(overviewNode('p',report?'Último informe guardado: '+(report.status||'UNKNOWN')+' · marcador '+(report.state||'UNKNOWN'):'Sin informe guardado','muted'));
@@ -67,19 +87,22 @@ async function refreshOverview(){
    const pause=overviewNode('button','Pausar','overview-pause');pause.disabled=!session?.active;pause.onclick=async()=>{try{const result=await call('pilotPause',{chat:row.chat,explicit:true});tell(result.status);await refreshPilot();}catch{tell('No se confirmó la pausa; revisá el chat.');}};
    actions.append(pause);
    const resume=overviewNode('button','Reanudar');resume.disabled=!!session?.active;resume.onclick=lock(()=>prepareResume(row,report?.state||'UNKNOWN',session));actions.append(resume);
+   const news=overviewNode('button','Novedades');news.onclick=lock(()=>showNews(row));actions.append(news);
    const management=overviewNode('details',undefined,'card-management');
    management.open=cardExpanded.has(row.chat);management.ontoggle=()=>{if(management.open)cardExpanded.add(row.chat);else cardExpanded.delete(row.chat);};
    management.append(overviewNode('summary','Administrar'));
    const name=overviewNode('input');name.value=cardNames.get(row.chat)??row.alias;name.oninput=()=>cardNames.set(row.chat,name.value);name.maxLength=120;name.setAttribute?.('aria-label','Nuevo nombre de '+row.alias);
    const rename=overviewNode('button','Renombrar');rename.onclick=lock(()=>renameRow(row,name.value.trim()));
    const remove=overviewNode('button','Quitar del monitor');remove.onclick=lock(()=>removeRow(row));
-   management.append(name);management.append(rename);management.append(remove);card.append(management);card.append(actions);cards.append(card);
+   management.append(name);management.append(rename);management.append(remove);
+   if(!link&&projectData.projects.length){const pick=overviewNode('select');const placeholder=overviewNode('option','Elegí proyecto');placeholder.value='';pick.append(placeholder);for(const p of projectData.projects){const o=overviewNode('option',p.name);o.value=p.id;pick.append(o);}const attach=overviewNode('button','Vincular a proyecto');attach.onclick=lock(async()=>{if(!pick.value)throw Error('Elegí un proyecto.');const result=await call('attachProject',{alias:row.alias,chat:row.chat,projectId:pick.value,explicit:true});if(result.status==='CONVERSACIÓN VINCULADA')await refreshOverview();tell(result.status);});management.append(pick);management.append(attach);}
+   card.append(management);card.append(actions);cards.append(card);
   }
   if(!items.length)cards.append(overviewNode('p','Todavía no hay destinos registrados.','muted'));
  }catch{if(rev===overviewRevision){$('overviewCards').replaceChildren();$('overviewCount').textContent='No se pudo actualizar el resumen; estado desconocido.';}}
 }
 $('overviewRefresh').onclick=()=>refreshOverview();
-chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;if(!busy&&!document.activeElement?.closest?.('.card-management'))refreshOverview();},750);});
+chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k==='cmF8Projects'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;if(!busy&&!document.activeElement?.closest?.('.card-management'))refreshOverview();},750);});
 $('register').onclick=lock(async()=>{tell('Registrando chat…');keep();const [tab]=await chrome.tabs.query({active:true,currentWindow:true});const route=CMF4.route(tab?.url);if(!route)throw Error('Abrí un chat existente de ChatGPT.');const prior=rows.find(r=>r.chat===route.chat);const alias=$('alias').value.trim()||prior?.alias||'';if(!CMF4.validAlias(alias))throw Error('Ingresá un nombre de hasta 120 caracteres, sin saltos de línea ni caracteres de control.');if(prior&&prior.alias!==alias)throw Error('Este chat ya tiene el alias '+prior.alias+'. Usá ese nombre para reconectarlo.');$('alias').value=alias;const r=await call('registerTarget',{alias,tabId:tab.id,url:tab.url,explicit:true});tell(r.status||'No se confirmó el registro.');if(r.status==='REGISTRADA'){await load(alias);tell('Destino registrado: '+alias);await refreshOverview();}});
 $('rename').onclick=lock(async()=>{requireTarget();await renameRow(selected(),$('renameName').value.trim());});
 $('send').onclick=lock(async()=>{requireTarget();keep();const v=settings();const saved=await call('saveTarget',v);if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);renderReport(await call('sendTarget',v));});

@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.PROJECTS.INTEGRATION",
+  "task": "H0.12.E13.F6.PROJECTS.SUCCESSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -153,7 +153,10 @@
     "H0.12.E13.F6.LOCAL.PRIORITIES",
     "H0.12.E13.F6.CARD.MANAGEMENT.FIXTURE",
     "H0.12.E13.F6.PROJECTS.CONTRACT",
-    "H0.12.E13.F6.RESUME.FIXTURE"
+    "H0.12.E13.F6.RESUME.FIXTURE",
+    "H0.12.E13.F6.RESUME.CI",
+    "H0.12.E13.F6.PROJECTS.GROUPING.FIXTURE",
+    "H0.12.E13.F6.NEWS.OPERATIONAL.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -254,13 +257,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.PROJECTS.INTEGRATION",
-    "description": "Verificar CI exacta de reanudación, integrar metadata de proyectos en storage serializado y UI, validar sucesión preservando historial y sin transferir autoridad, luego novedades operativas y avisos. 0.9.0 aceptación independiente pendiente; iPhone pausado.",
+    "task": "H0.12.E13.F6.PROJECTS.SUCCESSION",
+    "description": "Verificar CI de agrupación/novedades; integrar sucesión segura de chat registrado a sucesor, conservar historial y ajustes explícitos sin transferir sesión ni autorización. Después avisos locales, cursor de novedades, alternativa de resúmenes sustantivos. No leer cuerpos, no permisos nuevos ni remoto. 0.9.0 aceptación independiente pendiente.",
     "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "Proyecto estable y múltiples chats, vinculación/sucesión explícitas, viejo chat efectivamente detenido, ajustes permitidos sin token/lease, sin envío implícito; reanudación nueva sesión con aprobación una sola vez."
+    "acceptance": "Reemplazo explícito, viejo chat detenido y retirado de destinos activos, sucesor vinculado al proyecto, solo ajustes permitidos, recuperación ante fallo, sin envíos/leases heredados; CI y pruebas focalizadas."
   },
-  "last_confirmed_base": "370d2fff8e88384954a3b1f8dab2ca7b93f68b8f",
-  "last_change": "Contrato de proyectos 21 pruebas; reanudación explícita con mensaje inicial único, 55 popup y 93 worker V8. CI nativa pendiente; 0.9.0 intacta.",
+  "last_confirmed_base": "7ba1eec91c1d80b7c660311468f94ac6bea37864",
+  "last_change": "Reanudación CI 47666607308 success; agrupación local y novedades operativas en fixture, 61 popup, 105 worker, 21 contrato V8; CI exacta pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -301,8 +304,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Contrato de proyectos y reanudación explícita fixture positivos V8; integración de proyectos y CI pendientes.",
-      "next": "H0.12.E13.F6.PROJECTS.INTEGRATION",
+      "scope": "Reanudación CI positiva; agrupación persistente y novedades operativas fixture V8 positivas; sucesión y avisos pendientes.",
+      "next": "H0.12.E13.F6.PROJECTS.SUCCESSION",
       "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }

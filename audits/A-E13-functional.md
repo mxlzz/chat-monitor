@@ -44,3 +44,6 @@ Autoevaluación: R5 diferido por titular; tarjeta renombrar/quitar reutiliza ope
 
 ## Adenda — F6 reanudación y proyectos
 Autoevaluación: 55 popup, 93 worker y 21 contrato V8 positivos. Mensaje inicial no se convierte en recurrente, sesión explícita nueva, guardias del motor intactas. Contrato proyecto puro no equivale a integración; CI nativa pendiente. R5 diferido. READY.
+
+## Adenda — CI reanudación, agrupación y novedades
+Run 47666607308 success (133 DOM, 93 worker, 55 popup, 21 contrato, 20 storage MV3). Reanudación verificada en fixture nativo, no host real. Agrupación local y proyección de novedades operativas añadidas con 61 popup, 105 worker, 21 contrato V8; CI nueva pendiente. No integración de sucesión aún ni informe sustantivo. READY.

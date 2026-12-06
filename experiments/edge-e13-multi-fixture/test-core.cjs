@@ -129,6 +129,20 @@ async function verify(profiles,engine,worker){
  ok(seeded.report?.active&&starts.at(-1).text===CMF4.prompt({text:initial,challenge:seeded.job.challenge}),'exact separate initial message');
  ok(local['cmF7Pilot-H'].message===recurring&&local['cmF7Pilot-H'].limit===5&&!Object.hasOwn(local['cmF7Pilot-H'],'seedText'),'journal retains recurrence only');
  ok((await dispatch(request)).status.includes('YA HAY UN PILOTO ACTIVO'),'duplicate resume rejected');
+ const beforeGroup=starts.length;
+ ok((await dispatch({type:'createProject',name:'Proyecto sintético',explicit:false})).status.includes('NO CONFIRMADA'),'project requires intent');
+ ok((await dispatch({type:'createProject',name:'Proyecto sintético',explicit:true})).status==='PROYECTO CREADO','create project');
+ const ps=(await dispatch({type:'listProjects'})).projects,projectId=ps.projects[0].id;
+ ok((await dispatch({type:'attachProject',alias:'H',chat:'wrong',projectId,explicit:true})).status==='DESTINO CAMBIÓ','stale identity rejected');
+ ok((await dispatch({type:'attachProject',alias:'H',chat:'H',projectId,explicit:true})).status==='CONVERSACIÓN VINCULADA','link H');
+ ok((await dispatch({type:'attachProject',alias:newAlias,chat:'G',projectId,explicit:true})).status==='CONVERSACIÓN VINCULADA','parallel project line');
+ ok((await dispatch({type:'attachProject',alias:'H',chat:'H',projectId,explicit:true})).status!=='CONVERSACIÓN VINCULADA','duplicate link rejected');
+ ok((await dispatch({type:'renameProject',projectId,name:'Nuevo proyecto',explicit:true})).status==='PROYECTO RENOMBRADO','project rename independent');
+ dispatch=boot();ok((await dispatch({type:'listProjects'})).projects.links.length===2,'local grouping survives worker restart');
+ const single=await dispatch({type:'targetNews',alias:'H',chat:'H'});ok(single.entries.length>0&&single.entries.every(x=>x.chat==='H'&&x.projectName==='Nuevo proyecto'&&!Object.hasOwn(x,'trace')&&!Object.hasOwn(x,'text')),'individual projection only');
+ ok((await dispatch({type:'targetNews',alias:'H',chat:'G'})).status==='DESTINO CAMBIÓ','news identity validation');
+ const general=await dispatch({type:'generalNews'});ok(general.entries.some(x=>x.chat==='G'&&x.projectName==='Nuevo proyecto')&&new Set(general.entries.map(x=>x.chat)).size===general.entries.length,'one latest stored event per chat grouped');
+ ok(starts.length===beforeGroup,'no host send for project or news');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

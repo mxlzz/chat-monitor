@@ -32,7 +32,43 @@ async function verifyTarget(t){
  if(tab.discarded===true)return null;
  return await probeDocument(tab,t.documentId)?tab:null;}catch{return null;}
 }
-const prefsKey='cmF4Preferences';
+const prefsKey='cmF4Preferences',projectsKey='cmF8Projects';
+async function projectsState(){const v=await get(projectsKey);if(v===undefined||v===null)return CMF4.projects.empty();if(v.version!==1||!Array.isArray(v.projects)||!Array.isArray(v.links))throw Error('PROYECTOS NO DISPONIBLES');return v;}
+async function projectAction(m){
+ if(m.type==='listProjects')return {projects:await projectsState()};
+ if(m.explicit!==true)return err('ACCIÓN DE PROYECTO NO CONFIRMADA');
+ return indexTxn(async()=>{
+  const state=await projectsState(),prefs=await get(prefsKey)||{};
+  let next,status;
+  try{
+   if(m.type==='createProject'){next=CMF4.projects.addProject(state,CMF4.id('PRJ'),m.name);status='PROYECTO CREADO';}
+   else if(m.type==='renameProject'){next=CMF4.projects.renameProject(state,m.projectId,m.name);status='PROYECTO RENOMBRADO';}
+   else if(m.type==='attachProject'){
+    if(!validAlias(m.alias)||!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');
+    next=CMF4.projects.attach(state,m.projectId,m.chat,Object.values(prefs).map(x=>x.chat));status='CONVERSACIÓN VINCULADA';
+   }else return err('ACCIÓN NO ADMITIDA');
+  }catch(ex){return err(ex.message);}
+  await db.set({[projectsKey]:next});return err(status);
+ });
+}
+// Read-only projection from the already stored operation reports. No document injection.
+async function operationalNews(m){
+ const prefs=await get(prefsKey)||{},state=await projectsState();
+ const registered=Object.entries(prefs).map(([alias,v])=>({chat:v.chat,alias}));
+ if(m.type==='targetNews'&&(!validAlias(m.alias)||!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat))return err('DESTINO CAMBIÓ');
+ const scope=m.type==='targetNews'?new Set([m.chat]):new Set([...registered.map(x=>x.chat),...state.links.map(x=>x.chat)]);
+ const idx=await get(indexKey)||[],entries=[];
+ for(const item of idx.slice().reverse()){
+  const j=await get(jobKey(item.id));if(!j||!scope.has(j.chat))continue;
+  const r=await get(reportKey(item.id));if(!r)continue;
+  const marker=CMF4.states.includes(r.state)&&r.match===true&&!r.ambiguous?r.state:'UNKNOWN';
+  const row=registered.find(x=>x.chat===j.chat),link=state.links.find(x=>x.chat===j.chat),project=state.projects.find(x=>x.id===link?.projectId);
+  entries.push({chat:j.chat,alias:row?.alias||'Conversación histórica',projectId:project?.id||null,projectName:project?.name||'Sin proyecto',date:j.date,marker,status:r.status||'SIN RESULTADO',delivery:r.delivery||'UNKNOWN',storedActive:r.active===true});
+ }
+ if(m.type==='targetNews')return {entries};
+ const seen=new Set();return {entries:entries.filter(x=>{if(seen.has(x.chat))return false;seen.add(x.chat);return true;})};
+}
+
 async function listTargets(){const targets=await aliases(),prefs=await get(prefsKey)||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},registered:!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 async function latestTarget(m){
  if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
@@ -129,6 +165,8 @@ async function dispatch(m,pilot=null){
    }
   }
  }
+ if(['listProjects','createProject','renameProject','attachProject'].includes(m.type))return projectAction(m);
+ if(['targetNews','generalNews'].includes(m.type))return operationalNews(m);
  if(m.type==='listTargets')return listTargets();
  if(m.type==='latestTarget')return latestTarget(m);
  if(m.type==='saveTarget')return saveTarget(m);

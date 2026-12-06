@@ -127,3 +127,6 @@ Por decisión del titular se pausa iPhone/remoto sin eliminar R5 del objetivo. A
 
 ### E13 F6 — Reanudación explícita
 Ante no READY, preparar sin enviar, revisar intervención y nueva sesión con respuesta inicial opcional distinta de recurrencia. Nunca convertir marcador anterior a READY ni reanudar lease/presupuesto anterior automáticamente. Agrupar contrato de proyectos/sucesión, novedades operativas y avisos; continuar sin reabrir remoto.
+
+### E13 F6 — Proyectos y novedades operativas
+Agrupación local y proyección de informes guardados en fixture; sin nueva extracción. General muestra último evento guardado por conversación agrupado por proyecto; individual historial operativo. Sucesión real de registros y cursor de lectura pendientes. Informes sustantivos separados, no atribuirlos a estos metadatos.

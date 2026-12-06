@@ -2,12 +2,17 @@
 async function verifyPopup(profileSource,popupSource){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
- const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol","generalNews","newsTitle","newsReport","projectName","createProject"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
  const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
  const g={};new Function("globalThis",profileSource)(g);
- let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true,registerReply="normal",blockOpen=null;
+ let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let projectState=g.CMF4.projects.empty();let clip="",confirmed=true,registerReply="normal",blockOpen=null;
  const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>{opened.push(x.url);if(blockOpen)await blockOpen;}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
  const row=rows.find(r=>r.alias===m.alias);
+ if(m.type==='listProjects')return {projects:projectState};
+ if(m.type==='createProject'){projectState=g.CMF4.projects.addProject(projectState,'P',m.name);return {status:'PROYECTO CREADO'};}
+ if(m.type==='attachProject'){projectState=g.CMF4.projects.attach(projectState,m.projectId,m.chat,rows.map(x=>x.chat));return {status:'CONVERSACIÓN VINCULADA'};}
+ if(m.type==='targetNews'||m.type==='generalNews'){const scope=m.type==='targetNews'?[row]:rows;return {entries:scope.map(x=>{const link=projectState.links.find(l=>l.chat===x.chat),p=projectState.projects.find(p=>p.id===link?.projectId);return {chat:x.chat,alias:x.alias,projectId:p?.id||null,projectName:p?.name||'Sin proyecto',date:'2026-01-01T00:00:00Z',marker:'WAITING',status:'RESULTADO GUARDADO',delivery:'MARKER_RECEIVED'};})};}
+
  if(m.type==="registerTarget"){if(registerReply==="missing")return undefined;if(registerReply==="denied")return {status:"DESTINO NO DISPONIBLE"};if(row)return {status:"REGISTRADA"};rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
  if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg,...(m.auto?{auto:m.auto}:{})});return {status:"AJUSTES GUARDADOS"};}
  if(m.type==='renameTarget'){row.alias=m.name;return {status:'NOMBRE ACTUALIZADO'};}if(m.type==='pilotStatus')return {sessions:rows.filter(r=>r.chat==='F').map(r=>({chat:r.chat,alias:r.alias,status:'WATCHING',active:true,attempt:1,limit:7}))};
@@ -99,6 +104,16 @@ async function verifyPopup(profileSource,popupSource){
  confirmed=true;await els.pilotStart.onclick();const restarted=calls.filter(x=>x.type==='pilotStart').at(-1);
  ok(restarted.chat==='H'&&restarted.seedText===first&&restarted.text===g.CMF4.withContinuationProtocol('Continuá'),'one-off approval separated from recurrence');
  ok(els.seedMessage.value===''&&els.message.value===restarted.text,'successful start clears only seed');
+ const beforeNews=calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length;
+ els.projectName.value='Investigaciones';await els.createProject.onclick();
+ ok(projectState.projects[0].name==='Investigaciones','explicit project creation');
+ const hMenu=manage(getCard('H'));hMenu.children[4].value='P';await hMenu.children[5].onclick();
+ ok(projectState.links.some(x=>x.chat==='H'&&x.projectId==='P'),'link exact chat');
+ ok(getCard('H').children.some(x=>x.textContent==='Proyecto: Investigaciones'),'project label shown');
+ await getCard('H').children.at(-1).children[3].onclick();
+ ok(els.newsTitle.textContent==='Novedades operativas · H'&&els.newsReport.value.includes('WAITING')&&!els.newsReport.value.includes('Proyecto Renombrado'),'individual history scoped');
+ await els.generalNews.onclick();ok(els.newsReport.value.includes('Investigaciones')&&els.newsReport.value.includes('Sin proyecto')&&els.newsReport.value.includes('Proyecto Renombrado'),'general history groups projects');
+ ok(calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length===beforeNews,'project and news controls no sends');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
