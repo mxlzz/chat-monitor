@@ -181,3 +181,6 @@ Titular aprueba implementación agrupada. Cuatro marcadores v2; WAITING 60s/300s
 
 ### F7 — Candidata integrada 0.12.0
 Nuevo monitor principal, panel, historial y actividad; herramientas anteriores avanzadas; CI y contraste real pendientes. No publicar todavía.
+
+### F7 — Publicación agrupada 0.12.0
+CI 7/7 y ZIP 14/14 verificados. WAITING v2 temporal, rediseño, navegación no duplicante y valores iniciales. Aceptación real focalizada sobre versión actual, R5 diferido.

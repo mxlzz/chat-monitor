@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F7.012.CI",
+  "task": "H0.12.E13.F7.012.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -189,7 +189,9 @@
     "H0.12.E13.F6.RELEASE.0110",
     "H0.12.E13.F7.UI.AUDIT",
     "H0.12.E13.F7.012.CORE.STAGE",
-    "H0.12.E13.F7.012.UI.INTEGRATION"
+    "H0.12.E13.F7.012.UI.INTEGRATION",
+    "H0.12.E13.F7.012.CI",
+    "H0.12.E13.F7.RELEASE.0120"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -297,13 +299,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F7.012.CI",
-    "description": "Verificar suites CI de candidata 0.12.0, corregir incidencias de integración y contrastar UI/WAITING/navegación antes de empaquetar; no publicar hasta validado.",
+    "task": "H0.12.E13.F7.012.ACCEPTANCE",
+    "description": "Titular pausa sesiones y actualiza 0.12.0 en misma carpeta; usa popup/panel y comprueba apertura de pestaña existente y comportamiento habitual. Comunica resultado o incidencia concreta, no repetir ensayos anteriores.",
     "expected_evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
-    "acceptance": "CI positiva, 60/300/tercer WAITING, legado, no duplicado, flujos y responsive UI, regresión de historial. Aceptación real posterior."
+    "acceptance": "Resultado operativo del titular sobre 0.12.0; sin certificación universal de identidad tras pérdida de permiso ni conformidad WCAG."
   },
-  "last_confirmed_base": "26f5ef8a5f64747324bbb0e5d1e4277a02aa09c9",
-  "last_change": "CI core/WAITING/MV3 positivos; corrección de foco estrecho, valores iniciales y contador estimado; CI nueva pendiente.",
+  "last_confirmed_base": "b8cc0eaabf0f8f95e81217fc52a5014bafbd02f5",
+  "last_change": "0.12.0 publicada y verificada 14/14; CI 7 jobs, 616 comprobaciones candidata. Aceptación real pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -334,9 +336,9 @@
     },
     "F5": {
       "status": "waiting",
-      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f6-history-011.md",
-      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
+      "next": "H0.12.E13.F7.012.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
+      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
     },
     "R5": {
       "status": "deferred",
@@ -344,26 +346,27 @@
     },
     "F6": {
       "status": "waiting",
-      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f6-history-011.md",
-      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
+      "next": "H0.12.E13.F7.012.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
+      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
     },
     "HISTORY": {
       "status": "waiting",
-      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f6-history-011.md",
-      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
+      "next": "H0.12.E13.F7.012.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
+      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
     },
     "EDITOR": {
       "status": "waiting",
-      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f6-history-011.md",
-      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
+      "next": "H0.12.E13.F7.012.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
+      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
     },
     "UI_REDESIGN": {
-      "status": "ready",
-      "next": "H0.12.E13.F7.012.CI",
-      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md"
+      "status": "waiting",
+      "next": "H0.12.E13.F7.012.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
+      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
     }
   }
 }
