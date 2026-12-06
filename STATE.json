@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.COORDINATOR.CI",
+  "task": "H0.12.E13.F3.PILOT.LOCAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -125,7 +125,9 @@
     "H0.12.E13.F3.PILOT.ADAPTER.PREP",
     "H0.12.E13.F3.PILOT.ADAPTER.CI",
     "H0.12.E13.F3.PILOT.ADAPTER.MV3",
-    "H0.12.E13.F3.PILOT.CONSENT"
+    "H0.12.E13.F3.PILOT.CONSENT",
+    "H0.12.E13.F3.PILOT.COORDINATOR.CI",
+    "H0.12.E13.F3.PILOT.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -215,7 +217,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "R3 positivo comunicado; cierre estructural 0.6.1 adquirido; ciclo fixture y adaptador continuo verificados; MV3 propio 11 aserciones de temporizador/storage/reinicio positivas. R4 real pendiente de decisión específica de piloto, coordinador worker/documento y aceptación. Oráculo real de éxito no establecido, riesgo residual de fallo silencioso. Permiso personal atestiguado, UI congelada."
+    "0.7.0 piloto consentido, CI 847 aserciones (159 candidata), ZIP verificado. R4 local pendiente del piloto específico. Criterio observable con residual aceptado, no certificación interna; worker/documento real del candidato pendiente de contraste. R5/UI diferidos."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -223,13 +225,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.COORDINATOR.CI",
-    "description": "Verificar CI coordinador 0.7.0 real en fixture propio, corregir defectos y empaquetar si pasa. Mantener alcance supervisado.",
-    "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Opt-in, dos continuaciones 10 s, lease y sesión, reserva durable, no replay, pausa, reinicio y regresiones sin host real."
+    "task": "H0.12.E13.F3.PILOT.LOCAL",
+    "description": "Titular: recargar 0.7.0, reconectar chat descartable existente, iniciar piloto supervisado con mensaje de prueba y marcador READY/{{CM_NONCE}}. Verificar una orden inicial y hasta dos continuaciones separadas por 10 s desde cierre observado, desafío fresco y detención al límite. Comunicar resultado breve; informe solo si anomalía. No reintentar ciegamente ni usar investigaciones activas.",
+    "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md (resultado piloto local)",
+    "acceptance": "Operador confirma dos continuaciones correctas, sin duplicados, demora posterior a cierre, límite y estado final; si no, registrar causa concreta y corregir sin repetir positivos. No afirmar R4 definitivo ni éxito universal."
   },
-  "last_confirmed_base": "a34c37bd96eac30d0e449a36d99102387a18a068",
-  "last_change": "CI inicial 841 comprobaciones; cierre de carrera pausa en arranque encolado y reserva antes de inyección, CI final pendiente.",
+  "last_confirmed_base": "ff71bf97e7ae81d6baaacdbce06368e0a752aa03",
+  "last_change": "847/847 CI final tras reejecución exacta por timeout de arranque Chromium previo; 0.7.0 empaquetada, WAITING piloto local.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -248,9 +250,10 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "0.7.0 candidato integrado, consentimiento recibido, CI y paquete pendientes",
-      "next": "H0.12.E13.F3.PILOT.COORDINATOR.CI"
+      "status": "waiting",
+      "scope": "Piloto 0.7.0 empaquetado y CI verificada; aceptación local supervisada pendiente",
+      "next": "H0.12.E13.F3.PILOT.LOCAL",
+      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
     },
     "F4": {
       "status": "completed",

@@ -457,3 +457,6 @@ Titular aprueba piloto supervisado 2 continuaciones/10 s y criterio observable r
 
 ## 2026-12-06 — E13 CI inicial 0.7.0 positiva
 Run 47641044227/job 146055269378: 841 aserciones incluyendo 153 de candidata. Corrección de pausa en inicio encolado y reserva, motivos de detención fijos; CI final pendiente antes de ZIP. Sin host real.
+
+## 2026-12-06 — E13 paquete piloto 0.7.0
+Run 47641224400: primer intento timeout arranque Chromium de regresión MV3, sin ejecutar pruebas candidatas; reejecución exacta job 146056119211 success, 847 aserciones (688 regresiones +159 candidata). ZIP 7 archivos, 70002 bytes, CRC/SHA fuente verificados, blob 7fb4742f7927e17a794f489b7e55b049cbe230fc. Sin nuevos permisos, no host real por agente. WAITING piloto local consentido, 2 continuaciones/10 s; residual aceptado, no R4 definitivo. [Evidencia](evidence/H0.12-e13-f3-pilot-real-candidate.md).
