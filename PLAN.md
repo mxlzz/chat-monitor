@@ -221,3 +221,5 @@ F9/F12: añadir lectura informativa de estado de repo público ya publicado al p
 F12/F9: reserva previa del seed asistido y corrección caché por binding; CI aislada preparada, contrastar resultado exacto antes de integrar.
 
 F12/F9: CI contrato 199 positivas, UI native fallo arranque; corregido fixture. Candidata 0.14.0 asistida preparada con alias estable y respuesta manual explícita, contrastar CI exacta antes de publicar y resolver presupuesto/creación/canal de solicitudes por separado.
+
+F12/F9: 0.14.0 asistida publicada, CI de producto 16/16; prototipo separado boot segunda vista pendiente. Continuar contrato saldo/seed y transporte voluntario; aceptación real de versión en paralelo.
