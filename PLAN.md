@@ -106,3 +106,6 @@ Titular aprueba criterio observable y residual, 2 continuaciones/10 s en chat de
 
 ### E13 — Paso de piloto a automatización configurable
 Registro 0.7.5 positivo informado y dos continuaciones 0.7.3 positivas en alcance ensayado. Nombres con espacios implementados, sin ZIP intermedio. Preparar una sola candidata multidestino con sesiones por chat, demora/límite configurables, pausa individual/global, aislamiento y visibilidad del estado; considerar renombrado seguro. Probar en fixture y agrupar aceptación real específica antes de ampliar alcance del piloto. No repetir pruebas positivas. Acceso remoto iPhone después de estabilizar operación local.
+
+### E13 — Piloto multidestino aprobado
+Titular aprueba dos chats descartables, 4 s/1 y 7 s/2 continuaciones; aceptación agrupada de 0.8.0, no uso general ni límites de producto. R4 definitivo y remoto pendientes.

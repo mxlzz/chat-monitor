@@ -23,3 +23,6 @@ Titular confirma funcionamiento del registro. Se cierra incidencia focalizada, n
 
 ## Adenda — multidestino fixture y recuperación
 Autoevaluación. CI 47652748233 positiva para coordinador y motor aislados: flujo simultáneo, pausa, renombrado, reconexión y veto de duplicados; pruebas DOM con tiempo y APIs simulados. Storage MV3 propio multidestino completed/success, no confundir con prueba de host real. R4 definitivo pendiente, R5 diferido, 0.7.5 intacta. WAITING.
+
+## Adenda — 0.8.0 candidata piloto
+Autoevaluación: CI fixture 47652874396 positiva, 97 worker y 30 popup V8 sobre candidata con ruta aislada; guardia de alcance nueva sin CI integral exacta. Paquete único sin permisos nuevos, prueba real no realizada. Se mantiene 0.7.5 y R4/R5 pendientes. WAITING.
