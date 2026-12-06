@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.REGISTRATION.DIAG",
+  "task": "H0.12.E13.F3.PILOT.REGISTRATION.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -225,13 +225,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.REGISTRATION.DIAG",
-    "description": "Obtener texto exacto del aviso al registrar/reconectar un chat existente en 0.7.0 (o ausencia de aviso). Comparar causa con 0.6.1 y corregir solo defecto comprobado. No repetir piloto ni reinstalar hasta resolver.",
+    "task": "H0.12.E13.F3.PILOT.REGISTRATION.CI",
+    "description": "Verificar regresión de registro 0.7.1 en CI, empaquetar si pasa. No afirmar causa local confirmada; validar únicamente registro y luego piloto consentido.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Causa identificada o evidencia de entorno suficiente; registro correcto recuperado sin ampliar permisos, perder historial ni relajar identidad."
+    "acceptance": "Aviso visible inmediato, errores de transporte explícitos, reconexión de alias existente, restauración de ruta de popup propia sin aceptar páginas web ni vencimientos desde popup; regresiones positivas."
   },
-  "last_confirmed_base": "63a957f4f0e73fe1ee2d50c249152e396e8fc3ce",
-  "last_change": "Incidencia registro 0.7.0 comunicada; revisión comparativa hecha, causa no confirmada; WAITING aviso exacto.",
+  "last_confirmed_base": "5335de26305e6ad1359f66ff4827eefb81e5e2bf",
+  "last_change": "Titular informa ausencia de reacción visible. Se corrige aviso desplazado, respuesta vacía, reconexión por alias existente y filtro de popup propio. Causa local todavía no confirmada.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -250,10 +250,9 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "waiting",
-      "scope": "0.7.0 incidencia de registro comunicada; piloto no iniciado",
-      "next": "H0.12.E13.F3.PILOT.REGISTRATION.DIAG",
-      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
+      "status": "ready",
+      "scope": "Corrección focalizada de registro 0.7.1, CI pendiente",
+      "next": "H0.12.E13.F3.PILOT.REGISTRATION.CI"
     },
     "F4": {
       "status": "completed",

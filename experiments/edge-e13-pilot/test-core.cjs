@@ -81,6 +81,10 @@ async function verify(profiles,engine,worker){
  tabs.get(3).active=true;ok((await reg("C",3)).status==="REGISTRADA","reconnect C");const c=await send("C","new order");ok(c.report.active,"active C");ok((await dispatch({type:"forgetTarget",alias:"C",chat:"C",explicit:true})).status==="ACCESO RETIRADO","stop before remove");ok(local["cm046-report-"+c.job.id].active===false&&local["cm046-report-"+c.job.id].delivery==="UNCERTAIN","removal stops and preserves uncertainty");
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
+ const fromPopup=sender=>new Promise(resolve=>{if(!listener({type:"listTargets"},sender,resolve))resolve(null);});
+ ok(Array.isArray((await fromPopup({url:"chrome-extension://fixture/popup.html",tab:{id:9}}))?.targets),"own popup opened in tab remains admitted");
+ ok(await fromPopup({url:"https://fixture.invalid/c/A",tab:{id:9}})===null,"web page cannot masquerade as popup");
+ ok(listener({type:"pilotDue",token:"x",job:"y"},{url:"chrome-extension://fixture/popup.html"},()=>{})===false,"popup cannot trigger due event");
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');const actual=get('profiles.js');const isolated=actual.replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?$/);return m?{chat:m[1]}:null;}");if(actual===isolated)throw Error('Fixture isolation failed');verify(isolated,get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

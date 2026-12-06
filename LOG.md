@@ -463,3 +463,6 @@ Run 47641224400: primer intento timeout arranque Chromium de regresión MV3, sin
 
 ## 2026-12-06 — E13 incidencia local registro 0.7.0
 Titular reporta imposibilidad de registro. Comparación con 0.6.1: función y perfil de rutas intactos; envoltorio del piloto, filtro de sender y engine son nuevos. Causa no determinada; solicitar solo aviso exacto, no reinstalar ni iniciar piloto. WAITING diagnóstico focalizado. [Evidencia](evidence/H0.12-e13-f3-pilot-real-candidate.md).
+
+## 2026-12-06 — E13 corrección registro 0.7.1
+Titular informa que no sucede nada. Defectos concretos de interfaz (aviso desplazado), respuesta vacía no explícita y filtro más restrictivo de popup propio corregidos; causa local no confirmada. Reconexión por alias existente sin borrar historial. Sin cambiar motor, permisos ni alcance piloto; CI pendiente.

@@ -70,7 +70,7 @@ async function registerTarget(m){
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
  await db.set({[prefsKey]:{...prefs,[m.alias]:{chat:entry.chat,url:entry.url,message:existing?.message||'Continuá',expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{})}}});
  await chrome.storage.session.set({[targetKey]:{...targets,[m.alias]:entry}});return {status:'REGISTRADA',alias:m.alias};});
- }finally{locks.delete(tab.id);}
+ }catch{return err('NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
 }
 async function reconcileTarget(m,t,tab){
  if(m.humanVerified!==true||locks.has(tab.id))return err('CONCILIACIÓN NO CONFIRMADA');
@@ -207,7 +207,7 @@ async function pilotEvent(m,s){
 
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){pilotTxn(()=>pilotEvent(m,s)).then(reply,()=>reply({accepted:false}));return true;}
- if(s.url!==chrome.runtime.getURL('popup.html')||s.tab)return false;
+ if(s.url!==chrome.runtime.getURL('popup.html')||(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id))return false;
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type))return false;
  dispatch(m).then(reply,()=>reply(err('ERROR DE OPERACIÓN; REVISÁ EL RESULTADO')));return true;
 });

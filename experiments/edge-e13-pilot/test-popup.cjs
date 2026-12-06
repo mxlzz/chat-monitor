@@ -5,10 +5,10 @@ async function verifyPopup(profileSource,popupSource){
  const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
  const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els)};
  const g={};new Function("globalThis",profileSource)(g);
- let tab={id:1,url:"https://chatgpt.com/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true;
+ let tab={id:1,url:"https://chatgpt.com/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true,registerReply="normal";
  const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>opened.push(x.url)},runtime:{sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
  const row=rows.find(r=>r.alias===m.alias);
- if(m.type==="registerTarget"){rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
+ if(m.type==="registerTarget"){if(registerReply==="missing")return undefined;if(registerReply==="denied")return {status:"DESTINO NO DISPONIBLE"};if(row)return {status:"REGISTRADA"};rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
  if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg});return {status:"AJUSTES GUARDADOS"};}
  if(m.type==="sendTarget"||m.type==="observeTarget")return {job:{challenge:"SYNTH0000000000000000"},report:{status:"OBSERVANDO",active:true,observedGeneration:true,delivery:"GENERATION_OBSERVED",terminal:"UNKNOWN",maySend:false}};
  if(m.type==="latestTarget")return {report:{status:"RESULTADO GUARDADO",archived:true,active:false,state:"WAITING",terminal:"UNKNOWN"}};
@@ -18,7 +18,11 @@ async function verifyPopup(profileSource,popupSource){
  new Function("chrome","document","navigator","confirm","CMF4",popupSource)(chrome,document,navigator,()=>confirmed,g.CMF4);
  for(let i=0;i<12;i++)await Promise.resolve();
  ok(calls[0].type==="listTargets"&&!calls.some(x=>x.type==="sendTarget"),"no automatic action");
- els.alias.value="A";await els.register.onclick();ok(rows[0].alias==="A"&&els.target.value==="A","register A");
+ els.alias.value="A";registerReply="missing";await els.register.onclick();ok(els.notice.textContent.includes("no respondió")&&rows.length===0,"missing worker reply visible");
+ registerReply="denied";await els.register.onclick();ok(els.notice.textContent==="DESTINO NO DISPONIBLE","registration failure visible");
+ registerReply="normal";await els.register.onclick();ok(rows[0].alias==="A"&&els.target.value==="A","register A");
+ els.alias.value="";await els.register.onclick();ok(els.alias.value==="A"&&rows.length===1&&els.notice.textContent==="Destino registrado: A","blank alias reconnects exact chat");
+ els.alias.value="B";await els.register.onclick();ok(els.notice.textContent.includes("ya tiene el alias A")&&rows.length===1,"existing alias feedback");
  tab={id:2,url:"https://chatgpt.com/g/P/c/B"};els.alias.value="B";await els.register.onclick();ok(rows.length===2&&els.target.value==="B","register project B");
  els.target.value="A";await els.target.onchange();els.message.value="  texto A\\n";els.expected.value="WAITING";
  const sendCount=calls.filter(x=>x.type==="sendTarget").length;
