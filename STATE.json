@@ -250,12 +250,14 @@
     "evidence/H0.12-e13-f3-multidestination.md",
     "evidence/H0.12-e13-f5-local-release.md",
     "evidence/H0.12-e13-f6-local-management.md",
-    "audits/A-E13-010-restrictions.md"
+    "audits/A-E13-010-restrictions.md",
+    "audits/A-E13-CLAUDE-011-comparison.md"
   ],
   "audits": [
     "audits/A-H0.md",
     "audits/A-E11-045.md",
-    "audits/A-E13-functional.md"
+    "audits/A-E13-functional.md",
+    "audits/A-E13-CLAUDE-011-comparison.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
