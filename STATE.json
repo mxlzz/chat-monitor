@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F8.0121.CI",
+  "task": "H0.12.E13.F10.SELECTIVE.NEXT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -194,7 +194,9 @@
     "H0.12.E13.F7.RELEASE.0120",
     "H0.12.E13.F8.COMPACT.STAGE",
     "H0.12.E13.F8.0121.INTEGRATION",
-    "H0.12.E13.F8.0121.CONFIG_BACKUP"
+    "H0.12.E13.F8.0121.CONFIG_BACKUP",
+    "H0.12.E13.F8.0121.CI",
+    "H0.12.E13.F8.RELEASE.0121"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -307,13 +309,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F8.0121.CI",
-    "description": "Verificar CI nueva 0.12.1 con protocolo compacto, espera previa, recuperación transitoria y popup; corregir fallos. Continuar incorporación selectiva de Antigravity sin ampliar permisos: administración de proyectos, respaldo, visual, modularidad incremental; contrastar panel lateral/sonido/host por separado.",
-    "expected_evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-    "acceptance": "CI y casos negativos positivos, no reenvíos ni nuevos permisos; comprobar popup MV3 real si posible; documentar límites de recuperación y mejoras restantes."
+    "task": "H0.12.E13.F10.SELECTIVE.NEXT",
+    "description": "Contrastar panel lateral nativo Chrome/Edge y avisos sonoros opt-in; evaluar gestión restante de proyectos y modularidad incremental. Implementar mejoras compatibles con permisos actuales o permiso de UI explícitamente contrastado y aprobado; no ampliar host ni extracción. Validar en candidata separada y conservar 0.12.1. Aceptación real de 0.12.1 independiente pendiente.",
+    "expected_evidence": "audits/A-E13-ANTIGRAVITY-100-comparison.md",
+    "acceptance": "Evidencia de API/permisos, fixtures y ausencia de regresiones; no reescritura del motor, no permisos sensibles nuevos sin autorización."
   },
-  "last_confirmed_base": "24eb31750616d1b0c8701e93bc17230d1acdb6fa",
-  "last_change": "Primera CI candidata positiva; segunda unidad agrega espera de control no bloqueante, movimiento de proyectos y respaldo con preview, CI pendiente.",
+  "last_confirmed_base": "6bd3fbbad160ad7d8200be5de281e2a4971b8d61",
+  "last_change": "0.12.1 publicada y verificada 14/14; CI 9/9, 677 comprobaciones candidata. Incorporación selectiva adicional READY; aceptación real independiente pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -344,9 +346,9 @@
     },
     "F5": {
       "status": "waiting",
-      "next": "H0.12.E13.F7.012.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
-      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
+      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
+      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
     },
     "R5": {
       "status": "deferred",
@@ -354,35 +356,37 @@
     },
     "F6": {
       "status": "waiting",
-      "next": "H0.12.E13.F7.012.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
-      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
+      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
+      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
     },
     "HISTORY": {
       "status": "waiting",
-      "next": "H0.12.E13.F7.012.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
-      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
+      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
+      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
     },
     "EDITOR": {
       "status": "waiting",
-      "next": "H0.12.E13.F7.012.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
-      "scope": "0.12.0 publicada, CI positiva; uso real focalizado pendiente."
+      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
+      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
     },
     "UI_REDESIGN": {
-      "status": "ready",
-      "next": "H0.12.E13.F8.0121.POPUP_BUSY",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md"
+      "status": "waiting",
+      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
+      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
     },
     "COMPACT_PROTOCOL": {
-      "status": "ready",
-      "next": "H0.12.E13.F8.0121.POPUP_BUSY",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md"
+      "status": "waiting",
+      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
+      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
     },
     "ANTIGRAVITY": {
       "status": "ready",
-      "next": "H0.12.E13.F8.0121.CI",
+      "next": "H0.12.E13.F10.SELECTIVE.NEXT",
       "evidence": "audits/A-E13-ANTIGRAVITY-100-comparison.md"
     }
   }
