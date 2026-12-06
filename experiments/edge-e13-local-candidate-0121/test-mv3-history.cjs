@@ -10,13 +10,13 @@ put('manifest.json',JSON.stringify({manifest_version:3,name:'Owned Chat Monitor 
 put('worker.js','chrome.runtime.onInstalled.addListener(()=>{});');
 put('boot.js',"window.addEventListener('error',e=>{window.result={error:e.message||'script error'}});window.addEventListener('unhandledrejection',e=>{window.result={error:String(e.reason)}});window.booted=true;");
 put('test.html','<!doctype html><html><body><script src="boot.js"></script><script src="profiles.js"></script><script src="coordinator.js"></script><script src="test.js"></script></body></html>');
-const profiles=read('edge-e13-local-candidate-0120','profiles.js').replace('chatgpt\\.com','fixture\\.invalid');
+const profiles=read('edge-e13-local-candidate-0121','profiles.js').replace('chatgpt\\.com','fixture\\.invalid');
 if(profiles.includes('chatgpt\\.com')||!profiles.includes('fixture\\.invalid'))throw Error('fixture origin isolation missing');
 put('profiles.js',profiles);
 // Exact fixture coordinator; only the native storage APIs are used. Tabs, scripting,
 // sender and document are synthetic objects supplied by the owned extension page.
-put('coordinator.js','globalThis.fixtureBoot=chrome=>{const importScripts=()=>{};\n'+read('edge-e13-local-candidate-0120','worker.js')+'\nreturn dispatch;};');
-put('test.js',read('edge-e13-local-candidate-0120','mv3-history-page.js'));
+put('coordinator.js','globalThis.fixtureBoot=chrome=>{const importScripts=()=>{};\n'+read('edge-e13-local-candidate-0121','worker.js')+'\nreturn dispatch;};');
+put('test.js',read('edge-e13-local-candidate-0121','mv3-history-page.js'));
 const browser=process.env.CHROMIUM_BIN||'chromium';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function wait(fn,ms=10000){const end=Date.now()+ms;let error;while(Date.now()<end){try{const v=await fn();if(v)return v;}catch(e){error=e;}await sleep(100);}throw Error('timeout '+(error?.message||''));}

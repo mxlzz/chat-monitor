@@ -15,7 +15,7 @@ async function nativeFixture(src){
    const iframe=document.createElement("iframe");iframe.style.cssText="width:450px;height:300px";document.body.append(iframe);
    const w=iframe.contentWindow,d=w.document;
    d.open();d.write('<!doctype html><html><body><main></main><form><textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Send">Send</button></form></body></html>');d.close();
-   w.loc={href:url};w.clock=0;w.sent=[];w.pilotTimers=new Map();w.fixtureDelays=new Set([10000,4000,7000,60000,300000]);let counter=0;
+   w.loc={href:url};w.clock=0;w.sent=[];w.pilotTimers=new Map();w.fixtureDelays=new Set([10000,4000,7000,60000,300000,5000]);let counter=0;
    w.fixtureSetTimeout=(fn,ms)=>{if(!w.fixtureDelays?.has(ms))return w.setTimeout(fn,ms);const id=1000000+(++counter);w.pilotTimers.set(id,{fn,due:w.clock+ms});return id;};
    w.fixtureClearTimeout=id=>{if(id>=1000000)w.pilotTimers.delete(id);else w.clearTimeout(id);};
    w.chrome={storage:{local:db,onChanged:{addListener:f=>storageListeners.add(f),removeListener:f=>storageListeners.delete(f)}},runtime:{sendMessage:m=>message(tabs.get(id),m)}};
@@ -36,7 +36,7 @@ async function nativeFixture(src){
  const chrome={storage:{local:db,session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return {id:t.id,url:t.url,active:t.active};}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc");const w=t.w;
    if(spec.files){new w.Function("location","performance","navigator","setInterval","clearInterval","setTimeout","clearTimeout",src.profiles+"\n"+src.engine)(w.loc,{now:()=>w.clock},{onLine:true},()=>1,()=>{},w.fixtureSetTimeout,w.fixtureClearTimeout);return [{documentId:t.doc,frameId:0}];}
-   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(w.loc.href,spec.args[0])}];
+   if(spec.args.length===1){if(t.failProbe)throw Error('synthetic temporary probe failure');return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(w.loc.href,spec.args[0])}];}
    const wire=JSON.parse(JSON.stringify(spec.args,(_k,v)=>v===null?undefined:v));const [action,url,job]=wire;if(action==="start")trace.push({tab:t.id,job:job.id});
    const result=await w.CMF6Engine.run(action,url,job);
    await Promise.resolve();await Promise.resolve();
@@ -168,6 +168,10 @@ async function nativeFixture(src){
     await drain();}
  };
  ok((await dispatch({type:"pilotStart",alias:"D",chat:"D",text:template,explicit:false,supervised:true,auto:{delayMs:10000,limit:2}})).status.includes("NO AUTORIZADO"),"no implicit pilot");
+ const prebusy=async alias=>{const t=makeTab(++nextTab,'https://fixture.invalid/c/'+alias);ok((await reg(alias,t)).status==='REGISTRADA','register busy');const stop=t.w.document.createElement('button');stop.id='stop';stop.type='button';stop.setAttribute('aria-label','Stop');t.w.document.querySelector('form').append(stop);const out=await dispatch({type:'pilotStart',alias,chat:alias,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:2}});ok(out.report?.active&&out.report.status==='ESPERANDO FIN DE GENERACIÓN'&&t.w.sent.length===0,'initial waiting not error');return t;};
+ const occupied=await prebusy('BUSYFIRST');await tick(occupied,'BUSYFIRST',1900000);ok(occupied.w.sent.length===0&&(await pilotStatus('BUSYFIRST')).active,'generation wait over 30 min');end(occupied);await tick(occupied,'BUSYFIRST',350);for(let i=0;i<30&&!occupied.w.sent.length;i++)await new Promise(r=>setTimeout(r,0));ok(occupied.w.sent.length===1,'initial sends once after idle');await finishPilot(occupied,'BUSYFIRST','FINALIZADO');
+ const pausedBusy=await prebusy('BUSYPAUSE');await dispatch({type:'pilotPause',chat:'BUSYPAUSE',explicit:true});end(pausedBusy);await tick(pausedBusy,'BUSYPAUSE',350);ok(pausedBusy.w.sent.length===0,'pause before initial send');
+ const recover=await seed('RECOVER',{delayMs:4000,limit:1});await finishPilot(recover,'RECOVER');recover.failProbe=true;await leaseTick(recover,4000);ok(recover.w.sent.length===1&&(await pilotStatus('RECOVER')).status==='RECUPERANDO CONEXIÓN','transient probe keeps lease');local['cmF7Pilot-RECOVER'].connectionPendingSince=Date.now()-1800000;const alerts=await dispatch({type:'listAlerts'});ok(alerts.entries.some(x=>x.chat==='RECOVER'&&x.kind==='RECOVERING')&&(await pilotStatus('RECOVER')).active,'30min alert not cancellation');recover.failProbe=false;await leaseTick(recover,5000);ok(recover.w.sent.length===2,'recover same lease exactly once');await finishPilot(recover,'RECOVER');
  const t=await seed("PILOT");
  const p0={...journal()};ok(p0.attempt===0&&p0.job===job().id&&p0.source==="","seed reservation survives null stripping");
  ok((await message(t,{type:"pilotDue",token:p0.token,job:p0.job},{documentId:"WRONG"})).accepted===false,"wrong document rejected");

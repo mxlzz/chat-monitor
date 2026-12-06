@@ -24,6 +24,7 @@ async function probeDocument(tab,doc,bounded=true){
  const pending=chrome.scripting.executeScript({target:{tabId:tab.id,...(doc?{documentIds:[doc]}:{})},world:'ISOLATED',func:u=>{const a=new URL(location.href),b=new URL(u),id=x=>x.pathname.match(/^(?:\/g\/[A-Za-z0-9_-]+)?\/c\/([A-Za-z0-9_-]+)\/?$/)?.[1];return a.origin===b.origin&&!!id(a)&&id(a)===id(b);},args:[tab.url]});const [res]=await (bounded?boundedProbe(pending):pending);
  return res?.frameId===0&&res.result===true&&typeof res.documentId==='string'&&res.documentId&&(!doc||res.documentId===doc)?res.documentId:null;
 }
+async function dueProbe(t){if(!t)return {lost:true};try{const tab=await chrome.tabs.get(t.tabId);if(tab.url&&!CMF4.sameChat(tab.url,t.url)||tab.pendingUrl&&!CMF4.sameChat(tab.pendingUrl,t.url))return {lost:true};if(tab.discarded===true||!tab.url)return {pending:true};return await probeDocument(tab,t.documentId,true)?{tab}:{pending:true};}catch{return {pending:true};}}
 async function verifyTarget(t,bounded=true){
  if(!t)return null;
  try{const tab=await chrome.tabs.get(t.tabId);if(!CMF4.sameChat(tab.url,t.url)||CMF4.route(tab.url)?.chat!==t.chat)return null;
@@ -114,7 +115,7 @@ async function alertList(){
  const prefs=await get(prefsKey)||{},read=await get(alertsReadKey)||{},entries=[];
  for(const [alias,row] of Object.entries(prefs)){
   const p=await currentPilot(row.chat);if(!p||!p.job||p.phase==='STARTING')continue;
-  const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null;if(enabled&&!ended)continue;
+  const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null;if(enabled&&!ended){if(Number.isFinite(p.connectionPendingSince)&&Date.now()-p.connectionPendingSince>=1800000){const signature=JSON.stringify([p.job,'CONNECTION_PENDING',p.connectionPendingSince]);entries.push({chat:row.chat,alias,kind:'RECOVERING',reason:'CONNECTION_PENDING',signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});}continue;}
   const canceled=await get(cancelKey(p.token));
   if(p.active&&canceled)continue;
   if(!p.active&&['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','HUMAN','STOP'].includes(p.reason))continue;
@@ -135,7 +136,7 @@ async function acknowledgeAlerts(m){
  });
 }
 const notifiedKey='cmF8NativeNotified';
-const noticeLabels={INTERVENCION:'Requiere intervención',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
+const noticeLabels={RECOVERING:'Conexión sin confirmar durante 30 minutos; se sigue comprobando',INTERVENCION:'Requiere intervención',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
 async function nativeNotices(entries){
  if(!chrome.permissions?.contains||!chrome.notifications?.create||!await chrome.permissions.contains({permissions:['notifications']}))return;
  if(chrome.notifications.getPermissionLevel&&await chrome.notifications.getPermissionLevel()!=='granted')return;
@@ -459,8 +460,8 @@ async function endedReport(p){
  return typeof r.status==='string'?r.status:'OBSERVACIÓN TERMINADA';
 }
 async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};
- const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token)),stored=p.job?await get(reportKey(p.job)):null,policy=CMF4.nextPolicy(p,stored?.state),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE'].includes(stored.status)?stored.status:null;
- return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&p.stage==='COUNTDOWN'&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
+ const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token)),stored=p.job?await get(reportKey(p.job)):null,policy=CMF4.nextPolicy(p,stored?.state),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE','ESPERANDO FIN DE GENERACIÓN'].includes(stored.status)?stored.status:null;
+ return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(Number.isFinite(p.connectionPendingSince)?'RECUPERANDO CONEXIÓN':p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,connectionPendingSince:enabled?p.connectionPendingSince??null:null,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&p.stage==='COUNTDOWN'&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));
@@ -518,11 +519,13 @@ async function pilotEvent(m,s){
   await stopPilotRecord(p.chat,p.token,reason);return {accepted:true};
  }
  if(m.type!=='pilotDue'||p.attempt>=p.limit||p.phase!=='WATCHING')return {accepted:false};
- const targets=await aliases(),alias=Object.keys(targets).find(a=>targets[a].chat===p.chat),t=alias?targets[alias]:null;const tab=bindMatches(p,t)?await verifyTarget(t,false):null;
- if(!tab){await stopPilotRecord(p.chat,p.token,'DESTINATION_LOST');return {accepted:false};}
+ const targets=await aliases(),alias=Object.keys(targets).find(a=>targets[a].chat===p.chat),t=alias?targets[alias]:null;const probe=bindMatches(p,t)?await dueProbe(t):{lost:true};
+ const retry=async()=>{if(!await enabledPilot(p))return {accepted:false};const current=await currentPilot(p.chat);if(current?.token!==p.token||current.job!==p.job)return {accepted:false};const since=Number.isFinite(current.connectionPendingSince)?current.connectionPendingSince:Date.now();if(current.connectionPendingSince!==since)await db.set({[pilotKey(p.chat)]:{...current,connectionPendingSince:since}});refreshBadge();return {accepted:false,pending:true};};
+ if(probe.pending)return retry();const tab=probe.tab;if(!tab){await stopPilotRecord(p.chat,p.token,'DESTINATION_LOST');return {accepted:false};}
  const j=await currentJob(tab.id);if(!j||j.id!==p.job||j.documentId!==p.documentId){await stopPilotRecord(p.chat,p.token,'JOB_CHANGED');return {accepted:false};}
- let live;try{live=await inject(tab,j,'pilotRead',{id:j.id,token:p.token});}catch{}
+ let live;try{live=await boundedProbe(inject(tab,j,'pilotRead',{id:j.id,token:p.token}));}catch{return retry();}
  if(!live?.valid||!live.due||!goodPilotReport(live.report,p)||!await enabledPilot(p)){await stopPilotRecord(p.chat,p.token,'PREFLIGHT');return {accepted:false};}
+ if(p.connectionPendingSince!==undefined){const current=await currentPilot(p.chat);if(current?.token!==p.token||!await enabledPilot(current))return {accepted:false};const {connectionPendingSince,...rest}=current;await db.set({[pilotKey(p.chat)]:rest});}
  const r=await dispatch({type:'sendTarget',alias,chat:p.chat,text:CMF4.sessionMessage(p.message,p.attempt+1),expected:'READY',cfg:p.cfg,explicit:true},{token:p.token,attempt:p.attempt+1,source:p.job});
  if(!r?.job||!r.report?.active){await stopPilotRecord(p.chat,p.token,'CONTINUATION_NOT_CONFIRMED');return {accepted:false};}
  return {accepted:true};

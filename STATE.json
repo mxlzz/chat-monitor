@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F8.0121.POPUP_BUSY",
+  "task": "H0.12.E13.F8.0121.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -192,7 +192,8 @@
     "H0.12.E13.F7.012.UI.INTEGRATION",
     "H0.12.E13.F7.012.CI",
     "H0.12.E13.F7.RELEASE.0120",
-    "H0.12.E13.F8.COMPACT.STAGE"
+    "H0.12.E13.F8.COMPACT.STAGE",
+    "H0.12.E13.F8.0121.INTEGRATION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -305,13 +306,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F8.0121.POPUP_BUSY",
-    "description": "Corregir popup real estrecho y arranque supervisado mientras ChatGPT genera, sobre candidata 0.12.1 con protocolo compacto ya preparado; ejecutar CI integral y empaquetar solo si validado. Incorporar gracia de 30 minutos ante conexión transitoriamente no verificable, distinguiendo pérdida confirmada y sin limitar generación.",
+    "task": "H0.12.E13.F8.0121.CI",
+    "description": "Verificar CI nueva 0.12.1 con protocolo compacto, espera previa, recuperación transitoria y popup; corregir fallos. Continuar incorporación selectiva de Antigravity sin ampliar permisos: administración de proyectos, respaldo, visual, modularidad incremental; contrastar panel lateral/sonido/host por separado.",
     "expected_evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-    "acceptance": "Popup utilizable en extensión real o fixture MV3; espera previa sin envío durante generación, pausa y revalidación, protocolo compacto/recordatorio/legado en DOM, regresiones positivas. Contraste de recuperación transitoria, frontera 30 min, pérdida real, pausa y no duplicación."
+    "acceptance": "CI y casos negativos positivos, no reenvíos ni nuevos permisos; comprobar popup MV3 real si posible; documentar límites de recuperación y mejoras restantes."
   },
-  "last_confirmed_base": "fca1dd5625c2a7f5b00f51c38fbfc2588e17001d",
-  "last_change": "Auditoría Antigravity 1.0.0: arquitectura/UI aprovechables, 19 hallazgos, 13 comprobaciones sintéticas; no integrar automáticamente. F8 sigue READY.",
+  "last_confirmed_base": "a158c78a4a369f88eeaf33206b550c0caa923b3f",
+  "last_change": "Aprobada incorporación selectiva Antigravity; F8 primera integración espera previa, recuperación de probe, popup 440 y estilo/progreso. CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -377,6 +378,11 @@
       "status": "ready",
       "next": "H0.12.E13.F8.0121.POPUP_BUSY",
       "evidence": "evidence/H0.12-e13-f8-compact-protocol.md"
+    },
+    "ANTIGRAVITY": {
+      "status": "ready",
+      "next": "H0.12.E13.F8.0121.CI",
+      "evidence": "audits/A-E13-ANTIGRAVITY-100-comparison.md"
     }
   }
 }
