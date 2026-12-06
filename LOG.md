@@ -415,3 +415,6 @@ Se añade último informe histórico por destino y refuerza correlación de acus
 
 ## 2026-12-06 — E13 cierre de revisión de identidad y retirada
 CI 47635206676 positiva (292 comprobaciones incluyendo regresiones). Se corrigen alias obsoleto y retiro con observación activa; 57 worker + 15 popup V8. CI final pendiente antes de ZIP. No ampliar alcance.
+
+## 2026-12-06 — E13 F4 paquete explícito 0.6.0
+Run 47635381569/job 146037199765 success, 298/298 incluyendo 112 de candidata y 186 regresiones. ZIP 7 archivos, 50073 bytes, fuentes/CRC/directorio/SHA Git verificados; blob 3d6e57221f6f969822be29b1a4f009fd11dab75b. Publicación releases/Chat-Monitor-0.6.0.zip sin datos privados. No host real, R4 ni permisos nuevos. WAITING única aceptación agrupada de dos destinos por propietario. [Evidencia](evidence/H0.12-e13-f4-explicit-candidate.md).

@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F4.EXPLICIT.CI",
+  "task": "H0.12.E13.F4.EXPLICIT.LOCAL.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -111,7 +111,10 @@
     "H0.12.E13.F3.POLICY.CI.RESULT",
     "H0.12.E13.F2.CANCEL.CONTRAST",
     "H0.12.E13.F2.CANCEL.CLOSURE.CI",
-    "H0.12.E13.F2.AUTHORITY.ATTESTED"
+    "H0.12.E13.F2.AUTHORITY.ATTESTED",
+    "H0.12.E13.F4.EXPLICIT.CANDIDATE",
+    "H0.12.E13.F4.EXPLICIT.CI",
+    "H0.12.E13.F4.EXPLICIT.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -172,7 +175,8 @@
     "evidence/H0.12-e13-f1-offline.md",
     "evidence/H0.12-e13-f1-native.md",
     "evidence/H0.12-e13-f3-policy.md",
-    "evidence/H0.12-e13-f2-authority-terminal.md"
+    "evidence/H0.12-e13-f2-authority-terminal.md",
+    "evidence/H0.12-e13-f4-explicit-candidate.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -204,13 +208,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F4.EXPLICIT.CI",
-    "description": "Verificar CI del candidato explícito, comprobar controles del popup y empaquetar exclusivamente carpeta de versión si pasa. Mantener no autoenvío y no probar en cuenta real desde agente.",
-    "expected_evidence": "evidence/H0.12-e13-f4-explicit-candidate.md (validación y paquete)",
-    "acceptance": "Regresiones candidato, controles funcionales, ZIP comprobado y ensayo agrupado local pendiente. Sin permisos nuevos, sin R4."
+    "task": "H0.12.E13.F4.EXPLICIT.LOCAL.ACCEPTANCE",
+    "description": "Propietario: recargar 0.6.0 en carpeta existente, registrar dos chats descartables (uno de proyecto) y ejecutar una orden explícita por destino desde otra pestaña, verificar texto, foco, unicidad y estado. Aportar resultado breve; no repetir cancelación ni instalar otra variante. Corregir únicamente defectos observados. R4 permanece bloqueado hasta discriminante suficiente, sin rediseño.",
+    "expected_evidence": "evidence/H0.12-e13-f4-explicit-candidate.md (resultado de aceptación local)",
+    "acceptance": "Registro de ambos destinos, entrega exacta por orden, foco conservado y ausencia de duplicados confirmados por propietario, informes correctos; sin autoenvío ni nuevos permisos. No declarar cumplimiento R4/R5."
   },
-  "last_confirmed_base": "9ddcb51f6fb235e4ede8574c55871d1157dfd9b8",
-  "last_change": "CI anterior 292/292; revisión final identidad explícita y retirada detiene observación, 57 worker y 15 popup. CI de revisión pendiente.",
+  "last_confirmed_base": "2e7d16e3562a429389875f138840c655bb674f0b",
+  "last_change": "CI 298/298 positiva, candidato explícito 0.6.0 empaquetado; WAITING contraste local agrupado. R4 no activado.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -233,9 +237,10 @@
       "evidence": "evidence/H0.12-e13-f3-policy.md"
     },
     "F4": {
-      "status": "ready",
-      "next": "H0.12.E13.F4.EXPLICIT.CI",
-      "scope": "Candidato 0.6.0 explícito, no R4"
+      "status": "waiting",
+      "scope": "Candidato 0.6.0 explícito empaquetado; no R4",
+      "next": "H0.12.E13.F4.EXPLICIT.LOCAL.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f4-explicit-candidate.md"
     }
   }
 }
