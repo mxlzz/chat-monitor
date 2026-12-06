@@ -9,5 +9,6 @@ globalThis.CMF4=(()=>{
  function id(prefix){return prefix+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();}
  function prompt(t){if(typeof t?.text!=='string'||!t.text.trim())throw Error('TEXTO VACÍO');return t.text.replaceAll('{{CM_NONCE}}',t.challenge);}
  function endCandidate(c,m,seen,disappeared){return !!c.scope&&c.stop===0&&c.block===0&&c.busy===0&&(m.match===true||(seen&&disappeared));}
- return {states,defaults,config,route,selectors,id,prompt,endCandidate};
+ function validAlias(a){return typeof a==='string'&&a.length>=1&&a.length<=120&&a.trim()===a&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(a);}
+ return {states,defaults,config,route,selectors,id,prompt,endCandidate,validAlias};
 })();

@@ -103,3 +103,6 @@ Tras 0.6.1 positiva local, ciclo fixture y MV3 propio verificados, considerar un
 
 ### E13 — Piloto supervisado aprobado 2026-12-06
 Titular aprueba criterio observable y residual, 2 continuaciones/10 s en chat descartable. Integrar/validar candidata única, conservar manual y permisos, no ejecutar desde agente. R4 definitivo pendiente.
+
+### E13 — Paso de piloto a automatización configurable
+Registro 0.7.5 positivo informado y dos continuaciones 0.7.3 positivas en alcance ensayado. Nombres con espacios implementados, sin ZIP intermedio. Preparar una sola candidata multidestino con sesiones por chat, demora/límite configurables, pausa individual/global, aislamiento y visibilidad del estado; considerar renombrado seguro. Probar en fixture y agrupar aceptación real específica antes de ampliar alcance del piloto. No repetir pruebas positivas. Acceso remoto iPhone después de estabilizar operación local.

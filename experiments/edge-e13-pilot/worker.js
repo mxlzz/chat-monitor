@@ -16,7 +16,7 @@ async function status(tab,j){if(!j)return err('SIN PRUEBA');const saved=await ge
 const targetKey='cmF4Targets';
 const uncertain=['RESERVED','ATTEMPTED','UNCERTAIN','GENERATION_OBSERVED'];
 const aliases=()=>chrome.storage.session.get(targetKey).then(v=>v[targetKey]||{});
-function validAlias(a){return typeof a==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(a);}
+function validAlias(a){return CMF4.validAlias(a);}
 // A passive, bounded read-only probe. No activation, reload, wake or permission change.
 // A late response cannot authorize an order or modify the registered target.
 async function boundedProbe(promise){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('DOCUMENT_TIMEOUT')),2500);})]);}finally{clearTimeout(timer);}}

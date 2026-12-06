@@ -17,3 +17,6 @@ Titular aprobó explícitamente piloto supervisado 2 continuaciones/10 s y resid
 
 ## Adenda 2026-12-06 — resultado 0.7.3
 Tres envíos reales en un chat confirmados por titular; dos continuaciones positivas. No certificado estado terminal final: el asistente emitió el último desafío incorrectamente. Causa de veto DOM_CHANGED abordada en 0.7.3; observación de éxito no acredita universalidad. Registro con veto de foco redundante reportado. Se acota guardia propia sin ampliar permisos y se incorpora lección metodológica. R4 piloto positivo en transporte, aceptación definitiva y configuración multidestino pendientes. No repetir ensayos positivos.
+
+## Adenda — registro 0.7.5 positivo
+Titular confirma funcionamiento del registro. Se cierra incidencia focalizada, no se certifica totalidad de R1 (casos no desglosados). Nombres legibles implementados y validados en fixture; próxima candidata agrupa configuración multidestino y regresiones. R4 definitivo pendiente; R5 diferido. Autoevaluación.

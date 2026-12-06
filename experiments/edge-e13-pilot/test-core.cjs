@@ -81,6 +81,15 @@ async function verify(profiles,engine,worker){
  tabs.get(3).active=true;ok((await reg("C",3)).status==="REGISTRADA","reconnect C");const c=await send("C","new order");ok(c.report.active,"active C");ok((await dispatch({type:"forgetTarget",alias:"C",chat:"C",explicit:true})).status==="ACCESO RETIRADO","stop before remove");ok(local["cm046-report-"+c.job.id].active===false&&local["cm046-report-"+c.job.id].delivery==="UNCERTAIN","removal stops and preserves uncertainty");
  const t1=tabs.get(1);t1.active=false;ok((await reg("A",1)).status==="REGISTRADA","explicit registration of inactive but authorized exact document");t1.denied=true;ok((await reg("A",1)).status.includes("VERIFICÁ EL ACCESO"),"inactive without browser access rejected");delete t1.denied;t1.active=true;t1.frozen=true;ok((await reg("A",1)).status==="REGISTRADA","frozen hint with responsive authorized document");t1.unresponsive=true;expireProbe=true;ok((await reg("A",1)).status.includes("NO RESPONDE"),"unresponsive frozen document bounded failure");expireProbe=false;delete t1.unresponsive;delete t1.frozen;t1.discarded=true;ok((await reg("A",1)).status.includes("DESCARGADA DE MEMORIA"),"real discarded blocks without forced reload");delete t1.discarded;
  ok((await dispatch({type:"registerTarget",alias:"A",tabId:1,url:"https://fixture.invalid/c/OTHER",explicit:true})).status.includes("DIRECCIÓN"),"changed URL diagnostic");
+ const label="Investigación de prueba (2)";
+ tabs.set(6,{id:6,url:"https://fixture.invalid/c/F",active:true,doc:"D6"});
+ ok((await reg(label,6)).status==="REGISTRADA","unicode alias with spaces and punctuation");
+ ok((await dispatch({type:"listTargets"})).targets.some(x=>x.alias===label&&x.chat==="F"),"name preserved exactly");
+ ok((await dispatch({type:"saveTarget",alias:label,chat:"F",text:"Mensaje",expected:"READY",cfg:{},explicit:true})).status==="AJUSTES GUARDADOS","settings with spaced alias");
+ const named=await send(label,"Mensaje",{chat:"F"});ok(named.report.active&&starts.at(-1).tab===6,"name independent of exact destination identity");
+ ok((await reg("Otro nombre",6)).status==="DESTINO DUPLICADO","same chat cannot silently acquire different identity");
+ ok((await reg("  ",6)).status==="REGISTRO NO AUTORIZADO","blank name");
+ ok((await reg("A\nB",6)).status==="REGISTRO NO AUTORIZADO","control characters");
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
  const fromPopup=sender=>new Promise(resolve=>{if(!listener({type:"listTargets"},sender,resolve))resolve(null);});

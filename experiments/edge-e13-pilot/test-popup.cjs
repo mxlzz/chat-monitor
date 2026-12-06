@@ -46,6 +46,9 @@ async function verifyPopup(profileSource,popupSource){
  await els.pilotPause.onclick();ok(calls.some(x=>x.type==="pilotPause"&&x.explicit===true),"explicit pause");
  els.message.value="  Borrador sin enviar  ";els.message.oninput();els.message.value="Continuá";reopen();for(let i=0;i<30;i++)await Promise.resolve();ok(els.target.value==="B"&&els.message.value==="  Borrador sin enviar  ","draft and selection survive popup recreation");
  els.message.value="";els.message.oninput();reopen();for(let i=0;i<30;i++)await Promise.resolve();ok(els.message.value==="","empty draft stays empty");
+ tab={id:6,url:"https://chatgpt.com/c/F"};els.alias.value="  Investigación de prueba (2)  ";await els.register.onclick();
+ ok(els.target.value==="Investigación de prueba (2)"&&rows.at(-1).chat==="F","popup accepts spaced accented name");
+ els.alias.value="";await els.register.onclick();ok(els.alias.value==="Investigación de prueba (2)"&&rows.length===2,"reconnect preserves name");
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
