@@ -175,3 +175,6 @@ Cinco suites CI positivas; ZIP y fuentes verificados. Aceptación focalizada ún
 
 ### F7 — Simplificación de marcadores y rediseño de interfaz
 Titular solicita tres decisiones visibles y reducción de controles experimentales. Auditoría A-E13-011-product-ui-marker-review: contrato compatible, proyección de estados separada, popup rápido y panel lista+detalle, actividad/configuración/diagnóstico. Prototipo reversible con fixtures primero; integración y candidata agrupada solo tras contraste. Aceptación real 0.11.0 independiente, R5 diferido.
+
+### F7 — Aprobación de rediseño y WAITING temporal
+Titular aprueba implementación agrupada. Cuatro marcadores v2; WAITING 60s/300s/tercero intervención. Navegación prioritaria sin duplicar, interfaz propuesta aprobada. Candidata 0.12.0 separada. Integrar UI y pruebas DOM/MV3 antes de empaquetar.

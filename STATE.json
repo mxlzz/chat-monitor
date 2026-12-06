@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F7.UI.PROTOTYPE",
+  "task": "H0.12.E13.F7.012.UI.INTEGRATION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -187,7 +187,8 @@
     "H0.12.E13.F6.CANDIDATE.011.CI.CONTRAST",
     "H0.12.E13.F6.CANDIDATE.011.CI",
     "H0.12.E13.F6.RELEASE.0110",
-    "H0.12.E13.F7.UI.AUDIT"
+    "H0.12.E13.F7.UI.AUDIT",
+    "H0.12.E13.F7.012.CORE.STAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -260,7 +261,8 @@
     "audits/A-E13-010-restrictions.md",
     "audits/A-E13-CLAUDE-011-comparison.md",
     "evidence/H0.12-e13-f6-history-011.md",
-    "audits/A-E13-011-product-ui-marker-review.md"
+    "audits/A-E13-011-product-ui-marker-review.md",
+    "evidence/H0.12-e13-f7-waiting-navigation.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -294,13 +296,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F7.UI.PROTOTYPE",
-    "description": "Crear contrato puro de tres marcadores y proyección de estados, prototipo visual sintético reversible de popup y panel/lista+detalle; no modificar release ni ampliar permisos. Contrastar con auditoría y criterios.",
-    "expected_evidence": "audits/A-E13-011-product-ui-marker-review.md",
-    "acceptance": "Prototipo y pruebas sintéticas de proyección/compatibilidad; decisión visual antes de sustitución; preservar pausa/identidad/entrega/nonce. 0.11.0 aceptación real independiente pendiente."
+    "task": "H0.12.E13.F7.012.UI.INTEGRATION",
+    "description": "Integrar interfaz aprobada, protocolo v2 automático y navegación explícita; probar WAITING real en fixture DOM con racha, cierre, tiempo, pausa y legado; ejecutar suites 0.12.0 y revisión antes de empaquetar.",
+    "expected_evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
+    "acceptance": "Regresiones positivas, flujo 60s/300s/intervención, no duplicación ni nuevos permisos; popup y panel accesibles."
   },
-  "last_confirmed_base": "3e3e507643fb4ab51d7a56ae967e542051b6c779",
-  "last_change": "Auditoría UI y propuesta tres marcadores; sin cambios de código o permisos. READY prototipo reversible, aceptación 0.11.0 sigue pendiente.",
+  "last_confirmed_base": "bb76106ced93e86b02e43a1c5b29478751f00389",
+  "last_change": "Candidata 0.12.0: motor WAITING y navegación sin creación implícita; pruebas CI/UI pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -359,8 +361,8 @@
     },
     "UI_REDESIGN": {
       "status": "ready",
-      "next": "H0.12.E13.F7.UI.PROTOTYPE",
-      "evidence": "audits/A-E13-011-product-ui-marker-review.md"
+      "next": "H0.12.E13.F7.012.UI.INTEGRATION",
+      "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md"
     }
   }
 }
