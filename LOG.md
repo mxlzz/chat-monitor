@@ -550,3 +550,6 @@ Titular pide reanudar estados no READY y agrupar avances. Fixture: reanudación 
 
 ## 2026-12-06 — F6 reanudación CI positiva, proyectos y novedades operativas
 Run 47666607308/job 146135901420 success: 133 DOM (incluye WAITING/reinicio explícito/seed único/recurrencia/límite), 93 worker, 55 popup, 21 contrato, 20 storage MV3, regresiones. Se integra agrupación persistente local y proyección read-only de informes operativos individuales/generales; 61 popup, 105 worker, 21 contrato V8. CI exacta pendiente, sin host real, 0.9.0 intacta. READY sucesión.
+
+## 2026-12-06 — F6 sucesión integrada
+CI 47666951990 funcionales positivas, MV3 previo timeout de arranque; 65 popup y 117 worker V8 para reemplazo explícito, histórico y guardias. CI nueva pendiente, 0.9.0 intacta. READY avisos/cursor.

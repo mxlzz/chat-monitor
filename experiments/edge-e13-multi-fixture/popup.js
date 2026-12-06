@@ -95,10 +95,27 @@ async function refreshOverview(){
    const rename=overviewNode('button','Renombrar');rename.onclick=lock(()=>renameRow(row,name.value.trim()));
    const remove=overviewNode('button','Quitar del monitor');remove.onclick=lock(()=>removeRow(row));
    management.append(name);management.append(rename);management.append(remove);
+   if(link&&!link.archived){
+    const candidates=items.filter(x=>x.chat!==row.chat&&x.registered&&!projectData.links.some(l=>l.chat===x.chat));
+    if(candidates.length){
+     const successor=overviewNode('select'),opt=overviewNode('option','Elegí conversación nueva');opt.value='';successor.append(opt);
+     for(const candidate of candidates){const o=overviewNode('option',candidate.alias);o.value=candidate.chat;successor.append(o);}
+     const replace=overviewNode('button','Reemplazar y conservar ajustes');
+     replace.onclick=lock(async()=>{const next=candidates.find(x=>x.chat===successor.value);if(!next)throw Error('Elegí la conversación nueva.');
+      if(!confirm('¿Reemplazar «'+row.alias+'» por «'+next.alias+'»? Se conservará el historial anterior y se copiarán mensaje, demora y límite guardados. No se iniciará ninguna sesión.'))return;
+      keep();const r=await call('replaceProjectChat',{alias:row.alias,chat:row.chat,newAlias:next.alias,newChat:next.chat,inherit:true,explicit:true});
+      if(r.status==='CONVERSACIÓN REEMPLAZADA'){localRemove(draftKey(next.chat));localRemove(draftKey(row.chat));cardNames.delete(row.chat);cardExpanded.delete(row.chat);await load(next.alias);await refreshPilot();}
+      tell(r.status);
+     });
+     management.append(successor);management.append(replace);
+    }
+   }
    if(!link&&projectData.projects.length){const pick=overviewNode('select');const placeholder=overviewNode('option','Elegí proyecto');placeholder.value='';pick.append(placeholder);for(const p of projectData.projects){const o=overviewNode('option',p.name);o.value=p.id;pick.append(o);}const attach=overviewNode('button','Vincular a proyecto');attach.onclick=lock(async()=>{if(!pick.value)throw Error('Elegí un proyecto.');const result=await call('attachProject',{alias:row.alias,chat:row.chat,projectId:pick.value,explicit:true});if(result.status==='CONVERSACIÓN VINCULADA')await refreshOverview();tell(result.status);});management.append(pick);management.append(attach);}
    card.append(management);card.append(actions);cards.append(card);
   }
   if(!items.length)cards.append(overviewNode('p','Todavía no hay destinos registrados.','muted'));
+  const historical=projectData.links.filter(l=>l.archived||!items.some(r=>r.chat===l.chat));
+  $('projectHistory').textContent=historical.length?historical.map(l=>(projectData.projects.find(p=>p.id===l.projectId)?.name||'Proyecto')+' · '+(l.label||'Conversación histórica')+(l.archived?' · reemplazada':' · retirada')).join('\n'):'Sin conversaciones históricas.';
  }catch{if(rev===overviewRevision){$('overviewCards').replaceChildren();$('overviewCount').textContent='No se pudo actualizar el resumen; estado desconocido.';}}
 }
 $('overviewRefresh').onclick=()=>refreshOverview();

@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.PROJECTS.SUCCESSION",
+  "task": "H0.12.E13.F6.ALERTS.CURSOR",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -156,7 +156,8 @@
     "H0.12.E13.F6.RESUME.FIXTURE",
     "H0.12.E13.F6.RESUME.CI",
     "H0.12.E13.F6.PROJECTS.GROUPING.FIXTURE",
-    "H0.12.E13.F6.NEWS.OPERATIONAL.FIXTURE"
+    "H0.12.E13.F6.NEWS.OPERATIONAL.FIXTURE",
+    "H0.12.E13.F6.PROJECTS.SUCCESSION.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -257,13 +258,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.PROJECTS.SUCCESSION",
-    "description": "Verificar CI de agrupación/novedades; integrar sucesión segura de chat registrado a sucesor, conservar historial y ajustes explícitos sin transferir sesión ni autorización. Después avisos locales, cursor de novedades, alternativa de resúmenes sustantivos. No leer cuerpos, no permisos nuevos ni remoto. 0.9.0 aceptación independiente pendiente.",
+    "task": "H0.12.E13.F6.ALERTS.CURSOR",
+    "description": "Verificar CI de sucesión y preparar avisos locales, deduplicación/lectura de novedades y alternativa de resumen sustantivo. Notificaciones nativas solo con permiso opcional aprobado; R5 pausado.",
     "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "Reemplazo explícito, viejo chat detenido y retirado de destinos activos, sucesor vinculado al proyecto, solo ajustes permitidos, recuperación ante fallo, sin envíos/leases heredados; CI y pruebas focalizadas."
+    "acceptance": "Sucesión validada, avisos no READY deduplicados sin envío ni nueva lectura; distinguir badge local y notificación nativa, permiso opt-in pendiente."
   },
-  "last_confirmed_base": "7ba1eec91c1d80b7c660311468f94ac6bea37864",
-  "last_change": "Reanudación CI 47666607308 success; agrupación local y novedades operativas en fixture, 61 popup, 105 worker, 21 contrato V8; CI exacta pendiente.",
+  "last_confirmed_base": "9461f0875ec93f0ac9cef041cede72424c9f3317",
+  "last_change": "Sucesión integrada, 65 popup y 117 worker V8. CI anterior 47666951990 funcionales positivas pero timeout de arranque MV3; CI nueva pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -304,8 +305,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Reanudación CI positiva; agrupación persistente y novedades operativas fixture V8 positivas; sucesión y avisos pendientes.",
-      "next": "H0.12.E13.F6.PROJECTS.SUCCESSION",
+      "scope": "Sucesión integrada en fixture con pruebas V8; CI exacta y avisos/cursor pendientes.",
+      "next": "H0.12.E13.F6.ALERTS.CURSOR",
       "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }

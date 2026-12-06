@@ -130,3 +130,6 @@ Ante no READY, preparar sin enviar, revisar intervención y nueva sesión con re
 
 ### E13 F6 — Proyectos y novedades operativas
 Agrupación local y proyección de informes guardados en fixture; sin nueva extracción. General muestra último evento guardado por conversación agrupado por proyecto; individual historial operativo. Sucesión real de registros y cursor de lectura pendientes. Informes sustantivos separados, no atribuirlos a estos metadatos.
+
+### E13 F6 — Sucesión integrada en fixture
+Registrar sucesor independientemente, vincular al mismo proyecto y retirar anterior sin borrar historial; heredar solo ajustes autorizados y no sesión. Contrastar fallos de storage/carreras y CI; luego avisos y novedades. Sin remoto.

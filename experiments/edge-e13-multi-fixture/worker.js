@@ -34,8 +34,36 @@ async function verifyTarget(t){
 }
 const prefsKey='cmF4Preferences',projectsKey='cmF8Projects';
 async function projectsState(){const v=await get(projectsKey);if(v===undefined||v===null)return CMF4.projects.empty();if(v.version!==1||!Array.isArray(v.projects)||!Array.isArray(v.links))throw Error('PROYECTOS NO DISPONIBLES');return v;}
+// The successor is independently registered. Only preferences and project metadata move.
+async function replaceProjectChat(m){
+ if(m.explicit!==true||!validAlias(m.alias)||!validAlias(m.newAlias)||!validChat(m.chat)||!validChat(m.newChat)||m.chat===m.newChat)return err('REEMPLAZO NO CONFIRMADO');
+ return indexTxn(async()=>{
+  const prefs=await get(prefsKey)||{},ts=await aliases(),state=await projectsState();
+  if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat||!Object.hasOwn(prefs,m.newAlias)||prefs[m.newAlias].chat!==m.newChat)return err('DESTINO CAMBIÓ');
+  const old=Object.hasOwn(ts,m.alias)?ts[m.alias]:null,next=Object.hasOwn(ts,m.newAlias)?ts[m.newAlias]:null;
+  if(!next||next.chat!==m.newChat||old&&old.chat!==m.chat)return err('RECONECTÁ LOS DESTINOS');
+  const ids=[...new Set([old?.tabId,next.tabId].filter(Number.isInteger))];
+  if(ids.some(id=>locks.has(id))||[m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
+  ids.forEach(id=>locks.add(id));
+  try{
+   for(const c of [m.chat,m.newChat])if(await enabledPilot(await currentPilot(c)))return err('PAUSÁ AMBAS SESIONES ANTES DE REEMPLAZAR');
+   for(const item of await get(indexKey)||[]){const j=await get(jobKey(item.id));if(![m.chat,m.newChat].includes(j?.chat))continue;const r=await get(reportKey(item.id));if(r?.active||j.mode==='send'&&(!r||uncertain.includes(r.delivery)))return err('REVISÁ Y CONCILIÁ LAS ÓRDENES PENDIENTES ANTES DE REEMPLAZAR');}
+   if(!await verifyTarget(next))return err('RECONECTÁ LA CONVERSACIÓN NUEVA');
+   let projectNext,settings;try{projectNext=CMF4.projects.replace(state,m.chat,m.newChat,Object.values(prefs).map(x=>x.chat),true,true);settings=m.inherit===true?CMF4.projects.inheritedSettings(prefs[m.alias]):{};}catch(ex){return err(ex.message);}
+   projectNext.links.find(x=>x.chat===m.chat).label=m.alias;
+   if([m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
+   // Remove the old authority first. If local commit fails, reconnect the old registration;
+   // project and preferences remain consistent. Never revive a lease or erase a latch.
+   const nextTs={...ts},nextPrefs={...prefs,[m.newAlias]:{...prefs[m.newAlias],...settings}};delete nextTs[m.alias];delete nextPrefs[m.alias];
+   await chrome.storage.session.set({[targetKey]:nextTs});
+   try{await db.set({[prefsKey]:nextPrefs,[projectsKey]:projectNext});}catch{return err('REEMPLAZO NO CONFIRMADO; RECONECTÁ EL CHAT ANTERIOR Y REVISÁ LOS AJUSTES');}
+   return err('CONVERSACIÓN REEMPLAZADA');
+  }finally{ids.forEach(id=>locks.delete(id));}
+ });
+}
 async function projectAction(m){
  if(m.type==='listProjects')return {projects:await projectsState()};
+ if(m.type==='replaceProjectChat')return replaceProjectChat(m);
  if(m.explicit!==true)return err('ACCIÓN DE PROYECTO NO CONFIRMADA');
  return indexTxn(async()=>{
   const state=await projectsState(),prefs=await get(prefsKey)||{};
@@ -63,7 +91,7 @@ async function operationalNews(m){
   const r=await get(reportKey(item.id));if(!r)continue;
   const marker=CMF4.states.includes(r.state)&&r.match===true&&!r.ambiguous?r.state:'UNKNOWN';
   const row=registered.find(x=>x.chat===j.chat),link=state.links.find(x=>x.chat===j.chat),project=state.projects.find(x=>x.id===link?.projectId);
-  entries.push({chat:j.chat,alias:row?.alias||'Conversación histórica',projectId:project?.id||null,projectName:project?.name||'Sin proyecto',date:j.date,marker,status:r.status||'SIN RESULTADO',delivery:r.delivery||'UNKNOWN',storedActive:r.active===true});
+  entries.push({chat:j.chat,alias:row?.alias||link?.label||'Conversación histórica',projectId:project?.id||null,projectName:project?.name||'Sin proyecto',date:j.date,marker,status:r.status||'SIN RESULTADO',delivery:r.delivery||'UNKNOWN',storedActive:r.active===true});
  }
  if(m.type==='targetNews')return {entries};
  const seen=new Set();return {entries:entries.filter(x=>{if(seen.has(x.chat))return false;seen.add(x.chat);return true;})};
@@ -165,7 +193,7 @@ async function dispatch(m,pilot=null){
    }
   }
  }
- if(['listProjects','createProject','renameProject','attachProject'].includes(m.type))return projectAction(m);
+ if(['listProjects','createProject','renameProject','attachProject','replaceProjectChat'].includes(m.type))return projectAction(m);
  if(['targetNews','generalNews'].includes(m.type))return operationalNews(m);
  if(m.type==='listTargets')return listTargets();
  if(m.type==='latestTarget')return latestTarget(m);

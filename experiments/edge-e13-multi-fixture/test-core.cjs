@@ -143,6 +143,26 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({type:'targetNews',alias:'H',chat:'G'})).status==='DESTINO CAMBIÓ','news identity validation');
  const general=await dispatch({type:'generalNews'});ok(general.entries.some(x=>x.chat==='G'&&x.projectName==='Nuevo proyecto')&&new Set(general.entries.map(x=>x.chat)).size===general.entries.length,'one latest stored event per chat grouped');
  ok(starts.length===beforeGroup,'no host send for project or news');
+ // Independent, registered successor; existing project line and archived reports preserved.
+ tabs.set(9,{id:9,url:'https://fixture.invalid/c/I',active:true,doc:'D9'});
+ ok((await reg('I',9)).status==='REGISTRADA','successor registered');
+ const replacement={type:'replaceProjectChat',alias:'H',chat:'H',newAlias:'I',newChat:'I',inherit:true,explicit:true};
+ ok((await dispatch({...replacement,explicit:false})).status.includes('NO CONFIRMADO'),'replacement opt-in');
+ ok((await dispatch(replacement)).status.includes('PAUSÁ'),'active old session blocked');
+ await dispatch({type:'pilotPause',chat:'H',explicit:true});
+ ok((await dispatch(replacement)).status.includes('CONCILIÁ'),'pending old report blocked');
+ finish(seeded.job,'MARKER_RECEIVED','WAITING');
+ const hPrefs=local.cmF4Preferences.H;hPrefs.message=recurring;hPrefs.auto={delayMs:3200,limit:8};
+ const beforeReplacement=starts.length;const oldReport=local['cm046-report-'+seeded.job.id];
+ ok((await dispatch({...replacement,newChat:'wrong'})).status==='DESTINO CAMBIÓ','successor exact identity');
+ failSessionRename=true;let rejected=false;try{await dispatch(replacement);}catch{rejected=true;}
+ ok(rejected&&Object.hasOwn(local.cmF4Preferences,'H')&&!local.cmF8Projects.links.find(x=>x.chat==='H').archived,'session write failure no local mutation');
+ ok((await dispatch(replacement)).status==='CONVERSACIÓN REEMPLAZADA','replace explicit registered stopped pair');
+ ok(!Object.hasOwn(local.cmF4Preferences,'H')&&!Object.hasOwn(session.cmF4Targets,'H')&&local.cmF4Preferences.I.message===recurring&&local.cmF4Preferences.I.auto.limit===8,'old authority removed and settings copied');
+ ok(local.cmF8Projects.links.find(x=>x.chat==='H').archived&&local.cmF8Projects.links.find(x=>x.chat==='I').previous==='H'&&local.cmF8Projects.links.find(x=>x.chat==='G').archived===false,'history and parallel line retained');
+ ok(local['cm046-report-'+seeded.job.id]===oldReport&&!session['cmF7Session-I']&&starts.length===beforeReplacement,'no report loss, session transfer or send');
+ const hist=await dispatch({type:'generalNews'});ok(hist.entries.some(x=>x.chat==='H'&&x.alias==='H'),'historical name preserved');
+ ok((await send('H','old',{chat:'H'})).status.includes('DESTINO CAMBIÓ'),'old registration cannot send');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

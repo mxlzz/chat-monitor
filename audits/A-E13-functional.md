@@ -47,3 +47,6 @@ Autoevaluación: 55 popup, 93 worker y 21 contrato V8 positivos. Mensaje inicial
 
 ## Adenda — CI reanudación, agrupación y novedades
 Run 47666607308 success (133 DOM, 93 worker, 55 popup, 21 contrato, 20 storage MV3). Reanudación verificada en fixture nativo, no host real. Agrupación local y proyección de novedades operativas añadidas con 61 popup, 105 worker, 21 contrato V8; CI nueva pendiente. No integración de sucesión aún ni informe sustantivo. READY.
+
+## Adenda — sucesión fixture
+Autoevaluación: CI anterior funcionales positivas y fallo arranque MV3; 65 popup, 117 worker V8 de sucesión. Historial y otras líneas conservados; pendiente fallo local/carreras y CI exacta. Sin producto nuevo ni permisos. READY.
