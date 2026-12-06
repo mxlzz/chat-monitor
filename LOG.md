@@ -520,3 +520,6 @@ Run 47652374298/job 146091128391 success, 215 de copia multidestino (74 worker+1
 
 ## 2026-12-06 — E13 storage MV3 multidestino preparado
 Harness propio, storage local/session reales y reinicio navegador, coordinador exacto con transporte simulado; CI pendiente. Sin permisos productivos ni host real.
+
+## 2026-12-06 — E13 recuperación multidestino verificada
+Run 47652748233/job 146092248385 success: 87 worker, 129 DOM, 30 popup; 1176 acumuladas. Carreras de pausa, fallo parcial de renombrado y pérdida aislada positivos. Run storage 47652874396 completed/success. WAITING. Sin host real ni ZIP.

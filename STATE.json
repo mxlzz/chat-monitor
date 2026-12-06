@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
+  "task": "H0.12.E13.F3.MULTI.CONFIG.CONSENT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -138,7 +138,9 @@
     "H0.12.E13.F3.REGISTRATION.PROBE.LOCAL",
     "H0.12.E13.F3.ALIAS.SPACES.FIXTURE",
     "H0.12.E13.F3.MULTI.CONFIG.CONTRACT",
-    "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI"
+    "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
+    "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
+    "H0.12.E13.F3.MULTI.CONFIG.STORAGE.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -237,13 +239,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
-    "description": "Verificar CI exacta de recuperación y nuevo harness MV3 storage/reinicio en entorno propio; corregir negativos. Si cumple, autoauditar y solicitar aceptación real supervisada multidestino antes de paquete. Sin host real ni ZIP.",
+    "task": "H0.12.E13.F3.MULTI.CONFIG.CONSENT",
+    "description": "Titular decide piloto multidestino supervisado acotado de dos chats descartables, 1/2 continuaciones y 4/7 s, residual de criterio observable; tras aceptación preparar única candidata y paquete sin ampliar permiso.",
     "expected_evidence": "evidence/H0.12-e13-f3-multidestination.md",
     "acceptance": "Dos sesiones independientes en fixture, parámetros configurables finitos, pausa individual/global, no envío cruzado o duplicado, desconexión/reinicio y cierre observable; nombres legibles; conservar permisos; piloto real ampliado requiere aceptación específica."
   },
-  "last_confirmed_base": "f8acc3dd024cb6f58129829c266296f65c38f01d",
-  "last_change": "Pruebas de recuperación y harness MV3 multidestino de storage/reinicio real preparados; resultados CI pendientes.",
+  "last_confirmed_base": "ffd2a2899f7e6c395222f9ffe43d36c52d9b7809",
+  "last_change": "CI recuperación y storage multidestino positivas; pendiente aceptación del piloto real ampliado.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -262,9 +264,9 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "Flujo multidestino DOM/worker/popup CI positivo; recuperación específica y storage real multidestino pendientes",
-      "next": "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
+      "status": "waiting",
+      "scope": "CI recuperación y storage multidestino positivas; pendiente aceptación del piloto real ampliado.",
+      "next": "H0.12.E13.F3.MULTI.CONFIG.CONSENT",
       "evidence": "evidence/H0.12-e13-f3-multidestination.md"
     },
     "F4": {

@@ -20,3 +20,6 @@ Tres envíos reales en un chat confirmados por titular; dos continuaciones posit
 
 ## Adenda — registro 0.7.5 positivo
 Titular confirma funcionamiento del registro. Se cierra incidencia focalizada, no se certifica totalidad de R1 (casos no desglosados). Nombres legibles implementados y validados en fixture; próxima candidata agrupa configuración multidestino y regresiones. R4 definitivo pendiente; R5 diferido. Autoevaluación.
+
+## Adenda — multidestino fixture y recuperación
+Autoevaluación. CI 47652748233 positiva para coordinador y motor aislados: flujo simultáneo, pausa, renombrado, reconexión y veto de duplicados; pruebas DOM con tiempo y APIs simulados. Storage MV3 propio multidestino completed/success, no confundir con prueba de host real. R4 definitivo pendiente, R5 diferido, 0.7.5 intacta. WAITING.
