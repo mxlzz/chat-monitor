@@ -424,3 +424,6 @@ Propietario confirma dos pruebas satisfactorias de envío en 0.6.0. No repetir. 
 
 ## 2026-12-06 — E13 nueva pista terminal de rollout
 Fuentes públicas recientes describen formas DOM y barra de acciones nuevas; no prueba API oficial ni éxito universal. Candidato 0.6.1 conserva R3 y permisos, candidato de cierre estructural, sin autoridad de envío. Sintaxis verificada; CI pendiente. [Evidencia](evidence/H0.12-e13-f2-rollout-terminal.md).
+
+## 2026-12-06 — E13 F2 nuevo observable y paquete 0.6.1
+Run 47637205412/job 146043041596 success, 420 comprobaciones acumuladas con suites superpuestas; 10 aserciones DOM nuevas. ZIP 7 archivos, 54136 bytes, fuente/CRC/directorio/SHA verificados, blob 50a1df125060126fc0d72f72e8b08e38c9df5d78. Conserva R3, no R4, no permisos nuevos. WAITING contraste focalizado en un chat de prueba; no repetir multidestino/cancelación. [Evidencia](evidence/H0.12-e13-f2-rollout-terminal.md).

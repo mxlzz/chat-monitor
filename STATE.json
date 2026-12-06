@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F2.ROLLOUT.CI",
+  "task": "H0.12.E13.F2.ROLLOUT.LOCAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -115,7 +115,10 @@
     "H0.12.E13.F4.EXPLICIT.CANDIDATE",
     "H0.12.E13.F4.EXPLICIT.CI",
     "H0.12.E13.F4.EXPLICIT.PACKAGE",
-    "H0.12.E13.F4.EXPLICIT.LOCAL.REPORTED"
+    "H0.12.E13.F4.EXPLICIT.LOCAL.REPORTED",
+    "H0.12.E13.F2.TERMINAL.DECISION",
+    "H0.12.E13.F2.ROLLOUT.CI",
+    "H0.12.E13.F2.ROLLOUT.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -210,13 +213,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F2.ROLLOUT.CI",
-    "description": "Verificar candidato de observación de barra de acciones nueva en fixture DOM nativo y regresiones; si pasa, paquete 0.6.1 y contraste focalizado por propietario. No activar R4 hasta evidencia.",
-    "expected_evidence": "evidence/H0.12-e13-f2-rollout-terminal.md",
-    "acceptance": "Señal nueva solo en unidad assistant fresca, acción posterior nueva, no durante Stop ni en turno previo, sin terminal certificado; CI positiva."
+    "task": "H0.12.E13.F2.ROLLOUT.LOCAL",
+    "description": "Propietario: recargar 0.6.1, reconectar un chat descartable existente, enviar una única instrucción con marcador voluntario READY y {{CM_NONCE}}, actualizar estado y copiar informe. Evaluar captured.closeSignal y continuidad, sin repetir envío multidestino/cancelación. Si señal local positiva, contrastar suficiencia operacional antes de integración R4; si negativa, diagnosticar solo nuevo observable.",
+    "expected_evidence": "evidence/H0.12-e13-f2-rollout-terminal.md (resultado local y decisión)",
+    "acceptance": "Unidad assistant y turno nuevos, último marcador, acción Copiar fresca posterior al contenido y sin Stop, no observada durante generación del marcador, ausencia de interrupción/gaps y errores; candidato positivo no equivale automáticamente a terminal certificado."
   },
-  "last_confirmed_base": "1261fa343e0d5a3aa0115f6bc1230764927a715d",
-  "last_change": "Nueva hipótesis discriminante rollout 2026; candidato 0.6.1 solo observación + R3, CI pendiente.",
+  "last_confirmed_base": "d3af7069cf5cf4a41678aa1486cea7eb1c7fed96",
+  "last_change": "CI 420/420 (10 aserciones nuevas DOM); 0.6.1 empaquetada, WAITING contraste focalizado de nuevo observable. R4 no activado.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -225,9 +228,9 @@
       "correction": "Cierre cancelación offline verificado en run 47634299912"
     },
     "F2": {
-      "status": "ready",
+      "status": "waiting",
       "authority": "Alcance personal atestiguado por titular, no autenticación independiente",
-      "reason": "Nueva evidencia pública de rollout DOM y controles de cierre; candidato preparado, pendiente CI y contraste local; R4 deshabilitado."
+      "reason": "Nueva señal estructural candidata en 0.6.1, fixture positivo; falta adquisición local y evaluación de suficiencia. R4 deshabilitado."
     },
     "UI": {
       "status": "deferred",
