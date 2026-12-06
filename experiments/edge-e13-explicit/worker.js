@@ -25,6 +25,13 @@ async function verifyTarget(t){
 }
 const prefsKey='cmF4Preferences';
 async function listTargets(){const targets=await aliases(),prefs=await get(prefsKey)||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,registered:!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
+async function latestTarget(m){
+ if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
+ const prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias))return err('DESTINO NO REGISTRADO');
+ const idx=await get(indexKey)||[];
+ for(const item of idx.slice().reverse()){const j=await get(jobKey(item.id));if(j?.chat!==prefs[m.alias].chat)continue;const r=await get(reportKey(item.id));if(r)return {job:{id:j.id,challenge:j.challenge},report:{...r,active:false,archived:true}};}
+ return err('SIN INFORME GUARDADO');
+}
 async function saveTarget(m){
  if(!validAlias(m.alias)||m.explicit!==true||typeof m.text!=='string'||!m.text.trim()||!CMF4.states.includes(m.expected))return err('AJUSTES INVÁLIDOS');
  const cfg=CMF4.config(m.cfg||{});
@@ -73,6 +80,7 @@ async function reconcileTarget(m,t,tab){
 async function dispatch(m){
  if(!m||typeof m.type!=='string')return err('ACCIÓN NO ADMITIDA');
  if(m.type==='listTargets')return listTargets();
+ if(m.type==='latestTarget')return latestTarget(m);
  if(m.type==='saveTarget')return saveTarget(m);
  if(m.type==='forgetTarget')return forgetTarget(m);
  if(m.type==='registerTarget')return registerTarget(m);

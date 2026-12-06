@@ -66,6 +66,17 @@ async function verify(profiles,engine,worker){
  tabs.get(1).active=true;ok((await reg("A",1)).status==="REGISTRADA","explicit revalidation");
  ok((await send("A")).status.includes("INCIERTA"),"revalidation not clear pending");
  dispatch=boot();ok((await send("A")).status.includes("INCIERTA"),"worker restart preserves uncertain order");
+ const list=await dispatch({type:"listTargets"});ok(list.targets.length===3&&list.targets.every(x=>x.registered),"three stored settings");
+ ok((await dispatch({type:"saveTarget",alias:"B",text:"  Nuevo mensaje  ",expected:"WAITING",cfg:{base:"legacy"},explicit:true})).status==="AJUSTES GUARDADOS","settings save");
+ let latest=await dispatch({type:"latestTarget",alias:"B"});ok(latest.report.archived&&!latest.report.active&&latest.report.state==="WAITING","archived report from correct chat");
+ ok(local["cm046-job-"+a.job.id].text===undefined,"job does not store message");
+ for(const k of Object.keys(session))delete session[k];
+ ok((await dispatch({type:"listTargets"})).targets.every(x=>!x.registered),"restart clears session bindings only");
+ ok((await send("B")).status.includes("NO REGISTRADO"),"reconnect required");
+ tabs.get(2).active=true;ok((await reg("B",2)).status==="REGISTRADA","explicit reconnect");
+ const saved=(await dispatch({type:"listTargets"})).targets.find(x=>x.alias==="B");ok(saved.message==="  Nuevo mensaje  "&&saved.cfg.base==="legacy"&&saved.expected==="WAITING","settings retained");
+ ok((await dispatch({type:"forgetTarget",alias:"B",explicit:true})).status==="ACCESO RETIRADO","remove shortcut");
+ ok(!!local["cm046-report-"+b.job.id],"report survives removal");
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
  return n;

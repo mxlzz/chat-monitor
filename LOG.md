@@ -409,3 +409,6 @@ Titular confirma procedencia del soporte de aclaración favorable; se acepta ate
 
 ## 2026-12-06 — E13 F4 candidato explícito 0.6.0
 Se adapta núcleo E13 corregido, permisos idénticos, registro/reconexión por alias y documento, popup mínimo, texto elegido, informes y conciliación, sin R4. 41 aserciones de modelo y siete rutas reales puras; CI nativa pendiente y paquete no publicado. No acceso real desde agente. [Evidencia](evidence/H0.12-e13-f4-explicit-candidate.md).
+
+## 2026-12-06 — E13 revisión previa a paquete
+Se añade último informe histórico por destino y refuerza correlación de acuse (sin certificar terminal). 51 aserciones worker y 15 popup con mocks, persistencia/reconexión y no envío automático. CI pendiente, no entregar hasta comprobar.

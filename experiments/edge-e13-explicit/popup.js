@@ -20,5 +20,6 @@ $('reconcile').onclick=lock(async()=>{requireTarget();if(confirm('Confirmá que 
 $('save').onclick=lock(async()=>{requireTarget();keep();const r=await call('saveTarget',settings());tell(r.status);});
 $('forget').onclick=lock(async()=>{requireTarget();if(!confirm('¿Quitar este acceso? Los informes y entregas inciertas se conservan.'))return;const r=await call('forgetTarget',{alias:chosen,explicit:true});if(r.status==='ACCESO RETIRADO'){drafts.delete(chosen);await load('');}tell(r.status);});
 $('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');await chrome.tabs.create({url:r.url});});
+$('latest').onclick=lock(async()=>{requireTarget();renderReport(await call('latestTarget',{alias:chosen}));});
 $('copy').onclick=lock(async()=>{const v=$('report');v.focus();v.select();try{await navigator.clipboard.writeText(v.value);tell('Informe copiado.');}catch{tell('Texto seleccionado: Ctrl+C.');}});
 (async()=>{await load();if(chosen)renderReport(await call('statusTarget',{alias:chosen}));})().catch(e=>tell(e.message));

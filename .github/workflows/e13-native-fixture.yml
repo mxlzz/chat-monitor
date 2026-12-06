@@ -30,3 +30,4 @@ jobs:
           CHROME_BIN=google-chrome node experiments/e13-functional-core-offline/test-native.cjs
           node experiments/edge-e13-explicit/test-core.cjs
           CHROME_BIN=google-chrome node experiments/edge-e13-explicit/test-native.cjs
+          node experiments/edge-e13-explicit/test-popup.cjs

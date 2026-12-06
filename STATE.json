@@ -209,8 +209,8 @@
     "expected_evidence": "evidence/H0.12-e13-f4-explicit-candidate.md (validación y paquete)",
     "acceptance": "Regresiones candidato, controles funcionales, ZIP comprobado y ensayo agrupado local pendiente. Sin permisos nuevos, sin R4."
   },
-  "last_confirmed_base": "3316f2e7fe9a411de812ebc4b1ee7dc8de6be40a",
-  "last_change": "Candidato 0.6.0 explícito preparado; CI y paquete pendientes.",
+  "last_confirmed_base": "1b669755a93ff7943c5d111351811cf09cd2d2e7",
+  "last_change": "0.6.0 revisión funcional: acuse correlacionado, recuperación de informe y persistencia de ajustes; 51 worker + 15 popup comprobaciones. CI final pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
