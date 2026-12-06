@@ -427,3 +427,6 @@ Fuentes públicas recientes describen formas DOM y barra de acciones nuevas; no 
 
 ## 2026-12-06 — E13 F2 nuevo observable y paquete 0.6.1
 Run 47637205412/job 146043041596 success, 420 comprobaciones acumuladas con suites superpuestas; 10 aserciones DOM nuevas. ZIP 7 archivos, 54136 bytes, fuente/CRC/directorio/SHA verificados, blob 50a1df125060126fc0d72f72e8b08e38c9df5d78. Conserva R3, no R4, no permisos nuevos. WAITING contraste focalizado en un chat de prueba; no repetir multidestino/cancelación. [Evidencia](evidence/H0.12-e13-f2-rollout-terminal.md).
+
+## 2026-12-06 — E13 señal de cierre nueva adquirida
+Informe local 0.6.1 satisface criterio de adquisición estructural: READY nuevo durante Stop sin footer, posterior muestra sin Stop y con Copiar nuevo del turno correcto, captura estable y sin incidencias registradas. No repetir. No certifica discriminación universal ni habilita autoenvío real. READY F3.CYCLE.FIXTURE para integrar ciclo de vida, temporizador, persistencia y preflight; piloto posterior sujeto a suficiencia y consentimiento específico. [Evidencia](evidence/H0.12-e13-f2-rollout-terminal.md).
