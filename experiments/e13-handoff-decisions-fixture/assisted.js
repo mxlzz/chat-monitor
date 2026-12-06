@@ -36,13 +36,16 @@ function assistedTransition(card,event){
  case "prepare-handoff":
   if(!confirmed()||!idle()||!unique()||!live()||e.originStopped!==true||e.checkpoint!==s.checkpoint||e.checkpointVerified!==true||e.quota!==false||e.nativeGate!==false||e.deliveryUncertain!==false||typeof e.seed!=="string"||!e.seed.trim()||s.remaining<1)return bad("Reconcile origin and checkpoint");
   s.op={kind:"handoff",id:e.id,phase:"prepared",source:s.chat,turn:s.turn,seed:e.seed};return yes();
+ case "mark-handoff-intent":
+  if(!confirmed()||!exact()||s.op.kind!=="handoff"||s.op.phase!=="prepared"||s.paused||!live()||e.project!==s.project||e.checkpoint!==s.checkpoint||e.checkpointVerified!==true||e.quota!==false||e.nativeGate!==false||e.deliveryUncertain!==false||s.remaining<1)return bad("Review before manual seed");
+  s.op.phase="manual-seed-uncertain";s.remaining--;return yes();
  case "attach-successor":{
   const dest=assistedRoute(e.url);
-  if(!confirmed()||!exact()||s.op.kind!=="handoff"||s.op.phase!=="prepared"||!dest||dest.project!==s.project||dest.chat===s.chat||s.history.some(r=>r.chat===dest.chat)||e.checkpoint!==s.checkpoint||e.checkpointVerified!==true||e.registered!==true||typeof e.newTurn!=="string"||!e.newTurn)return bad("Successor not established");
+  if(!confirmed()||!exact()||s.op.kind!=="handoff"||s.op.phase!=="manual-seed-uncertain"||!dest||dest.project!==s.project||dest.chat===s.chat||s.history.some(r=>r.chat===dest.chat)||e.checkpoint!==s.checkpoint||e.checkpointVerified!==true||e.registered!==true||typeof e.newTurn!=="string"||!e.newTurn)return bad("Successor not established");
   // Existing successor, first message already submitted manually and reviewed by the operator.
-  if(e.seedDelivered!==true||e.deliveryUncertain!==false||s.remaining<1)return bad("First delivery not reconciled");
+  if(e.seedDelivered!==true||e.deliveryUncertain!==false)return bad("First delivery not reconciled");
   s.history.push({chat:s.chat,url:s.url,turn:s.turn});
-  s.chat=dest.chat;s.url=dest.url;s.turn=e.newTurn;s.remaining--;archiveRequests();finish("operator-confirmed");return yes();
+  s.chat=dest.chat;s.url=dest.url;s.turn=e.newTurn;archiveRequests();finish("operator-confirmed");return yes();
  }
  case "prepare-decision":{
   const q=s.requests.find(q=>q.id===e.request&&q.chat===s.chat&&q.turn===s.turn);

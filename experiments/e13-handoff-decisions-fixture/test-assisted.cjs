@@ -5,6 +5,7 @@ async function testAssisted(initialCard,assistedRoute,assistedTransition,assiste
  const init=()=>initialCard({id:"card-A",alias:"Research",url:"https://chatgpt.com/g/project-A/c/chat-A",remaining:3,checkpoint:"commit-A",turn:"turn-A"});
  const good={confirmed:true,chat:"chat-A",turn:"turn-A",quota:false,nativeGate:false,deliveryUncertain:false};
  const hand={...good,type:"prepare-handoff",id:"H",checkpoint:"commit-A",checkpointVerified:true,originStopped:true,seed:"Continue from repository"};
+ const handIntent={...good,type:"mark-handoff-intent",id:"H",project:"project-A",checkpoint:"commit-A",checkpointVerified:true};
  const attach={type:"attach-successor",confirmed:true,id:"H",url:"https://chatgpt.com/g/project-A/c/chat-B",checkpoint:"commit-A",checkpointVerified:true,registered:true,seedDelivered:true,deliveryUncertain:false,newTurn:"turn-B"};
  const req={...good,type:"request",id:"R",summary:"Review synthetic test",reply:"Approve the bounded test",severity:"normal"};
  const go=(s,e)=>{const r=assistedTransition(s,e);a(r.ok,e.type+" "+r.reason);return r.card};
@@ -13,7 +14,7 @@ async function testAssisted(initialCard,assistedRoute,assistedTransition,assiste
  a(assistedRoute("https://chatgpt.com/g/project-A/c/chat-A?x=1").project==="project-A","project route");
  let s=init();s=go(s,req);no(s,req);no(s,{...hand,quota:true});no(s,{...hand,checkpointVerified:false});no(s,{...hand,deliveryUncertain:true});no(s,{...hand,originStopped:false});
  const h=go(s,hand);no(h,hand);no(h,{...attach,url:"https://chatgpt.com/g/other/c/chat-B"});no(h,{...attach,url:s.url});no(h,{...attach,seedDelivered:false});no(h,{...attach,registered:false});no(h,{...attach,deliveryUncertain:true});no(h,{...attach,checkpoint:"other"});
- const next=go(h,attach);a(next.id===s.id&&next.alias===s.alias&&next.chat==="chat-B"&&next.history[0].chat==="chat-A"&&next.remaining===2,"same card");a(next.requests[0].status==="historical"&&!assistedView(next).pending.length,"archive");no(next,attach);
+ no(h,attach);no(h,{...handIntent,project:"other"});no(h,{...handIntent,quota:true});const hs=go(h,handIntent);a(hs.remaining===2,"seed reservation once");no(hs,handIntent);no(hs,{type:"cancel",confirmed:true,id:"H",noExternalEffect:true});no(hs,{...attach,url:"https://chatgpt.com/g/other/c/chat-B"});no(hs,{...attach,seedDelivered:false});no(hs,{...attach,registered:false});no(hs,{...attach,deliveryUncertain:true});const next=go(hs,attach);a(next.id===s.id&&next.alias===s.alias&&next.chat==="chat-B"&&next.history[0].chat==="chat-A"&&next.remaining===2,"same card");a(next.requests[0].status==="historical"&&!assistedView(next).pending.length,"archive");no(next,attach);
  const t=go(s,{type:"observe-turn",confirmed:true,chat:s.chat,turn:"turn-A2"});a(t.requests[0].status==="historical","turn expiry");
  const decision={...good,type:"prepare-decision",id:"D",request:"R",choice:"approve",preview:JSON.stringify(s.requests[0]),reply:req.reply};
  no(s,{...decision,preview:"wrong"});no(s,{...decision,reply:"wrong"});no(t,decision);
@@ -31,11 +32,11 @@ async function testAssisted(initialCard,assistedRoute,assistedTransition,assiste
  const adapter={exclusive:(key,fn)=>{const p=queue.then(fn);queue=p.catch(()=>{});return p;},read:async()=>copy(disk),write:async(k,v)=>{if(fail)throw Error("write failure");disk=copy(v);if(uncertain)throw Error("ack lost");}};
  let journal=assistedJournal(adapter,"synthetic");const results=await Promise.all([journal.apply(0,hand),journal.apply(0,hand)]);a(results.filter(x=>x.ok).length===1,"single writer");a(disk.revision===1&&disk.op.id==="H","durable reservation");
  journal=assistedJournal(adapter,"synthetic");a((await journal.read()).op.id==="H","restart");
- fail=true;try{await journal.apply(1,attach);throw Error("expected failure");}catch(e){a(e.message==="write failure","storage failure");}
- a(disk.chat==="chat-A"&&disk.remaining===3&&disk.revision===1,"unchanged failed write");
- fail=false;uncertain=true;try{await journal.apply(1,attach);throw Error("expected lost ack");}catch(e){a(e.message==="ack lost","lost ack");}
- a(disk.chat==="chat-B"&&disk.revision===2&&disk.remaining===2,"commit may have succeeded");
- a(!(await journal.apply(1,attach)).ok,"no repeat after lost ack");a((await journal.read()).history.length===1,"one predecessor");
+ a((await journal.apply(1,handIntent)).ok,"seed intent durable");fail=true;try{await journal.apply(2,attach);throw Error("expected failure");}catch(e){a(e.message==="write failure","storage failure");}
+ a(disk.chat==="chat-A"&&disk.remaining===2&&disk.revision===2,"unchanged failed write");
+ fail=false;uncertain=true;try{await journal.apply(2,attach);throw Error("expected lost ack");}catch(e){a(e.message==="ack lost","lost ack");}
+ a(disk.chat==="chat-B"&&disk.revision===3&&disk.remaining===2,"commit may have succeeded");
+ a(!(await journal.apply(2,attach)).ok,"no repeat after lost ack");a((await journal.read()).history.length===1,"one predecessor");
  return count;
 }
 testAssisted(initialCard,assistedRoute,assistedTransition,assistedJournal,assistedView).then(n=>console.log(n+" assisted assertions passed"),e=>{console.error(e);process.exitCode=1;});

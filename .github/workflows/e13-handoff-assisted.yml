@@ -1,0 +1,29 @@
+name: E13 handoff and intervention assisted fixture
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/e13-handoff-decisions-fixture/**'
+      - '.github/workflows/e13-handoff-assisted.yml'
+permissions: {}
+jobs:
+  assisted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public commit without credentials
+        run: |
+          git init .
+          git remote add origin https://github.com/mxlzz/chat-monitor.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Contracts and isolated browser
+        run: |
+          cd experiments/e13-handoff-decisions-fixture
+          node --check assisted.js
+          node --check assisted-ui.js
+          node test.cjs
+          node test-projection.cjs
+          node test-assisted.cjs
+          CHROMIUM_BIN=chromium node test-assisted-native.cjs

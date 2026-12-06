@@ -327,12 +327,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
-    "description": "Contrastar prototipo asistido en Chromium aislado con dos vistas, reload y persistencia; reutilizar pruebas de sucesión del worker y corregir caché de proyección por binding; sin host real.",
+    "description": "Contrastar CI exacta del fixture asistido, corregir fallos y reutilizar sucesión del worker 0.13.1; no host real.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
     "acceptance": "Interfaz, journal y proyección reproducibles; una tarjeta y presupuesto conservados, sin acciones obsoletas, sin doble confirmación ni nuevos permisos."
   },
-  "last_confirmed_base": "ef77871320fe9c33eec6bb70650c51118bdf93d0",
-  "last_change": "Prototipo asistido HTML/journal preparado, 60 aserciones V8; native y cache binding pendientes.",
+  "last_confirmed_base": "67bd032a4ae0a4d2a60a7a3a86ca3507c2a62835",
+  "last_change": "Prototipo asistido corregido: reserva del seed antes del efecto, caché por binding y prueba Chromium preparada; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

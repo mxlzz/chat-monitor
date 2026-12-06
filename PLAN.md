@@ -217,3 +217,5 @@ F9/F12: añadir lectura informativa de estado de repo público ya publicado al p
 
 ### F12/F9 — Prototipo asistido preparado
 60 aserciones de journal/estado; UI offline con persistencia local por Web Locks, pendiente contraste navegador y reutilización de sucesión del worker. No publicar hasta CI y cierre de límites de datos/identidad.
+
+F12/F9: reserva previa del seed asistido y corrección caché por binding; CI aislada preparada, contrastar resultado exacto antes de integrar.
