@@ -13,6 +13,7 @@ on:
       - 'experiments/edge-e13-local-candidate-0110/**'
       - 'experiments/edge-e13-local-candidate-0120/**'
       - 'experiments/edge-e13-local-candidate-0121/**'
+      - 'experiments/edge-e13-local-candidate-0130/**'
       - '.github/workflows/e13-native-fixture.yml'
 permissions: {}
 jobs:
@@ -64,6 +65,7 @@ jobs:
           - experiments/edge-e13-local-candidate-0110/test-mv3-history.cjs
           - experiments/edge-e13-local-candidate-0120/test-mv3-history.cjs
           - experiments/edge-e13-local-candidate-0121/test-mv3-history.cjs
+          - experiments/edge-e13-local-candidate-0130/test-mv3-history.cjs
     steps:
       - name: Fetch exact public commit (no credentials)
         shell: bash
@@ -149,6 +151,32 @@ jobs:
           node --check worker.js
           node --check monitor.js
           node test-core.cjs
+          node test-history.cjs
+          node test-popup.cjs
+          CHROME_BIN=google-chrome node test-native.cjs
+          CHROME_BIN=google-chrome node test-monitor.cjs
+
+  candidate-0130:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public commit (no credentials)
+        shell: bash
+        run: |
+          git init .
+          git remote add origin https://github.com/mxlzz/chat-monitor.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Candidate checks
+        shell: bash
+        run: |
+          cd experiments/edge-e13-local-candidate-0130
+          node --check engine.js
+          node --check worker.js
+          node --check monitor.js
+          node test-core.cjs
+          node test-audio.cjs
           node test-history.cjs
           node test-popup.cjs
           CHROME_BIN=google-chrome node test-native.cjs

@@ -195,3 +195,6 @@ Priorizar F8 e integrar sin regresiones ni nuevos permisos: estética, progreso,
 
 ### F8 — Publicación agrupada 0.12.1
 CI 9/9, ZIP 14/14, espera previa, protocolo compacto, recuperación parcial de probe, popup corregido y mejoras de estilo/progreso/proyectos/respaldo. Aceptación real pendiente. F10: contrastar panel lateral y sonido, modularidad selectiva; host persistente y F9 separados.
+
+### F10 — Candidata 0.13.0
+Panel lateral y audio opcional con API oficial, gestión reversible de proyectos, confirmaciones y modularidad incremental. CI y aceptación pendientes. Host y extracción fuera de alcance.

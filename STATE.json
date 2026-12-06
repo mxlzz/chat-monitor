@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F10.SELECTIVE.NEXT",
+  "task": "H0.12.E13.F10.0130.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -196,7 +196,8 @@
     "H0.12.E13.F8.0121.INTEGRATION",
     "H0.12.E13.F8.0121.CONFIG_BACKUP",
     "H0.12.E13.F8.0121.CI",
-    "H0.12.E13.F8.RELEASE.0121"
+    "H0.12.E13.F8.RELEASE.0121",
+    "H0.12.E13.F10.0130.STAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -273,7 +274,8 @@
     "evidence/H0.12-e13-f7-waiting-navigation.md",
     "evidence/H0.12-e13-f8-compact-protocol.md",
     "audits/A-E13-0121-approval-and-recovery-proposal.md",
-    "audits/A-E13-ANTIGRAVITY-100-comparison.md"
+    "audits/A-E13-ANTIGRAVITY-100-comparison.md",
+    "evidence/H0.12-e13-f10-antigravity-ui.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -309,13 +311,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F10.SELECTIVE.NEXT",
-    "description": "Contrastar panel lateral nativo Chrome/Edge y avisos sonoros opt-in; evaluar gestión restante de proyectos y modularidad incremental. Implementar mejoras compatibles con permisos actuales o permiso de UI explícitamente contrastado y aprobado; no ampliar host ni extracción. Validar en candidata separada y conservar 0.12.1. Aceptación real de 0.12.1 independiente pendiente.",
-    "expected_evidence": "audits/A-E13-ANTIGRAVITY-100-comparison.md",
-    "acceptance": "Evidencia de API/permisos, fixtures y ausencia de regresiones; no reescritura del motor, no permisos sensibles nuevos sin autorización."
+    "task": "H0.12.E13.F10.0130.CI",
+    "description": "Verificar CI 0.13.0, contrastar panel lateral y audio en MV3 aislado, corregir incidencias y empaquetar solo si positivo; revisar mejoras restantes compatibles y aceptación real.",
+    "expected_evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+    "acceptance": "Sin regresiones del motor, panel/sender y audio opt-in deduplicado, proyectos preservados, permisos UI/audio mínimos; evidencia real limitada a fixture."
   },
-  "last_confirmed_base": "6bd3fbbad160ad7d8200be5de281e2a4971b8d61",
-  "last_change": "0.12.1 publicada y verificada 14/14; CI 9/9, 677 comprobaciones candidata. Incorporación selectiva adicional READY; aceptación real independiente pendiente.",
+  "last_confirmed_base": "e93c930a277968dbffe1e4ae0272628e02b4247d",
+  "last_change": "Candidata 0.13.0: panel lateral, audio opcional, gestión proyecto, diálogos y lectura de actividad; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -386,8 +388,8 @@
     },
     "ANTIGRAVITY": {
       "status": "ready",
-      "next": "H0.12.E13.F10.SELECTIVE.NEXT",
-      "evidence": "audits/A-E13-ANTIGRAVITY-100-comparison.md"
+      "next": "H0.12.E13.F10.0130.CI",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md"
     }
   }
 }
