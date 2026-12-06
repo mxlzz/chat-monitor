@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.REGISTRATION.FOCUS.LOCAL",
+  "task": "H0.12.E13.F3.REGISTRATION.PROBE.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -231,13 +231,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.REGISTRATION.FOCUS.LOCAL",
-    "description": "Titular recarga 0.7.4 y verifica registro únicamente de pestañas antes rechazadas por active=false. No repetir tres envíos positivos. Si positivo, avanzar a configuración multidestino del producto; si negativo, registrar aviso concreto.",
+    "task": "H0.12.E13.F3.REGISTRATION.PROBE.CI",
+    "description": "Verificar corrección de registro/revalidación 0.7.5 en CI; no repetir piloto positivo. Empaquetar tras validación focalizada y regresiones.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Registro real sin veto redundante de foco, sin nuevos permisos; conservar transporte positivo. CI integral de 0.7.4 no completada por fallo de infraestructura previo a candidata."
+    "acceptance": "Flag frozen no rechaza documento responsivo; sin permiso, descargado, no responde o cambia identidad se bloquea; timeout no autoriza acciones tardías; sin reactivar pestañas."
   },
-  "last_confirmed_base": "fdb3826f6d8a3c7426903d3b6ddade5a4194689b",
-  "last_change": "0.7.4 empaquetada con validación focalizada; dos fallos de arranque CI previa; WAITING registro local sin repetir ciclo.",
+  "last_confirmed_base": "87b6019d26437d32b3f2db4000cad90be9f9832a",
+  "last_change": "0.7.4 aviso suspensión comunicado; se separa descarte real de frozen y se verifica documento con plazo acotado. Fixture específico positivo.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -256,10 +256,9 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "waiting",
-      "scope": "Tres envíos reales reportados positivos 0.7.3; 0.7.4 parche registro 64/64 específica, CI integral inconclusa por Chromium; registro local pendiente",
-      "next": "H0.12.E13.F3.REGISTRATION.FOCUS.LOCAL",
-      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
+      "status": "ready",
+      "scope": "0.7.3 tres envíos reales positivos; 0.7.4 aviso suspensión; prueba directa 0.7.5 preparada",
+      "next": "H0.12.E13.F3.REGISTRATION.PROBE.CI"
     },
     "F4": {
       "status": "completed",

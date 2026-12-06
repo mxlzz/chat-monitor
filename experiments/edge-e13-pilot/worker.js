@@ -17,11 +17,20 @@ const targetKey='cmF4Targets';
 const uncertain=['RESERVED','ATTEMPTED','UNCERTAIN','GENERATION_OBSERVED'];
 const aliases=()=>chrome.storage.session.get(targetKey).then(v=>v[targetKey]||{});
 function validAlias(a){return typeof a==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(a);}
+// A passive, bounded read-only probe. No activation, reload, wake or permission change.
+// A late response cannot authorize an order or modify the registered target.
+async function boundedProbe(promise){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('DOCUMENT_TIMEOUT')),2500);})]);}finally{clearTimeout(timer);}}
+async function probeDocument(tab,doc){
+ const [res]=await boundedProbe(chrome.scripting.executeScript({target:{tabId:tab.id,...(doc?{documentIds:[doc]}:{})},world:'ISOLATED',func:u=>location.href===u,args:[tab.url]}));
+ return res?.frameId===0&&res.result===true&&typeof res.documentId==='string'&&res.documentId&&(!doc||res.documentId===doc)?res.documentId:null;
+}
 async function verifyTarget(t){
  if(!t)return null;
- try{const tab=await chrome.tabs.get(t.tabId);if(tab.url!==t.url||CMF4.route(tab.url)?.chat!==t.chat||tab.discarded||tab.frozen)return null;
- const [res]=await chrome.scripting.executeScript({target:{tabId:t.tabId,documentIds:[t.documentId]},world:'ISOLATED',func:u=>location.href===u,args:[t.url]});
- return res?.documentId===t.documentId&&res.frameId===0&&res.result===true?tab:null;}catch{return null;}
+ try{const tab=await chrome.tabs.get(t.tabId);if(tab.url!==t.url||CMF4.route(tab.url)?.chat!==t.chat)return null;
+ // Do not send into a genuinely suspended tab. Browser state and direct response
+ // are independent: a successful probe demonstrates execution, not continuity.
+ if(tab.discarded===true)return null;
+ return await probeDocument(tab,t.documentId)?tab:null;}catch{return null;}
 }
 const prefsKey='cmF4Preferences';
 async function listTargets(){const targets=await aliases(),prefs=await get(prefsKey)||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,registered:!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
@@ -57,13 +66,15 @@ async function registerTarget(m){
  const tab=await chrome.tabs.get(m.tabId);const route=CMF4.route(tab.url);
  if(!route?.chat)return err('CHAT SIN IDENTIDAD O SIN ACCESO; ABRÍ UNA CONVERSACIÓN EXISTENTE');
  if(tab.url!==m.url)return err('LA DIRECCIÓN DEL CHAT CAMBIÓ; VOLVÉ A ABRIR EL POPUP');
- if(tab.discarded||tab.frozen)return err('PESTAÑA SUSPENDIDA; ABRILA Y ESPERÁ QUE CARGUE');
+ if(tab.discarded===true)return err('PESTAÑA DESCARGADA DE MEMORIA POR EL NAVEGADOR; ABRILA PARA CARGARLA');
  if(locks.has(tab.id))return err('OPERACIÓN EN CURSO EN ESTA PESTAÑA');
  locks.add(tab.id);
  try{
- const [res]=await chrome.scripting.executeScript({target:{tabId:tab.id},files:['profiles.js','engine.js'],world:'ISOLATED'});
- if(res?.frameId!==0||!res.documentId)return err('DOCUMENTO NO DISPONIBLE');
- const entry={tabId:tab.id,documentId:res.documentId,url:tab.url,chat:route.chat};
+ const doc=await probeDocument(tab);
+ if(!doc)return err('DOCUMENTO NO DISPONIBLE');
+ const [res]=await boundedProbe(chrome.scripting.executeScript({target:{tabId:tab.id,documentIds:[doc]},files:['profiles.js','engine.js'],world:'ISOLATED'}));
+ if(res?.frameId!==0||res.documentId!==doc)return err('DOCUMENTO CAMBIÓ');
+ const entry={tabId:tab.id,documentId:doc,url:tab.url,chat:route.chat};
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ');
  return await indexTxn(async()=>{const targets=await aliases(),prefs=await get(prefsKey)||{};const prior=Object.hasOwn(targets,m.alias)?targets[m.alias]:null,existing=Object.hasOwn(prefs,m.alias)?prefs[m.alias]:null;
  if((prior&&prior.chat!==entry.chat)||(existing&&existing.chat!==entry.chat))return err('ALIAS YA ASIGNADO');
@@ -73,7 +84,7 @@ async function registerTarget(m){
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
  await db.set({[prefsKey]:{...prefs,[m.alias]:{chat:entry.chat,url:entry.url,message:existing?.message||'Continuá',expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{})}}});
  await chrome.storage.session.set({[targetKey]:{...targets,[m.alias]:entry}});return {status:'REGISTRADA',alias:m.alias};});
- }catch{return err('NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
+ }catch(e){return err(e?.message==='DOCUMENT_TIMEOUT'?'EL DOCUMENTO NO RESPONDE; POSIBLE SUSPENSIÓN REAL DEL NAVEGADOR':'NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
 }
 async function reconcileTarget(m,t,tab){
  if(m.humanVerified!==true||locks.has(tab.id))return err('CONCILIACIÓN NO CONFIRMADA');

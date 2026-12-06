@@ -22,10 +22,10 @@ async function verify(profiles,engine,worker){
  ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
  const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
  const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>Object.assign(store,clone(v)),remove:async k=>{delete store[k];}});
- let listener;const starts=[],running=new Map();
+ let listener,expireProbe=false;const starts=[],running=new Map();
  const chrome={storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
-   if(spec.files)return [{documentId:t.doc,frameId:0}];
+   if(t.unresponsive)return new Promise(()=>{});if(spec.files)return [{documentId:t.doc,frameId:0}];
    if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:spec.args[0]===t.url}];
    const [action,url,j]=spec.args;if(url!==t.url)throw Error("url");
    let r;if(action==="start"){starts.push({tab:t.id,job:j.id,doc:t.doc,text:j.mode==="send"?CMF4.prompt(j):null});ok(local["cm046-report-"+j.id].delivery===(j.mode==="send"?"RESERVED":"MANUAL"),"durable reservation before injection");r={status:"OBSERVANDO",active:true,delivery:j.mode==="send"?"GENERATION_OBSERVED":"MANUAL",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
@@ -34,7 +34,7 @@ async function verify(profiles,engine,worker){
    else throw Error("unexpected action");
    return [{documentId:t.doc,frameId:0,result:clone(r)}];
  }}};
- const boot=()=>new Function("chrome","CMF4","importScripts",worker+"\nreturn dispatch;")(chrome,CMF4,()=>{});
+ const boot=()=>new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",worker+"\nreturn dispatch;")(chrome,CMF4,()=>{},fn=>{if(expireProbe)Promise.resolve().then(fn);return 1;},()=>{});
  let dispatch=boot();
  const reg=(alias,tabId)=>dispatch({type:"registerTarget",alias,tabId,url:tabs.get(tabId).url,explicit:true});
  const send=(alias,text="Continuá",extra={})=>dispatch({type:"sendTarget",alias,chat:alias,text,explicit:true,...extra});
@@ -79,7 +79,7 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({type:"forgetTarget",alias:"B",chat:"B",explicit:true})).status==="ACCESO RETIRADO","remove shortcut");
  ok(!!local["cm046-report-"+b.job.id],"report survives removal");
  tabs.get(3).active=true;ok((await reg("C",3)).status==="REGISTRADA","reconnect C");const c=await send("C","new order");ok(c.report.active,"active C");ok((await dispatch({type:"forgetTarget",alias:"C",chat:"C",explicit:true})).status==="ACCESO RETIRADO","stop before remove");ok(local["cm046-report-"+c.job.id].active===false&&local["cm046-report-"+c.job.id].delivery==="UNCERTAIN","removal stops and preserves uncertainty");
- const t1=tabs.get(1);t1.active=false;ok((await reg("A",1)).status==="REGISTRADA","explicit registration of inactive but authorized exact document");t1.denied=true;ok((await reg("A",1)).status.includes("VERIFICÁ EL ACCESO"),"inactive without browser access rejected");delete t1.denied;t1.active=true;t1.frozen=true;ok((await reg("A",1)).status.includes("SUSPENDIDA"),"frozen diagnostic");delete t1.frozen;
+ const t1=tabs.get(1);t1.active=false;ok((await reg("A",1)).status==="REGISTRADA","explicit registration of inactive but authorized exact document");t1.denied=true;ok((await reg("A",1)).status.includes("VERIFICÁ EL ACCESO"),"inactive without browser access rejected");delete t1.denied;t1.active=true;t1.frozen=true;ok((await reg("A",1)).status==="REGISTRADA","frozen hint with responsive authorized document");t1.unresponsive=true;expireProbe=true;ok((await reg("A",1)).status.includes("NO RESPONDE"),"unresponsive frozen document bounded failure");expireProbe=false;delete t1.unresponsive;delete t1.frozen;t1.discarded=true;ok((await reg("A",1)).status.includes("DESCARGADA DE MEMORIA"),"real discarded blocks without forced reload");delete t1.discarded;
  ok((await dispatch({type:"registerTarget",alias:"A",tabId:1,url:"https://fixture.invalid/c/OTHER",explicit:true})).status.includes("DIRECCIÓN"),"changed URL diagnostic");
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
