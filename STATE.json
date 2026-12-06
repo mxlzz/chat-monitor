@@ -219,12 +219,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F3.PILOT.ADAPTER.CI",
-    "description": "Verificar CI de handoff continuo y guardia, corregir defectos; no promover oráculo sintético ni activar host. Decidir alcance de piloto.",
+    "description": "Verificar ejecución MV3 propia y regresiones, corregir defectos concretos. Sin host real; si no se acredita, registrar bloqueo y decidir piloto.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-adapter.md",
     "acceptance": "Lease creado antes de cierre de observador, mutación transitoria en handoff y gap bloquean, guardia consume una vez, ciclo y reserva en storage fixture sin regresiones."
   },
-  "last_confirmed_base": "cf5142770b3db88320c0d08af5f61b3565366883",
-  "last_change": "Adaptador piloto continuo preparado solo fixture; intento de prueba MV3 local no obtuvo service worker; CI pendiente.",
+  "last_confirmed_base": "f8008aa5d0b41e014fc52c52ba8d8361b935bf3a",
+  "last_change": "677 comprobaciones nativas aprobadas; nuevo ensayo MV3 propio con Chromium preinstalado, storage y temporizador reales, reinicio; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

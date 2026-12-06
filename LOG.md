@@ -442,3 +442,6 @@ Run 47638468929/job 146047076004 success: 420 regresiones + 123 ciclo, total 543
 
 ## 2026-12-06 — E13 preparación adaptador piloto
 Lease continuo desde captura, vigilancia y consumo previo a clic en fixture propio. Reserva mediante interfaz storage simulada. Intento MV3 local no obtuvo service worker, no declarar éxito ni cambiar restricciones. CI pendiente. [Evidencia](evidence/H0.12-e13-f3-pilot-adapter.md).
+
+## 2026-12-06 — E13 handoff y ensayo MV3 propio
+CI 47639230504 success, 677 aserciones. Se añade ensayo de extensión propia storage/temporizador real y reinicio con Chromium de runner preinstalado; entorno local bloqueó chrome://extensions/, no sortear. Sin host real, CI pendiente.
