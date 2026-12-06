@@ -27,7 +27,7 @@ const prefsKey='cmF4Preferences';
 async function listTargets(){const targets=await aliases(),prefs=await get(prefsKey)||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,registered:!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 async function latestTarget(m){
  if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
- const prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias))return err('DESTINO NO REGISTRADO');
+ const prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO NO REGISTRADO O CAMBIÓ');
  const idx=await get(indexKey)||[];
  for(const item of idx.slice().reverse()){const j=await get(jobKey(item.id));if(j?.chat!==prefs[m.alias].chat)continue;const r=await get(reportKey(item.id));if(r)return {job:{id:j.id,challenge:j.challenge},report:{...r,active:false,archived:true}};}
  return err('SIN INFORME GUARDADO');
@@ -35,14 +35,22 @@ async function latestTarget(m){
 async function saveTarget(m){
  if(!validAlias(m.alias)||m.explicit!==true||typeof m.text!=='string'||!m.text.trim()||!CMF4.states.includes(m.expected))return err('AJUSTES INVÁLIDOS');
  const cfg=CMF4.config(m.cfg||{});
- return indexTxn(async()=>{const prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias))return err('DESTINO NO REGISTRADO');await db.set({[prefsKey]:{...prefs,[m.alias]:{...prefs[m.alias],message:m.text,expected:m.expected,cfg}}});return err('AJUSTES GUARDADOS');});
+ return indexTxn(async()=>{const prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO NO REGISTRADO O CAMBIÓ');await db.set({[prefsKey]:{...prefs,[m.alias]:{...prefs[m.alias],message:m.text,expected:m.expected,cfg}}});return err('AJUSTES GUARDADOS');});
 }
 async function forgetTarget(m){
  if(!validAlias(m.alias)||m.explicit!==true)return err('ACCIÓN NO CONFIRMADA');
- return indexTxn(async()=>{const targets=await aliases(),prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias))return err('DESTINO NO REGISTRADO');const t=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
+ return indexTxn(async()=>{const targets=await aliases(),prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO NO REGISTRADO O CAMBIÓ');const t=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
  if(t&&locks.has(t.tabId))return err('OPERACIÓN EN CURSO');
- // Removing a shortcut never clears a job, report, or delivery latch.
- delete targets[m.alias];delete prefs[m.alias];await chrome.storage.session.set({[targetKey]:targets});await db.set({[prefsKey]:prefs});return err('ACCESO RETIRADO');});
+ if(t)locks.add(t.tabId);
+ try{
+ // A live observer must stop before its access is removed. Never clear a delivery latch.
+ const idx=await get(indexKey)||[];
+ for(const item of idx){const j=await get(jobKey(item.id));if(j?.chat!==m.chat)continue;const r=await get(reportKey(item.id));if(!r?.active)continue;
+ if(!t||t.tabId!==j.tabId||t.documentId!==j.documentId)return err('OBSERVACIÓN ANTERIOR SIN CONFIRMAR; RECONECTÁ Y DETENELA');
+ const tab=await verifyTarget(t);if(!tab)return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');
+ const out=await inject(tab,j,'stop');if(out.active||out.status==='SIN OBSERVACIÓN VIVA')return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}
+ delete targets[m.alias];delete prefs[m.alias];await chrome.storage.session.set({[targetKey]:targets});await db.set({[prefsKey]:prefs});return err('ACCESO RETIRADO');
+ }finally{if(t)locks.delete(t.tabId);}});
 }
 async function registerTarget(m){
  if(m.explicit!==true||!validAlias(m.alias)||!Number.isInteger(m.tabId))return err('REGISTRO NO AUTORIZADO');
@@ -67,7 +75,7 @@ async function registerTarget(m){
 async function reconcileTarget(m,t,tab){
  if(m.humanVerified!==true||locks.has(tab.id))return err('CONCILIACIÓN NO CONFIRMADA');
  locks.add(tab.id);
- try{const j=await currentJob(tab.id);const r=j?await status(tab,j):null;if(r?.active)return err('OBSERVACIÓN ACTIVA');
+ try{const ts=await aliases(),current=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!current||current.chat!==t.chat||current.tabId!==t.tabId||current.documentId!==t.documentId)return err('DESTINO CAMBIÓ');const j=await currentJob(tab.id);const r=j?await status(tab,j):null;if(r?.active)return err('OBSERVACIÓN ACTIVA');
  const idx=await get(indexKey)||[];for(const item of idx){if(item.mode!=='send')continue;const prior=await get(jobKey(item.id));if(prior?.chat!==t.chat)continue;const saved=await get(reportKey(item.id));if(!saved||saved.active||uncertain.includes(saved.delivery)){
  // A stale document is not proof of delivery. Only a new explicit human verification clears uncertainty.
  await db.set({['cm046-cancel-'+item.id]:true});
@@ -88,6 +96,7 @@ async function dispatch(m){
  if(['sendTarget','observeTarget','statusTarget','stopTarget','reconcileTarget'].includes(m.type)){
   if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
   const targets=await aliases();registered=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
+  if(registered&&registered.chat!==m.chat)return err('DESTINO CAMBIÓ');
   const tab=await verifyTarget(registered);if(!tab)return err('DESTINO CAMBIÓ O NO REGISTRADO');
   if(m.type==='reconcileTarget')return reconcileTarget(m,registered,tab);
   if(m.type==='sendTarget'&&(m.explicit!==true||typeof m.text!=='string'||!m.text.trim()))return err('ORDEN NO AUTORIZADA O TEXTO VACÍO');
@@ -103,6 +112,8 @@ async function dispatch(m){
  const tab=await chrome.tabs.get(m.tabId);if(!CMF4.route(tab.url)||tab.url!==m.url)return err('DESTINO CAMBIÓ O NO ADMITIDO');
  if(locks.has(tab.id)){if(m.type==='stop')return err('OPERACIÓN EN CURSO; DETENÉ LA GENERACIÓN DESDE EL CHAT SI ES NECESARIO');return err('OPERACIÓN EN CURSO');}locks.add(tab.id);
  try{
+  const currentTargets=await aliases(),current=Object.hasOwn(currentTargets,m.alias)?currentTargets[m.alias]:null;
+  if(!current||current.chat!==registered.chat||current.tabId!==registered.tabId||current.documentId!==registered.documentId||current.url!==registered.url)return err('DESTINO CAMBIÓ O NO REGISTRADO');
   let j=await currentJob(tab.id);if(j&&(j.chat!==registered.chat||j.documentId!==registered.documentId))j=null;let r=j?await status(tab,j):null;
   if(m.type==='status')return {job:j,report:r?(r.active?r:{...r,archived:true}):err('SIN PRUEBA')};
   if(m.type==='calibrate'&&!['editorId','composerId','sendTestId','sendLabel','stopTestId','stopLabel','paragraphComponent'].includes(m.kind))return err('TIPO NO ADMITIDO');if(m.type==='calibrate')await db.remove('cm046Calibration');if(m.type==='scan'||m.type==='calibrate'||m.type==='cancelCalibration')return await inject(tab,null,m.type,{cfg:CMF4.config(m.cfg||{}),kind:m.kind});

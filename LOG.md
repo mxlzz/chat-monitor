@@ -412,3 +412,6 @@ Se adapta núcleo E13 corregido, permisos idénticos, registro/reconexión por a
 
 ## 2026-12-06 — E13 revisión previa a paquete
 Se añade último informe histórico por destino y refuerza correlación de acuse (sin certificar terminal). 51 aserciones worker y 15 popup con mocks, persistencia/reconexión y no envío automático. CI pendiente, no entregar hasta comprobar.
+
+## 2026-12-06 — E13 cierre de revisión de identidad y retirada
+CI 47635206676 positiva (292 comprobaciones incluyendo regresiones). Se corrigen alias obsoleto y retiro con observación activa; 57 worker + 15 popup V8. CI final pendiente antes de ZIP. No ampliar alcance.

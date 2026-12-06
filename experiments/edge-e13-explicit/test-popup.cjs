@@ -23,7 +23,7 @@ async function verifyPopup(profileSource,popupSource){
  els.target.value="A";await els.target.onchange();els.message.value="  texto A\\n";els.expected.value="WAITING";
  const sendCount=calls.filter(x=>x.type==="sendTarget").length;
  await els.send.onclick();const sent=calls.filter(x=>x.type==="sendTarget");
- ok(sent.length===sendCount+1&&sent.at(-1).alias==="A"&&sent.at(-1).text==="  texto A\\n"&&sent.at(-1).explicit===true,"explicit exact destination and text");
+ ok(sent.length===sendCount+1&&sent.at(-1).alias==="A"&&sent.at(-1).chat==="A"&&sent.at(-1).text==="  texto A\\n"&&sent.at(-1).explicit===true,"explicit exact destination and text");
  ok(opened.length===0,"send does not open or focus");
  ok(els.summary.textContent.includes("Finalización: no certificada"),"unknown terminal displayed");
  await els.target.onchange();await els.latest.onclick();ok(els.summary.textContent.startsWith("Informe histórico"),"history display");

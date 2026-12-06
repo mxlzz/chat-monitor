@@ -38,8 +38,8 @@ async function nativeFixture(src){
  const boot=()=>new Function("chrome","CMF4","importScripts",src.worker+"\nreturn dispatch;")(chrome,CMF4,()=>{});
  let dispatch=boot();
  const reg=(alias,t)=>dispatch({type:"registerTarget",alias,tabId:t.id,url:t.url,explicit:true});
- const send=(alias,text,extra={})=>dispatch({type:"sendTarget",alias,text,explicit:true,...extra});
- const status=alias=>dispatch({type:"statusTarget",alias});
+ const send=(alias,text,extra={})=>dispatch({type:"sendTarget",alias,chat:alias,text,explicit:true,...extra});
+ const status=alias=>dispatch({type:"statusTarget",alias,chat:alias});
  const tick=async(t,alias,ms)=>{t.w.clock+=ms;return (await status(alias)).report;};
  const end=t=>t.w.document.querySelector("#stop")?.remove();
  function marker(t,state,nonce){
@@ -67,11 +67,11 @@ async function nativeFixture(src){
  ok(r.active===false&&r.status==="FIN APARENTE SIN MARCADOR"&&r.state==="UNKNOWN","no marker ends apparent observation");
  ok(r.delivery==="UNCERTAIN"&&r.terminal==="UNKNOWN"&&r.maySend===false,"unknown delivery not promoted");
  ok((await send("A","no retry")).status.includes("INCIERTA")&&a.w.sent.length===1,"no retry");
- ok((await dispatch({type:"reconcileTarget",alias:"A",humanVerified:false})).status.includes("NO CONFIRMADA"),"require manual reconciliation");
- ok((await dispatch({type:"reconcileTarget",alias:"A",humanVerified:true})).status==="ENTREGA CONCILIADA","explicit reconciliation");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",chat:"A",humanVerified:false})).status.includes("NO CONFIRMADA"),"require manual reconciliation");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",chat:"A",humanVerified:true})).status==="ENTREGA CONCILIADA","explicit reconciliation");
  const ar2=await send("A","Otro");
  ok(ar2.report.active&&ar2.job.id!==ar.job.id&&a.w.sent.length===2,"repeat explicit order");
- r=await dispatch({type:"stopTarget",alias:"A"});ok(r.active===false&&r.terminal==="UNKNOWN"&&r.maySend===false,"stop observer");
+ r=await dispatch({type:"stopTarget",alias:"A",chat:"A"});ok(r.active===false&&r.terminal==="UNKNOWN"&&r.maySend===false,"stop observer");
  ok(a.w.sent.length===2&&a.w.document.querySelector("#stop")!==null,"observer stop does not stop host or send");
  c.w.document.querySelector("textarea").value="borrador humano";
  const cr=await send("C","no overwrite");
@@ -100,14 +100,14 @@ async function nativeFixture(src){
  ok(c.w.fixtureClick===null,"listener removed");
  ok((await send("C","retry")).status.includes("INCIERTA")&&c.w.sent.length===1,"canceled order not retried");
  // Reconcile explicitly, then verify canceled observation without a marker.
- ok((await dispatch({type:"reconcileTarget",alias:"C",humanVerified:true})).status==="ENTREGA CONCILIADA","explicit reconciliation C");
+ ok((await dispatch({type:"reconcileTarget",alias:"C",chat:"C",humanVerified:true})).status==="ENTREGA CONCILIADA","explicit reconciliation C");
  const c2=await send("C","without marker");
  ok(c2.report.active&&c2.report.observedGeneration,"second case generation");
  c.w.fixtureClick({isTrusted:true,target:c.w.document.querySelector("#stop")});end(c);
  await Promise.resolve();await Promise.resolve();
  r=(await status("C")).report;
  ok(!r.active&&r.interrupted&&r.status==="CANCELADA POR USUARIO"&&!r.match&&r.maySend===false,"cancel without marker closes");
- const count=trace.length;ok((await dispatch({type:"auto",alias:"B"})).status==="ACCIÓN NO ADMITIDA"&&trace.length===count,"no autonomous path");
+ const count=trace.length;ok((await dispatch({type:"auto",alias:"B",chat:"B"})).status==="ACCIÓN NO ADMITIDA"&&trace.length===count,"no autonomous path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/B"},()=>{})===false,"sender check");
  return n;
 }

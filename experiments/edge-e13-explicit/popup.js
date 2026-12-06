@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id),db=chrome.storage.local;
 let rows=[],busy=false,chosen='',drafts=new Map();
 const tell=s=>$('notice').textContent=s||'';
-const call=(type,extra={})=>chrome.runtime.sendMessage({type,...extra});
+const call=(type,extra={})=>chrome.runtime.sendMessage({type,...(extra.alias&&type!=='registerTarget'?{chat:rows.find(r=>r.alias===extra.alias)?.chat}:{}),...extra});
 const selected=()=>rows.find(r=>r.alias===chosen);
 function renderReport(x){const r=x?.report||x;if(!r)return;$('report').value=JSON.stringify(r,null,2);if(x?.job?.challenge)$('challenge').value=x.job.challenge;const c=r.captured||r;const hist=r.archived?'Informe histórico · ':'';$('summary').textContent=hist+(r.status||'SIN RESULTADO')+'\nGeneración: '+(r.active?(r.observedGeneration?'observada':'observando'):'no certificada en vivo')+'\nMarcador: '+(c.state||'UNKNOWN')+'\nEntrega: '+(r.delivery||'—')+'\nFinalización: no certificada';tell(r.status);}
 function keep(){if(chosen)drafts.set(chosen,{message:$('message').value,expected:$('expected').value,cfg:$('cfg').value});}

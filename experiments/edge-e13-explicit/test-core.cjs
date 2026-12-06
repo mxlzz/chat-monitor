@@ -37,8 +37,8 @@ async function verify(profiles,engine,worker){
  const boot=()=>new Function("chrome","CMF4","importScripts",worker+"\nreturn dispatch;")(chrome,CMF4,()=>{});
  let dispatch=boot();
  const reg=(alias,tabId)=>dispatch({type:"registerTarget",alias,tabId,url:tabs.get(tabId).url,explicit:true});
- const send=(alias,text="Continuá",extra={})=>dispatch({type:"sendTarget",alias,text,explicit:true,...extra});
- const status=alias=>dispatch({type:"statusTarget",alias});
+ const send=(alias,text="Continuá",extra={})=>dispatch({type:"sendTarget",alias,chat:alias,text,explicit:true,...extra});
+ const status=alias=>dispatch({type:"statusTarget",alias,chat:alias});
  const finish=(j,delivery,state)=>{const r={active:false,delivery,state,status:state==="UNKNOWN"?"FIN APARENTE SIN MARCADOR":"RESULTADO GUARDADO",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);};
  ok((await reg("A",1)).status==="REGISTRADA","register A");
  ok((await reg("B",2)).status==="REGISTRADA","register B");
@@ -57,8 +57,8 @@ async function verify(profiles,engine,worker){
  finish(a.job,"UNCERTAIN","UNKNOWN");
  ok((await status("A")).report.archived===true,"archive distinction");
  ok((await send("A")).status.includes("INCIERTA"),"no automatic retry without marker");
- ok((await dispatch({type:"reconcileTarget",alias:"A",humanVerified:false})).status.includes("NO CONFIRMADA"),"human reconciliation required");
- ok((await dispatch({type:"reconcileTarget",alias:"A",humanVerified:true})).status==="ENTREGA CONCILIADA","reconcile only explicit");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",chat:"A",humanVerified:false})).status.includes("NO CONFIRMADA"),"human reconciliation required");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",chat:"A",humanVerified:true})).status==="ENTREGA CONCILIADA","reconcile only explicit");
  const a2=await send("A","Otro");ok(a2.report.active&&a2.job.id!==a.job.id,"repeat new order");
  finish(b.job,"MARKER_RECEIVED","WAITING");
  ok((await status("B")).report.state==="WAITING","WAITING preserved");
@@ -66,18 +66,20 @@ async function verify(profiles,engine,worker){
  tabs.get(1).active=true;ok((await reg("A",1)).status==="REGISTRADA","explicit revalidation");
  ok((await send("A")).status.includes("INCIERTA"),"revalidation not clear pending");
  dispatch=boot();ok((await send("A")).status.includes("INCIERTA"),"worker restart preserves uncertain order");
+ ok((await send("B","wrong identity",{chat:"NOT-B"})).status==="DESTINO CAMBIÓ","stale alias blocked");
  const list=await dispatch({type:"listTargets"});ok(list.targets.length===3&&list.targets.every(x=>x.registered),"three stored settings");
- ok((await dispatch({type:"saveTarget",alias:"B",text:"  Nuevo mensaje  ",expected:"WAITING",cfg:{base:"legacy"},explicit:true})).status==="AJUSTES GUARDADOS","settings save");
- let latest=await dispatch({type:"latestTarget",alias:"B"});ok(latest.report.archived&&!latest.report.active&&latest.report.state==="WAITING","archived report from correct chat");
+ ok((await dispatch({type:"saveTarget",alias:"B",chat:"B",text:"  Nuevo mensaje  ",expected:"WAITING",cfg:{base:"legacy"},explicit:true})).status==="AJUSTES GUARDADOS","settings save");
+ let latest=await dispatch({type:"latestTarget",alias:"B",chat:"B"});ok(latest.report.archived&&!latest.report.active&&latest.report.state==="WAITING","archived report from correct chat");
  ok(local["cm046-job-"+a.job.id].text===undefined,"job does not store message");
  for(const k of Object.keys(session))delete session[k];
  ok((await dispatch({type:"listTargets"})).targets.every(x=>!x.registered),"restart clears session bindings only");
  ok((await send("B")).status.includes("NO REGISTRADO"),"reconnect required");
  tabs.get(2).active=true;ok((await reg("B",2)).status==="REGISTRADA","explicit reconnect");
  const saved=(await dispatch({type:"listTargets"})).targets.find(x=>x.alias==="B");ok(saved.message==="  Nuevo mensaje  "&&saved.cfg.base==="legacy"&&saved.expected==="WAITING","settings retained");
- ok((await dispatch({type:"forgetTarget",alias:"B",explicit:true})).status==="ACCESO RETIRADO","remove shortcut");
+ ok((await dispatch({type:"forgetTarget",alias:"B",chat:"B",explicit:true})).status==="ACCESO RETIRADO","remove shortcut");
  ok(!!local["cm046-report-"+b.job.id],"report survives removal");
- const old=starts.length;ok((await dispatch({type:"auto",alias:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
+ tabs.get(3).active=true;ok((await reg("C",3)).status==="REGISTRADA","reconnect C");const c=await send("C","new order");ok(c.report.active,"active C");ok((await dispatch({type:"forgetTarget",alias:"C",chat:"C",explicit:true})).status==="ACCESO RETIRADO","stop before remove");ok(local["cm046-report-"+c.job.id].active===false&&local["cm046-report-"+c.job.id].delivery==="UNCERTAIN","removal stops and preserves uncertainty");
+ const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
  return n;
 }
