@@ -163,3 +163,6 @@ Setter nativo, intervención material, latch por chat, conciliación contextual,
 
 ### F6 — Cierre pendiente y CI aislada
 No expirar un cierre READY plausible por falta temporal de footer; no autorizar sin evidencia; marcador exacto sin cap arbitrario, fases e inventario, CI MV3 independiente. Revisión final y entrega si validada.
+
+### F6 — Candidata corregida 0.10.1
+CI integral de fixture positiva, paquete agrupado después de auditorías. Aceptación real focalizada; límites residuales y almacenamiento histórico explícitos. Sin permisos nuevos ni borrado, iPhone pausado.

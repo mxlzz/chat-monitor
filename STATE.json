@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.AUDIT.RELEASE.REVIEW",
+  "task": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -178,7 +178,9 @@
     "H0.12.E13.F6.UI.REVIEW.STORAGE.FIXTURE",
     "H0.12.E13.F6.EDITOR.DOM.REVIEW",
     "H0.12.E13.F6.CLOSURE.PENDING.FIXTURE",
-    "H0.12.E13.F6.CI.ISOLATION"
+    "H0.12.E13.F6.CI.ISOLATION",
+    "H0.12.E13.F6.AUDIT.CI.COMPLETE",
+    "H0.12.E13.F6.AUDIT.RELEASE.0101"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -280,13 +282,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.AUDIT.RELEASE.REVIEW",
-    "description": "Verificar CI DOM y dos trabajos MV3 independientes. Si casos nuevos positivos, auditar alcance residual (no borrar historial existente, 2s estabilidad y 8s disponibilidad pre-clic no son vencimiento de sesión por mero atraso); empaquetar candidata agrupada con mejoras ya verificadas y pedir aceptación real focalizada. Si prueba falla, corregir.",
+    "task": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
+    "description": "Titular instala 0.10.1 sobre misma carpeta tras pausar; reconecta si navegador perdió permiso. Uso normal en un chat elegido y observar continuidad en segundo plano/recarga, estado de entrega y almacenamiento. Informar resultado, sin repetir ensayos positivos. Si almacenamiento está cerca de cuota, evaluar exportación y retención explícita antes de borrar; si DOM real falla, contrastar síntoma con traza mínima privada no publicada.",
     "expected_evidence": "audits/A-E13-010-restrictions.md",
-    "acceptance": "Cierre pendiente no expira por reloj y no autoriza sin evidencia, fragmentación exacta válida, fases sin intervención real no cancelan; protecciones materiales, regresiones y paquete verificados."
+    "acceptance": "Titular confirma comportamiento real o incidencia concreta de continuidad y reconexión; no exigir batería redundante ni certificar ProseMirror/Deep Research universal."
   },
-  "last_confirmed_base": "6f1f3eaca43f1d46dc04888eb341c6afc0002554",
-  "last_change": "CI 176 DOM positivo; sin plazo máximo de footer válido pendiente ni cap de fragmentos; fases y menor diagnóstico, 181 worker/81 popup V8, nueva CI separada pendiente.",
+  "last_confirmed_base": "e89f57aaff025dff983cc2f35be12554b6dca04a",
+  "last_change": "0.10.1 agrupada: CI 47687529005 success (181 worker,185 DOM,81 popup,21 contrato,20+11 MV3), candidata 201 worker/81 popup V8; ZIP 4f02df27a60ae8197442fed4431ffd3f94fcafb4, aceptación real focalizada pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -317,8 +319,8 @@
     },
     "F5": {
       "status": "waiting",
-      "next": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
-      "scope": "Aceptación 0.9.0 no comunicada; consolidada en aceptación focalizada 0.10.0, sin repetir pruebas.",
+      "next": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
+      "scope": "Aceptación consolidada en 0.10.1, no repetir pruebas anteriores.",
       "evidence": "evidence/H0.12-e13-f5-local-release.md"
     },
     "R5": {
@@ -326,9 +328,9 @@
       "scope": "Pausado explícitamente por titular el 2026-12-06; no desarrollar remoto ni push iPhone hasta nueva decisión."
     },
     "F6": {
-      "status": "ready",
-      "scope": "Correcciones de continuidad, identidad, storage, editor, UX y cierre pendiente; CI final de fixture y revisión de candidata.",
-      "next": "H0.12.E13.F6.AUDIT.RELEASE.REVIEW",
+      "status": "waiting",
+      "scope": "0.10.1 candidata agrupada, CI fixture integral positiva, aceptación real focalizada; sin nuevos permisos ni borrado.",
+      "next": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
       "evidence": "audits/A-E13-010-restrictions.md"
     }
   }
