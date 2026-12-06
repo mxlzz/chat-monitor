@@ -88,3 +88,5 @@ E4: resultado real positivo reportado por propietario en escritura y envío. Fal
 [F10 — Integración selectiva Antigravity](evidence/H0.12-e13-f10-antigravity-ui.md): panel lateral nativo, offscreen audio opcional y revocable contrastado en MV3 real aislado, sin acceso host. Integración compatible cerrada en 0.13.0; aceptación real pendiente.
 
 [F12 — Relevo dentro de proyecto](evidence/H0.12-e13-f12-project-handoff.md): nuevo chat nativo conserva contexto de proyecto, no garantía de estado exacto; activeTab ligado a pestaña, agrupación local no acredita proyecto nativo, sucesión actual solo transfiere configuración. Fixture y autorización específica pendientes.
+
+F9/F12 contraste conjunto: entrada asistida primero; posible canal privado de publicación voluntaria con lector autenticado propio, no extracción de DOM ni repositorio público. 99 aserciones de contrato puro; sin prueba host. Ver evidencias F9 y F12.

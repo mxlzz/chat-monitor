@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.HANDOFF.FIXTURE",
+  "task": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -204,7 +204,10 @@
     "H0.12.E13.F11.0131.STAGE",
     "H0.12.E13.F11.0131.CI",
     "H0.12.E13.F11.RELEASE.0131",
-    "H0.12.E13.F12.HANDOFF.REVIEW"
+    "H0.12.E13.F12.HANDOFF.REVIEW",
+    "H0.12.E13.F12.HANDOFF.FIXTURE",
+    "H0.12.E13.F9.PAYLOAD.REVIEW",
+    "H0.12.E13.F9.DECISION.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -320,13 +323,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.HANDOFF.FIXTURE",
-    "description": "Preparar fixture aislado de relevo por proyecto nativo con checkpoint, presupuesto restante y conciliación; contrastar autorización y mantener F9 transporte/payload en paralelo selectivo.",
+    "task": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
+    "description": "Prototipo local asistido aislado de UI/persistencia, sucesión y decisiones, reutilizando 0.13.1; contrastar carreras y cancelación; canal privado condicionado a autorización.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Identidad proyecto y chat distintos, una tarjeta activa, sin duplicar creación ni envío, sin reset de presupuesto, sin acceso real o nuevos permisos; cuota y entrega incierta detenidas."
+    "acceptance": "Flujo reproducible sin acceso real; una tarjeta, historial preservado, solicitud vigente, no doble envío, no nuevos permisos."
   },
-  "last_confirmed_base": "37d0b3de55e85dff072d09597a9beb9e34edc748",
-  "last_change": "0.13.1 CI 15/15 y ZIP 17/17 verificados y publicado. F12 relevo de chat solicitado, evaluación inicial y contrato registrados; fixture y F9 pendientes.",
+  "last_confirmed_base": "ef9e476014fcc34b7545c83391543ac5f6873e99",
+  "last_change": "F12/F9 contrato sintético 99 aserciones; sin host real ni nueva versión. Próximo prototipo asistido aislado.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -408,12 +411,12 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.HANDOFF.FIXTURE",
+      "next": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
       "status": "ready",
-      "next": "H0.12.E13.F9.PAYLOAD.REVIEW",
+      "next": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
       "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     }

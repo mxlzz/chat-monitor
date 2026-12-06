@@ -1,0 +1,35 @@
+"use strict";
+const {createCard,reduce}=require("./model.cjs");
+function tests(createCard,reduce) {
+ let n=0;const assert=(v,msg)=>{if(!v)throw Error(msg);n++};
+ const fresh=()=>createCard({id:"card-A",project:"project-A",chat:"chat-A",remaining:3,checkpoint:"checkpoint-A"});
+ const go=(s,e)=>{let r=reduce(s,e);assert(r.reason===null,e.type+" "+r.reason);return r.card};
+ const no=(s,e)=>{let before=JSON.stringify(s),r=reduce(s,e);assert(r.reason!==null&&JSON.stringify(r.card)===before&&JSON.stringify(s)===before,"must refuse "+e.type);};
+ const good={verified:true,quota:false,nativeGate:false,deliveryUncertain:false,generating:false};
+ const hand={...good,type:"handoff",id:"op-H",source:"chat-A",project:"project-A",checkpoint:"checkpoint-A",originStopped:true,checkpointVerified:true,permission:true,trigger:"preventive",optIn:true,signalVerified:true};
+ const cr={...good,type:"creation-intent",id:"op-H"},draft={...good,type:"draft",id:"op-H",project:"project-A",fresh:true,document:"doc-B"},seed={...good,type:"seed-intent",id:"op-H",project:"project-A",document:"doc-B",nonce:"nonce-B",permission:true},ack={type:"handoff-ack",id:"op-H",verified:true,project:"project-A",nonce:"nonce-B",correlated:true,registered:true,chat:"chat-B",checkpoint:"checkpoint-A",checkpointVerified:true};
+ let a=fresh();
+ for(const patch of [{quota:true},{nativeGate:true},{deliveryUncertain:true},{generating:true},{project:"other"},{source:"other"},{checkpoint:"wrong"},{checkpointVerified:false},{originStopped:false},{permission:false},{optIn:false},{signalVerified:false},{trigger:"silence"},{id:""}])no(a,{...hand,...patch});
+ no({...a,remaining:0},hand);no({...a,paused:true},hand);
+ let h=go(a,hand);no(h,hand);no(h,seed);let c=go(h,cr);no(c,cr);no(c,{...draft,project:"wrong"});no(c,{...draft,chat:"old"});no(c,{...draft,fresh:false});no(c,{type:"cancel",id:"op-H"});let d=go(JSON.parse(JSON.stringify(c)),draft);no(d,{...seed,document:"wrong"});no(d,{...seed,permission:false});no(d,{...seed,quota:true});no({...d,paused:true},seed);
+ let u=go(d,seed);assert(u.remaining===2,"budget consumed once");no(u,seed);no(u,hand);no(u,{type:"cancel",id:"op-H"});for(const patch of [{project:"wrong"},{chat:"chat-A"},{correlated:false},{registered:false},{nonce:"old"},{checkpointVerified:false},{checkpoint:"other"}])no(u,{...ack,...patch});
+ let b=go(JSON.parse(JSON.stringify(u)),ack);assert(b.id===a.id&&b.chat==="chat-B"&&b.history.join()==="chat-A"&&b.remaining===2&&!b.op,"one logical card");no(b,ack);
+ let p=go(h,{type:"pause"});no(p,cr);p=go(p,{type:"cancel",id:"op-H"});assert(p.paused&&!p.op&&p.chat==="chat-A","cancel safe");
+ const payload={version:1,id:"req-A",project:"project-A",chat:"chat-A",turn:"turn-A",action:"experiment-next",summary:"Synthetic experiment",reply:"Approved bounded test",severity:"normal"};
+ const req={type:"request",payload,sourceVerified:true,currentTurn:"turn-A"};
+ const key=JSON.stringify([payload.chat,payload.turn,payload.id]);
+ no(a,{...req,sourceVerified:false});no(a,{...req,currentTurn:"other"});no(a,{...req,payload:{...payload,project:"other"}});let r=go(a,req);no(r,req);
+ const decision={...good,type:"decision",id:"op-D",key,currentTurn:"turn-A",permission:true,choice:"approve",mode:"manual",explicit:true,preview:JSON.stringify(payload),reply:payload.reply};
+ for(const patch of [{explicit:false},{preview:"old"},{reply:"different"},{quota:true},{currentTurn:"other"},{permission:false},{generating:true},{nativeGate:true},{deliveryUncertain:true}])no(r,{...decision,...patch});
+ const grant={id:"grant-A",project:"project-A",action:payload.action,reply:payload.reply,revoked:false};
+ const delegated={...decision,mode:"delegated",explicit:false,grant,grantVerified:true,operationVerified:true,consequential:false};
+ for(const patch of [{grantVerified:false},{operationVerified:false},{consequential:true},{nativeGate:true},{grant:{...grant,revoked:true}},{grant:{...grant,project:"other"}},{grant:{...grant,action:"other"}},{grant:{...grant,reply:"different"}}])no(r,{...delegated,...patch});
+ let critical=go(a,{...req,payload:{...payload,severity:"critical"}});no(critical,delegated);
+ let q=go(r,delegated);no(q,hand);no(q,decision);const intent={...good,type:"decision-intent",id:"op-D",currentTurn:"turn-A",permission:true,grantStillValid:true,grantId:"grant-A"};no(q,{...intent,grantStillValid:false});no(q,{...intent,currentTurn:"other"});no(q,{...intent,grantId:"other"});let sending=go(q,intent);no(sending,intent);no(sending,{type:"cancel",id:"op-D"});no(sending,hand);
+ const da={type:"decision-ack",id:"op-D",verified:true,correlated:true,chat:"chat-A",reply:payload.reply};no(sending,{...da,chat:"other"});no(sending,{...da,reply:"different"});let done=go(JSON.parse(JSON.stringify(sending)),da);assert(done.requests[key].status==="delivered"&&done.remaining===2,"delivery recorded");no(done,decision);
+ let manual=go(r,decision);no(manual,{...intent,permission:false});manual=go(manual,intent);manual=go(manual,da);assert(manual.remaining===2,"manual budget");
+ let nr=go(r,{type:"news",sourceVerified:true,project:"project-A",chat:"chat-A",id:"news-A",summary:"Synthetic result"});assert(!nr.op&&nr.remaining===r.remaining&&nr.requests[key].status==="pending","news nonblocking");no(nr,{type:"news",sourceVerified:true,project:"project-A",chat:"chat-A",id:"news-A",summary:"duplicate"});
+ let blocked=go(r,hand);no(blocked,decision);no(b,decision);
+ return n;
+}
+console.log(tests(createCard,reduce)+" synthetic assertions passed");

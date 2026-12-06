@@ -209,3 +209,6 @@ CI 12/12, 727 comprobaciones de candidata, ZIP 17/17. Panel lateral, sonido opci
 CI 15/15; ZIP 17/17 verificado y publicado. Atajo nativo, aceptación real focalizada pendiente.
 ### F12 — Relevo de conversación dentro del mismo proyecto
 Solicitado por titular. Evaluación inicial y contrato en evidence/H0.12-e13-f12-project-handoff.md. Fixture de sucesión/identidad, checkpoint durable, presupuesto restante y creación idempotente; contrastar autorización para creación automática y señal de longitud. Preferir misma pestaña y alternativa asistida, no eludir cuota ni añadir permisos por defecto. F9 independiente y R5 diferido.
+
+### F12/F9 — Fixture conjunto validado
+99 aserciones aisladas; conservar exclusión por tarjeta, registro de intención antes de efectos, conciliación y presupuesto. Próxima unidad: integración asistida local aislada con UI y persistencia, invalidación de solicitudes al cambiar de turno/chat, prueba de flujo de sucesión reutilizando código existente; no habilitar creación automática, extracción ni autoaprobación real sin permiso. F9 canal privado condicionado; R5 diferido.
