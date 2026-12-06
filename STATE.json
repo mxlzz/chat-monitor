@@ -316,8 +316,8 @@
     "expected_evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
     "acceptance": "Sin regresiones del motor, panel/sender y audio opt-in deduplicado, proyectos preservados, permisos UI/audio mínimos; evidencia real limitada a fixture."
   },
-  "last_confirmed_base": "6841add8e682211848502e0c7ad28a04ba538529",
-  "last_change": "0.13.0 suites funcionales positivas; fixture real UI aún inconcluso por preparación, corregido con espera de documento y diagnóstico.",
+  "last_confirmed_base": "26523a9eecee88bb605c6200deacdd74e1d05dac",
+  "last_change": "Panel/permiso opcional MV3 verificados; reproducción no confirmada, diagnóstico y contrato emisor worker ajustados.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
