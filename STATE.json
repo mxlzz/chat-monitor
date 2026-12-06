@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.LOCAL",
+  "task": "H0.12.E13.F3.PILOT.REGISTRATION.DIAG",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -225,13 +225,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.LOCAL",
-    "description": "Titular: recargar 0.7.0, reconectar chat descartable existente, iniciar piloto supervisado con mensaje de prueba y marcador READY/{{CM_NONCE}}. Verificar una orden inicial y hasta dos continuaciones separadas por 10 s desde cierre observado, desafío fresco y detención al límite. Comunicar resultado breve; informe solo si anomalía. No reintentar ciegamente ni usar investigaciones activas.",
-    "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md (resultado piloto local)",
-    "acceptance": "Operador confirma dos continuaciones correctas, sin duplicados, demora posterior a cierre, límite y estado final; si no, registrar causa concreta y corregir sin repetir positivos. No afirmar R4 definitivo ni éxito universal."
+    "task": "H0.12.E13.F3.PILOT.REGISTRATION.DIAG",
+    "description": "Obtener texto exacto del aviso al registrar/reconectar un chat existente en 0.7.0 (o ausencia de aviso). Comparar causa con 0.6.1 y corregir solo defecto comprobado. No repetir piloto ni reinstalar hasta resolver.",
+    "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
+    "acceptance": "Causa identificada o evidencia de entorno suficiente; registro correcto recuperado sin ampliar permisos, perder historial ni relajar identidad."
   },
-  "last_confirmed_base": "ff71bf97e7ae81d6baaacdbce06368e0a752aa03",
-  "last_change": "847/847 CI final tras reejecución exacta por timeout de arranque Chromium previo; 0.7.0 empaquetada, WAITING piloto local.",
+  "last_confirmed_base": "63a957f4f0e73fe1ee2d50c249152e396e8fc3ce",
+  "last_change": "Incidencia registro 0.7.0 comunicada; revisión comparativa hecha, causa no confirmada; WAITING aviso exacto.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -251,8 +251,8 @@
     },
     "F3": {
       "status": "waiting",
-      "scope": "Piloto 0.7.0 empaquetado y CI verificada; aceptación local supervisada pendiente",
-      "next": "H0.12.E13.F3.PILOT.LOCAL",
+      "scope": "0.7.0 incidencia de registro comunicada; piloto no iniciado",
+      "next": "H0.12.E13.F3.PILOT.REGISTRATION.DIAG",
       "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
     },
     "F4": {
