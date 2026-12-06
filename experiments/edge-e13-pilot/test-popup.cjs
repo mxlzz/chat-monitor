@@ -1,0 +1,44 @@
+// Popup behavior with DOM/browser mocks, no real host.
+async function verifyPopup(profileSource,popupSource){
+ let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els)};
+ const g={};new Function("globalThis",profileSource)(g);
+ let tab={id:1,url:"https://chatgpt.com/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true;
+ const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>opened.push(x.url)},runtime:{sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
+ const row=rows.find(r=>r.alias===m.alias);
+ if(m.type==="registerTarget"){rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
+ if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg});return {status:"AJUSTES GUARDADOS"};}
+ if(m.type==="sendTarget"||m.type==="observeTarget")return {job:{challenge:"SYNTH0000000000000000"},report:{status:"OBSERVANDO",active:true,observedGeneration:true,delivery:"GENERATION_OBSERVED",terminal:"UNKNOWN",maySend:false}};
+ if(m.type==="latestTarget")return {report:{status:"RESULTADO GUARDADO",archived:true,active:false,state:"WAITING",terminal:"UNKNOWN"}};
+ if(m.type==="forgetTarget"){rows.splice(rows.indexOf(row),1);return {status:"ACCESO RETIRADO"};}
+ return {status:m.type,active:false,terminal:"UNKNOWN"};}}};
+ const navigator={clipboard:{writeText:async s=>{clip=s;}}};
+ new Function("chrome","document","navigator","confirm","CMF4",popupSource)(chrome,document,navigator,()=>confirmed,g.CMF4);
+ for(let i=0;i<12;i++)await Promise.resolve();
+ ok(calls[0].type==="listTargets"&&!calls.some(x=>x.type==="sendTarget"),"no automatic action");
+ els.alias.value="A";await els.register.onclick();ok(rows[0].alias==="A"&&els.target.value==="A","register A");
+ tab={id:2,url:"https://chatgpt.com/g/P/c/B"};els.alias.value="B";await els.register.onclick();ok(rows.length===2&&els.target.value==="B","register project B");
+ els.target.value="A";await els.target.onchange();els.message.value="  texto A\\n";els.expected.value="WAITING";
+ const sendCount=calls.filter(x=>x.type==="sendTarget").length;
+ await els.send.onclick();const sent=calls.filter(x=>x.type==="sendTarget");
+ ok(sent.length===sendCount+1&&sent.at(-1).alias==="A"&&sent.at(-1).chat==="A"&&sent.at(-1).text==="  texto A\\n"&&sent.at(-1).explicit===true,"explicit exact destination and text");
+ ok(opened.length===0,"send does not open or focus");
+ ok(els.summary.textContent.includes("Finalización: no certificada"),"unknown terminal displayed");
+ await els.target.onchange();await els.latest.onclick();ok(els.summary.textContent.startsWith("Informe histórico"),"history display");
+ await els.copy.onclick();ok(JSON.parse(clip).archived===true,"copy historical report");
+ await els.observe.onclick();ok(calls.at(-1).type==="observeTarget","observe without send");
+ await els.stop.onclick();ok(calls.at(-1).type==="stopTarget","stop observer");
+ confirmed=false;let before=calls.length;await els.reconcile.onclick();ok(calls.length===before,"reconcile canceled");
+ confirmed=true;await els.reconcile.onclick();ok(calls.at(-1).type==="reconcileTarget"&&calls.at(-1).humanVerified,"explicit reconcile");
+ await els.open.onclick();ok(opened.at(-1)==="https://chatgpt.com/c/A","explicit open");
+ await els.forget.onclick();ok(rows.length===1&&rows[0].alias==="B","remove access only");
+ ok(calls.filter(x=>x.type==="sendTarget").length===1,"no auto send");
+ els.message.value="Test [[CM:READY:{{CM_NONCE}}]]";confirmed=false;let pcount=calls.filter(x=>x.type==="pilotStart").length;
+ await els.pilotStart.onclick();ok(calls.filter(x=>x.type==="pilotStart").length===pcount,"pilot confirmation required");
+ confirmed=true;await els.pilotStart.onclick();const start=calls.findLast(x=>x.type==="pilotStart");ok(start?.supervised===true&&start.explicit===true&&start.alias==="B","explicit supervised start");
+ await els.pilotPause.onclick();ok(calls.some(x=>x.type==="pilotPause"&&x.explicit===true),"explicit pause");
+ return n;
+}
+const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

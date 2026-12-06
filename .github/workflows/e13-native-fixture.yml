@@ -8,6 +8,7 @@ on:
       - 'experiments/edge-e13-terminal/**'
       - 'experiments/e13-cycle-fixture/**'
       - 'experiments/e13-pilot-adapter/**'
+      - 'experiments/edge-e13-pilot/**'
       - '.github/workflows/e13-native-fixture.yml'
 permissions: {}
 jobs:
@@ -40,3 +41,6 @@ jobs:
           CHROME_BIN=google-chrome node experiments/e13-cycle-fixture/test-cycle-native.cjs
           CHROME_BIN=google-chrome node experiments/e13-pilot-adapter/test-pilot-native.cjs
           CHROMIUM_BIN=chromium node experiments/e13-pilot-adapter/test-mv3.cjs
+          node experiments/edge-e13-pilot/test-core.cjs
+          CHROME_BIN=google-chrome node experiments/edge-e13-pilot/test-native.cjs
+          node experiments/edge-e13-pilot/test-popup.cjs

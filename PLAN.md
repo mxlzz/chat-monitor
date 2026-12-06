@@ -100,3 +100,6 @@ Con procedencia atestiguada por propietario se cierra solicitud de aclaración p
 
 ### E13 — Propuesta de piloto supervisado (pendiente de decisión)
 Tras 0.6.1 positiva local, ciclo fixture y MV3 propio verificados, considerar una única prueba supervisada en chat descartable, dos continuaciones máximas y demora propuesta 10 s, con criterio de cierre observable correlacionado, sin certificar éxito interno. Requiere aceptación específica del titular del riesgo residual, integración/CI del coordinador entre worker/documento y paquete único; sin nuevo permiso ni ejecución por agente en cuenta real. No cambiar R4 definitivo, no imponer límites de piloto como límites de producto.
+
+### E13 — Piloto supervisado aprobado 2026-12-06
+Titular aprueba criterio observable y residual, 2 continuaciones/10 s en chat descartable. Integrar/validar candidata única, conservar manual y permisos, no ejecutar desde agente. R4 definitivo pendiente.

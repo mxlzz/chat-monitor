@@ -8,7 +8,7 @@ function createCMF6Hold({doc,win,scope,root,inspect,now=()=>performance.now(),wa
  const leave=()=>invalidate('PAGEHIDE'),offline=()=>invalidate('OFFLINE'),freeze=()=>invalidate('FREEZE');
  const events=['click','input','keydown','submit','pointerdown'];
  const touches=(n,target)=>n===target||target.contains(n)||n.nodeType===1&&n.contains(target);
- function mutations(records){if(!valid)return;for(const r of records){if(root.contains(r.target)||(!writing&&scope.contains(r.target))||[...r.addedNodes,...r.removedNodes].some(n=>touches(n,root)||(!writing&&touches(n,scope)))){invalidate('DOM_CHANGED');return;}}}
+ function mutations(records){if(!valid)return;for(const r of records){if(writing&&scope.contains(r.target))continue;if(root.contains(r.target)||(!writing&&scope.contains(r.target))||[...r.addedNodes,...r.removedNodes].some(n=>touches(n,root)||(!writing&&touches(n,scope)))){invalidate('DOM_CHANGED');return;}}}
  const observer=new win.MutationObserver(mutations);
  observer.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});
  for(const e of events)doc.addEventListener(e,human,true);

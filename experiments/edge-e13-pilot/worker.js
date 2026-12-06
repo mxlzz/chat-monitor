@@ -150,7 +150,7 @@ const currentPilot=()=>get(pilotKey);
 async function sessionMatches(p){const s=(await chrome.storage.session.get(pilotSession))[pilotSession];return !!p&&s?.token===p.token&&s?.documentId===p.documentId&&s?.tabId===p.tabId&&s?.chat===p.chat;}
 async function enabledPilot(p){return !!p?.active&&await sessionMatches(p)&&!await get(cancelKey(p.token));}
 const bindMatches=(p,t)=>!!t&&p.chat===t.chat&&p.tabId===t.tabId&&p.documentId===t.documentId&&p.url===t.url;
-async function pilotView(){const p=await currentPilot();if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const enabled=await enabledPilot(p);return {status:enabled?p.phase:p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled,attempt:p.attempt,alias:p.alias,reason:p.reason||null};}
+async function pilotView(){const p=await currentPilot();if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const enabled=await enabledPilot(p);return {status:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE 10 S':p.phase):p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled,attempt:p.attempt,alias:p.alias,reason:p.reason||null};}
 async function pausePilot(m){if(m.explicit!==true)return err('PAUSA NO CONFIRMADA');pauseEpoch++;const p=await currentPilot();if(!p?.active||m.token&&m.token!==p.token)return pilotView();
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession);
  try{const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);if(tab)await inject(tab,{id:p.job,documentId:p.documentId},'pilotStop',{token:p.token});}catch{}
@@ -178,7 +178,7 @@ async function pilotReservation(ctx,j,t){
  const p=await currentPilot();if(!await enabledPilot(p)||p.token!==ctx.token||!bindMatches(p,t))return null;
  if(ctx.attempt===0){if(p.phase!=='STARTING'||p.job!==null||ctx.source!==null)return null;}
  else if(p.phase!=='WATCHING'||p.job!==ctx.source||ctx.attempt!==p.attempt+1||ctx.attempt>2)return null;
- return {...p,phase:'WATCHING',attempt:ctx.attempt,source:ctx.source,job:j.id};
+ return {...p,phase:'WATCHING',stage:'GENERATION',attempt:ctx.attempt,source:ctx.source,job:j.id};
 }
 function goodPilotReport(r){
  const c=r?.captured,s=c?.closeSignal;return r?.status==='RESULTADO GUARDADO'&&r.active===false&&r.archived!==true&&r.state==='READY'&&r.expectedMatch===true&&r.match===true&&r.delivery==='MARKER_RECEIVED'&&r.interrupted===false&&r.gaps===0&&r.storageError===false&&r.ambiguous===false&&r.earlyMarker===false&&r.observedGeneration===true&&r.observedStopDisappearance===true&&c?.state==='READY'&&c.expectedMatch===true&&c.match===true&&c.ambiguous===false&&c.correlationCandidate===true&&c.continuityUncertain===false&&c.scope===true&&c.stop===0&&c.block===0&&c.busy===0&&s?.candidate===true&&s.variant==='ROLLOUT'&&s.owner===true&&s.freshUnit===true&&s.freshTurn===true&&s.lastAnswer===true&&s.freshCopy===true&&s.copyCount===1&&s.ordered===true&&s.footerWhileGenerating===false;
@@ -186,7 +186,7 @@ function goodPilotReport(r){
 async function pilotEvent(m,s){
  const p=await currentPilot();
  if(!await enabledPilot(p)||p.token!==m.token||p.job!==m.job||s.tab?.id!==p.tabId||s.documentId!==p.documentId||s.frameId!==0||s.url!==p.url)return {accepted:false};
- if(m.type==='pilotCaptured')return {accepted:true};
+ if(m.type==='pilotCaptured'){await db.set({[pilotKey]:{...p,stage:'COUNTDOWN'}});return {accepted:true};}
  if(m.type==='pilotEnded'){
   let reason='DOCUMENT_STOP';
   if(p.attempt===2&&m.reason==='LIMIT'){const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);const j=tab&&await currentJob(tab.id);if(j?.id===p.job){try{if(goodPilotReport(await inject(tab,j,'read')))reason='LIMIT';}catch{}}}

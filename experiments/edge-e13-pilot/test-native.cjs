@@ -1,0 +1,215 @@
+// Native DOM / actual worker and engine JS; Chrome extension APIs, URL, time and tab identity simulated.
+// No manifest, real ChatGPT, network access or autonomous sending.
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spawnSync}=require('node:child_process'),{pathToFileURL}=require('node:url');
+async function nativeFixture(src){
+ let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};
+ const local={},session={},clone=x=>x===undefined?undefined:structuredClone(x);
+ const storageListeners=new Set();
+ const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local)for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));},remove:async k=>{delete store[k];}});
+ const pending=new Set();
+ function message(t,m,sender={}){const s={url:t.url,tab:{id:t.id},documentId:t.doc,frameId:0,...sender};const p=new Promise(resolve=>{if(!listener(m,s,resolve))resolve(null);});pending.add(p);p.finally(()=>pending.delete(p));return p;}
+ async function drain(){for(let i=0;i<8;i++){await Promise.resolve();if(pending.size)await Promise.all([...pending]);}}
+ const db=area(local),tabs=new Map(),trace=[];
+ let nextDoc=0;
+ function makeTab(id,url){
+   const iframe=document.createElement("iframe");iframe.style.cssText="width:450px;height:300px";document.body.append(iframe);
+   const w=iframe.contentWindow,d=w.document;
+   d.open();d.write('<!doctype html><html><body><main></main><form><textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Send">Send</button></form></body></html>');d.close();
+   w.loc={href:url};w.clock=0;w.sent=[];w.pilotTimers=new Map();let counter=0;
+   w.fixtureSetTimeout=(fn,ms)=>{if(ms!==10000)return w.setTimeout(fn,ms);const id=1000000+(++counter);w.pilotTimers.set(id,{fn,due:w.clock+ms});return id;};
+   w.fixtureClearTimeout=id=>{if(id>=1000000)w.pilotTimers.delete(id);else w.clearTimeout(id);};
+   w.chrome={storage:{local:db,onChanged:{addListener:f=>storageListeners.add(f),removeListener:f=>storageListeners.delete(f)}},runtime:{sendMessage:m=>message(tabs.get(id),m)}};
+   // Capture the actual engine's DOM click listener solely to simulate trusted input.
+   // No trusted event is forged on any real site; this is a fixture callback test.
+   const nativeAdd=d.addEventListener.bind(d),nativeRemove=d.removeEventListener.bind(d);
+   d.addEventListener=(type,fn,...rest)=>{if(type==="click")w.fixtureClick=fn;return nativeAdd(type,fn,...rest);};
+   d.removeEventListener=(type,fn,...rest)=>{if(type==="click"&&w.fixtureClick===fn)w.fixtureClick=null;return nativeRemove(type,fn,...rest);};
+   d.querySelector("form").addEventListener("submit",ev=>{
+     ev.preventDefault();const ed=d.querySelector("textarea");w.sent.push(ed.value);ed.value="";
+     const stop=d.createElement("button");stop.type="button";stop.setAttribute("aria-label","Stop");stop.id="stop";stop.textContent="Stop";d.querySelector("form").append(stop);
+   });
+   const tab={id,url,active:true,doc:"DOC"+(++nextDoc),iframe,w};tabs.set(id,tab);return tab;
+ }
+ const a=makeTab(1,"https://fixture.invalid/c/A"),b=makeTab(2,"https://fixture.invalid/g/P/c/B"),c=makeTab(3,"https://fixture.invalid/c/C");
+ let listener;
+ const g={};new Function("globalThis","crypto",src.profiles)(g,crypto);const CMF4=g.CMF4;
+ const chrome={storage:{local:db,session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return {id:t.id,url:t.url,active:t.active};}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
+   const t=tabs.get(spec.target.tabId);if(!t||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc");const w=t.w;
+   if(spec.files){new w.Function("location","performance","navigator","setInterval","clearInterval","setTimeout","clearTimeout",src.profiles+"\n"+src.engine)(w.loc,{now:()=>w.clock},{onLine:true},()=>1,()=>{},w.fixtureSetTimeout,w.fixtureClearTimeout);return [{documentId:t.doc,frameId:0}];}
+   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:w.loc.href===spec.args[0]}];
+   const [action,url,job]=spec.args;if(action==="start")trace.push({tab:t.id,job:job.id});
+   const result=await w.CMF6Engine.run(action,url,job);
+   await Promise.resolve();await Promise.resolve();
+   return [{documentId:t.doc,frameId:0,result:clone(result)}];
+ }}};
+ const boot=()=>new Function("chrome","CMF4","importScripts",src.worker+"\nreturn dispatch;")(chrome,CMF4,()=>{});
+ let dispatch=boot();
+ const reg=(alias,t)=>dispatch({type:"registerTarget",alias,tabId:t.id,url:t.url,explicit:true});
+ const send=(alias,text,extra={})=>dispatch({type:"sendTarget",alias,chat:alias,text,explicit:true,...extra});
+ const status=alias=>dispatch({type:"statusTarget",alias,chat:alias});
+ const tick=async(t,alias,ms)=>{t.w.clock+=ms;return (await status(alias)).report;};
+ const end=t=>t.w.document.querySelector("#stop")?.remove();
+ function marker(t,state,nonce){
+   const p=t.w.document.createElement("p"),span=t.w.document.createElement("span");p.setAttribute("data-d-component","paragraph");span.textContent="[[CM:"+state+":"+nonce+"]]";p.append(span);t.w.document.querySelector("main").append(p);
+ }
+ ok(CMF4.route("https://chatgpt.com/c/X")===null,"real host rejected");
+ for(const [alias,t] of [["A",a],["B",b],["C",c]])ok((await reg(alias,t)).status==="REGISTRADA","register "+alias);
+ ok((await reg("D",a)).status==="DESTINO DUPLICADO","duplicate");
+ a.active=false;b.active=false;
+ ok((await send("A","no",{explicit:false})).status.includes("NO AUTORIZADA")&&a.w.sent.length===0,"no implicit send");
+ const ar=await send("A","  Continuá A\nexacto  ");
+ ok(ar.report.active&&ar.report.observedGeneration===true,"generation A");
+ ok(a.w.sent.length===1&&a.w.sent[0]==="  Continuá A\nexacto  ","exact native submit");
+ ok(b.w.sent.length===0&&c.w.sent.length===0,"isolation A");
+ ok((await send("A","duplicado")).status.includes("OBSERVACIÓN ACTIVA")&&a.w.sent.length===1,"duplicate while generating");
+ const br=await send("B","Continuá B; marcador {{CM_NONCE}}");
+ ok(br.report.active&&b.w.sent.length===1&&b.w.sent[0]==="Continuá B; marcador "+br.job.challenge,"second destination exact template");
+ ok((await status("A")).job.id===ar.job.id,"A status isolated");
+ marker(b,"WAITING",br.job.challenge);
+ let r=await tick(b,"B",350);ok(r.state==="WAITING"&&r.match===true&&r.active===true,"marker during generation");
+ end(b);await tick(b,"B",350);r=await tick(b,"B",2000);
+ ok(r.active===false&&r.state==="WAITING"&&r.captured?.state==="WAITING","WAITING preserved");
+ ok(r.delivery==="MARKER_RECEIVED"&&r.terminal==="UNKNOWN"&&r.maySend===false,"receipt not terminal");
+ end(a);await tick(a,"A",350);r=await tick(a,"A",2000);
+ ok(r.active===false&&r.status==="FIN APARENTE SIN MARCADOR"&&r.state==="UNKNOWN","no marker ends apparent observation");
+ ok(r.delivery==="UNCERTAIN"&&r.terminal==="UNKNOWN"&&r.maySend===false,"unknown delivery not promoted");
+ ok((await send("A","no retry")).status.includes("INCIERTA")&&a.w.sent.length===1,"no retry");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",chat:"A",humanVerified:false})).status.includes("NO CONFIRMADA"),"require manual reconciliation");
+ ok((await dispatch({type:"reconcileTarget",alias:"A",chat:"A",humanVerified:true})).status==="ENTREGA CONCILIADA","explicit reconciliation");
+ const ar2=await send("A","Otro");
+ ok(ar2.report.active&&ar2.job.id!==ar.job.id&&a.w.sent.length===2,"repeat explicit order");
+ r=await dispatch({type:"stopTarget",alias:"A",chat:"A"});ok(r.active===false&&r.terminal==="UNKNOWN"&&r.maySend===false,"stop observer");
+ ok(a.w.sent.length===2&&a.w.document.querySelector("#stop")!==null,"observer stop does not stop host or send");
+ c.w.document.querySelector("textarea").value="borrador humano";
+ const cr=await send("C","no overwrite");
+ ok(cr.report.delivery==="NOT_SENT"&&c.w.sent.length===0&&c.w.document.querySelector("textarea").value==="borrador humano","draft protected");
+ const old=a.doc;a.doc="REPLACED";
+ ok((await send("A","wrong document")).status.includes("DESTINO CAMBIÓ")&&a.w.sent.length===2,"document mismatch");
+ a.doc=old;
+ dispatch=boot();
+ ok((await send("A","no restart retry")).status.includes("INCIERTA")&&a.w.sent.length===2,"restart uncertain latch");
+ // Explicit cancellation after a fresh marker: exercise the actual engine handler.
+ c.w.document.querySelector("textarea").value="";
+ const cancel=await send("C","cancel fixture {{CM_NONCE}}");
+ ok(cancel.report.active&&cancel.report.observedGeneration,"cancel case generation");
+ marker(c,"READY",cancel.job.challenge);
+ r=await tick(c,"C",350);ok(r.match&&r.active,"ready before cancel");
+ const stop=c.w.document.querySelector("#stop");
+ stop.click(); // synthetic DOM event: must not be treated as trusted intervention
+ r=(await status("C")).report;ok(r.active&&!r.interrupted,"untrusted click ignored");
+ const cancelHandler=c.w.fixtureClick;ok(typeof cancelHandler==="function","actual click listener installed");
+ cancelHandler({isTrusted:true,target:stop}); // synthetic callback input only
+ end(c);await Promise.resolve();await Promise.resolve();
+ r=(await status("C")).report;
+ ok(!r.active&&r.status==="CANCELADA POR USUARIO"&&r.interrupted,"cancel closes observer");
+ ok(r.trace.some(x=>x.event==="DETENER MANUAL")&&r.trace.some(x=>x.event==="FIN"),"cancel event and closure");
+ ok(r.terminal==="UNKNOWN"&&r.maySend===false&&r.delivery==="UNCERTAIN"&&!r.captured,"no success from READY before cancellation");
+ ok(c.w.fixtureClick===null,"listener removed");
+ ok((await send("C","retry")).status.includes("INCIERTA")&&c.w.sent.length===1,"canceled order not retried");
+ // Reconcile explicitly, then verify canceled observation without a marker.
+ ok((await dispatch({type:"reconcileTarget",alias:"C",chat:"C",humanVerified:true})).status==="ENTREGA CONCILIADA","explicit reconciliation C");
+ const c2=await send("C","without marker");
+ ok(c2.report.active&&c2.report.observedGeneration,"second case generation");
+ c.w.fixtureClick({isTrusted:true,target:c.w.document.querySelector("#stop")});end(c);
+ await Promise.resolve();await Promise.resolve();
+ r=(await status("C")).report;
+ ok(!r.active&&r.interrupted&&r.status==="CANCELADA POR USUARIO"&&!r.match&&r.maySend===false,"cancel without marker closes");
+ // New rollout layout. Synthetic native DOM only.
+ const d=makeTab(4,"https://fixture.invalid/c/D");
+ ok((await reg("D",d)).status==="REGISTRADA","register rollout D");
+ function modern(t,nonce,role="assistant"){
+  const doc=t.w.document,turn=doc.createElement("div");turn.setAttribute("data-turn-key","synthetic");
+  const unit=doc.createElement("div");unit.setAttribute("data-content-search-unit-key","synthetic");
+  const h=doc.createElement("h4");h.setAttribute("data-conversation-role",role);h.textContent="Role";
+  const root=doc.createElement("div");root.setAttribute("data-markdown-text-style","assistant-message");
+  const p=doc.createElement("p");p.setAttribute("data-d-component","paragraph");p.textContent="[[CM:READY:"+nonce+"]]";
+  root.append(p);unit.append(h,root);turn.append(unit);doc.querySelector("main").append(turn);
+  const footer=()=>{const bar=doc.createElement("div");bar.className="turn-action-controls";const b=doc.createElement("button");b.type="button";b.setAttribute("aria-label","Copy");b.textContent="Copy";bar.append(b);turn.append(bar);return b;};
+  return {turn,unit,root,p,footer};
+ }
+ const d1=await send("D","modern {{CM_NONCE}}");const dmark=modern(d,d1.job.challenge);
+ r=await tick(d,"D",350);ok(r.active&&r.match,"modern marker during generation");
+ end(d);await tick(d,"D",350);r=await tick(d,"D",2000);ok(r.active,"bounded wait for new footer");
+ dmark.footer();await tick(d,"D",350);r=await tick(d,"D",2000);
+ ok(!r.active&&r.captured?.closeSignal?.candidate===true,"fresh owned footer after stop");
+ ok(r.captured.closeSignal.owner&&r.captured.closeSignal.freshTurn&&r.captured.closeSignal.freshCopy&&r.captured.closeSignal.lastAnswer,"structural ownership");
+ ok(r.terminal==="UNKNOWN"&&r.maySend===false,"candidate not authority");
+ const d2=await send("D","early footer {{CM_NONCE}}");const early=modern(d,d2.job.challenge);early.footer();await tick(d,"D",350);end(d);await tick(d,"D",350);
+ for(let i=0;i<5;i++)r=await tick(d,"D",2000);
+ ok(!r.active&&r.captured.closeSignal.footerWhileGenerating&&!r.captured.closeSignal.candidate,"early footer rejected");
+ const d3=await send("D","user imitation {{CM_NONCE}}");const fake=modern(d,d3.job.challenge,"user");end(d);fake.footer();await tick(d,"D",350);
+ for(let i=0;i<5;i++)r=await tick(d,"D",2000);
+ ok(!r.active&&r.captured?.closeSignal?.owner===false&&!r.captured.closeSignal.candidate,"user-owned marker rejected");
+ const ee=makeTab(5,"https://fixture.invalid/c/E");ok((await reg("E",ee)).status==="REGISTRADA","register E");
+ const prior=modern(ee,"SYNTH0000000000000000");prior.footer();
+ const e1=await send("E","no footer {{CM_NONCE}}");modern(ee,e1.job.challenge);end(ee);await tick(ee,"E",350);for(let i=0;i<5;i++)r=await tick(ee,"E",2000);
+ ok(!r.active&&!r.captured.closeSignal.candidate&&r.captured.closeSignal.copyCount===0,"previous footer ignored");
+ // Actual candidate coordinator and document lease, synthetic host and timer.
+ let nextTab=10;
+ const template="Three sentences. [[CM:READY:{{CM_NONCE}}]]";
+ const seed=async alias=>{const t=makeTab(++nextTab,"https://fixture.invalid/c/"+alias);
+   ok((await reg(alias,t)).status==="REGISTRADA","register pilot "+alias);
+   const out=await dispatch({type:"pilotStart",alias,chat:alias,text:template,explicit:true,supervised:true});
+   ok(out.report?.active&&out.report.observedGeneration&&t.w.sent.length===1,"explicit pilot seed "+alias);return t;};
+ const journal=()=>local.cmF6Pilot;
+ const job=()=>local["cm046-job-"+journal().job];
+ const pilotStatus=()=>dispatch({type:"pilotStatus"});
+ const finishPilot=async(t,alias,state="READY",withFooter=true)=>{
+   const j=job(),m=modern(t,j.challenge);m.p.textContent="[[CM:"+state+":"+j.challenge+"]]";
+   await tick(t,alias,350);end(t);if(withFooter)m.footer();await tick(t,alias,350);
+   let r=await tick(t,alias,2000);if(r.active)for(let i=0;i<4&&r.active;i++)r=await tick(t,alias,2000);
+   await drain();return {r,m,j};};
+ const leaseTick=async(t,ms)=>{
+   const end=t.w.clock+ms;
+   while(t.w.clock<end){t.w.clock=Math.min(end,t.w.clock+500);const p=journal();
+    if(p?.job)await t.w.CMF6Engine.run("pilotRead",t.url,{id:p.job,token:p.token});
+    for(const [id,o] of [...t.w.pilotTimers])if(o.due<=t.w.clock){t.w.pilotTimers.delete(id);await o.fn();}
+    await drain();}
+ };
+ ok((await dispatch({type:"pilotStart",alias:"D",chat:"D",text:template,explicit:false,supervised:true})).status.includes("NO AUTORIZADO"),"no implicit pilot");
+ const t=await seed("PILOT");
+ const p0={...journal()};ok(p0.attempt===0&&p0.job===job().id,"seed reservation");
+ ok((await message(t,{type:"pilotDue",token:p0.token,job:p0.job},{documentId:"WRONG"})).accepted===false,"wrong document rejected");
+ ok(listener({type:"pilotDue",token:p0.token,job:p0.job},{url:"chrome-extension://fixture/popup.html"},()=>{})===false,"popup cannot request auto send");
+ await finishPilot(t,"PILOT");ok((await pilotStatus()).status==="ESPERA DE 10 S","countdown visible");
+ await leaseTick(t,9999);ok(t.w.sent.length===1,"10 seconds not elapsed");
+ dispatch=boot(); // MV3 service worker is recreated; storage.session persists.
+ await leaseTick(t,1);ok(t.w.sent.length===2&&journal().attempt===1,"due after worker restart");
+ ok(t.w.sent.at(-1)===template.replace("{{CM_NONCE}}",job().challenge),"exact fresh challenge");
+ ok((await message(t,{type:"pilotDue",token:p0.token,job:p0.job})).accepted===false,"replay rejected");
+ await finishPilot(t,"PILOT");await leaseTick(t,10000);
+ ok(t.w.sent.length===3&&journal().attempt===2,"second continuation");
+ await finishPilot(t,"PILOT");await leaseTick(t,20000);
+ ok(t.w.sent.length===3&&(await pilotStatus()).status==="PILOTO COMPLETADO","finite limit and confirmed final observation");
+ const paused=await seed("PAUSE");await finishPilot(paused,"PAUSE");await leaseTick(paused,5000);
+ await dispatch({type:"pilotPause",explicit:true});await leaseTick(paused,10000);
+ ok(paused.w.sent.length===1&&!(await pilotStatus()).active,"pause before due");
+ const changed=await seed("CHANGE");const cr2=await finishPilot(changed,"CHANGE");
+ cr2.m.p.textContent="transient";cr2.m.p.textContent="[[CM:READY:"+cr2.j.challenge+"]]";
+ await Promise.resolve();await leaseTick(changed,10000);ok(changed.w.sent.length===1&&!(await pilotStatus()).active,"transient mutation veto");
+ const wait=await seed("WAIT");await finishPilot(wait,"WAIT","WAITING");
+ await leaseTick(wait,10000);ok(wait.w.sent.length===1&&!(await pilotStatus()).active,"WAITING veto");
+ const nofooter=await seed("NOFOOTER");await finishPilot(nofooter,"NOFOOTER","READY",false);
+ await leaseTick(nofooter,10000);ok(nofooter.w.sent.length===1&&!(await pilotStatus()).active,"no footer veto");
+ const lost=await seed("LOST");await finishPilot(lost,"LOST");
+ delete session.cmF6PilotSession;dispatch=boot();await leaseTick(lost,10000);
+ ok(lost.w.sent.length===1&&!(await pilotStatus()).active,"browser session loss no continuation");
+ const count=trace.length;ok((await dispatch({type:"auto",alias:"B",chat:"B"})).status==="ACCIÓN NO ADMITIDA"&&trace.length===count,"no generic autonomous path");
+ ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/B"},()=>{})===false,"sender check");
+ return n;
+}
+const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
+const actual=get('profiles.js');const isolated=actual.replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?$/);return m?{chat:m[1]}:null;}");if(actual===isolated)throw Error('Fixture isolation failed');const src={profiles:isolated,engine:get('engine.js'),worker:get('worker.js')};
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cm-e13-native-'));
+try{
+ const input=path.join(dir,'fixture.html');
+ const script='const src='+JSON.stringify(src).replace(/</g,'\\u003c')+';\n'+nativeFixture.toString()+'\nnativeFixture(src).then(n=>document.getElementById("result").textContent="PASS "+n+" native integration assertions").catch(e=>document.getElementById("result").textContent="FAIL "+(e.stack||e.message));';
+ fs.writeFileSync(input,'<!doctype html><meta charset="utf-8"><body><pre id="result">PENDING</pre><script>'+script+'</script></body>');
+ const browser=process.env.CHROME_BIN||process.env.CHROMIUM_BIN||'google-chrome';
+ const run=spawnSync(browser,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--disable-default-apps','--disable-sync','--user-data-dir='+path.join(dir,'profile'),'--dump-dom','--virtual-time-budget=12000',pathToFileURL(input).href],{encoding:'utf8',timeout:30000,maxBuffer:2*1024*1024});
+ if(run.error)throw run.error;
+ const out=run.stdout.match(/<pre id="result">([\s\S]*?)<\/pre>/);
+ if(run.status!==0||!out||!/^PASS \d+ native integration assertions$/.test(out[1])){
+   console.error(out?.[1]||'No fixture result',run.stderr?.slice(-2000));process.exitCode=1;
+ }else console.log(out[1]);
+}finally{fs.rmSync(dir,{recursive:true,force:true});}

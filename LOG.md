@@ -451,3 +451,6 @@ Run 47639581634: 677 regresiones positivas, timeout de harness MV3 sin resultado
 
 ## 2026-12-06 — E13 preparación piloto y MV3 verificados
 Run 47639776187/job 146051253313 success, 677 regresiones + 11 MV3 propias = 688. Dos continuaciones con tiempo/storage reales y reinicio con orden pendiente sin replay; no host real, no worker productivo ni certificación terminal. Se cierra preparación del adaptador y se solicita decisión específica sobre piloto supervisado de dos continuaciones/10 s con criterio observable y residual explícito. Sin nueva consulta soporte ni ZIP intermedio. WAITING. [Evidencia](evidence/H0.12-e13-f3-pilot-adapter.md).
+
+## 2026-12-06 — E13 piloto 0.7.0 autorizado e integrado
+Titular aprueba piloto supervisado 2 continuaciones/10 s y criterio observable residual. Candidato en commit e3715a0b084988b105f56dc159b406282d2656f5, pruebas de coordinador y corrección de mutaciones propias. CI y paquete pendientes; no host real ni permisos nuevos. [Evidencia](evidence/H0.12-e13-f3-pilot-real-candidate.md).

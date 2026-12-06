@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.CONSENT",
+  "task": "H0.12.E13.F3.PILOT.COORDINATOR.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -124,7 +124,8 @@
     "H0.12.E13.F3.CYCLE.CI",
     "H0.12.E13.F3.PILOT.ADAPTER.PREP",
     "H0.12.E13.F3.PILOT.ADAPTER.CI",
-    "H0.12.E13.F3.PILOT.ADAPTER.MV3"
+    "H0.12.E13.F3.PILOT.ADAPTER.MV3",
+    "H0.12.E13.F3.PILOT.CONSENT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -189,7 +190,8 @@
     "evidence/H0.12-e13-f4-explicit-candidate.md",
     "evidence/H0.12-e13-f2-rollout-terminal.md",
     "evidence/H0.12-e13-f3-cycle-fixture.md",
-    "evidence/H0.12-e13-f3-pilot-adapter.md"
+    "evidence/H0.12-e13-f3-pilot-adapter.md",
+    "evidence/H0.12-e13-f3-pilot-real-candidate.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -221,13 +223,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.CONSENT",
-    "description": "Titular: aprobar o rechazar alcance de un piloto supervisado en un chat descartable existente, máximo dos continuaciones, demora propuesta 10 s, READY/desafío fresco y señal estructural, reconocer residual de fallo silencioso indistinguible. Sin nuevas consultas de permiso. Si aprueba, integrar coordinador MV3 y guardia en candidata única, validar y empaquetar; no activar desde agente ni ampliar permisos. No declarar R4 definitivo.",
-    "expected_evidence": "evidence/H0.12-e13-f3-pilot-adapter.md (decisión específica y ruta de integración)",
-    "acceptance": "Decisión explícita del titular sobre piloto acotado y criterio observable; separar validación de piloto de certificación de R4, conservar 0.6.1 hasta candidato verificado."
+    "task": "H0.12.E13.F3.PILOT.COORDINATOR.CI",
+    "description": "Verificar CI coordinador 0.7.0 real en fixture propio, corregir defectos y empaquetar si pasa. Mantener alcance supervisado.",
+    "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
+    "acceptance": "Opt-in, dos continuaciones 10 s, lease y sesión, reserva durable, no replay, pausa, reinicio y regresiones sin host real."
   },
-  "last_confirmed_base": "4bf53a6746e7b2075c5f2991ab6d4c41b5a0bb0a",
-  "last_change": "688/688 CI (incluye 11 MV3 reales propias); WAITING decisión piloto acotado, no nueva versión.",
+  "last_confirmed_base": "e3715a0b084988b105f56dc159b406282d2656f5",
+  "last_change": "Piloto supervisado aprobado, candidato 0.7.0 y pruebas de coordinador preparados; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -246,10 +248,9 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "waiting",
-      "scope": "Lifecycle y persistencia en extensión propia verificados; integración de coordinador real y piloto supervisado pendientes de decisión específica",
-      "next": "H0.12.E13.F3.PILOT.CONSENT",
-      "evidence": "evidence/H0.12-e13-f3-pilot-adapter.md"
+      "status": "ready",
+      "scope": "0.7.0 candidato integrado, consentimiento recibido, CI y paquete pendientes",
+      "next": "H0.12.E13.F3.PILOT.COORDINATOR.CI"
     },
     "F4": {
       "status": "completed",
