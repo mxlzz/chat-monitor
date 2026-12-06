@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.REGISTRATION.FOCUS.CI",
+  "task": "H0.12.E13.F3.REGISTRATION.FOCUS.LOCAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -223,7 +223,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.7.3 CI 872 aserciones acumuladas. En 0.7.2 seed y cierre observable reales positivos, cancelación DOM_CHANGED durante espera; corrección semántica pendiente de aceptación local. R4 definitivo y R5 pendientes."
+    "0.7.3 tres envíos piloto positivos reportados; último marcador incorrecto por asistente, cierre final no acreditado. 0.7.4 corrige veto de foco, 64/64 worker; CI integral inconclusa por infraestructura, registro local pendiente. R4 definitivo y R5 pendientes."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -231,13 +231,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.REGISTRATION.FOCUS.CI",
-    "description": "Validar corrección focalizada de registro 0.7.4 sin requisito de foco posterior a selección explícita, conservar motor 0.7.3 positivo. Empaquetar si pasa. No repetir ciclo positivo.",
+    "task": "H0.12.E13.F3.REGISTRATION.FOCUS.LOCAL",
+    "description": "Titular recarga 0.7.4 y verifica registro únicamente de pestañas antes rechazadas por active=false. No repetir tres envíos positivos. Si positivo, avanzar a configuración multidestino del producto; si negativo, registrar aviso concreto.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Registro con autorización e identidad aunque active=false; rechazo sin permiso, documento cambiado o suspensión; regresiones sin modificar motor."
+    "acceptance": "Registro real sin veto redundante de foco, sin nuevos permisos; conservar transporte positivo. CI integral de 0.7.4 no completada por fallo de infraestructura previo a candidata."
   },
-  "last_confirmed_base": "07c7450ffa07732b09bf686f5368beecb0e1883b",
-  "last_change": "Tres envíos reales positivos; corrección de foco redundante en registro preparada, worker fixture positivo.",
+  "last_confirmed_base": "fdb3826f6d8a3c7426903d3b6ddade5a4194689b",
+  "last_change": "0.7.4 empaquetada con validación focalizada; dos fallos de arranque CI previa; WAITING registro local sin repetir ciclo.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -256,9 +256,10 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "Tres envíos reales comunicados en piloto 0.7.3; estado terminal no acreditado (último marcador emitido incorrectamente por asistente); registro activo falso pendiente de corrección",
-      "next": "H0.12.E13.F3.REGISTRATION.FOCUS.CI"
+      "status": "waiting",
+      "scope": "Tres envíos reales reportados positivos 0.7.3; 0.7.4 parche registro 64/64 específica, CI integral inconclusa por Chromium; registro local pendiente",
+      "next": "H0.12.E13.F3.REGISTRATION.FOCUS.LOCAL",
+      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
     },
     "F4": {
       "status": "completed",

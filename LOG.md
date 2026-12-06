@@ -487,3 +487,6 @@ Run 47645388164/job 146069024004 success: 872 aserciones (688+63+97+24). Correcc
 
 ## 2026-12-06 — E13 dos continuaciones reales positivas
 Titular confirma tres mensajes en chat de prueba; último marcador incorrecto por asistente, estado terminal final no acreditado. No repetir transporte positivo. Registro falso inactivo: eliminar dos vetos redundantes de active, mantener permiso real/identidad. Worker fixture 64 positivo; CI pendiente. Lección metodológica sobre restricciones propias.
+
+## 2026-12-06 — E13 paquete focalizado 0.7.4
+Run 47646881517 dos fallos de arranque Chromium en regresión MV3 anterior; 677 aserciones previas positivas, no CI integral. Worker específico 64/64 V8, engine/profiles/popup.js SHA idénticos a 0.7.3. Se publica parche focalizado 75250 bytes, blob b3e10f3416f8c3482a32b5dbdaf73c303b7d05ef, fuentes/CRC verificados. WAITING registro local únicamente, no repetir transporte positivo. [Evidencia](evidence/H0.12-e13-f3-pilot-real-candidate.md).
