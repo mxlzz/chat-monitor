@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.CYCLE.FIXTURE",
+  "task": "H0.12.E13.F3.CYCLE.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -182,7 +182,8 @@
     "evidence/H0.12-e13-f3-policy.md",
     "evidence/H0.12-e13-f2-authority-terminal.md",
     "evidence/H0.12-e13-f4-explicit-candidate.md",
-    "evidence/H0.12-e13-f2-rollout-terminal.md"
+    "evidence/H0.12-e13-f2-rollout-terminal.md",
+    "evidence/H0.12-e13-f3-cycle-fixture.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -214,13 +215,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.CYCLE.FIXTURE",
-    "description": "Integrar política F3 con observación y transporte E13 exclusivamente en fixture propio. Resolver vigilancia durante demora, temporizador, reserva persistente, exclusión y preflight, ciclo limitado; verificar nuevo control de cierre, fallos/pausas, cambios de turno, carrera manual y reinicio. No repetir pruebas locales positivas, no activar autoenvío real ni ampliar permisos. Evaluar suficiencia operativa antes de piloto específico.",
+    "task": "H0.12.E13.F3.CYCLE.CI",
+    "description": "Verificar CI del ciclo fixture, corregir fallos concretos y auditar límites. No host real, no modificar 0.6.1. Evaluar decisión de piloto posterior.",
     "expected_evidence": "evidence/H0.12-e13-f3-cycle-fixture.md",
-    "acceptance": "Ciclo finito en fixture, READY nuevo y señal de cierre correlacionada, espera, preflight vigente, no duplicados, cancelación/pausa/reinicio/desconexión; reservas persistentes y ausencia de host real. Separar residual de fallo silencioso indistinguible y no declarar R4 real."
+    "acceptance": "Ciclo acotado y regresiones, reserva durable simulada, no duplicados, cancelación y reinicio, rechazo de error con footer sin oráculo de éxito."
   },
-  "last_confirmed_base": "85015ebf4ce9445a80fb8329256eef4bb08557e9",
-  "last_change": "Adquisición local de cierre ROLLOUT positiva; READY integración de ciclo F3 en fixture, no autoenvío real.",
+  "last_confirmed_base": "7dd70788cdbb3f2d2ef6a5edcdad5aeba826f715",
+  "last_change": "Integración de ciclo fixture preparada; sintaxis validada, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -240,8 +241,8 @@
     },
     "F3": {
       "status": "ready",
-      "scope": "Integración de ciclo de vida solo fixture, decisión operativa y piloto real todavía pendientes",
-      "next": "H0.12.E13.F3.CYCLE.FIXTURE"
+      "scope": "Ciclo completo en fixture con política original, reloj/almacenamiento simulados y transporte nativo aislado; CI pendiente",
+      "next": "H0.12.E13.F3.CYCLE.CI"
     },
     "F4": {
       "status": "completed",

@@ -430,3 +430,6 @@ Run 47637205412/job 146043041596 success, 420 comprobaciones acumuladas con suit
 
 ## 2026-12-06 — E13 señal de cierre nueva adquirida
 Informe local 0.6.1 satisface criterio de adquisición estructural: READY nuevo durante Stop sin footer, posterior muestra sin Stop y con Copiar nuevo del turno correcto, captura estable y sin incidencias registradas. No repetir. No certifica discriminación universal ni habilita autoenvío real. READY F3.CYCLE.FIXTURE para integrar ciclo de vida, temporizador, persistencia y preflight; piloto posterior sujeto a suficiencia y consentimiento específico. [Evidencia](evidence/H0.12-e13-f2-rollout-terminal.md).
+
+## 2026-12-06 — E13 integración ciclo en fixture
+Controlador de ciclo exclusivo fixture, política original, transporte y DOM del harness 0.6.1, guardia justo antes de clic y reserva persistente simulada. No host real ni versión instalada. Sintaxis verificada, CI pendiente. [Evidencia](evidence/H0.12-e13-f3-cycle-fixture.md).
