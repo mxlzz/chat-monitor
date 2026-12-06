@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.WIRE.CI",
+  "task": "H0.12.E13.F3.PILOT.WIRE.LOCAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -128,7 +128,8 @@
     "H0.12.E13.F3.PILOT.CONSENT",
     "H0.12.E13.F3.PILOT.COORDINATOR.CI",
     "H0.12.E13.F3.PILOT.PACKAGE",
-    "H0.12.E13.F3.PILOT.REGISTRATION.CI"
+    "H0.12.E13.F3.PILOT.REGISTRATION.CI",
+    "H0.12.E13.F3.PILOT.WIRE.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -226,13 +227,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.WIRE.CI",
-    "description": "Verificar CI 0.7.2 con simulación omisión null en inyección, borrador persistente y diagnósticos; empaquetar si pasa.",
+    "task": "H0.12.E13.F3.PILOT.WIRE.LOCAL",
+    "description": "Titular recarga 0.7.2, reconecta chat descartable, verifica borrador al reabrir popup e inicia piloto ya consentido. Si falla registro informar causa nueva; si piloto falla aportar informe. No repetir positivos ni borrar historial.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Arranque protocolo sin null, dos ciclos fixture, persistencia de borrador y selección, diagnóstico separado y regresiones."
+    "acceptance": "Persistencia borrador y selección, registro y envío inicial real, dos continuaciones de 10 s sin duplicados y detención al límite, o diagnóstico concreto."
   },
-  "last_confirmed_base": "1077a8bf04c4cb2962185a8083392675d9217b62",
-  "last_change": "Registro parcial y seed inválida NOT_SENT; probable omisión null corregida con sentinela string; borrador y selección persistentes; CI pendiente.",
+  "last_confirmed_base": "ce25092bb7230b28f6985d4119f6ee9c31e517ac",
+  "last_change": "859 CI positivas tras reejecución por timeout de Chromium; 0.7.2 empaquetada, WAITING contraste local.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -251,9 +252,10 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "0.7.2 corrige protocolo y UX, CI pendiente; piloto local no iniciado",
-      "next": "H0.12.E13.F3.PILOT.WIRE.CI"
+      "status": "waiting",
+      "scope": "0.7.2 CI positiva con serialización simulada; piloto real pendiente",
+      "next": "H0.12.E13.F3.PILOT.WIRE.LOCAL",
+      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
     },
     "F4": {
       "status": "completed",

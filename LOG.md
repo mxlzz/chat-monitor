@@ -472,3 +472,6 @@ Run 47642414587/job 146059560827 success: 854 aserciones (7 nuevas). ZIP 71124 b
 
 ## 2026-12-06 — E13 0.7.2 protocolo y borradores
 Registro parcial; seed no iniciada. Hipótesis null omitido Chromium, sentinelas string y fixture de frontera. Diagnósticos separados y persistencia automática local. V8 63+24; CI pendiente.
+
+## 2026-12-06 — E13 paquete 0.7.2
+Run 47643694095 primer intento timeout de Chromium previo a candidata; reejecución exacta job 146063903484 success, 859 aserciones (688+63+84+24). ZIP 72488 bytes, blob 0306cc5077f0aa0e16805699772be74ac795bdaf, fuente/CRC/directorio verificados. Protocolo sin null, borradores y diagnósticos; causa local no confirmada. Sin permisos nuevos ni modificación de límites. WAITING prueba local.
