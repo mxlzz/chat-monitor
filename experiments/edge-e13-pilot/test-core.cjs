@@ -24,7 +24,7 @@ async function verify(profiles,engine,worker){
  const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>Object.assign(store,clone(v)),remove:async k=>{delete store[k];}});
  let listener;const starts=[],running=new Map();
  const chrome={storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
-   const t=tabs.get(spec.target.tabId);if(!t||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc");
+   const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
    if(spec.files)return [{documentId:t.doc,frameId:0}];
    if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:spec.args[0]===t.url}];
    const [action,url,j]=spec.args;if(url!==t.url)throw Error("url");
@@ -79,7 +79,7 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({type:"forgetTarget",alias:"B",chat:"B",explicit:true})).status==="ACCESO RETIRADO","remove shortcut");
  ok(!!local["cm046-report-"+b.job.id],"report survives removal");
  tabs.get(3).active=true;ok((await reg("C",3)).status==="REGISTRADA","reconnect C");const c=await send("C","new order");ok(c.report.active,"active C");ok((await dispatch({type:"forgetTarget",alias:"C",chat:"C",explicit:true})).status==="ACCESO RETIRADO","stop before remove");ok(local["cm046-report-"+c.job.id].active===false&&local["cm046-report-"+c.job.id].delivery==="UNCERTAIN","removal stops and preserves uncertainty");
- const t1=tabs.get(1);t1.active=false;ok((await reg("A",1)).status.includes("ACTIVÁ"),"inactive diagnostic");t1.active=true;t1.frozen=true;ok((await reg("A",1)).status.includes("SUSPENDIDA"),"frozen diagnostic");delete t1.frozen;
+ const t1=tabs.get(1);t1.active=false;ok((await reg("A",1)).status==="REGISTRADA","explicit registration of inactive but authorized exact document");t1.denied=true;ok((await reg("A",1)).status.includes("VERIFICÁ EL ACCESO"),"inactive without browser access rejected");delete t1.denied;t1.active=true;t1.frozen=true;ok((await reg("A",1)).status.includes("SUSPENDIDA"),"frozen diagnostic");delete t1.frozen;
  ok((await dispatch({type:"registerTarget",alias:"A",tabId:1,url:"https://fixture.invalid/c/OTHER",explicit:true})).status.includes("DIRECCIÓN"),"changed URL diagnostic");
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");

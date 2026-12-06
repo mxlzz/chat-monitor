@@ -57,7 +57,6 @@ async function registerTarget(m){
  const tab=await chrome.tabs.get(m.tabId);const route=CMF4.route(tab.url);
  if(!route?.chat)return err('CHAT SIN IDENTIDAD O SIN ACCESO; ABRÍ UNA CONVERSACIÓN EXISTENTE');
  if(tab.url!==m.url)return err('LA DIRECCIÓN DEL CHAT CAMBIÓ; VOLVÉ A ABRIR EL POPUP');
- if(!tab.active)return err('ACTIVÁ LA PESTAÑA DEL CHAT PARA REGISTRARLA');
  if(tab.discarded||tab.frozen)return err('PESTAÑA SUSPENDIDA; ABRILA Y ESPERÁ QUE CARGUE');
  if(locks.has(tab.id))return err('OPERACIÓN EN CURSO EN ESTA PESTAÑA');
  locks.add(tab.id);
@@ -70,7 +69,7 @@ async function registerTarget(m){
  if((prior&&prior.chat!==entry.chat)||(existing&&existing.chat!==entry.chat))return err('ALIAS YA ASIGNADO');
  if(prior&&prior.tabId!==entry.tabId&&await verifyTarget(prior))return err('DESTINO YA REGISTRADO EN OTRA PESTAÑA');
  if(Object.entries(targets).some(([a,t])=>a!==m.alias&&(t.chat===entry.chat||t.tabId===entry.tabId))||Object.entries(prefs).some(([a,t])=>a!==m.alias&&t.chat===entry.chat))return err('DESTINO DUPLICADO');
- const again=await chrome.tabs.get(tab.id);if(!again.active||!await verifyTarget(entry))return err('DESTINO CAMBIÓ');
+ if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
  await db.set({[prefsKey]:{...prefs,[m.alias]:{chat:entry.chat,url:entry.url,message:existing?.message||'Continuá',expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{})}}});
  await chrome.storage.session.set({[targetKey]:{...targets,[m.alias]:entry}});return {status:'REGISTRADA',alias:m.alias};});

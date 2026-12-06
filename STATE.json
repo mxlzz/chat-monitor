@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.DOM.LOCAL",
+  "task": "H0.12.E13.F3.REGISTRATION.FOCUS.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -132,7 +132,8 @@
     "H0.12.E13.F3.PILOT.WIRE.CI",
     "H0.12.E13.F3.PILOT.SEED.LOCAL.REPORTED",
     "H0.12.E13.F3.PILOT.COUNTDOWN.DIAG",
-    "H0.12.E13.F3.PILOT.DOM.CI"
+    "H0.12.E13.F3.PILOT.DOM.CI",
+    "H0.12.E13.F3.PILOT.DOM.LOCAL.SENDS.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -230,13 +231,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.DOM.LOCAL",
-    "description": "Titular recarga 0.7.3, reconecta chat descartable e inicia piloto consentido. Confirmar dos continuaciones y detención al límite, o informar motivo de detención. No repetir ensayos positivos aislados.",
+    "task": "H0.12.E13.F3.REGISTRATION.FOCUS.CI",
+    "description": "Validar corrección focalizada de registro 0.7.4 sin requisito de foco posterior a selección explícita, conservar motor 0.7.3 positivo. Empaquetar si pasa. No repetir ciclo positivo.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Ciclo real completo, sin duplicados; si falla, motivo concreto."
+    "acceptance": "Registro con autorización e identidad aunque active=false; rechazo sin permiso, documento cambiado o suspensión; regresiones sin modificar motor."
   },
-  "last_confirmed_base": "853225582f7e3efb7545e35bf5e991a854ed4c84",
-  "last_change": "872 CI positivas; 0.7.3 empaquetada; WAITING piloto local.",
+  "last_confirmed_base": "07c7450ffa07732b09bf686f5368beecb0e1883b",
+  "last_change": "Tres envíos reales positivos; corrección de foco redundante en registro preparada, worker fixture positivo.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -255,9 +256,9 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "waiting",
-      "scope": "0.7.3 corrige veto DOM indiscriminado, 872 CI positivas; cierre real positivo y continuación pendiente",
-      "next": "H0.12.E13.F3.PILOT.DOM.LOCAL"
+      "status": "ready",
+      "scope": "Tres envíos reales comunicados en piloto 0.7.3; estado terminal no acreditado (último marcador emitido incorrectamente por asistente); registro activo falso pendiente de corrección",
+      "next": "H0.12.E13.F3.REGISTRATION.FOCUS.CI"
     },
     "F4": {
       "status": "completed",

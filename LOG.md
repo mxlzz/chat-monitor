@@ -484,3 +484,6 @@ Informe local 0.7.2 confirma cierre observable positivo, DOM_CHANGED durante dem
 
 ## 2026-12-06 — E13 paquete 0.7.3
 Run 47645388164/job 146069024004 success: 872 aserciones (688+63+97+24). Corrección de vigilancia semántica, 13 nuevas comprobaciones. ZIP 75134 bytes, blob a4c50d735807c2b7a057019f760c7262e58f945a, fuente/CRC/directorio verificados. Sin nuevos permisos ni cambio de límites. WAITING aceptación local.
+
+## 2026-12-06 — E13 dos continuaciones reales positivas
+Titular confirma tres mensajes en chat de prueba; último marcador incorrecto por asistente, estado terminal final no acreditado. No repetir transporte positivo. Registro falso inactivo: eliminar dos vetos redundantes de active, mantener permiso real/identidad. Worker fixture 64 positivo; CI pendiente. Lección metodológica sobre restricciones propias.
