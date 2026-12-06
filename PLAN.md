@@ -169,3 +169,6 @@ CI integral de fixture positiva, paquete agrupado después de auditorías. Acept
 
 ### F6 — Mejoras selectivas 0.11.0
 Gestión explícita de historial, exportación y protección referencial en candidata separada; validar UI, concurrencia y MV3 antes de publicar. Retención configurable opt-in y editor rico después de contraste; no límites arbitrarios ni permisos nuevos. Aceptación 0.10.1 independiente.
+
+### F6 — Candidata instalable 0.11.0
+Cinco suites CI positivas; ZIP y fuentes verificados. Aceptación focalizada única sobre versión actual; retención opt-in, editor rico conservador, mínimo Chrome 106 documentado. R5 pausado.

@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.CANDIDATE.011.CI",
+  "task": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -184,7 +184,9 @@
     "H0.12.E13.F6.HISTORY.CONTRACT.FIXTURE",
     "H0.12.E13.F6.HISTORY.UI.RETENTION.FIXTURE",
     "H0.12.E13.F6.EDITOR.RICH.FIXTURE",
-    "H0.12.E13.F6.CANDIDATE.011.CI.CONTRAST"
+    "H0.12.E13.F6.CANDIDATE.011.CI.CONTRAST",
+    "H0.12.E13.F6.CANDIDATE.011.CI",
+    "H0.12.E13.F6.RELEASE.0110"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -289,13 +291,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.CANDIDATE.011.CI",
-    "description": "Verificar nueva CI del caso rich pre-wrap, negativo normal y MV3 history restart; si positiva, revisar manifiesto y empaquetar. Si falla, conservar exactitud y corregir o retirar fallback.",
+    "task": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
+    "description": "Titular actualiza 0.11.0 en misma carpeta tras pausar y realiza uso normal. Verifica continuidad, reconexión, panel de historial y exportación; eliminación o retención solo si desea, con respaldo. Comunica incidencia concreta o resultado; no repetir baterías positivas.",
     "expected_evidence": "evidence/H0.12-e13-f6-history-011.md",
-    "acceptance": "CI positiva, persistencia y fallos MV3 contrastados; sin nuevos permisos ni normalización. Aceptación real 0.10.1 aún pendiente."
+    "acceptance": "Confirmación operativa del titular o incidencia concreta de 0.11.0; no certificación universal."
   },
-  "last_confirmed_base": "92d8a8e90536c6b309be4af4363b6800b59f145b",
-  "last_change": "CI 47690395714: 3 jobs previos positivos, candidata falla rich fallback exact text. Fixture pre-wrap y negativo de espacios, nuevo MV3 history pendientes.",
+  "last_confirmed_base": "1339dbb0a9c93e501a1636558d26a97e49363035",
+  "last_change": "0.11.0 publicada y releída 11/11; CI 47691039062 cinco jobs success, candidata 541 aserciones incluidas 17 MV3. Aceptación focalizada titular pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -326,9 +328,9 @@
     },
     "F5": {
       "status": "waiting",
-      "next": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
-      "scope": "Aceptación consolidada en 0.10.1, no repetir pruebas anteriores.",
-      "evidence": "evidence/H0.12-e13-f5-local-release.md"
+      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f6-history-011.md",
+      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
     },
     "R5": {
       "status": "deferred",
@@ -336,18 +338,21 @@
     },
     "F6": {
       "status": "waiting",
-      "scope": "0.10.1 candidata agrupada, CI fixture integral positiva, aceptación real focalizada; sin nuevos permisos ni borrado.",
-      "next": "H0.12.E13.F6.AUDIT.RELEASE.ACCEPTANCE",
-      "evidence": "audits/A-E13-010-restrictions.md"
+      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f6-history-011.md",
+      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
     },
     "HISTORY": {
-      "status": "ready",
+      "status": "waiting",
+      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
       "evidence": "evidence/H0.12-e13-f6-history-011.md",
-      "next": "H0.12.E13.F6.CANDIDATE.011.CI"
+      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
     },
     "EDITOR": {
-      "status": "ready",
-      "next": "H0.12.E13.F6.CANDIDATE.011.CI"
+      "status": "waiting",
+      "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f6-history-011.md",
+      "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
     }
   }
 }
