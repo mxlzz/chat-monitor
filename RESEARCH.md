@@ -80,3 +80,5 @@ E4: resultado real positivo reportado por propietario en escritura y envío. Fal
 [H0.12.E5](evidence/H0.12-e5.md): copia de E4 con diagnóstico de visibilidad al envío. 8/8 casos aislados; visibilidad simulada, ensayo real pendiente. Mantener separación entre entrega y finalización.
 
 [F7 — Auditoría UI y marcadores](audits/A-E13-011-product-ui-marker-review.md): referencias NN/g, Linear, Carbon, Primer, WCAG y Chrome; lista comparable, divulgación progresiva, estado legible y popup compacto. No dependencia nueva; diseño conceptual, sin inspección de sesión real.
+
+[F9 — Propuesta de recuperación e intervenciones](audits/A-E13-0121-approval-and-recovery-proposal.md): separar aviso y pérdida, autorización predelegada, payload opcional y límites de extracción. Pendiente decisión y permiso; no implementar integración real.
