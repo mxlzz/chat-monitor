@@ -184,3 +184,6 @@ Nuevo monitor principal, panel, historial y actividad; herramientas anteriores a
 
 ### F7 — Publicación agrupada 0.12.0
 CI 7/7 y ZIP 14/14 verificados. WAITING v2 temporal, rediseño, navegación no duplicante y valores iniciales. Aceptación real focalizada sobre versión actual, R5 diferido.
+
+### F8 — Correcciones de uso real y protocolo compacto
+Titular reporta popup estrecho y arranque durante generación; solicita protocolo inicial, verificación de reglas persistentes si autorizado y recordatorio cada diez. Candidata 0.12.1 separada, protocolo preparado; integrar popup y espera previa antes de CI/publicación.
