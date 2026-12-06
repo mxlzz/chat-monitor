@@ -53,3 +53,6 @@ Autoevaluación: CI anterior funcionales positivas y fallo arranque MV3; 65 popu
 
 ## Adenda — avisos/cursor y recuperación
 Autoevaluación: 71 popup, 129 worker V8. Badge y avisos locales, no notificación nativa ni lectura de cuerpo, acuse exacto. Recuperación de fallo local de sucesión positiva en mock. CI exacta pendiente. READY.
+
+## Adenda — reconexión y notificaciones fixture
+Autoevaluación: 77 popup, 143 worker V8; no host nuevo ni reenvío, permiso opcional aprobado no concedido aún. CI y verificación real pendientes. READY.

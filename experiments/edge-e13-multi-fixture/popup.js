@@ -75,6 +75,13 @@ $('generalNews').onclick=lock(()=>showNews());
  }
  $('ackAlerts').onclick=lock(async()=>{const result=await call('ackAlerts',{explicit:true,entries:alertSnapshot.map(x=>({chat:x.chat,signature:x.signature}))});await showAlerts();tell(result.status);});
 $('createProject').onclick=lock(async()=>{const name=$('projectName').value.trim();if(!CMF4.validAlias(name))throw Error('Ingresá un nombre de proyecto válido.');const r=await call('createProject',{name,explicit:true});if(r.status==='PROYECTO CREADO'){$('projectName').value='';await refreshOverview();}tell(r.status);});
+const connectionResults=new Map();
+async function reconnectOne(row){
+ const r=await call('reconnectTarget',{alias:row.alias,chat:row.chat,explicit:true});connectionResults.set(row.chat,r.status);await refreshOverview();tell(r.status);
+}
+$('reconnectAll').onclick=lock(async()=>{const r=await call('reconnectAll',{explicit:true});for(const x of r.results||[])connectionResults.set(x.chat,x.status);await refreshOverview();tell((r.results||[]).map(x=>x.alias+': '+x.status).join(' · ')||'Sin destinos');});
+$('enableNotifications').onclick=async()=>{try{if(!chrome.permissions?.request)throw Error('Notificaciones no disponibles en esta versión.');const granted=await chrome.permissions.request({permissions:['notifications']});tell(granted?'Notificaciones de Windows habilitadas.':'Permiso no concedido. Los avisos del panel siguen disponibles.');await showAlerts();}catch(e){tell(e.message||'No se pudo solicitar permiso.');}};
+$('disableNotifications').onclick=async()=>{try{await chrome.permissions.remove({permissions:['notifications']});tell('Permiso de notificaciones retirado.');}catch{tell('No se pudo retirar el permiso.');}};
 function overviewNode(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 async function refreshOverview(){
  const rev=++overviewRevision;
@@ -90,7 +97,7 @@ async function refreshOverview(){
    card.append(overviewNode('strong',row.alias));
    const link=projectData.links.find(x=>x.chat===row.chat),project=projectData.projects.find(x=>x.id===link?.projectId);
    card.append(overviewNode('small',project?'Proyecto: '+project.name:'Sin proyecto','muted'));
-   card.append(overviewNode('p',row.registered?'Registro de sesión · acceso no verificado ahora':'Reconectar desde chat original','muted'));
+   card.append(overviewNode('p',connectionResults.has(row.chat)?'Última comprobación: '+connectionResults.get(row.chat):(row.registered?'Registro de sesión · acceso no verificado ahora':'Reconectar desde chat original'),'muted'));
    card.append(overviewNode('p',session?.active?'Sesión habilitada · '+session.status+' · '+(session.attempt||0)+'/'+session.limit:session?.status||'Sin sesión automática'));
    card.append(overviewNode('p',report?'Último informe guardado: '+(report.status||'UNKNOWN')+' · marcador '+(report.state||'UNKNOWN'):'Sin informe guardado','muted'));
    const date=snap?.job?.date;card.append(overviewNode('small',date&&Number.isFinite(Date.parse(date))?'Inicio de la última orden: '+new Date(date).toLocaleString():'Sin fecha de orden'));
@@ -101,6 +108,7 @@ async function refreshOverview(){
    actions.append(pause);
    const resume=overviewNode('button','Reanudar');resume.disabled=!!session?.active;resume.onclick=lock(()=>prepareResume(row,report?.state||'UNKNOWN',session));actions.append(resume);
    const news=overviewNode('button','Novedades');news.onclick=lock(()=>showNews(row));actions.append(news);
+   const reconnect=overviewNode('button','Reconectar');reconnect.onclick=lock(()=>reconnectOne(row));actions.append(reconnect);
    const management=overviewNode('details',undefined,'card-management');
    management.open=cardExpanded.has(row.chat);management.ontoggle=()=>{if(management.open)cardExpanded.add(row.chat);else cardExpanded.delete(row.chat);};
    management.append(overviewNode('summary','Administrar'));

@@ -130,10 +130,29 @@ async function acknowledgeAlerts(m){
   await db.set({[alertsReadKey]:read});return {...err('AVISOS REVISADOS'),count};
  });
 }
+const notifiedKey='cmF8NativeNotified';
+const noticeLabels={WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
+async function nativeNotices(entries){
+ if(!chrome.permissions?.contains||!chrome.notifications?.create||!await chrome.permissions.contains({permissions:['notifications']}))return;
+ if(chrome.notifications.getPermissionLevel&&await chrome.notifications.getPermissionLevel()!=='granted')return;
+ const sent={...await get(notifiedKey)||{}};
+ for(const x of entries){
+  if(x.read||sent[x.chat]===x.signature)continue;
+  Object.defineProperty(sent,x.chat,{value:x.signature,enumerable:true,writable:true,configurable:true});
+  await db.set({[notifiedKey]:sent});
+  try{await chrome.notifications.create('cm-alert-'+x.chat,{type:'basic',iconUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jF1sAAAAASUVORK5CYII=',title:'Chat Monitor · '+x.alias,message:noticeLabels[x.kind]||'Revisar sesión'});}catch{}
+ }
+}
+chrome.notifications?.onClicked?.addListener(async id=>{
+ if(!id.startsWith('cm-alert-'))return;
+ const chat=id.slice('cm-alert-'.length),prefs=await get(prefsKey)||{},row=Object.values(prefs).find(r=>r.chat===chat);
+ if(row&&CMF4.route(row.url)?.chat===chat)await chrome.tabs.create({url:row.url});
+});
+chrome.permissions?.onAdded?.addListener(p=>{if(p.permissions?.includes('notifications'))refreshBadge();});
 let badgeQueue=Promise.resolve();
 function refreshBadge(){
  if(!chrome.action?.setBadgeText)return;
- badgeQueue=badgeQueue.catch(()=>{}).then(async()=>{const n=(await alertList()).entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(Math.min(n,999)):''});}).catch(()=>{});
+ badgeQueue=badgeQueue.catch(()=>{}).then(async()=>{const entries=(await alertList()).entries,n=entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(Math.min(n,999)):''});await nativeNotices(entries);}).catch(()=>{});
 }
 chrome.storage.onChanged?.addListener((changes,area)=>{
  if(!['local','session'].includes(area))return;
@@ -141,6 +160,37 @@ chrome.storage.onChanged?.addListener((changes,area)=>{
 });
 chrome.runtime.onStartup?.addListener(()=>refreshBadge());
 chrome.runtime.onInstalled?.addListener(()=>refreshBadge());
+// Reconnect only the already selected logical chat in its original tab, with existing browser access.
+async function reconnectTarget(m){
+ if(m.explicit!==true||!validAlias(m.alias)||!validChat(m.chat))return err('RECONEXIÓN NO CONFIRMADA');
+ const prefs=await get(prefsKey)||{},ts=await aliases(),old=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;
+ if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');
+ if(!old||old.chat!==m.chat)return err('ABRÍ EL CHAT ORIGINAL Y PULSÁ REGISTRAR / RECONECTAR');
+ if(await verifyTarget(old))return err('CONEXIÓN VERIFICADA');
+ await pausePilot({explicit:true,chat:m.chat});
+ return indexTxn(async()=>{
+  const current=await get(prefsKey)||{},targets=await aliases(),t=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
+  if(!Object.hasOwn(current,m.alias)||current[m.alias].chat!==m.chat||!t||t.chat!==m.chat||t.tabId!==old.tabId||t.documentId!==old.documentId)return err('DESTINO CAMBIÓ');
+  if(locks.has(t.tabId)||pilotQueues.has(m.chat))return err('OPERACIÓN EN CURSO; VOLVÉ A COMPROBAR');
+  locks.add(t.tabId);
+  try{
+   let tab;try{tab=await chrome.tabs.get(t.tabId);}catch{return err('PESTAÑA CERRADA; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');}
+   if(tab.discarded===true)return err('PESTAÑA DESCARGADA; ABRILA Y ESPERÁ QUE CARGUE');
+   if(tab.url!==t.url||CMF4.route(tab.url)?.chat!==m.chat)return err('CHAT CAMBIÓ O ACCESO REVOCADO; ABRÍ EL CHAT ORIGINAL');
+   const doc=await probeDocument(tab);if(!doc)return err('DOCUMENTO NO DISPONIBLE');
+   const [res]=await boundedProbe(chrome.scripting.executeScript({target:{tabId:tab.id,documentIds:[doc]},files:['profiles.js','engine.js'],world:'ISOLATED'}));
+   const entry={...t,documentId:doc};if(res?.frameId!==0||res.documentId!==doc||!await verifyTarget(entry))return err('DOCUMENTO CAMBIÓ');
+   await chrome.storage.session.set({[targetKey]:{...targets,[m.alias]:entry}});
+   return err('RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR');
+  }catch{return err('NO SE PUDO RECONECTAR; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');}finally{locks.delete(t.tabId);}
+ });
+}
+async function reconnectAll(m){
+ if(m.explicit!==true)return err('RECONEXIÓN NO CONFIRMADA');
+ const rows=(await listTargets()).targets,results=[];
+ for(const row of rows){try{const r=await reconnectTarget({alias:row.alias,chat:row.chat,explicit:true});results.push({alias:row.alias,chat:row.chat,status:r.status});}catch{results.push({alias:row.alias,chat:row.chat,status:'NO SE PUDO CONFIRMAR'});}}
+ return {results};
+}
 async function listTargets(){const targets=await aliases(),prefs=await get(prefsKey)||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},registered:!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 async function latestTarget(m){
  if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
@@ -242,6 +292,8 @@ async function dispatch(m,pilot=null){
  if(m.type==='ackNews')return acknowledgeNews(m);
  if(m.type==='listAlerts'){refreshBadge();return alertList();}
  if(m.type==='ackAlerts')return acknowledgeAlerts(m);
+ if(m.type==='reconnectTarget')return reconnectTarget(m);
+ if(m.type==='reconnectAll')return reconnectAll(m);
  if(m.type==='listTargets')return listTargets();
  if(m.type==='latestTarget')return latestTarget(m);
  if(m.type==='saveTarget')return saveTarget(m);

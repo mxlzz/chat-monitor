@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.LOCAL.CI",
+  "task": "H0.12.E13.F6.RECONNECT.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -159,7 +159,10 @@
     "H0.12.E13.F6.NEWS.OPERATIONAL.FIXTURE",
     "H0.12.E13.F6.PROJECTS.SUCCESSION.FIXTURE",
     "H0.12.E13.F6.ALERTS.CURSOR.FIXTURE",
-    "H0.12.E13.F6.PROJECTS.RECOVERY.FIXTURE"
+    "H0.12.E13.F6.PROJECTS.RECOVERY.FIXTURE",
+    "H0.12.E13.F6.NOTIFICATIONS.CONSENT",
+    "H0.12.E13.F6.RECONNECT.FIXTURE",
+    "H0.12.E13.F6.NOTIFICATIONS.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -260,13 +263,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.LOCAL.CI",
-    "description": "Verificar CI exacta, revisar carreras y UX de panel. Preparar integración nativa opcional de Windows tras autorización de permiso notifications; resúmenes sustantivos solo mediante alcance acreditado o ingreso voluntario. Agrupar candidata local, sin iPhone.",
+    "task": "H0.12.E13.F6.RECONNECT.CI",
+    "description": "Verificar CI exacta, contrastar recuperación nativa y empaquetar candidata local con notifications opcional aprobado, sin host permissions nuevos. Mantener informes sustantivos y iPhone diferidos.",
     "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "CI positiva o limitación de infraestructura explícita, alerta local deduplicada y acuse exacto, sucesión con recuperación sin envío, permiso opcional y límites de novedades separados."
+    "acceptance": "Reconexión misma identidad/documento actualizado sin envío ni reactivación, preservación de entregas inciertas, fallback explícito si permiso perdido, avisos nativos opt-in deduplicados, CI exacta y paquete verificado."
   },
-  "last_confirmed_base": "357011334af3be81cae4a2ef7ad73ac89555aca0",
-  "last_change": "Avisos locales, badge y revisión por versión de novedades, recuperación de sucesión; 71 popup, 129 worker V8; CI pendiente.",
+  "last_confirmed_base": "0f9aeffb93013c58608fa7b2858306c694eaee3e",
+  "last_change": "Reconexión explícita individual/masiva y notificaciones opcionales aprobadas, 77 popup y 143 worker V8; CI pendiente, sin ZIP.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -307,8 +310,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Sucesión, novedades operativas revisables y avisos locales fixture positivos; CI exacta pendiente, permiso Windows y lectura sustantiva pendientes.",
-      "next": "H0.12.E13.F6.LOCAL.CI",
+      "scope": "Reconexión y notificación opt-in fixture; CI y candidata pendientes.",
+      "next": "H0.12.E13.F6.RECONNECT.CI",
       "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }

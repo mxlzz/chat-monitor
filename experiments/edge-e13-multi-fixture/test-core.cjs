@@ -27,8 +27,8 @@ async function verify(profiles,engine,worker){
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
  if(store===local&&failProjectWrite&&Object.hasOwn(v,'cmF8Projects')&&Object.hasOwn(v,'cmF4Preferences')){failProjectWrite=false;throw Error('synthetic local write failure');}
  Object.assign(store,clone(v));},remove:async k=>{delete store[k];}});
- let listener,expireProbe=false;const starts=[],running=new Map();
- const chrome={storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
+ let listener,expireProbe=false,permission=false;const starts=[],running=new Map(),notices=[];
+ const chrome={permissions:{contains:async()=>permission},notifications:{create:async(id,o)=>{notices.push({id,o});},getPermissionLevel:async()=> 'granted'},storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
    if(t.unresponsive)return new Promise(()=>{});if(spec.files)return [{documentId:t.doc,frameId:0}];
    if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:spec.args[0]===t.url}];
@@ -39,7 +39,7 @@ async function verify(profiles,engine,worker){
    else throw Error("unexpected action");
    return [{documentId:t.doc,frameId:0,result:clone(r)}];
  }}};
- const boot=()=>new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",worker+"\nreturn dispatch;")(chrome,CMF4,()=>{},fn=>{if(expireProbe)Promise.resolve().then(fn);return 1;},()=>{});
+ const boot=()=>new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",worker+"\ndispatch.testNotices=nativeNotices;return dispatch;")(chrome,CMF4,()=>{},fn=>{if(expireProbe)Promise.resolve().then(fn);return 1;},()=>{});
  let dispatch=boot();
  const reg=(alias,tabId)=>dispatch({type:"registerTarget",alias,tabId,url:tabs.get(tabId).url,explicit:true});
  const send=(alias,text="Continuá",extra={})=>dispatch({type:"sendTarget",alias,chat:alias,text,explicit:true,...extra});
@@ -184,6 +184,23 @@ async function verify(profiles,engine,worker){
  local['cmF7Pilot-I'].reason=null;local['cmF7Pilot-I'].active=true;local['cmF7Pilot-I'].phase='WATCHING';
  ok((await dispatch({type:'listAlerts'})).entries.find(x=>x.chat==='I').kind==='DISCONNECTED','lost session capability visible');
  ok(starts.length===beforeReplacement,'read and alert operations no sends');
+ const beforeReconnect=starts.length,prior=local.cmF4Preferences.I,oldJob=local['cm046-report-'+seeded.job.id];
+ const reconnect={type:'reconnectTarget',alias:'I',chat:'I',explicit:true};
+ ok((await dispatch({...reconnect,explicit:false})).status==='RECONEXIÓN NO CONFIRMADA','explicit reconnect');
+ ok((await dispatch(reconnect)).status==='CONEXIÓN VERIFICADA','same document verified');
+ tabs.get(9).doc='D9new';ok((await dispatch(reconnect)).status.startsWith('RECONECTADO')&&session.cmF4Targets.I.documentId==='D9new','same tab reload recovered');
+ ok(local.cmF4Preferences.I===prior&&local['cm046-report-'+seeded.job.id]===oldJob&&starts.length===beforeReconnect,'preferences and history intact, no replay');
+ tabs.get(9).discarded=true;ok((await dispatch(reconnect)).status.includes('DESCARGADA'),'discarded no forced wake');delete tabs.get(9).discarded;
+ tabs.get(9).url='https://fixture.invalid/c/OTHER';ok((await dispatch(reconnect)).status.includes('CAMBIÓ'),'different chat not attached');tabs.get(9).url='https://fixture.invalid/c/I';
+ tabs.get(9).denied=true;ok((await dispatch(reconnect)).status.includes('NO SE PUDO'),'revoked access not bypassed');delete tabs.get(9).denied;
+ const batch=await dispatch({type:'reconnectAll',explicit:true});ok(batch.results.some(x=>x.chat==='I'&&x.status==='CONEXIÓN VERIFICADA')&&starts.length===beforeReconnect,'batch no send');
+ delete session.cmF4Targets.I;ok((await dispatch(reconnect)).status.includes('ABRÍ EL CHAT ORIGINAL'),'no binding after restart requires user');
+ const syntheticAlert={chat:'I',alias:'Proyecto sintético',kind:'WAITING',signature:'one',read:false};
+ await dispatch.testNotices([syntheticAlert]);ok(notices.length===0,'permission absent no toast');permission=true;
+ await dispatch.testNotices([syntheticAlert]);await dispatch.testNotices([syntheticAlert]);ok(notices.length===1&&notices[0].o.message==='Requiere intervención','one toast per event');
+ dispatch=boot();await dispatch.testNotices([syntheticAlert]);ok(notices.length===1,'dedup survives worker restart');
+ await dispatch.testNotices([{...syntheticAlert,signature:'two',kind:'LIMIT'}]);ok(notices.length===2,'new event toast');
+ permission=false;await dispatch.testNotices([{...syntheticAlert,signature:'three'}]);ok(notices.length===2,'revocation prevents toast');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

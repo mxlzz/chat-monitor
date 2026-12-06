@@ -556,3 +556,6 @@ CI 47666951990 funcionales positivas, MV3 previo timeout de arranque; 65 popup y
 
 ## 2026-12-06 — F6 avisos y revisión de novedades
 71 popup y 129 worker V8; badge local sin permiso, avisos por detención y acuse de versión exacta; recuperación de sucesión tras fallo local. CI pendiente, no notificación nativa, no extracción. READY CI.
+
+## 2026-12-06 — F6 reconexión y notificaciones
+Titular aprueba permiso notifications opcional y prioriza reconexión. 77 popup y 143 worker V8. Recuperación mismo tab/documento con acceso vigente sin reenvío; avisos opt-in, dedup y revocación. CI y paquete pendientes. READY.

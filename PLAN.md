@@ -136,3 +136,6 @@ Registrar sucesor independientemente, vincular al mismo proyecto y retirar anter
 
 ### E13 F6 — Avisos locales y novedades revisables
 Badge y panel a partir de metadatos existentes, acuse explícito de versión exacta. Notificaciones Windows opcionales después de aprobación del permiso específico; resumen sustantivo no inferido. Verificar CI y agrupar candidata.
+
+### E13 F6 — Prioridad recuperación
+Reconexión individual/masiva explícita con permiso vigente, mantener ajustes, informes y guardias; no reanudar lease anterior. Notificaciones opcionales aprobadas; verificar CI y candidata. iPhone pausado, resúmenes sustantivos diferidos.
