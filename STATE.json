@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
+  "task": "H0.12.E13.F4.EXPLICIT.CANDIDATE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -110,7 +110,8 @@
     "H0.12.E13.F3.POLICY.PREP",
     "H0.12.E13.F3.POLICY.CI.RESULT",
     "H0.12.E13.F2.CANCEL.CONTRAST",
-    "H0.12.E13.F2.CANCEL.CLOSURE.CI"
+    "H0.12.E13.F2.CANCEL.CLOSURE.CI",
+    "H0.12.E13.F2.AUTHORITY.ATTESTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -203,13 +204,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
-    "description": "Confirmar procedencia de aclaración aportada, sin nueva consulta; si se establece alcance aplicable, buscar únicamente nueva evidencia discriminante concreta. Si no existe, mantener R4 bloqueado y evaluar alcance manual parcial autorizado, sin modificar objetivo ni afirmar finalización del producto. No repetir cancelación, fixtures ni UI.",
-    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y nueva evidencia o decisión de alcance)",
-    "acceptance": "Alcance de permiso acreditado y discriminante suficiente, o bloqueo explícito y decisión del propietario sobre entrega parcial."
+    "task": "H0.12.E13.F4.EXPLICIT.CANDIDATE",
+    "description": "Preparar una única integración candidata de órdenes explícitas multidestino reutilizando E13, perfiles y permisos temporales existentes. Validar identidad, reserva, texto elegido, cancelación y recuperación en fixture/CI; no activar R4, no instalar ni acceder a cuenta real desde agente. Agrupar antes de prueba local del propietario. Mantener UI congelada y R4 pendiente de discriminante nuevo.",
+    "expected_evidence": "evidence/H0.12-e13-f4-explicit-candidate.md",
+    "acceptance": "Candidato funcional R3 con acción humana por orden, destino y documento verificados, no duplicados, incertidumbre conservada, no transporte autónomo ni permisos nuevos; pruebas de regresión y alcance explícito. No declarar cumplimiento total."
   },
-  "last_confirmed_base": "3a2ef8b1ccf854080f5b6d13db16cc95f66a31da",
-  "last_change": "CI 186/186 (41+105+40) positiva, cierre de cancelación corregido offline; WAITING procedencia y discriminante, R4 no activado.",
+  "last_confirmed_base": "54f98f1705785c64322c4b76a7523455c950e171",
+  "last_change": "Procedencia favorable confirmada por titular; se cierra solicitud de permiso acotado. READY integración R3 explícita independiente; R4 bloqueado por suficiencia terminal.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -218,8 +219,9 @@
       "correction": "Cierre cancelación offline verificado en run 47634299912"
     },
     "F2": {
-      "status": "waiting",
-      "reason": "Cancelación visible y corrección offline verificadas; terminal exitoso no discriminado ante fallo silencioso, procedencia de aclaración pendiente. R4 bloqueado."
+      "status": "blocked",
+      "authority": "Aclaración favorable específica y procedencia confirmadas por titular; no autenticación independiente",
+      "reason": "Discriminante de éxito terminal frente a fallo silencioso no establecido; R4 no habilitado."
     },
     "UI": {
       "status": "deferred",
@@ -229,6 +231,11 @@
       "status": "completed",
       "scope": "Política pura offline; integración real no aprobada",
       "evidence": "evidence/H0.12-e13-f3-policy.md"
+    },
+    "F4": {
+      "status": "ready",
+      "scope": "Integración funcional de R3 explícito, sin ciclos, sin interfaz nueva, alcance personal previamente consultado",
+      "next": "H0.12.E13.F4.EXPLICIT.CANDIDATE"
     }
   }
 }

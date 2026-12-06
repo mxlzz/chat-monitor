@@ -403,3 +403,6 @@ Se incorpora cierre explícito CANCELADA POR USUARIO y cierre interrumpido sin �
 
 ## 2026-12-06 — E13 regresión de cierre aprobada
 Run 47634299912 / job 146033749290 success: 41+105+40, 12 nuevas aserciones nativas con callback humano simulado. Cierre de cancelación offline aceptado. No nueva versión ni cambios de UI. F2 sigue sin discriminar fallos silenciosos y sin procedencia acreditada; WAITING, no repetir diagnósticos. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-06 — E13 alcance personal confirmado y reanudación independiente
+Titular confirma procedencia del soporte de aclaración favorable; se acepta atestación específica, sin autenticación independiente ni publicación de correspondencia. No pedir nueva consulta. R4 mantiene bloqueo técnico de finalización; se retoma R3 explícito conforme paralelización aprobada, núcleo E13 y permisos existentes, sin UI nueva ni ciclos. READY F4.EXPLICIT.CANDIDATE. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).

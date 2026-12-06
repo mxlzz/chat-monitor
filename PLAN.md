@@ -94,3 +94,6 @@ Por instrucción del propietario se congela 0.5.0 y toda mejora de UI/remoto has
 
 ### E13 — Paralelización de núcleo independiente F3
 Adelantar únicamente módulo puro de política de continuación en fixture, sin transporte ni autoridad terminal, en paralelo con F2. Esta preparación no depende de permiso de operación real ni permite activarla. F1 nativa se cierra con CI; F3 integración real, persistencia y carrera de envío siguen sujetos a F2. No duplicar ensayos sintéticos ya positivos, congelar UI.
+
+### 2026-12-06 — Reanudación funcional independiente tras confirmación del alcance
+Con procedencia atestiguada por propietario se cierra solicitud de aclaración personal específica. No confundir con autorización general. El bloqueo técnico F2 afecta R4, no la preparación de una integración candidata de R3 explícito ya aprobada en E12. Priorizar candidato único E13, sin autoenvío, permisos nuevos ni rediseño, agrupar aceptación y no repetir positivos. R4 sigue pendiente de evidencia discriminante; no alterar OBJECTIVE ni declarar producto terminado.
