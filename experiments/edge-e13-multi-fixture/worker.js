@@ -10,7 +10,7 @@ async function inject(tab,job,action,args=job){
  const [x]=await chrome.scripting.executeScript({target:{tabId:tab.id,documentIds:[doc]},world:'ISOLATED',func:(a,u,t)=>globalThis.CMF6Engine.run(a,u,t),args:[action,tab.url,args]});if(x?.frameId!==0||x.documentId!==doc||!x.result)throw Error('DOCUMENTO CAMBIÓ');return x.result;
 }
 async function currentJob(id){const j=await get(tabKey(id));return j?await get(jobKey(j)):null;}
-async function archive(j,r){if(!j)return;await db.set({[reportKey(j.id)]:r});}
+async function archive(j,r){if(!j)return;await db.set({[reportKey(j.id)]:CMF4.compactReport(r)});}
 async function status(tab,j){if(!j)return err('SIN PRUEBA');const saved=await get(reportKey(j.id));if(!saved?.active)return saved||err('SIN RESULTADO');try{const r=await inject(tab,j,'read');if(r.status!=='SIN OBSERVACIÓN VIVA'){const c=CMF4.route(tab.url);if(!j.chat&&c?.chat&&r.trace?.some(e=>e.event==='CHAT NUEVO ASOCIADO')){j.chat=c.chat;await db.set({[jobKey(j.id)]:j});}return r;}}catch{}return {...saved,active:false,archived:true,status:'OBSERVACIÓN INTERRUMPIDA; INFORME GUARDADO',delivery:uncertain.includes(saved.delivery)?'UNCERTAIN':saved.delivery};}
 
 const targetKey='cmF4Targets';
@@ -430,7 +430,7 @@ async function pilotReservation(ctx,j,t){
  return {...p,phase:'WATCHING',stage:'GENERATION',attempt:ctx.attempt,source:ctx.source,job:j.id};
 }
 function goodPilotReport(r){
- const c=r?.captured,s=c?.closeSignal;return r?.status==='RESULTADO GUARDADO'&&r.active===false&&r.archived!==true&&r.state==='READY'&&r.expectedMatch===true&&r.match===true&&r.delivery==='MARKER_RECEIVED'&&r.interrupted===false&&r.gaps===0&&r.storageError===false&&r.ambiguous===false&&r.earlyMarker===false&&r.observedGeneration===true&&r.observedStopDisappearance===true&&c?.state==='READY'&&c.expectedMatch===true&&c.match===true&&c.ambiguous===false&&c.correlationCandidate===true&&c.continuityUncertain===false&&c.scope===true&&c.stop===0&&c.block===0&&c.busy===0&&s?.candidate===true&&s.variant==='ROLLOUT'&&s.owner===true&&s.freshUnit===true&&s.freshTurn===true&&s.lastAnswer===true&&s.freshCopy===true&&s.copyCount===1&&s.ordered===true&&s.footerWhileGenerating===false;
+ const c=r?.captured,s=c?.closeSignal;return r?.status==='RESULTADO GUARDADO'&&r.active===false&&r.archived!==true&&r.state==='READY'&&r.expectedMatch===true&&r.match===true&&r.delivery==='MARKER_RECEIVED'&&r.interrupted===false&&r.storageError===false&&r.ambiguous===false&&r.earlyMarker===false&&r.observedGeneration===true&&r.observedStopDisappearance===true&&c?.state==='READY'&&c.expectedMatch===true&&c.match===true&&c.ambiguous===false&&c.correlationCandidate===true&&c.continuityUncertain===false&&c.scope===true&&c.stop===0&&c.block===0&&c.busy===0&&s?.candidate===true&&s.variant==='ROLLOUT'&&s.owner===true&&s.freshUnit===true&&s.freshTurn===true&&s.lastAnswer===true&&s.freshCopy===true&&s.copyCount===1&&s.ordered===true&&s.footerWhileGenerating===false;
 }
 async function pilotEvent(m,s){
  const chat=CMF4.route(s.url)?.chat,p=await currentPilot(chat);

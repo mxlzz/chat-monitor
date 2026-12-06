@@ -132,6 +132,7 @@ async function nativeFixture(src){
  end(d);await tick(d,"D",350);r=await tick(d,"D",2000);ok(r.active,"bounded wait for new footer");
  dmark.footer();await tick(d,"D",350);r=await tick(d,"D",2000);
  ok(!r.active&&r.captured?.closeSignal?.candidate===true,"fresh owned footer after stop");
+ const compact=local['cm046-report-'+d1.job.id];ok(compact.diagnosticFormat===2&&compact.captured.closeSignal.candidate&&compact.controlTrace.every(x=>!Object.hasOwn(x,'buttons')),'persisted compact evidence');
  ok(r.captured.closeSignal.owner&&r.captured.closeSignal.freshTurn&&r.captured.closeSignal.freshCopy&&r.captured.closeSignal.lastAnswer,"structural ownership");
  ok(r.terminal==="UNKNOWN"&&r.maySend===false,"candidate not authority");
  const d2=await send("D","early footer {{CM_NONCE}}");const early=modern(d,d2.job.challenge);early.footer();await tick(d,"D",350);end(d);await tick(d,"D",350);
@@ -192,6 +193,18 @@ async function nativeFixture(src){
  await leaseTick(lateTab,12000);ok(lateTab.w.sent.length===1&&(await pilotStatus('LATE')).active,'valid lease survives late callback');
  await lateTimer[1].fn();await drain();ok(lateTab.w.sent.length===2,'late callback delivers only one authorized continuation');
  await finishPilot(lateTab,'LATE');ok((await pilotStatus('LATE')).status==='PILOTO COMPLETADO','late continuation retains finite budget');
+ for(const ms of [3000,60000,180000]){
+  const name='GAP'+ms,t=await seed(name,{delayMs:4000,limit:1});
+  await tick(t,name,ms);const done=await finishPilot(t,name);
+  ok(done.r.gaps>0&&!done.r.interrupted&&done.r.captured.closeSignal.candidate,'scheduler delay during generation '+ms);
+  const pending=[...t.w.pilotTimers.entries()][0];ok(!!pending,'countdown scheduled '+ms);t.w.pilotTimers.delete(pending[0]);
+  t.w.clock+=ms+4000;await pending[1].fn();await drain();
+  ok(t.w.sent.length===2,'late countdown after scheduler gap '+ms);
+  await finishPilot(t,name);ok((await pilotStatus(name)).status==='PILOTO COMPLETADO','finite limit after delay '+ms);
+ }
+ const frozen=await seed('FREEZEG',{delayMs:4000,limit:1});await finishPilot(frozen,'FREEZEG');
+ frozen.w.document.dispatchEvent(new frozen.w.Event('freeze'));await drain();await leaseTick(frozen,60000);
+ ok(frozen.w.sent.length===1&&!(await pilotStatus('FREEZEG')).active,'actual freeze still vetoes');
  const paused=await seed("PAUSE");await finishPilot(paused,"PAUSE");await leaseTick(paused,5000);
  await dispatch({type:"pilotPause",chat:selectedPilot,explicit:true});await leaseTick(paused,10000);
  ok(paused.w.sent.length===1&&!(await pilotStatus()).active,"pause before due");

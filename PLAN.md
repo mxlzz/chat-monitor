@@ -151,3 +151,6 @@ Inventario integral A01–A30 en audits/A-E13-010-restrictions.md. Priorizar eli
 
 ### F6 — Contraste y prioridades complementarias
 Continuidad y almacenamiento críticos en paralelo selectivo: journal de entrega no confundido con diagnóstico; medir cuota, compactar sin pérdida de datos, no imponer topes de uso. Editor multilínea e identidad por chat/documento, rendimiento y limpieza incremental; diferir tienda y permisos nuevos. Véase adenda en auditoría integral.
+
+### F6 — Correcciones críticas en fixture
+Retardo no invalida por sí solo, conservar eventos materiales y cierre; compactar nuevos informes y persistir cambios semánticos, sin eliminación histórica. Contrastar CI y reconexión inconclusa antes de entrega.

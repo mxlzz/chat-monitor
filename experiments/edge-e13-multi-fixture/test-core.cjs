@@ -231,6 +231,11 @@ async function verify(profiles,engine,worker){
  const beforeEnd=starts.length;
  await dispatch({type:'pilotStart',alias:'SAVE',chat:'SAVE',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:3}});
  ok(starts.length===beforeEnd,'ended report never bypasses uncertain delivery guard');
+ const large={status:'RESULTADO GUARDADO',delivery:'MARKER_RECEIVED',active:false,state:'READY',captured:{closeSignal:{candidate:true}},trace:Array.from({length:300},(_,ms)=>({ms,event:'MUESTRA',scope:true,copyNew:1,closeSignal:{candidate:true}})),controlTrace:Array.from({length:60},(_,ms)=>({ms,scope:true,buttons:Array.from({length:40},()=>({tag:'button',label:'send',visible:true,enabled:true}))}))};
+ const small=CMF4.compactReport(large);
+ ok(small.delivery===large.delivery&&small.captured===large.captured&&small.trace[0].count===300,'compact preserves terminal evidence and diagnostic counts');
+ ok(small.controlTrace.length===1&&!Object.hasOwn(small.controlTrace[0],'buttons'),'compact control inventory');
+ ok(JSON.stringify(small).length<JSON.stringify(large).length/10,'synthetic report volume reduced by over 90 percent');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.CONTINUITY.REDESIGN",
+  "task": "H0.12.E13.F6.CONTINUITY.CI.RECONNECT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -168,7 +168,9 @@
     "H0.12.E13.F6.OPEN.EXISTING.FIXTURE",
     "H0.12.E13.F6.AUDIT.010.BYTE",
     "H0.12.E13.F6.AUDIT.FIRST.CORRECTIONS",
-    "H0.12.E13.F6.AUDIT.CROSS_REVIEW"
+    "H0.12.E13.F6.AUDIT.CROSS_REVIEW",
+    "H0.12.E13.F6.CONTINUITY.SCHEDULING.FIXTURE",
+    "H0.12.E13.F6.STORAGE.COMPACT.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -270,13 +272,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.CONTINUITY.REDESIGN",
-    "description": "Agrupar continuidad A01/A03/A04 con diseño/medición de almacenamiento A24 (journal durable separado de diagnóstico, sin borrar datos existentes); validar adaptador editor A12 y normalización identidad A15 de manera selectiva. Eliminar vetos arbitrarios, no introducir 70s/50 turnos/5s. Verificar CI, higiene y rendimiento sin reescritura; empaquetar candidata única después de pruebas. No añadir permisos sin autorización.",
+    "task": "H0.12.E13.F6.CONTINUITY.CI.RECONNECT",
+    "description": "Verificar CI exacta y revisar evidencia de continuidad con eventos transitorios; distinguir timeout de reconexión de pérdida material, corregir pausa por timeout, identidad query/hash y rendimiento/indicador storage. Validar compactación preservando journal y datos previos. No empaquetar hasta CI pertinente.",
     "expected_evidence": "audits/A-E13-010-restrictions.md",
-    "acceptance": "No veto por simple lateness; evidencia suficiente para continuidad, no envío tras freeze/discard, intervención manual, navegación, error o incertidumbre; estado coherente y ningún reenvío ciego. Registrar limitaciones."
+    "acceptance": "Retardo simple no detiene sesión, freeze/intervención/cambio real sí, no envío duplicado; almacenamiento nuevo compacto con semántica intacta; timeout no equivale a pérdida de conexión."
   },
-  "last_confirmed_base": "757db67cc5d7f7175452449ce5eac80c1fba3084",
-  "last_change": "Contraste segunda auditoría: continuidad y almacenamiento críticos compatibles, editor/identidad y limpieza incremental; sin cupos nuevos, sin permisos ni borrado.",
+  "last_confirmed_base": "ba88f49d3d955005bd6874969fe83252829868c7",
+  "last_change": "Eliminados vetos por gap de reloj, persistencia compacta nueva, 163 worker/77 popup V8; contraste DOM de 3/60/180s y freeze pendiente CI.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -317,8 +319,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Auditorías cruzadas: continuidad y almacenamiento críticos; editor/identidad, limpieza y UX selectiva. No permisos ni eliminación de datos aprobados; sin release nueva.",
-      "next": "H0.12.E13.F6.CONTINUITY.REDESIGN",
+      "scope": "Continuidad por eventos y nuevos informes compactos en fixture, CI de casos largos y reconexión/identidad pendientes.",
+      "next": "H0.12.E13.F6.CONTINUITY.CI.RECONNECT",
       "evidence": "audits/A-E13-010-restrictions.md"
     }
   }
