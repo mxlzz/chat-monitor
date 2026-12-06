@@ -148,3 +148,6 @@ Priorizar pestaña registrada y coincidencia visible, enfocar ventana; crear sol
 
 ### F6 — Auditoría de restricciones y bloqueo de publicación
 Inventario integral A01–A30 en audits/A-E13-010-restrictions.md. Priorizar eliminación de vetos temporales injustificados con contraste de continuidad semántica, sincronización de sesión, reconexión inconclusa y fricción. No ampliar alcance, no empaquetar antes de contraste, no repetir ensayos positivos innecesarios.
+
+### F6 — Contraste y prioridades complementarias
+Continuidad y almacenamiento críticos en paralelo selectivo: journal de entrega no confundido con diagnóstico; medir cuota, compactar sin pérdida de datos, no imponer topes de uso. Editor multilínea e identidad por chat/documento, rendimiento y limpieza incremental; diferir tienda y permisos nuevos. Véase adenda en auditoría integral.

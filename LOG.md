@@ -568,3 +568,6 @@ Titular pide enfocar chat existente. 151 worker, 77 popup fixture. Sin permisos 
 
 ## 2026-12-06 — F6 auditoría integral 0.10.0
 Titular exige auditoría. ZIP relectura binaria completa, 7/7, CRC y central válidos; inventario A01–A30. Retirados vetos redundantes de atraso, guardado no pausa, estado huérfano/IPC corregido en fixture; 160 worker, 77 popup V8. Continuidad, CI y paquete pendientes. [Auditoría](audits/A-E13-010-restrictions.md). READY.
+
+## 2026-12-06 — Contraste segunda auditoría
+Revisión aportada por titular contrastada con código y docs Chrome; almacenamiento crítico junto con continuidad; editor y rendimiento riesgos a probar. Rechazados topes arbitrarios 70s/50/5s; alarmas versión-dependientes, host permissions no aprobadas. Sin código modificado ni borrado. READY.
