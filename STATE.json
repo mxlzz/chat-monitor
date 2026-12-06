@@ -202,13 +202,13 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
-    "description": "Confirmar procedencia de captura del soporte (recorte sin encabezado), y si se acredita alcance, propietario puede ejecutar contraste manual de cancelación con observador 0.4.8, sin nueva versión ni autoenvío. Evaluar informe frente a positivo previo, mantener R4 condicionado a discriminante suficiente.",
+    "description": "Recuperar informe temporal del ensayo observe existente mediante Actualizar o Historial y diagnóstico > Ver informe guardado; no repetir prueba ni comprobar marcador. Evaluar cancelación y procedencia de aclaración antes de avanzar R4.",
     "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y resultado de contraste)",
     "acceptance": "Procedencia acreditada y cancelación reconocida sin clasificar éxito; documentar incertidumbre residual de terminal. No activar ciclos por un único negativo."
   },
-  "last_confirmed_base": "e3a3d5c266500b932372eef3ab1ffc3d9a86e3bb",
-  "last_change": "Captura favorable revisada, origen no visible; protocolo manual de cancelación con 0.4.8, sin nueva versión. WAITING.",
-  "updated_at": "2026-12-05",
+  "last_confirmed_base": "15786124a6ef51b3eedc11b2a91c95ec06c83f19",
+  "last_change": "Informe puntual recibido; contraste inconcluso, recuperación desde historial sin reinstalar ni repetir.",
+  "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
       "status": "completed",
@@ -216,7 +216,7 @@
     },
     "F2": {
       "status": "waiting",
-      "reason": "Contenido favorable revisado en captura; origen no visible. Contraste manual de cancelación preparado, falta evidencia del propietario."
+      "reason": "Informe puntual de marcador ausente, insuficiente para contraste. Recuperar informe de observación existente; procedencia de aclaración aún no acreditada."
     },
     "UI": {
       "status": "deferred",

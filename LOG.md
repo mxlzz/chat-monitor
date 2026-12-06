@@ -391,3 +391,6 @@ Propietario comunica aclaración favorable para uso personal sobre la consulta p
 
 ## 2026-12-05 — E13 F2 captura de aclaración revisada
 El cuerpo de la captura confirma alcance favorable personal y afirma ausencia de mecanismo oficial; origen no visible. No subir captura. Se concreta contraste manual de cancelación con observador 0.4.8, reutilizando positivo previo, condicionado a permiso aplicable y decisión del propietario. Sin autoenvío ni nuevo código. WAITING. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-06 — E13 F2 recuperación de informe
+Resultado puntual de marcador ausente no contiene traza de cancelación. El código conserva informe de observación separado; indicar recuperación desde Actualizar/historial, sin repetir ensayo ni instalar. WAITING. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
