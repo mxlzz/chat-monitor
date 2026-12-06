@@ -32,7 +32,7 @@ async function verifyTarget(t){
  if(tab.discarded===true)return null;
  return await probeDocument(tab,t.documentId)?tab:null;}catch{return null;}
 }
-const prefsKey='cmF4Preferences',projectsKey='cmF8Projects';
+const prefsKey='cmF4Preferences',projectsKey='cmF8Projects',newsReadKey='cmF8NewsRead',alertsReadKey='cmF8AlertsRead';
 async function projectsState(){const v=await get(projectsKey);if(v===undefined||v===null)return CMF4.projects.empty();if(v.version!==1||!Array.isArray(v.projects)||!Array.isArray(v.links))throw Error('PROYECTOS NO DISPONIBLES');return v;}
 // The successor is independently registered. Only preferences and project metadata move.
 async function replaceProjectChat(m){
@@ -85,18 +85,62 @@ async function operationalNews(m){
  const registered=Object.entries(prefs).map(([alias,v])=>({chat:v.chat,alias}));
  if(m.type==='targetNews'&&(!validAlias(m.alias)||!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat))return err('DESTINO CAMBIÓ');
  const scope=m.type==='targetNews'?new Set([m.chat]):new Set([...registered.map(x=>x.chat),...state.links.map(x=>x.chat)]);
- const idx=await get(indexKey)||[],entries=[];
+ const idx=await get(indexKey)||[],entries=[],read=await get(newsReadKey)||{};
  for(const item of idx.slice().reverse()){
   const j=await get(jobKey(item.id));if(!j||!scope.has(j.chat))continue;
   const r=await get(reportKey(item.id));if(!r)continue;
   const marker=CMF4.states.includes(r.state)&&r.match===true&&!r.ambiguous?r.state:'UNKNOWN';
   const row=registered.find(x=>x.chat===j.chat),link=state.links.find(x=>x.chat===j.chat),project=state.projects.find(x=>x.id===link?.projectId);
-  entries.push({chat:j.chat,alias:row?.alias||link?.label||'Conversación histórica',projectId:project?.id||null,projectName:project?.name||'Sin proyecto',date:j.date,marker,status:r.status||'SIN RESULTADO',delivery:r.delivery||'UNKNOWN',storedActive:r.active===true});
+  const signature=JSON.stringify([marker,r.status||'SIN RESULTADO',r.delivery||'UNKNOWN',r.active===true]);
+  entries.push({id:j.id,signature,read:Object.hasOwn(read,j.id)&&read[j.id]===signature,chat:j.chat,alias:row?.alias||link?.label||'Conversación histórica',projectId:project?.id||null,projectName:project?.name||'Sin proyecto',date:j.date,marker,status:r.status||'SIN RESULTADO',delivery:r.delivery||'UNKNOWN',storedActive:r.active===true});
  }
- if(m.type==='targetNews')return {entries};
- const seen=new Set();return {entries:entries.filter(x=>{if(seen.has(x.chat))return false;seen.add(x.chat);return true;})};
+ if(m.type==='targetNews'||m.allVersions===true)return {entries};
+ const groups=new Map();for(const x of entries){if(!groups.has(x.chat))groups.set(x.chat,[]);groups.get(x.chat).push(x);}
+ return {entries:[...groups.values()].map(xs=>({...xs.find(x=>!x.read)||xs[0],unreadCount:xs.filter(x=>!x.read).length}))};
 }
 
+async function acknowledgeNews(m){
+ if(m.explicit!==true||!Array.isArray(m.entries))return err('LECTURA NO CONFIRMADA');
+ return indexTxn(async()=>{
+  const current=(await operationalNews({type:'generalNews',allVersions:true})).entries,byId=new Map(current.map(x=>[x.id,x])),read={...await get(newsReadKey)||{}};
+  let count=0;for(const x of m.entries){const actual=byId.get(x?.id);if(actual&&actual.signature===x.signature){Object.defineProperty(read,actual.id,{value:actual.signature,enumerable:true,writable:true,configurable:true});count++;}}
+  await db.set({[newsReadKey]:read});return {...err('NOVEDADES REVISADAS'),count};
+ });
+}
+async function alertList(){
+ const prefs=await get(prefsKey)||{},read=await get(alertsReadKey)||{},entries=[];
+ for(const [alias,row] of Object.entries(prefs)){
+  const p=await currentPilot(row.chat);if(!p||!p.job||p.phase==='STARTING'||await enabledPilot(p))continue;
+  const canceled=await get(cancelKey(p.token));
+  if(p.active&&canceled)continue;
+  if(!p.active&&['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','HUMAN','STOP'].includes(p.reason))continue;
+  const r=await get(reportKey(p.job));
+  const marker=!r?.active&&r?.match===true&&!r.ambiguous&&CMF4.states.includes(r.state)?r.state:'UNKNOWN';
+  const reason=p.active?'SESSION_LOST':p.reason||'UNKNOWN';
+  const kind=reason==='LIMIT'?'LIMIT':p.active?'DISCONNECTED':['WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
+  const signature=JSON.stringify([p.job,reason,kind]);
+  entries.push({chat:row.chat,alias,kind,reason,signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});
+ }
+ return {entries};
+}
+async function acknowledgeAlerts(m){
+ if(m.explicit!==true||!Array.isArray(m.entries))return err('LECTURA NO CONFIRMADA');
+ return indexTxn(async()=>{const actual=(await alertList()).entries,read={...await get(alertsReadKey)||{}};let count=0;
+  for(const x of m.entries){const a=actual.find(y=>y.chat===x?.chat&&y.signature===x.signature);if(a){Object.defineProperty(read,a.chat,{value:a.signature,enumerable:true,writable:true,configurable:true});count++;}}
+  await db.set({[alertsReadKey]:read});return {...err('AVISOS REVISADOS'),count};
+ });
+}
+let badgeQueue=Promise.resolve();
+function refreshBadge(){
+ if(!chrome.action?.setBadgeText)return;
+ badgeQueue=badgeQueue.catch(()=>{}).then(async()=>{const n=(await alertList()).entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(Math.min(n,999)):''});}).catch(()=>{});
+}
+chrome.storage.onChanged?.addListener((changes,area)=>{
+ if(!['local','session'].includes(area))return;
+ if(Object.keys(changes).some(k=>k===prefsKey||k===alertsReadKey||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))refreshBadge();
+});
+chrome.runtime.onStartup?.addListener(()=>refreshBadge());
+chrome.runtime.onInstalled?.addListener(()=>refreshBadge());
 async function listTargets(){const targets=await aliases(),prefs=await get(prefsKey)||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},registered:!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 async function latestTarget(m){
  if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
@@ -194,7 +238,10 @@ async function dispatch(m,pilot=null){
   }
  }
  if(['listProjects','createProject','renameProject','attachProject','replaceProjectChat'].includes(m.type))return projectAction(m);
- if(['targetNews','generalNews'].includes(m.type))return operationalNews(m);
+ if(['targetNews','generalNews'].includes(m.type))return operationalNews({...m,allVersions:false});
+ if(m.type==='ackNews')return acknowledgeNews(m);
+ if(m.type==='listAlerts'){refreshBadge();return alertList();}
+ if(m.type==='ackAlerts')return acknowledgeAlerts(m);
  if(m.type==='listTargets')return listTargets();
  if(m.type==='latestTarget')return latestTarget(m);
  if(m.type==='saveTarget')return saveTarget(m);

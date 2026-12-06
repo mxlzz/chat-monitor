@@ -553,3 +553,6 @@ Run 47666607308/job 146135901420 success: 133 DOM (incluye WAITING/reinicio expl
 
 ## 2026-12-06 — F6 sucesión integrada
 CI 47666951990 funcionales positivas, MV3 previo timeout de arranque; 65 popup y 117 worker V8 para reemplazo explícito, histórico y guardias. CI nueva pendiente, 0.9.0 intacta. READY avisos/cursor.
+
+## 2026-12-06 — F6 avisos y revisión de novedades
+71 popup y 129 worker V8; badge local sin permiso, avisos por detención y acuse de versión exacta; recuperación de sucesión tras fallo local. CI pendiente, no notificación nativa, no extracción. READY CI.

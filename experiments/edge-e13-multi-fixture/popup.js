@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),db=chrome.storage.local;
-let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;let projectData=CMF4.projects.empty();const cardNames=new Map(),cardExpanded=new Set();
+let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;let projectData=CMF4.projects.empty(),newsSnapshot=[],newsRow=null,alertSnapshot=[];const cardNames=new Map(),cardExpanded=new Set();
 const draftKey=chat=>'cm071-draft-'+chat, selectionKey='cm071-selected-chat';
 function localRead(key){try{return localStorage.getItem(key);}catch{return null;}}
 function localWrite(key,value){try{localStorage.setItem(key,value);return true;}catch{return false;}}
@@ -12,7 +12,7 @@ function keep(){const r=selected();if(r&&!localWrite(draftKey(r.chat),JSON.strin
 function draftFor(chat){try{return JSON.parse(localRead(draftKey(chat))||'null');}catch{return null;}}
 function choose(alias){chosen=alias;const r=selected(),d=r?draftFor(r.chat):null;if(r)localWrite(selectionKey,r.chat);$('target').value=alias;$('message').value=d?.message??r?.message??'Continuá';$('expected').value=d?.expected??r?.expected??'READY';$('cfg').value=d?.cfg??JSON.stringify(r?.cfg||CMF4.defaults,null,2);$('delay').value=d?.delay??String((r?.auto?.delayMs??10000)/1000);$('limit').value=d?.limit??String(r?.auto?.limit??2);$('renameName').value='';$('seedMessage').value=d?.seedMessage??'';$('challenge').value='';$('report').value='';$('summary').textContent=r?(r.registered?'Destino registrado en esta sesión; actualizá para verificar.':'Reconectá desde la pestaña original.'):'Sin destino seleccionado.';}
 async function load(preferred=chosen){const r=await call('listTargets');rows=r.targets||[];$('target').replaceChildren();for(const row of rows){const o=document.createElement('option');o.value=row.alias;o.textContent=row.alias+(row.registered?'':' · reconectar');$('target').append(o);}choose(rows.some(r=>r.alias===preferred)?preferred:rows.find(r=>r.chat===localRead(selectionKey))?.alias||rows[0]?.alias||'');}
-function lock(fn){return async()=>{if(busy)return;busy=true;const changed=[];for(const b of document.querySelectorAll('button'))if(!['pilotPause','pilotPauseAll'].includes(b.id)&&b.className!=='overview-pause'&&!b.disabled){changed.push(b);b.disabled=true;}$('target').disabled=true;try{await fn();}catch(e){tell(e.message||'Operación no disponible');}finally{busy=false;for(const b of changed)b.disabled=false;$('target').disabled=false;}};}
+function lock(fn){return async()=>{if(busy)return;busy=true;const changed=[];for(const b of document.querySelectorAll('button'))if(!['pilotPause','pilotPauseAll','ackNews','ackAlerts'].includes(b.id)&&b.className!=='overview-pause'&&!b.disabled){changed.push(b);b.disabled=true;}$('target').disabled=true;try{await fn();}catch(e){tell(e.message||'Operación no disponible');}finally{busy=false;for(const b of changed)b.disabled=false;$('target').disabled=false;}};}
 function settings(){return {alias:chosen,text:$('message').value,expected:$('expected').value,cfg:CMF4.config(JSON.parse($('cfg').value)),explicit:true};}
 function automaticSettings(){const d=$('delay').value.trim(),l=$('limit').value.trim();const auto={delayMs:Math.round(Number(d)*1000),limit:Number(l)};if(!d||!l||!CMF4.validAuto(auto)||Number(d)<0)throw Error('Ingresá una demora válida y una cantidad entera positiva.');return auto;}
 $('seedMessage').oninput=keep;$('delay').oninput=keep;$('limit').oninput=keep;$('message').oninput=keep;$('expected').onchange=keep;$('cfg').oninput=keep;
@@ -50,17 +50,30 @@ function formatNews(entries,general){
  const sections=new Map();
  for(const x of entries){const key=general?(x.projectId||'ungrouped'):'chat';if(!sections.has(key))sections.set(key,{name:general?x.projectName:x.alias,items:[]});
  const date=x.date&&Number.isFinite(Date.parse(x.date))?new Date(x.date).toLocaleString():'Fecha desconocida';
- const state='Marcador '+x.marker+' · '+x.status+(x.storedActive?' · registro en curso, no confirmado en vivo':'');
+ const state=(x.read?'Revisado · ':'Nuevo · ')+(general&&x.unreadCount!==undefined?'('+x.unreadCount+' sin revisar) · ':'')+'Marcador '+x.marker+' · '+x.status+(x.storedActive?' · registro en curso, no confirmado en vivo':'');
  sections.get(key).items.push((general?x.alias+' — ':'')+date+' — '+state+(general?'':' · entrega '+x.delivery));}
  return [...sections.values()].map(x=>x.name+'\n'+x.items.join('\n')).join('\n\n');
 }
 async function showNews(row=null){
  const r=await call(row?'targetNews':'generalNews',row?{alias:row.alias,chat:row.chat}:{});
  $('newsTitle').textContent=row?'Novedades operativas · '+row.alias:'Novedades generales operativas';
+ newsRow=row;newsSnapshot=Array.isArray(r.entries)?r.entries:[];
  $('newsReport').value=Array.isArray(r.entries)?formatNews(r.entries,!row):'No se pudo recuperar el informe: '+(r.status||'estado desconocido');
+ $('ackNews').disabled=!newsSnapshot.some(x=>!x.read);
  $('newsReport').focus();
 }
 $('generalNews').onclick=lock(()=>showNews());
+ $('ackNews').onclick=lock(async()=>{const result=await call('ackNews',{explicit:true,entries:newsSnapshot.filter(x=>!x.read).map(x=>({id:x.id,signature:x.signature}))});await showNews(newsRow);tell(result.status);});
+ const alertLabels={WAITING:'Requiere tu intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida o desconexión observada',REVIEW:'Revisar detención'};
+ async function showAlerts(){
+  const r=await call('listAlerts');if(!Array.isArray(r.entries))throw Error('No se pudieron comprobar los avisos.');
+  alertSnapshot=r.entries.filter(x=>!x.read);
+  $('alertsCount').textContent=alertSnapshot.length+' avisos sin revisar';
+  const list=$('alertsList');list.replaceChildren();
+  for(const x of alertSnapshot){const row=overviewNode('div',x.alias+' · '+(alertLabels[x.kind]||'Revisar sesión')+' ('+x.reason+')','alert-item');const open=overviewNode('button','Abrir chat');open.onclick=lock(async()=>{const current=(await call('listTargets')).targets.find(t=>t.chat===x.chat);if(!current||!CMF4.route(current.url))throw Error('Destino no disponible.');await chrome.tabs.create({url:current.url});});row.append(open);list.append(row);}
+  $('ackAlerts').disabled=!alertSnapshot.length;
+ }
+ $('ackAlerts').onclick=lock(async()=>{const result=await call('ackAlerts',{explicit:true,entries:alertSnapshot.map(x=>({chat:x.chat,signature:x.signature}))});await showAlerts();tell(result.status);});
 $('createProject').onclick=lock(async()=>{const name=$('projectName').value.trim();if(!CMF4.validAlias(name))throw Error('Ingresá un nombre de proyecto válido.');const r=await call('createProject',{name,explicit:true});if(r.status==='PROYECTO CREADO'){$('projectName').value='';await refreshOverview();}tell(r.status);});
 function overviewNode(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 async function refreshOverview(){
@@ -115,11 +128,12 @@ async function refreshOverview(){
   }
   if(!items.length)cards.append(overviewNode('p','Todavía no hay destinos registrados.','muted'));
   const historical=projectData.links.filter(l=>l.archived||!items.some(r=>r.chat===l.chat));
+  await showAlerts();
   $('projectHistory').textContent=historical.length?historical.map(l=>(projectData.projects.find(p=>p.id===l.projectId)?.name||'Proyecto')+' · '+(l.label||'Conversación histórica')+(l.archived?' · reemplazada':' · retirada')).join('\n'):'Sin conversaciones históricas.';
  }catch{if(rev===overviewRevision){$('overviewCards').replaceChildren();$('overviewCount').textContent='No se pudo actualizar el resumen; estado desconocido.';}}
 }
 $('overviewRefresh').onclick=()=>refreshOverview();
-chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k==='cmF8Projects'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;if(!busy&&!document.activeElement?.closest?.('.card-management'))refreshOverview();},750);});
+chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k==='cmF8Projects'||k==='cmF8AlertsRead'||k==='cmF8NewsRead'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;if(!busy&&!document.activeElement?.closest?.('.card-management'))refreshOverview();},750);});
 $('register').onclick=lock(async()=>{tell('Registrando chat…');keep();const [tab]=await chrome.tabs.query({active:true,currentWindow:true});const route=CMF4.route(tab?.url);if(!route)throw Error('Abrí un chat existente de ChatGPT.');const prior=rows.find(r=>r.chat===route.chat);const alias=$('alias').value.trim()||prior?.alias||'';if(!CMF4.validAlias(alias))throw Error('Ingresá un nombre de hasta 120 caracteres, sin saltos de línea ni caracteres de control.');if(prior&&prior.alias!==alias)throw Error('Este chat ya tiene el alias '+prior.alias+'. Usá ese nombre para reconectarlo.');$('alias').value=alias;const r=await call('registerTarget',{alias,tabId:tab.id,url:tab.url,explicit:true});tell(r.status||'No se confirmó el registro.');if(r.status==='REGISTRADA'){await load(alias);tell('Destino registrado: '+alias);await refreshOverview();}});
 $('rename').onclick=lock(async()=>{requireTarget();await renameRow(selected(),$('renameName').value.trim());});
 $('send').onclick=lock(async()=>{requireTarget();keep();const v=settings();const saved=await call('saveTarget',v);if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);renderReport(await call('sendTarget',v));});

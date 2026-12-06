@@ -2,17 +2,20 @@
 async function verifyPopup(profileSource,popupSource){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
- const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol","generalNews","newsTitle","newsReport","projectName","createProject","projectHistory"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol","generalNews","newsTitle","newsReport","projectName","createProject","projectHistory","ackNews","alertsCount","alertsList","ackAlerts"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
  const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
  const g={};new Function("globalThis",profileSource)(g);
- let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let projectState=g.CMF4.projects.empty();let clip="",confirmed=true,registerReply="normal",blockOpen=null;
+ let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let projectState=g.CMF4.projects.empty(),newsRead=false,alertRead=false;let clip="",confirmed=true,registerReply="normal",blockOpen=null;
  const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>{opened.push(x.url);if(blockOpen)await blockOpen;}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
  const row=rows.find(r=>r.alias===m.alias);
  if(m.type==='listProjects')return {projects:projectState};
+ if(m.type==='listAlerts')return {entries:rows.filter(x=>x.chat==='F').map(x=>({chat:x.chat,alias:x.alias,kind:'WAITING',reason:'RESULTADO GUARDADO',signature:'test-alert',read:alertRead}))};
+ if(m.type==='ackAlerts'){alertRead=true;return {status:'AVISOS REVISADOS'};}
+ if(m.type==='ackNews'){newsRead=true;return {status:'NOVEDADES REVISADAS'};}
  if(m.type==='createProject'){projectState=g.CMF4.projects.addProject(projectState,'P',m.name);return {status:'PROYECTO CREADO'};}
  if(m.type==='replaceProjectChat'){const next=rows.find(x=>x.chat===m.newChat);projectState=g.CMF4.projects.replace(projectState,m.chat,m.newChat,rows.map(x=>x.chat),true,true);projectState.links.find(x=>x.chat===m.chat).label=row.alias;Object.assign(next,g.CMF4.projects.inheritedSettings({...row,auto:row.auto||{delayMs:10000,limit:2}}));rows.splice(rows.indexOf(row),1);return {status:'CONVERSACIÓN REEMPLAZADA'};}
  if(m.type==='attachProject'){projectState=g.CMF4.projects.attach(projectState,m.projectId,m.chat,rows.map(x=>x.chat));return {status:'CONVERSACIÓN VINCULADA'};}
- if(m.type==='targetNews'||m.type==='generalNews'){const scope=m.type==='targetNews'?[row]:rows;return {entries:scope.map(x=>{const link=projectState.links.find(l=>l.chat===x.chat),p=projectState.projects.find(p=>p.id===link?.projectId);return {chat:x.chat,alias:x.alias,projectId:p?.id||null,projectName:p?.name||'Sin proyecto',date:'2026-01-01T00:00:00Z',marker:'WAITING',status:'RESULTADO GUARDADO',delivery:'MARKER_RECEIVED'};})};}
+ if(m.type==='targetNews'||m.type==='generalNews'){const scope=m.type==='targetNews'?[row]:rows;return {entries:scope.map(x=>{const link=projectState.links.find(l=>l.chat===x.chat),p=projectState.projects.find(p=>p.id===link?.projectId);return {id:'job-'+x.chat,signature:'test-news',read:newsRead,chat:x.chat,alias:x.alias,projectId:p?.id||null,projectName:p?.name||'Sin proyecto',date:'2026-01-01T00:00:00Z',marker:'WAITING',status:'RESULTADO GUARDADO',delivery:'MARKER_RECEIVED'};})};}
 
  if(m.type==="registerTarget"){if(registerReply==="missing")return undefined;if(registerReply==="denied")return {status:"DESTINO NO DISPONIBLE"};if(row)return {status:"REGISTRADA"};rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
  if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg,...(m.auto?{auto:m.auto}:{})});return {status:"AJUSTES GUARDADOS"};}
@@ -124,6 +127,13 @@ async function verifyPopup(profileSource,popupSource){
  ok(!rows.some(x=>x.chat==='H')&&rows.find(x=>x.chat==='I').message===hSettings&&els.target.value==='Sucesor','explicit successor and copied settings');
  ok(els.projectHistory.textContent.includes('H · reemplazada'),'historical label visible');
  ok(calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length===beforeNews,'replacement does not send');
+ const beforeAck=calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length;
+ await els.generalNews.onclick();ok(els.newsReport.value.includes('Nuevo')&&!els.ackNews.disabled,'unread news shown');
+ await els.ackNews.onclick();ok(els.newsReport.value.includes('Revisado')&&els.ackNews.disabled,'explicit news acknowledgment');
+ ok(els.alertsCount.textContent==='1 avisos sin revisar'&&els.alertsList.children.length===1,'attention list shown');
+ await els.alertsList.children[0].children[0].onclick();ok(opened.at(-1)==='https://fixture.invalid/c/F','alert opens exact registered chat');
+ await els.ackAlerts.onclick();ok(els.alertsCount.textContent==='0 avisos sin revisar'&&els.ackAlerts.disabled,'explicit alert acknowledgment');
+ ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===beforeAck,'ack and alert open do not send');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

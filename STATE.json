@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.ALERTS.CURSOR",
+  "task": "H0.12.E13.F6.LOCAL.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -157,7 +157,9 @@
     "H0.12.E13.F6.RESUME.CI",
     "H0.12.E13.F6.PROJECTS.GROUPING.FIXTURE",
     "H0.12.E13.F6.NEWS.OPERATIONAL.FIXTURE",
-    "H0.12.E13.F6.PROJECTS.SUCCESSION.FIXTURE"
+    "H0.12.E13.F6.PROJECTS.SUCCESSION.FIXTURE",
+    "H0.12.E13.F6.ALERTS.CURSOR.FIXTURE",
+    "H0.12.E13.F6.PROJECTS.RECOVERY.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -258,13 +260,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.ALERTS.CURSOR",
-    "description": "Verificar CI de sucesión y preparar avisos locales, deduplicación/lectura de novedades y alternativa de resumen sustantivo. Notificaciones nativas solo con permiso opcional aprobado; R5 pausado.",
+    "task": "H0.12.E13.F6.LOCAL.CI",
+    "description": "Verificar CI exacta, revisar carreras y UX de panel. Preparar integración nativa opcional de Windows tras autorización de permiso notifications; resúmenes sustantivos solo mediante alcance acreditado o ingreso voluntario. Agrupar candidata local, sin iPhone.",
     "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "Sucesión validada, avisos no READY deduplicados sin envío ni nueva lectura; distinguir badge local y notificación nativa, permiso opt-in pendiente."
+    "acceptance": "CI positiva o limitación de infraestructura explícita, alerta local deduplicada y acuse exacto, sucesión con recuperación sin envío, permiso opcional y límites de novedades separados."
   },
-  "last_confirmed_base": "9461f0875ec93f0ac9cef041cede72424c9f3317",
-  "last_change": "Sucesión integrada, 65 popup y 117 worker V8. CI anterior 47666951990 funcionales positivas pero timeout de arranque MV3; CI nueva pendiente.",
+  "last_confirmed_base": "357011334af3be81cae4a2ef7ad73ac89555aca0",
+  "last_change": "Avisos locales, badge y revisión por versión de novedades, recuperación de sucesión; 71 popup, 129 worker V8; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -305,8 +307,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Sucesión integrada en fixture con pruebas V8; CI exacta y avisos/cursor pendientes.",
-      "next": "H0.12.E13.F6.ALERTS.CURSOR",
+      "scope": "Sucesión, novedades operativas revisables y avisos locales fixture positivos; CI exacta pendiente, permiso Windows y lectura sustantiva pendientes.",
+      "next": "H0.12.E13.F6.LOCAL.CI",
       "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }

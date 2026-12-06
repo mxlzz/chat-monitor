@@ -50,3 +50,6 @@ Run 47666607308 success (133 DOM, 93 worker, 55 popup, 21 contrato, 20 storage M
 
 ## Adenda — sucesión fixture
 Autoevaluación: CI anterior funcionales positivas y fallo arranque MV3; 65 popup, 117 worker V8 de sucesión. Historial y otras líneas conservados; pendiente fallo local/carreras y CI exacta. Sin producto nuevo ni permisos. READY.
+
+## Adenda — avisos/cursor y recuperación
+Autoevaluación: 71 popup, 129 worker V8. Badge y avisos locales, no notificación nativa ni lectura de cuerpo, acuse exacto. Recuperación de fallo local de sucesión positiva en mock. CI exacta pendiente. READY.

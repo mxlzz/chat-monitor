@@ -133,3 +133,6 @@ Agrupación local y proyección de informes guardados en fixture; sin nueva extr
 
 ### E13 F6 — Sucesión integrada en fixture
 Registrar sucesor independientemente, vincular al mismo proyecto y retirar anterior sin borrar historial; heredar solo ajustes autorizados y no sesión. Contrastar fallos de storage/carreras y CI; luego avisos y novedades. Sin remoto.
+
+### E13 F6 — Avisos locales y novedades revisables
+Badge y panel a partir de metadatos existentes, acuse explícito de versión exacta. Notificaciones Windows opcionales después de aprobación del permiso específico; resumen sustantivo no inferido. Verificar CI y agrupar candidata.
