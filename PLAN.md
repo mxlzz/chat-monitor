@@ -204,3 +204,8 @@ CI 12/12, 727 comprobaciones de candidata, ZIP 17/17. Panel lateral, sonido opci
 
 ### F11 — Retorno rápido al panel
 0.13.0 aceptación inicial positiva del titular. Candidata 0.13.1 con comando nativo Ctrl+Shift+Y reasignable y navegación compartida. CI y paquete pendientes. F9 investigación de transporte y decisiones próxima propuesta; host persistente y remoto separados.
+
+### F11 — Publicación 0.13.1
+CI 15/15; ZIP 17/17 verificado y publicado. Atajo nativo, aceptación real focalizada pendiente.
+### F12 — Relevo de conversación dentro del mismo proyecto
+Solicitado por titular. Evaluación inicial y contrato en evidence/H0.12-e13-f12-project-handoff.md. Fixture de sucesión/identidad, checkpoint durable, presupuesto restante y creación idempotente; contrastar autorización para creación automática y señal de longitud. Preferir misma pestaña y alternativa asistida, no eludir cuota ni añadir permisos por defecto. F9 independiente y R5 diferido.

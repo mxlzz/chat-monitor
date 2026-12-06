@@ -86,3 +86,5 @@ E4: resultado real positivo reportado por propietario en escritura y envío. Fal
 [Auditoría Antigravity 1.0.0](audits/A-E13-ANTIGRAVITY-100-comparison.md): modularidad y diseño aprovechables, panel lateral, backup, proyectos; regresiones de protocolo, espera, retención, exactitud y privacidad. Reutilización selectiva, no sustituir motor 0.12.x.
 
 [F10 — Integración selectiva Antigravity](evidence/H0.12-e13-f10-antigravity-ui.md): panel lateral nativo, offscreen audio opcional y revocable contrastado en MV3 real aislado, sin acceso host. Integración compatible cerrada en 0.13.0; aceptación real pendiente.
+
+[F12 — Relevo dentro de proyecto](evidence/H0.12-e13-f12-project-handoff.md): nuevo chat nativo conserva contexto de proyecto, no garantía de estado exacto; activeTab ligado a pestaña, agrupación local no acredita proyecto nativo, sucesión actual solo transfiere configuración. Fixture y autorización específica pendientes.

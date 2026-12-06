@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F11.0131.CI",
+  "task": "H0.12.E13.F12.HANDOFF.FIXTURE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -201,7 +201,10 @@
     "H0.12.E13.F10.0130.CI",
     "H0.12.E13.F10.RELEASE.0130",
     "H0.12.E13.F10.0130.ACCEPTANCE.INITIAL",
-    "H0.12.E13.F11.0131.STAGE"
+    "H0.12.E13.F11.0131.STAGE",
+    "H0.12.E13.F11.0131.CI",
+    "H0.12.E13.F11.RELEASE.0131",
+    "H0.12.E13.F12.HANDOFF.REVIEW"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -280,7 +283,8 @@
     "audits/A-E13-0121-approval-and-recovery-proposal.md",
     "audits/A-E13-ANTIGRAVITY-100-comparison.md",
     "evidence/H0.12-e13-f10-antigravity-ui.md",
-    "evidence/H0.12-e13-f11-panel-shortcut.md"
+    "evidence/H0.12-e13-f11-panel-shortcut.md",
+    "evidence/H0.12-e13-f12-project-handoff.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -316,13 +320,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F11.0131.CI",
-    "description": "Contrastar CI candidata 0.13.1 y paquete de atajo; corregir incidencias. Después investigar F9 transporte autorizado y prototipo sintético, sin ampliar permisos ni extracción ni aprobar automáticamente.",
-    "expected_evidence": "evidence/H0.12-e13-f11-panel-shortcut.md",
-    "acceptance": "Comando registrado, foco/reutilización de panel, no duplicación por carrera, regresiones y manifiesto sin nuevos permisos."
+    "task": "H0.12.E13.F12.HANDOFF.FIXTURE",
+    "description": "Preparar fixture aislado de relevo por proyecto nativo con checkpoint, presupuesto restante y conciliación; contrastar autorización y mantener F9 transporte/payload en paralelo selectivo.",
+    "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
+    "acceptance": "Identidad proyecto y chat distintos, una tarjeta activa, sin duplicar creación ni envío, sin reset de presupuesto, sin acceso real o nuevos permisos; cuota y entrega incierta detenidas."
   },
-  "last_confirmed_base": "01232c0ab0d742310aeaee22504646c3a95ef981",
-  "last_change": "0.13.0 aceptación inicial favorable reportada. Atajo Ctrl+Shift+Y preparado en candidata 0.13.1; CI pendiente.",
+  "last_confirmed_base": "37d0b3de55e85dff072d09597a9beb9e34edc748",
+  "last_change": "0.13.1 CI 15/15 y ZIP 17/17 verificados y publicado. F12 relevo de chat solicitado, evaluación inicial y contrato registrados; fixture y F9 pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -397,9 +401,21 @@
       "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md"
     },
     "SHORTCUT": {
+      "status": "waiting",
+      "next": "H0.12.E13.F11.0131.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f11-panel-shortcut.md",
+      "scope": "0.13.1 publicada; aceptación física del atajo pendiente."
+    },
+    "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F11.0131.CI",
-      "evidence": "evidence/H0.12-e13-f11-panel-shortcut.md"
+      "next": "H0.12.E13.F12.HANDOFF.FIXTURE",
+      "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
+    },
+    "F9": {
+      "status": "ready",
+      "next": "H0.12.E13.F9.PAYLOAD.REVIEW",
+      "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
+      "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     }
   }
 }
