@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Monitor",
+  "version": "0.13.1",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "monitor.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "optional_permissions": [
+    "notifications",
+    "offscreen"
+  ],
+  "description": "Supervisión local de conversaciones registradas, continuación personal supervisada y avisos.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "106",
+  "side_panel": {
+    "default_path": "monitor.html?side=1"
+  },
+  "commands": {
+    "focus-monitor-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Volver al panel de Chat Monitor"
+    }
+  }
+}
