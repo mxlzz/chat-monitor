@@ -186,6 +186,12 @@ async function nativeFixture(src){
  ok(t.w.sent.length===3&&journal().attempt===2,"second continuation");
  await finishPilot(t,"PILOT");await leaseTick(t,20000);
  ok(t.w.sent.length===3&&(await pilotStatus()).status==="PILOTO COMPLETADO","finite limit and confirmed final observation");
+ const lateTab=await seed('LATE',{delayMs:4000,limit:1});await finishPilot(lateTab,'LATE');
+ // Remove the timer from the scheduler but keep lease checks running. A delayed callback must not expire solely because it is late.
+ const lateTimer=[...lateTab.w.pilotTimers.entries()][0];ok(!!lateTimer,'late timer scheduled');lateTab.w.pilotTimers.delete(lateTimer[0]);
+ await leaseTick(lateTab,12000);ok(lateTab.w.sent.length===1&&(await pilotStatus('LATE')).active,'valid lease survives late callback');
+ await lateTimer[1].fn();await drain();ok(lateTab.w.sent.length===2,'late callback delivers only one authorized continuation');
+ await finishPilot(lateTab,'LATE');ok((await pilotStatus('LATE')).status==='PILOTO COMPLETADO','late continuation retains finite budget');
  const paused=await seed("PAUSE");await finishPilot(paused,"PAUSE");await leaseTick(paused,5000);
  await dispatch({type:"pilotPause",chat:selectedPilot,explicit:true});await leaseTick(paused,10000);
  ok(paused.w.sent.length===1&&!(await pilotStatus()).active,"pause before due");

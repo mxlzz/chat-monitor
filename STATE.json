@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.OPEN.EXISTING.PACKAGE",
+  "task": "H0.12.E13.F6.CONTINUITY.REDESIGN",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -165,7 +165,9 @@
     "H0.12.E13.F6.NOTIFICATIONS.FIXTURE",
     "H0.12.E13.F6.RECONNECT.CI.REVIEW",
     "H0.12.E13.F6.LOCAL.RELEASE.PACKAGE",
-    "H0.12.E13.F6.OPEN.EXISTING.FIXTURE"
+    "H0.12.E13.F6.OPEN.EXISTING.FIXTURE",
+    "H0.12.E13.F6.AUDIT.010.BYTE",
+    "H0.12.E13.F6.AUDIT.FIRST.CORRECTIONS"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -234,7 +236,8 @@
     "evidence/H0.12-e13-f3-pilot-real-candidate.md",
     "evidence/H0.12-e13-f3-multidestination.md",
     "evidence/H0.12-e13-f5-local-release.md",
-    "evidence/H0.12-e13-f6-local-management.md"
+    "evidence/H0.12-e13-f6-local-management.md",
+    "audits/A-E13-010-restrictions.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -266,13 +269,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.OPEN.EXISTING.PACKAGE",
-    "description": "Agrupar navegación corregida y próximas incidencias compatibles en siguiente candidata; no exigir repetir aceptación 0.10.0. Verificar CI exacta cuando esté disponible, mantener permisos y empaquetar.",
-    "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "Abrir chat y aviso enfocan pestaña existente identificable, prioriza registro, nueva solo si no hay coincidencia visible, sin cambio de permisos ni sesión."
+    "task": "H0.12.E13.F6.CONTINUITY.REDESIGN",
+    "description": "Cerrar A01/A03/A04 de auditoría; distinguir retardos de scheduling de pérdida material con observación de eventos y preflight, pruebas nativas positivas/negativas 3s/60s/minutos, conservar guardias de identidad, límite, READY, no duplicación. Verificar CI anterior. Luego corregir fricción priorizada y empaquetar única versión. No publicar antes de contraste.",
+    "expected_evidence": "audits/A-E13-010-restrictions.md",
+    "acceptance": "No veto por simple lateness; evidencia suficiente para continuidad, no envío tras freeze/discard, intervención manual, navegación, error o incertidumbre; estado coherente y ningún reenvío ciego. Registrar limitaciones."
   },
-  "last_confirmed_base": "b4db16735ee93206414d01fc7bf261bed45d01f6",
-  "last_change": "Abrir chat prioriza pestaña registrada o visible y enfoca ventana; 151 worker / 77 popup fixture. 0.10.0 publicada intacta.",
+  "last_confirmed_base": "656ca5f86774b5303dbd706089b635b28430d2e4",
+  "last_change": "Auditoría 0.10.0 binaria y estática A01–A30, 160 worker/77 popup V8 primeras correcciones, continuidad pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -313,9 +316,9 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "0.10.0 publicada, navegación a pestaña existente implementada en fixture; siguiente candidata pendiente; aceptación real no confirmada.",
-      "next": "H0.12.E13.F6.OPEN.EXISTING.PACKAGE",
-      "evidence": "evidence/H0.12-e13-f6-local-management.md"
+      "scope": "Auditoría integral de 0.10.0, correcciones iniciales en fixture, continuidad y UX pendientes; no empaquetar antes de contraste.",
+      "next": "H0.12.E13.F6.CONTINUITY.REDESIGN",
+      "evidence": "audits/A-E13-010-restrictions.md"
     }
   }
 }

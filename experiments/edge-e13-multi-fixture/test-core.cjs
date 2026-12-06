@@ -214,6 +214,23 @@ async function verify(profiles,engine,worker){
  tabs.get(30).pendingUrl='https://fixture.invalid/c/OTHER';ok((await dispatch(open)).status==='PESTAÑA EXISTENTE ABIERTA'&&focusedTabs.at(-1).id===31,'avoid pending unrelated navigation');
  tabs.delete(30);tabs.delete(31);ok((await dispatch(open)).status==='CHAT ABIERTO EN PESTAÑA NUEVA'&&createdTabs.at(-1).url===row.url,'new only when no visible match');
  ok(starts.length===nSend&&session.cmF4Targets.I.documentId==='D30','navigation no send or rebind');
+ // Saving next-session preferences must not cancel a running session.
+ tabs.set(40,{id:40,url:'https://fixture.invalid/c/SAVE',doc:'D40',active:true});
+ ok((await reg('SAVE',40)).status==='REGISTRADA','register audit destination');
+ const aStart=await dispatch({type:'pilotStart',alias:'SAVE',chat:'SAVE',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:3}});
+ ok(aStart.report?.active,'audit session started');
+ const aToken=local['cmF7Pilot-SAVE'].token;
+ ok((await dispatch({type:'saveTarget',alias:'SAVE',chat:'SAVE',text:'Next session',expected:'READY',cfg:{},auto:{delayMs:5000,limit:5},explicit:true})).status==='AJUSTES GUARDADOS','save while session running');
+ ok((await dispatch({type:'pilotStatus',chat:'SAVE'})).active&&local['cmF7Pilot-SAVE'].token===aToken&&local['cmF7Pilot-SAVE'].message===recurring,'save does not stop or mutate current approved session');
+ const snapshot=await dispatch({type:'latestTarget',alias:'SAVE',chat:'SAVE'});
+ ok(snapshot.report.storedActive===true&&snapshot.report.archived&&!snapshot.report.active,'stored live flag distinct from live proof');
+ local['cm046-report-'+aStart.job.id]={status:'OBSERVACIÓN INTERRUMPIDA',active:false,state:'READY',match:true,delivery:'UNCERTAIN'};
+ const ended=await dispatch({type:'pilotStatus',chat:'SAVE'});
+ ok(!ended.active&&ended.reason==='OBSERVACIÓN INTERRUMPIDA','orphaned ended session projected as stopped');
+ ok((await dispatch({type:'listAlerts'})).entries.some(x=>x.chat==='SAVE'&&x.kind==='REVIEW'),'missing end IPC does not hide alert');
+ const beforeEnd=starts.length;
+ await dispatch({type:'pilotStart',alias:'SAVE',chat:'SAVE',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:3}});
+ ok(starts.length===beforeEnd,'ended report never bypasses uncertain delivery guard');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

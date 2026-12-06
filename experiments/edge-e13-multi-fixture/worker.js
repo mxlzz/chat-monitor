@@ -110,14 +110,15 @@ async function acknowledgeNews(m){
 async function alertList(){
  const prefs=await get(prefsKey)||{},read=await get(alertsReadKey)||{},entries=[];
  for(const [alias,row] of Object.entries(prefs)){
-  const p=await currentPilot(row.chat);if(!p||!p.job||p.phase==='STARTING'||await enabledPilot(p))continue;
+  const p=await currentPilot(row.chat);if(!p||!p.job||p.phase==='STARTING')continue;
+  const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null;if(enabled&&!ended)continue;
   const canceled=await get(cancelKey(p.token));
   if(p.active&&canceled)continue;
   if(!p.active&&['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','HUMAN','STOP'].includes(p.reason))continue;
   const r=await get(reportKey(p.job));
   const marker=!r?.active&&r?.match===true&&!r.ambiguous&&CMF4.states.includes(r.state)?r.state:'UNKNOWN';
-  const reason=p.active?'SESSION_LOST':p.reason||'UNKNOWN';
-  const kind=reason==='LIMIT'?'LIMIT':p.active?'DISCONNECTED':['WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
+  const reason=ended||(p.active?'SESSION_LOST':p.reason||'UNKNOWN');
+  const kind=reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':['WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
   const signature=JSON.stringify([p.job,reason,kind]);
   entries.push({chat:row.chat,alias,kind,reason,signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});
  }
@@ -218,7 +219,7 @@ async function latestTarget(m){
  if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
  const prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO NO REGISTRADO O CAMBIÓ');
  const idx=await get(indexKey)||[];
- for(const item of idx.slice().reverse()){const j=await get(jobKey(item.id));if(j?.chat!==prefs[m.alias].chat)continue;const r=await get(reportKey(item.id));if(r)return {job:{id:j.id,challenge:j.challenge,date:j.date},report:{...r,active:false,archived:true}};}
+ for(const item of idx.slice().reverse()){const j=await get(jobKey(item.id));if(j?.chat!==prefs[m.alias].chat)continue;const r=await get(reportKey(item.id));if(r)return {job:{id:j.id,challenge:j.challenge,date:j.date},report:{...r,storedActive:r.active===true,active:false,archived:true}};}
  return err('SIN INFORME GUARDADO');
 }
 async function saveTarget(m){
@@ -300,7 +301,7 @@ async function dispatch(m,pilot=null){
   if(m.type==='pilotPause')return pausePilot(m);
   if(m.type==='pilotPauseAll')return pauseAll(m);
   if(m.type==='renameTarget')return renameTarget(m);
-  if(['sendTarget','observeTarget','stopTarget','forgetTarget','registerTarget','reconcileTarget','saveTarget'].includes(m.type)){
+  if(['sendTarget','observeTarget','stopTarget','forgetTarget','registerTarget','reconcileTarget'].includes(m.type)){
    const chat=m.type==='registerTarget'?CMF4.route(m.url)?.chat:m.chat;
    const running=await currentPilot(chat);
    if(pilotQueues.has(chat)||running?.active&&await enabledPilot(running)){
@@ -377,7 +378,16 @@ const knownChats=async()=>[...new Set(Object.values(await get(prefsKey)||{}).map
 async function sessionMatches(p){if(!p)return false;const k=pilotSession(p.chat),s=(await chrome.storage.session.get(k))[k];return !!p&&s?.token===p.token&&s?.documentId===p.documentId&&s?.tabId===p.tabId&&s?.chat===p.chat;}
 async function enabledPilot(p){return !!p?.active&&!globalPausing&&!pausing.get(p.chat)&&await sessionMatches(p)&&!await get(cancelKey(p.token));}
 const bindMatches=(p,t)=>!!t&&p.chat===t.chat&&p.tabId===t.tabId&&p.documentId===t.documentId&&p.url===t.url;
-async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const enabled=await enabledPilot(p);return {status:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+(p.delayMs/1000)+' S':p.phase):p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:p.reason||null};}
+async function endedReport(p){
+ if(p?.phase!=='WATCHING'||!p.job)return null;
+ const r=await get(reportKey(p.job));
+ // A complete READY report may legitimately retain a live countdown lease.
+ if(r?.active!==false||goodPilotReport(r))return null;
+ return typeof r.status==='string'?r.status:'OBSERVACIÓN TERMINADA';
+}
+async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};
+ const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token));
+ return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+(p.delayMs/1000)+' S':p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));
@@ -398,7 +408,7 @@ function validTemplate(text){return typeof text==='string'&&text.trim()&&text.in
 async function startPilot(m,epoch){
  if(!unchanged(m.chat,epoch))return err('PILOTO PAUSADO');
  if(m.explicit!==true||m.supervised!==true||!validAlias(m.alias)||!validTemplate(m.text)||(m.seedText!==undefined&&!validTemplate(m.seedText))||!CMF4.validAuto(m.auto))return err('PILOTO NO AUTORIZADO O FALTA MARCADOR');
- const old=await currentPilot(m.chat);if(old&&await enabledPilot(old))return err('YA HAY UN PILOTO ACTIVO');
+ const old=await currentPilot(m.chat);if(old&&await enabledPilot(old)){const ended=await endedReport(old);if(!ended)return err('YA HAY UN PILOTO ACTIVO');await stopPilotRecord(m.chat,old.token,ended);}
  const ts=await aliases(),t=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!t||t.chat!==m.chat||!await verifyTarget(t)||!unchanged(m.chat,epoch))return err('DESTINO CAMBIÓ O NO REGISTRADO');
  const token=CMF4.id('PILOT'),p={...t,alias:m.alias,token,active:true,phase:'STARTING',attempt:0,source:'',job:'',cfg:CMF4.config(m.cfg||{}),message:m.text,limit:m.auto.limit,delayMs:m.auto.delayMs};
  await db.set({[pilotKey(p.chat)]:p});await chrome.storage.session.set({[pilotSession(p.chat)]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});

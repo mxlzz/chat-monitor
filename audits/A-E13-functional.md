@@ -62,3 +62,6 @@ Autoevaluación: CI exacta funcional positiva pero antiguo MV3 no arranca; candi
 
 ## Adenda — navegación
 Autoevaluación: 151 worker/77 popup fixture; acceso limitado a URLs visibles, sin prueba real. READY empaquetado.
+
+## Adenda — auditoría integral de restricciones 0.10.0
+Ver [A-E13-010-restrictions.md](A-E13-010-restrictions.md) para inventario, relectura ZIP, clasificación y pruebas. Primera corrección fixture, pendiente rediseño continuidad y CI. READY.

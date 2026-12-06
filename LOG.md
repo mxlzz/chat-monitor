@@ -565,3 +565,6 @@ CI exacta 47668696189 funcionales positivas (143 worker,77 popup,133 DOM,21 cont
 
 ## 2026-12-06 — F6 abrir pestaña existente
 Titular pide enfocar chat existente. 151 worker, 77 popup fixture. Sin permisos nuevos ni cambios de sesión; 0.10.0 intacta. READY siguiente candidata.
+
+## 2026-12-06 — F6 auditoría integral 0.10.0
+Titular exige auditoría. ZIP relectura binaria completa, 7/7, CRC y central válidos; inventario A01–A30. Retirados vetos redundantes de atraso, guardado no pausa, estado huérfano/IPC corregido en fixture; 160 worker, 77 popup V8. Continuidad, CI y paquete pendientes. [Auditoría](audits/A-E13-010-restrictions.md). READY.

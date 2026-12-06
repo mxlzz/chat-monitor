@@ -145,3 +145,6 @@ Entrega agrupada de gestión, reanudación, proyectos/sucesión, novedades opera
 
 ### F6 — Navegación a chat existente
 Priorizar pestaña registrada y coincidencia visible, enfocar ventana; crear solo si no identificable. Agrupar en siguiente candidata sin permisos nuevos.
+
+### F6 — Auditoría de restricciones y bloqueo de publicación
+Inventario integral A01–A30 en audits/A-E13-010-restrictions.md. Priorizar eliminación de vetos temporales injustificados con contraste de continuidad semántica, sincronización de sesión, reconexión inconclusa y fricción. No ampliar alcance, no empaquetar antes de contraste, no repetir ensayos positivos innecesarios.
