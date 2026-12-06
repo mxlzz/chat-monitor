@@ -154,3 +154,6 @@ Continuidad y almacenamiento críticos en paralelo selectivo: journal de entrega
 
 ### F6 — Correcciones críticas en fixture
 Retardo no invalida por sí solo, conservar eventos materiales y cierre; compactar nuevos informes y persistir cambios semánticos, sin eliminación histórica. Contrastar CI y reconexión inconclusa antes de entrega.
+
+### F6 — Reconexión e identidad
+Distinguir probe inconcluso de pérdida verificada; preservar misma identidad lógica y documento, sin tiempo fijo de veto en probe de transporte vivo. Continuar editor/UX/indicador.

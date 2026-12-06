@@ -36,7 +36,7 @@ async function nativeFixture(src){
  const chrome={storage:{local:db,session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return {id:t.id,url:t.url,active:t.active};}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc");const w=t.w;
    if(spec.files){new w.Function("location","performance","navigator","setInterval","clearInterval","setTimeout","clearTimeout",src.profiles+"\n"+src.engine)(w.loc,{now:()=>w.clock},{onLine:true},()=>1,()=>{},w.fixtureSetTimeout,w.fixtureClearTimeout);return [{documentId:t.doc,frameId:0}];}
-   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:w.loc.href===spec.args[0]}];
+   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(w.loc.href,spec.args[0])}];
    const wire=JSON.parse(JSON.stringify(spec.args,(_k,v)=>v===null?undefined:v));const [action,url,job]=wire;if(action==="start")trace.push({tab:t.id,job:job.id});
    const result=await w.CMF6Engine.run(action,url,job);
    await Promise.resolve();await Promise.resolve();
@@ -205,6 +205,12 @@ async function nativeFixture(src){
  const frozen=await seed('FREEZEG',{delayMs:4000,limit:1});await finishPilot(frozen,'FREEZEG');
  frozen.w.document.dispatchEvent(new frozen.w.Event('freeze'));await drain();await leaseTick(frozen,60000);
  ok(frozen.w.sent.length===1&&!(await pilotStatus('FREEZEG')).active,'actual freeze still vetoes');
+ const routeTab=await seed('QUERY',{delayMs:4000,limit:1});
+ routeTab.url+='?model=changed#fragment';routeTab.w.loc.href=routeTab.url;
+ const routeDone=await finishPilot(routeTab,'QUERY');ok(routeDone.r.captured?.closeSignal?.candidate,'query change during generation');
+ routeTab.url='https://fixture.invalid/g/PROJECT/c/QUERY?model=other';routeTab.w.loc.href=routeTab.url;
+ await leaseTick(routeTab,4000);ok(routeTab.w.sent.length===2,'same chat project route change during countdown');
+ await finishPilot(routeTab,'QUERY');
  const paused=await seed("PAUSE");await finishPilot(paused,"PAUSE");await leaseTick(paused,5000);
  await dispatch({type:"pilotPause",chat:selectedPilot,explicit:true});await leaseTick(paused,10000);
  ok(paused.w.sent.length===1&&!(await pilotStatus()).active,"pause before due");

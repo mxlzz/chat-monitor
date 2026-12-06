@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.CONTINUITY.CI.RECONNECT",
+  "task": "H0.12.E13.F6.EDITOR.UI.STORAGE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -170,7 +170,9 @@
     "H0.12.E13.F6.AUDIT.FIRST.CORRECTIONS",
     "H0.12.E13.F6.AUDIT.CROSS_REVIEW",
     "H0.12.E13.F6.CONTINUITY.SCHEDULING.FIXTURE",
-    "H0.12.E13.F6.STORAGE.COMPACT.FIXTURE"
+    "H0.12.E13.F6.STORAGE.COMPACT.FIXTURE",
+    "H0.12.E13.F6.CONTINUITY.DOM.REVIEW",
+    "H0.12.E13.F6.RECONNECT.IDENTITY.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -272,13 +274,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.CONTINUITY.CI.RECONNECT",
-    "description": "Verificar CI exacta y revisar evidencia de continuidad con eventos transitorios; distinguir timeout de reconexión de pérdida material, corregir pausa por timeout, identidad query/hash y rendimiento/indicador storage. Validar compactación preservando journal y datos previos. No empaquetar hasta CI pertinente.",
+    "task": "H0.12.E13.F6.EDITOR.UI.STORAGE",
+    "description": "Verificar CI exacta reconexión/identidad; editor setter nativo con exactitud, acotar interacción humana irrelevante y UI de estado/conciliación/uso storage, retirar código muerto comprobado. Revisar carrera de pausa y prueba de storage MV3. Preparar candidata única sin permisos nuevos, sin borrar datos.",
     "expected_evidence": "audits/A-E13-010-restrictions.md",
-    "acceptance": "Retardo simple no detiene sesión, freeze/intervención/cambio real sí, no envío duplicado; almacenamiento nuevo compacto con semántica intacta; timeout no equivale a pérdida de conexión."
+    "acceptance": "Cierre observable y no duplicación intactos, mismo chat con URL variable permitido, inconclusión de probe no pausa; editor exacto, conciliación contextual, indicador storage; CI funcional pertinente."
   },
-  "last_confirmed_base": "ba88f49d3d955005bd6874969fe83252829868c7",
-  "last_change": "Eliminados vetos por gap de reloj, persistencia compacta nueva, 163 worker/77 popup V8; contraste DOM de 3/60/180s y freeze pendiente CI.",
+  "last_confirmed_base": "362de1d143c3c14f543fb251eda4e877e116fbb4",
+  "last_change": "CI continuidad 161 DOM positivos; reconexión inconclusa no pausa y misma identidad lógica, 172 worker/77 popup V8; CI exacta pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -319,8 +321,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Continuidad por eventos y nuevos informes compactos en fixture, CI de casos largos y reconexión/identidad pendientes.",
-      "next": "H0.12.E13.F6.CONTINUITY.CI.RECONNECT",
+      "scope": "Continuidad DOM positiva; identidad/reconexión fixture, editor y UX pendientes, no release.",
+      "next": "H0.12.E13.F6.EDITOR.UI.STORAGE",
       "evidence": "audits/A-E13-010-restrictions.md"
     }
   }

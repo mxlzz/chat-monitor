@@ -31,8 +31,8 @@ async function verify(profiles,engine,worker){
  const chrome={permissions:{contains:async()=>permission},notifications:{create:async(id,o)=>{notices.push({id,o});},getPermissionLevel:async()=> 'granted'},storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);},query:async()=>[...tabs.values()].map(clone),update:async(id,o)=>{focusedTabs.push({id,o});return clone(tabs.get(id));},create:async o=>{createdTabs.push(o);return {id:100};}},windows:{update:async(id,o)=>{focusedWindows.push({id,o});}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
    if(t.unresponsive)return new Promise(()=>{});if(spec.files)return [{documentId:t.doc,frameId:0}];
-   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:spec.args[0]===t.url}];
-   const [action,url,j]=spec.args;if(url!==t.url)throw Error("url");
+   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(spec.args[0],t.url)}];
+   const [action,url,j]=spec.args;if(!CMF4.sameChat(url,t.url))throw Error("url");
    let r;if(action==="start"){starts.push({tab:t.id,job:j.id,doc:t.doc,text:j.mode==="send"?CMF4.prompt(j):null});ok(local["cm046-report-"+j.id].delivery===(j.mode==="send"?"RESERVED":"MANUAL"),"durable reservation before injection");r={status:"OBSERVANDO",active:true,delivery:j.mode==="send"?"GENERATION_OBSERVED":"MANUAL",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
    else if(action==="read")r=running.get(j.id)||{status:"SIN OBSERVACIÓN VIVA",active:false};
    else if(action==="stop"){r={...(running.get(j.id)||{}),active:false,status:"DETENIDA POR USUARIO",delivery:"UNCERTAIN",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
@@ -236,6 +236,19 @@ async function verify(profiles,engine,worker){
  ok(small.delivery===large.delivery&&small.captured===large.captured&&small.trace[0].count===300,'compact preserves terminal evidence and diagnostic counts');
  ok(small.controlTrace.length===1&&!Object.hasOwn(small.controlTrace[0],'buttons'),'compact control inventory');
  ok(JSON.stringify(small).length<JSON.stringify(large).length/10,'synthetic report volume reduced by over 90 percent');
+ ok(CMF4.compactReport(small)===small,'compaction idempotent');
+ ok(CMF4.sameChat('https://fixture.invalid/c/A?model=one','https://fixture.invalid/g/P/c/A#other')&&!CMF4.sameChat('https://fixture.invalid/c/A','https://fixture.invalid/c/B')&&!CMF4.sameChat('https://fixture.invalid/c/A','https://fixture.invalid.evil/c/A'),'same allowed chat identity only');
+ tabs.set(41,{id:41,url:'https://fixture.invalid/c/RECHECK',doc:'D41',active:true});ok((await reg('RECHECK',41)).status==='REGISTRADA','register recheck');
+ const chk=await dispatch({type:'pilotStart',alias:'RECHECK',chat:'RECHECK',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:2}});
+ ok(chk.report?.active,'recheck session started');
+ const recheck={type:'reconnectTarget',alias:'RECHECK',chat:'RECHECK',explicit:true};
+ tabs.get(41).unresponsive=true;expireProbe=true;
+ ok((await dispatch(recheck)).status.includes('PENDIENTE')&&(await dispatch({type:'pilotStatus',chat:'RECHECK'})).active,'timeout does not pause healthy journal');
+ expireProbe=false;delete tabs.get(41).unresponsive;
+ tabs.get(41).url+='?model=changed#fragment';
+ ok((await dispatch(recheck)).status==='CONEXIÓN VERIFICADA'&&(await dispatch({type:'pilotStatus',chat:'RECHECK'})).active,'query/hash same chat no pause');
+ const checkStatus=await dispatch({type:'statusTarget',alias:'RECHECK',chat:'RECHECK'});ok(checkStatus.report?.active,'same document observation survives route params');
+ tabs.get(41).doc='D41NEW';ok((await dispatch(recheck)).status.startsWith('RECONECTADO')&&!(await dispatch({type:'pilotStatus',chat:'RECHECK'})).active,'actual reload stops old lease and rebinds');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
