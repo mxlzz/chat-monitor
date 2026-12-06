@@ -142,3 +142,6 @@ Reconexión individual/masiva explícita con permiso vigente, mantener ajustes, 
 
 ### E13 F6 — Candidata local 0.10.0
 Entrega agrupada de gestión, reanudación, proyectos/sucesión, novedades operativas, avisos y reconexión; permiso notifications opcional aprobado. Validación funcional positiva y limitación CI de infraestructura registrada; aceptación focalizada de nueva versión. iPhone y resúmenes sustantivos diferidos.
+
+### F6 — Navegación a chat existente
+Priorizar pestaña registrada y coincidencia visible, enfocar ventana; crear solo si no identificable. Agrupar en siguiente candidata sin permisos nuevos.

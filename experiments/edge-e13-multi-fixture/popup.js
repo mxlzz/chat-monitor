@@ -70,7 +70,7 @@ $('generalNews').onclick=lock(()=>showNews());
   alertSnapshot=r.entries.filter(x=>!x.read);
   $('alertsCount').textContent=alertSnapshot.length+' avisos sin revisar';
   const list=$('alertsList');list.replaceChildren();
-  for(const x of alertSnapshot){const row=overviewNode('div',x.alias+' · '+(alertLabels[x.kind]||'Revisar sesión')+' ('+x.reason+')','alert-item');const open=overviewNode('button','Abrir chat');open.onclick=lock(async()=>{const current=(await call('listTargets')).targets.find(t=>t.chat===x.chat);if(!current||!CMF4.route(current.url))throw Error('Destino no disponible.');await chrome.tabs.create({url:current.url});});row.append(open);list.append(row);}
+  for(const x of alertSnapshot){const row=overviewNode('div',x.alias+' · '+(alertLabels[x.kind]||'Revisar sesión')+' ('+x.reason+')','alert-item');const open=overviewNode('button','Abrir chat');open.onclick=lock(async()=>{const current=(await call('listTargets')).targets.find(t=>t.chat===x.chat);if(!current||!CMF4.route(current.url))throw Error('Destino no disponible.');tell((await call('openTarget',{alias:current.alias,chat:current.chat,explicit:true})).status);});row.append(open);list.append(row);}
   $('ackAlerts').disabled=!alertSnapshot.length;
  }
  $('ackAlerts').onclick=lock(async()=>{const result=await call('ackAlerts',{explicit:true,entries:alertSnapshot.map(x=>({chat:x.chat,signature:x.signature}))});await showAlerts();tell(result.status);});
@@ -165,7 +165,7 @@ $('stop').onclick=lock(async()=>{requireTarget();renderReport(await call('stopTa
 $('reconcile').onclick=lock(async()=>{requireTarget();if(confirm('Confirmá que revisaste el chat original y que no hay un envío en curso. Esto no reenvía nada.'))renderReport(await call('reconcileTarget',{alias:chosen,humanVerified:true}));});
 $('save').onclick=lock(async()=>{requireTarget();keep();const r=await call('saveTarget',{...settings(),auto:automaticSettings()});tell(r.status);await refreshPilot();});
 $('forget').onclick=lock(async()=>{requireTarget();await removeRow(selected());});
-$('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');await chrome.tabs.create({url:r.url});});
+$('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');tell((await call('openTarget',{alias:r.alias,chat:r.chat,explicit:true})).status);});
 $('latest').onclick=lock(async()=>{requireTarget();renderReport(await call('latestTarget',{alias:chosen}));});
 $('copy').onclick=lock(async()=>{const v=$('report');v.focus();v.select();try{await navigator.clipboard.writeText(v.value);tell('Informe copiado.');}catch{tell('Texto seleccionado: Ctrl+C.');}});
 (async()=>{try{await load();if(chosen)renderReport(await call('statusTarget',{alias:chosen}));else tell('Abrí un chat existente e ingresá un alias.');await refreshPilot();}catch(e){if(!busy)tell(e.message||'Error al iniciar la extensión.');}})();

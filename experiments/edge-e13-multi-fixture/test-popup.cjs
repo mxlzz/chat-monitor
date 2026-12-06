@@ -10,6 +10,7 @@ async function verifyPopup(profileSource,popupSource){
  const row=rows.find(r=>r.alias===m.alias);
  if(m.type==='reconnectTarget')return {status:'RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR'};
  if(m.type==='reconnectAll')return {results:rows.map(x=>({chat:x.chat,alias:x.alias,status:'CONEXIÓN VERIFICADA'}))};
+ if(m.type==='openTarget'){if(row)opened.push(row.url);return {status:'PESTAÑA EXISTENTE ABIERTA'};}
  if(m.type==='listProjects')return {projects:projectState};
  if(m.type==='listAlerts')return {entries:rows.filter(x=>x.chat==='F').map(x=>({chat:x.chat,alias:x.alias,kind:'WAITING',reason:'RESULTADO GUARDADO',signature:'test-alert',read:alertRead}))};
  if(m.type==='ackAlerts'){alertRead=true;return {status:'AVISOS REVISADOS'};}
@@ -49,7 +50,7 @@ async function verifyPopup(profileSource,popupSource){
  await els.stop.onclick();ok(calls.at(-1).type==="stopTarget","stop observer");
  confirmed=false;let before=calls.length;await els.reconcile.onclick();ok(calls.length===before,"reconcile canceled");
  confirmed=true;await els.reconcile.onclick();ok(calls.at(-1).type==="reconcileTarget"&&calls.at(-1).humanVerified,"explicit reconcile");
- await els.open.onclick();ok(opened.at(-1)==="https://fixture.invalid/c/A","explicit open");
+ await els.open.onclick();ok(opened.at(-1)==="https://fixture.invalid/c/A"&&calls.at(-1).type==="openTarget"&&calls.at(-1).explicit,"explicit open routed through shared worker");
  await els.forget.onclick();ok(rows.length===1&&rows[0].alias==="B","remove access only");
  ok(calls.filter(x=>x.type==="sendTarget").length===1,"no auto send");
  els.message.value="Test [[CM:READY:{{CM_NONCE}}]]";confirmed=false;let pcount=calls.filter(x=>x.type==="pilotStart").length;
@@ -133,7 +134,7 @@ async function verifyPopup(profileSource,popupSource){
  await els.generalNews.onclick();ok(els.newsReport.value.includes('Nuevo')&&!els.ackNews.disabled,'unread news shown');
  await els.ackNews.onclick();ok(els.newsReport.value.includes('Revisado')&&els.ackNews.disabled,'explicit news acknowledgment');
  ok(els.alertsCount.textContent==='1 avisos sin revisar'&&els.alertsList.children.length===1,'attention list shown');
- await els.alertsList.children[0].children[0].onclick();ok(opened.at(-1)==='https://fixture.invalid/c/F','alert opens exact registered chat');
+ await els.alertsList.children[0].children[0].onclick();ok(opened.at(-1)==='https://fixture.invalid/c/F'&&calls.at(-1).type==='openTarget'&&calls.at(-1).chat==='F','alert opens exact registered chat via worker');
  await els.ackAlerts.onclick();ok(els.alertsCount.textContent==='0 avisos sin revisar'&&els.ackAlerts.disabled,'explicit alert acknowledgment');
  ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===beforeAck,'ack and alert open do not send');
  const beforeReconnect=calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length;

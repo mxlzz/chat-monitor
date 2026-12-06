@@ -27,8 +27,8 @@ async function verify(profiles,engine,worker){
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
  if(store===local&&failProjectWrite&&Object.hasOwn(v,'cmF8Projects')&&Object.hasOwn(v,'cmF4Preferences')){failProjectWrite=false;throw Error('synthetic local write failure');}
  Object.assign(store,clone(v));},remove:async k=>{delete store[k];}});
- let listener,expireProbe=false,permission=false;const starts=[],running=new Map(),notices=[];
- const chrome={permissions:{contains:async()=>permission},notifications:{create:async(id,o)=>{notices.push({id,o});},getPermissionLevel:async()=> 'granted'},storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
+ let listener,expireProbe=false,permission=false;const starts=[],running=new Map(),notices=[],focusedTabs=[],focusedWindows=[],createdTabs=[];
+ const chrome={permissions:{contains:async()=>permission},notifications:{create:async(id,o)=>{notices.push({id,o});},getPermissionLevel:async()=> 'granted'},storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);},query:async()=>[...tabs.values()].map(clone),update:async(id,o)=>{focusedTabs.push({id,o});return clone(tabs.get(id));},create:async o=>{createdTabs.push(o);return {id:100};}},windows:{update:async(id,o)=>{focusedWindows.push({id,o});}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
    if(t.unresponsive)return new Promise(()=>{});if(spec.files)return [{documentId:t.doc,frameId:0}];
    if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:spec.args[0]===t.url}];
@@ -201,6 +201,19 @@ async function verify(profiles,engine,worker){
  dispatch=boot();await dispatch.testNotices([syntheticAlert]);ok(notices.length===1,'dedup survives worker restart');
  await dispatch.testNotices([{...syntheticAlert,signature:'two',kind:'LIMIT'}]);ok(notices.length===2,'new event toast');
  permission=false;await dispatch.testNotices([{...syntheticAlert,signature:'three'}]);ok(notices.length===2,'revocation prevents toast');
+ const nSend=starts.length,row=local.cmF4Preferences.I;
+ tabs.delete(9);
+ tabs.set(30,{id:30,url:row.url,windowId:12,active:false});tabs.set(31,{id:31,url:row.url,windowId:13,active:true});
+ const open={type:'openTarget',chat:'I',alias:'I',explicit:true};
+ ok((await dispatch({...open,explicit:false})).status==='APERTURA NO CONFIRMADA','no implicit navigation');
+ ok((await dispatch({...open,alias:'wrong'})).status==='DESTINO NO DISPONIBLE','stale alias rejected');
+ ok((await dispatch(open)).status==='PESTAÑA EXISTENTE ABIERTA'&&focusedTabs.at(-1).id===31&&focusedWindows.at(-1).id===13&&createdTabs.length===0,'find visible existing chat and focus window');
+ session.cmF4Targets.I={chat:'I',tabId:30,url:row.url,documentId:'D30'};
+ ok((await dispatch(open)).status==='PESTAÑA EXISTENTE ABIERTA'&&focusedTabs.at(-1).id===30,'prefer registered tab over duplicate');
+ tabs.get(30).discarded=true;ok((await dispatch(open)).status==='PESTAÑA EXISTENTE ABIERTA'&&focusedTabs.at(-1).id===30,'explicit open may activate discarded tab');
+ tabs.get(30).pendingUrl='https://fixture.invalid/c/OTHER';ok((await dispatch(open)).status==='PESTAÑA EXISTENTE ABIERTA'&&focusedTabs.at(-1).id===31,'avoid pending unrelated navigation');
+ tabs.delete(30);tabs.delete(31);ok((await dispatch(open)).status==='CHAT ABIERTO EN PESTAÑA NUEVA'&&createdTabs.at(-1).url===row.url,'new only when no visible match');
+ ok(starts.length===nSend&&session.cmF4Targets.I.documentId==='D30','navigation no send or rebind');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

@@ -562,3 +562,6 @@ Titular aprueba permiso notifications opcional y prioriza reconexión. 77 popup 
 
 ## 2026-12-06 — F6 candidata 0.10.0
 CI exacta 47668696189 funcionales positivas (143 worker,77 popup,133 DOM,21 contrato); viejo MV3 falla arranque Chromium. Candidata con 163 worker + 77 popup V8, permiso notifications opcional aprobado, motor intacto. ZIP 122912 bytes, blob ac87e7852925c2fbaf0bb2294bd91822ca9313ec, CRC y directorio verificados. WAITING aceptación local focalizada.
+
+## 2026-12-06 — F6 abrir pestaña existente
+Titular pide enfocar chat existente. 151 worker, 77 popup fixture. Sin permisos nuevos ni cambios de sesión; 0.10.0 intacta. READY siguiente candidata.

@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
+  "task": "H0.12.E13.F6.OPEN.EXISTING.PACKAGE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -164,7 +164,8 @@
     "H0.12.E13.F6.RECONNECT.FIXTURE",
     "H0.12.E13.F6.NOTIFICATIONS.FIXTURE",
     "H0.12.E13.F6.RECONNECT.CI.REVIEW",
-    "H0.12.E13.F6.LOCAL.RELEASE.PACKAGE"
+    "H0.12.E13.F6.LOCAL.RELEASE.PACKAGE",
+    "H0.12.E13.F6.OPEN.EXISTING.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -265,13 +266,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
-    "description": "Titular pausa sesiones, actualiza misma carpeta, recarga, reconecta desde popup si perdió permisos. En un chat elegido prueba panel, recarga de página y reconexión, activa opcionalmente avisos Windows y revisa un estado no READY; informar resultado o problema. No repetir ensayos anteriores ni exigir prueba de cada función. Luego corregir incidencias y evaluar novedades sustantivas si se solicita.",
+    "task": "H0.12.E13.F6.OPEN.EXISTING.PACKAGE",
+    "description": "Agrupar navegación corregida y próximas incidencias compatibles en siguiente candidata; no exigir repetir aceptación 0.10.0. Verificar CI exacta cuando esté disponible, mantener permisos y empaquetar.",
     "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "Instalación real y reconexión conservando ajustes sin reenvío; aviso nativo si OS permite y permiso concedido; usuario confirma funcionamiento o describe incidencia. No afirmar cierre universal."
+    "acceptance": "Abrir chat y aviso enfocan pestaña existente identificable, prioriza registro, nueva solo si no hay coincidencia visible, sin cambio de permisos ni sesión."
   },
-  "last_confirmed_base": "7eded2f633ea0b055eefbad39ffea24a7f9f823c",
-  "last_change": "0.10.0 empaquetada: 163 worker y 77 popup candidata V8, CI fixture funcional positiva y MV3 previo falla arranque. ZIP ac87e7852925c2fbaf0bb2294bd91822ca9313ec; aceptación focalizada pendiente.",
+  "last_confirmed_base": "b4db16735ee93206414d01fc7bf261bed45d01f6",
+  "last_change": "Abrir chat prioriza pestaña registrada o visible y enfoca ventana; 151 worker / 77 popup fixture. 0.10.0 publicada intacta.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -311,9 +312,9 @@
       "scope": "Pausado explícitamente por titular el 2026-12-06; no desarrollar remoto ni push iPhone hasta nueva decisión."
     },
     "F6": {
-      "status": "waiting",
-      "scope": "0.10.0 candidata instalable, reconexión y avisos opcionales; aceptación real focalizada pendiente.",
-      "next": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
+      "status": "ready",
+      "scope": "0.10.0 publicada, navegación a pestaña existente implementada en fixture; siguiente candidata pendiente; aceptación real no confirmada.",
+      "next": "H0.12.E13.F6.OPEN.EXISTING.PACKAGE",
       "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }

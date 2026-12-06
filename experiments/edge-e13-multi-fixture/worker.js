@@ -146,7 +146,7 @@ async function nativeNotices(entries){
 chrome.notifications?.onClicked?.addListener(async id=>{
  if(!id.startsWith('cm-alert-'))return;
  const chat=id.slice('cm-alert-'.length),prefs=await get(prefsKey)||{},row=Object.values(prefs).find(r=>r.chat===chat);
- if(row&&CMF4.route(row.url)?.chat===chat)await chrome.tabs.create({url:row.url});
+ if(row&&CMF4.route(row.url)?.chat===chat)await openTarget({chat,explicit:true});
 });
 chrome.permissions?.onAdded?.addListener(p=>{if(p.permissions?.includes('notifications'))refreshBadge();});
 let badgeQueue=Promise.resolve();
@@ -190,6 +190,28 @@ async function reconnectAll(m){
  const rows=(await listTargets()).targets,results=[];
  for(const row of rows){try{const r=await reconnectTarget({alias:row.alias,chat:row.chat,explicit:true});results.push({alias:row.alias,chat:row.chat,status:r.status});}catch{results.push({alias:row.alias,chat:row.chat,status:'NO SE PUDO CONFIRMAR'});}}
  return {results};
+}
+// Explicit navigation only; never grants access or changes session state.
+async function openTarget(m){
+ if(m.explicit!==true||!validChat(m.chat))return err('APERTURA NO CONFIRMADA');
+ const prefs=await get(prefsKey)||{},pair=Object.entries(prefs).find(([alias,p])=>p.chat===m.chat&&(m.alias===undefined||alias===m.alias));
+ if(!pair||CMF4.route(pair[1].url)?.chat!==m.chat)return err('DESTINO NO DISPONIBLE');
+ const [alias,pref]=pair,ts=await aliases(),binding=Object.hasOwn(ts,alias)?ts[alias]:null;
+ const match=t=>Number.isInteger(t?.id)&&CMF4.route(t.url)?.chat===m.chat&&(!t.pendingUrl||CMF4.route(t.pendingUrl)?.chat===m.chat);
+ let chosen;
+ if(binding?.chat===m.chat){try{const tab=await chrome.tabs.get(binding.tabId);if(match(tab))chosen=tab;}catch{}}
+ if(!chosen){try{const available=await chrome.tabs.query({});chosen=available.filter(match).sort((a,b)=>Number(b.url===pref.url)-Number(a.url===pref.url)||Number(b.active===true)-Number(a.active===true)||a.id-b.id)[0];}catch{}}
+ if(chosen){
+  let current;try{current=await chrome.tabs.get(chosen.id);}catch{}
+  if(match(current)){
+   try{const focused=await chrome.tabs.update(current.id,{active:true});
+    if(!match(focused))return err('LA PESTAÑA CAMBIÓ; VOLVÉ A ABRIR EL CHAT');
+    if(Number.isInteger(focused.windowId))await chrome.windows.update(focused.windowId,{focused:true});
+    return err('PESTAÑA EXISTENTE ABIERTA');
+   }catch{return err('NO SE PUDO ENFOCAR LA PESTAÑA; VOLVÉ A INTENTAR');}
+  }
+ }
+ await chrome.tabs.create({url:pref.url});return err('CHAT ABIERTO EN PESTAÑA NUEVA');
 }
 async function listTargets(){const targets=await aliases(),prefs=await get(prefsKey)||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},registered:!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 async function latestTarget(m){
@@ -294,6 +316,7 @@ async function dispatch(m,pilot=null){
  if(m.type==='ackAlerts')return acknowledgeAlerts(m);
  if(m.type==='reconnectTarget')return reconnectTarget(m);
  if(m.type==='reconnectAll')return reconnectAll(m);
+ if(m.type==='openTarget')return openTarget(m);
  if(m.type==='listTargets')return listTargets();
  if(m.type==='latestTarget')return latestTarget(m);
  if(m.type==='saveTarget')return saveTarget(m);
