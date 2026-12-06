@@ -55,7 +55,11 @@ async function forgetTarget(m){
 async function registerTarget(m){
  if(m.explicit!==true||!validAlias(m.alias)||!Number.isInteger(m.tabId))return err('REGISTRO NO AUTORIZADO');
  const tab=await chrome.tabs.get(m.tabId);const route=CMF4.route(tab.url);
- if(!route?.chat||tab.url!==m.url||!tab.active||tab.discarded||tab.frozen||locks.has(tab.id))return err('DESTINO NO DISPONIBLE');
+ if(!route?.chat)return err('CHAT SIN IDENTIDAD O SIN ACCESO; ABRÍ UNA CONVERSACIÓN EXISTENTE');
+ if(tab.url!==m.url)return err('LA DIRECCIÓN DEL CHAT CAMBIÓ; VOLVÉ A ABRIR EL POPUP');
+ if(!tab.active)return err('ACTIVÁ LA PESTAÑA DEL CHAT PARA REGISTRARLA');
+ if(tab.discarded||tab.frozen)return err('PESTAÑA SUSPENDIDA; ABRILA Y ESPERÁ QUE CARGUE');
+ if(locks.has(tab.id))return err('OPERACIÓN EN CURSO EN ESTA PESTAÑA');
  locks.add(tab.id);
  try{
  const [res]=await chrome.scripting.executeScript({target:{tabId:tab.id},files:['profiles.js','engine.js'],world:'ISOLATED'});
@@ -162,11 +166,11 @@ async function startPilot(m,epoch){
  if(m.explicit!==true||m.supervised!==true||!validAlias(m.alias)||!validTemplate(m.text))return err('PILOTO NO AUTORIZADO O FALTA MARCADOR');
  const old=await currentPilot();if(old&&await enabledPilot(old))return err('YA HAY UN PILOTO ACTIVO');
  const ts=await aliases(),t=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!t||t.chat!==m.chat||!await verifyTarget(t)||epoch!==pauseEpoch)return err('DESTINO CAMBIÓ O NO REGISTRADO');
- const token=CMF4.id('PILOT'),p={...t,alias:m.alias,token,active:true,phase:'STARTING',attempt:0,source:null,job:null,cfg:CMF4.config(m.cfg||{}),message:m.text};
+ const token=CMF4.id('PILOT'),p={...t,alias:m.alias,token,active:true,phase:'STARTING',attempt:0,source:'',job:'',cfg:CMF4.config(m.cfg||{}),message:m.text};
  await db.set({[pilotKey]:p});await chrome.storage.session.set({[pilotSession]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});
  if(epoch!==pauseEpoch||!await enabledPilot(p)){await stopPilotRecord(token,'PAUSE_DURING_START');return err('PILOTO PAUSADO');}
- const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:p.message,expected:'READY',cfg:p.cfg,explicit:true},{token,attempt:0,source:null});
- if(!r?.job||!r.report?.active){await stopPilotRecord(token,'SEED_NOT_CONFIRMED');return r;}
+ const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:p.message,expected:'READY',cfg:p.cfg,explicit:true},{token,attempt:0,source:''});
+ if(!r?.job||!r.report?.active){await stopPilotRecord(token,r?.report?.status==='PILOTO INVÁLIDO'?'SEED_INVALID_PROTOCOL':'SEED_NOT_CONFIRMED');return r;}
  return r;
 }
 async function stopPilotRecord(token,reason){
@@ -177,7 +181,7 @@ async function stopPilotRecord(token,reason){
 }
 async function pilotReservation(ctx,j,t){
  const p=await currentPilot();if(!await enabledPilot(p)||p.token!==ctx.token||!bindMatches(p,t))return null;
- if(ctx.attempt===0){if(p.phase!=='STARTING'||p.job!==null||ctx.source!==null)return null;}
+ if(ctx.attempt===0){if(p.phase!=='STARTING'||p.job!==''||ctx.source!=='')return null;}
  else if(p.phase!=='WATCHING'||p.job!==ctx.source||ctx.attempt!==p.attempt+1||ctx.attempt>2)return null;
  return {...p,phase:'WATCHING',stage:'GENERATION',attempt:ctx.attempt,source:ctx.source,job:j.id};
 }

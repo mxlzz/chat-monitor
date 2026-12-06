@@ -1,4 +1,4 @@
-Chat Monitor 0.7.1 — piloto supervisado, no versión definitiva.
+Chat Monitor 0.7.2 — piloto supervisado, no versión definitiva.
 Se preserva 0.6.1 y los permisos activeTab, scripting, storage. No endpoints privados, ni keepalive artificial, ni reintentos.
 1. Reemplazá archivos de la carpeta anterior y pulsá Recargar. Conservá respaldo 0.6.1. Reconectá un chat descartable existente con su alias (no una investigación activa).
 2. Escribí en Mensaje: Escribí tres oraciones breves de prueba. Terminá con este marcador exacto en un párrafo independiente, sin formato ni texto posterior: [[CM:READY:{{CM_NONCE}}]]
@@ -9,3 +9,5 @@ Se preserva 0.6.1 y los permisos activeTab, scripting, storage. No endpoints pri
 El cierre observable (marcador fresco, control de respuesta y Stop ausente) no certifica éxito interno; fallo silencioso idéntico puede ser indistinguible. El modo piloto se inicia solo por acción explícita, un chat y dos continuaciones máximo. Estos son límites del piloto, no del producto final.
 
 Corrección de registro: aviso inmediato junto al botón; si ya existe un alias del mismo chat, podés dejar el campo vacío para reconectarlo. No borra datos previos. Si falla, copiar solamente el aviso.
+
+0.7.2: mensaje y selección conservados localmente por chat. Diagnóstico de registro separado. Inicio sin null. No modifica piloto ya iniciado ni borra informes.

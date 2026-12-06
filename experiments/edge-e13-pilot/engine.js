@@ -76,7 +76,7 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
  }
 
  // Pilot authority is a one-use document lease plus a durable reservation from the worker.
- const validPilot=p=>p&&/^PILOT[A-F0-9]{16}$/.test(p.token)&&Number.isInteger(p.attempt)&&p.attempt>=0&&p.attempt<=2&&(p.attempt===0?p.source===null:typeof p.source==='string');
+ const validPilot=p=>p&&/^PILOT[A-F0-9]{16}$/.test(p.token)&&Number.isInteger(p.attempt)&&p.attempt>=0&&p.attempt<=2&&(p.attempt===0?p.source==='':typeof p.source==='string'&&/^OBS[A-F0-9]{16}$/.test(p.source));
  const event=(p,job,type,reason)=>{try{Promise.resolve(chrome.runtime.sendMessage({type,token:p.token,job,reason})).catch(()=>{});}catch{}};
  async function authorized(t){if(!validPilot(t.pilot))return false;const p=t.pilot;
   const a=await chrome.storage.local.get(pilotKey),b=await chrome.storage.local.get(cancelKey(p.token));const r=a[pilotKey];

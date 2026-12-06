@@ -37,7 +37,7 @@ async function nativeFixture(src){
    const t=tabs.get(spec.target.tabId);if(!t||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc");const w=t.w;
    if(spec.files){new w.Function("location","performance","navigator","setInterval","clearInterval","setTimeout","clearTimeout",src.profiles+"\n"+src.engine)(w.loc,{now:()=>w.clock},{onLine:true},()=>1,()=>{},w.fixtureSetTimeout,w.fixtureClearTimeout);return [{documentId:t.doc,frameId:0}];}
    if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:w.loc.href===spec.args[0]}];
-   const [action,url,job]=spec.args;if(action==="start")trace.push({tab:t.id,job:job.id});
+   const wire=JSON.parse(JSON.stringify(spec.args,(_k,v)=>v===null?undefined:v));const [action,url,job]=wire;if(action==="start")trace.push({tab:t.id,job:job.id});
    const result=await w.CMF6Engine.run(action,url,job);
    await Promise.resolve();await Promise.resolve();
    return [{documentId:t.doc,frameId:0,result:clone(result)}];
@@ -168,7 +168,7 @@ async function nativeFixture(src){
  };
  ok((await dispatch({type:"pilotStart",alias:"D",chat:"D",text:template,explicit:false,supervised:true})).status.includes("NO AUTORIZADO"),"no implicit pilot");
  const t=await seed("PILOT");
- const p0={...journal()};ok(p0.attempt===0&&p0.job===job().id,"seed reservation");
+ const p0={...journal()};ok(p0.attempt===0&&p0.job===job().id&&p0.source==="","seed reservation survives null stripping");
  ok((await message(t,{type:"pilotDue",token:p0.token,job:p0.job},{documentId:"WRONG"})).accepted===false,"wrong document rejected");
  ok(listener({type:"pilotDue",token:p0.token,job:p0.job},{url:"chrome-extension://fixture/popup.html"},()=>{})===false,"popup cannot request auto send");
  await finishPilot(t,"PILOT");ok((await pilotStatus()).status==="ESPERA DE 10 S","countdown visible");

@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.REGISTRATION.LOCAL",
+  "task": "H0.12.E13.F3.PILOT.WIRE.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -226,13 +226,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.REGISTRATION.LOCAL",
-    "description": "Titular recarga 0.7.1 en carpeta existente, abre chat descartable ya existente y registra/reconecta. Confirmar registro; si positivo, seguir piloto consentido; si negativo, comunicar aviso visible junto al botón. No borrar configuración ni repetir ensayos positivos.",
+    "task": "H0.12.E13.F3.PILOT.WIRE.CI",
+    "description": "Verificar CI 0.7.2 con simulación omisión null en inyección, borrador persistente y diagnósticos; empaquetar si pasa.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Registro real confirmado; piloto solo si registro correcto. Si falla, aviso exacto para causa concreta."
+    "acceptance": "Arranque protocolo sin null, dos ciclos fixture, persistencia de borrador y selección, diagnóstico separado y regresiones."
   },
-  "last_confirmed_base": "e8343e3f1d99cde16e5c381bc727760181fc044a",
-  "last_change": "854 CI positivas; 0.7.1 empaquetada, WAITING registro local.",
+  "last_confirmed_base": "1077a8bf04c4cb2962185a8083392675d9217b62",
+  "last_change": "Registro parcial y seed inválida NOT_SENT; probable omisión null corregida con sentinela string; borrador y selección persistentes; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -251,10 +251,9 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "waiting",
-      "scope": "0.7.1 corrección de feedback y compatibilidad de registro, CI positiva; causa local aún no confirmada",
-      "next": "H0.12.E13.F3.PILOT.REGISTRATION.LOCAL",
-      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
+      "status": "ready",
+      "scope": "0.7.2 corrige protocolo y UX, CI pendiente; piloto local no iniciado",
+      "next": "H0.12.E13.F3.PILOT.WIRE.CI"
     },
     "F4": {
       "status": "completed",

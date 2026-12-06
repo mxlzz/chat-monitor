@@ -469,3 +469,6 @@ Titular informa que no sucede nada. Defectos concretos de interfaz (aviso despla
 
 ## 2026-12-06 — E13 paquete correctivo 0.7.1
 Run 47642414587/job 146059560827 success: 854 aserciones (7 nuevas). ZIP 71124 bytes, blob dd0badaae7253b6a661983a9e2c68093d8cd7471, fuentes y CRC verificados. Corrección de feedback/compatibilidad; causa local no confirmada. WAITING registro local antes de piloto. Sin nuevos permisos.
+
+## 2026-12-06 — E13 0.7.2 protocolo y borradores
+Registro parcial; seed no iniciada. Hipótesis null omitido Chromium, sentinelas string y fixture de frontera. Diagnósticos separados y persistencia automática local. V8 63+24; CI pendiente.

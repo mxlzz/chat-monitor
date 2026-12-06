@@ -43,7 +43,7 @@ async function verify(profiles,engine,worker){
  ok((await reg("A",1)).status==="REGISTRADA","register A");
  ok((await reg("B",2)).status==="REGISTRADA","register B");
  ok((await reg("C",3)).status==="REGISTRADA","register C");
- ok((await reg("X",4)).status==="DESTINO NO DISPONIBLE","reject host");
+ ok((await reg("X",4)).status.includes("SIN IDENTIDAD"),"reject host");
  ok((await reg("D",5)).status==="DESTINO DUPLICADO","duplicate logical chat");
  ok((await reg("A",2)).status==="ALIAS YA ASIGNADO","alias immutable");
  tabs.get(1).active=false;tabs.get(2).active=false;
@@ -79,6 +79,8 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({type:"forgetTarget",alias:"B",chat:"B",explicit:true})).status==="ACCESO RETIRADO","remove shortcut");
  ok(!!local["cm046-report-"+b.job.id],"report survives removal");
  tabs.get(3).active=true;ok((await reg("C",3)).status==="REGISTRADA","reconnect C");const c=await send("C","new order");ok(c.report.active,"active C");ok((await dispatch({type:"forgetTarget",alias:"C",chat:"C",explicit:true})).status==="ACCESO RETIRADO","stop before remove");ok(local["cm046-report-"+c.job.id].active===false&&local["cm046-report-"+c.job.id].delivery==="UNCERTAIN","removal stops and preserves uncertainty");
+ const t1=tabs.get(1);t1.active=false;ok((await reg("A",1)).status.includes("ACTIVÁ"),"inactive diagnostic");t1.active=true;t1.frozen=true;ok((await reg("A",1)).status.includes("SUSPENDIDA"),"frozen diagnostic");delete t1.frozen;
+ ok((await dispatch({type:"registerTarget",alias:"A",tabId:1,url:"https://fixture.invalid/c/OTHER",explicit:true})).status.includes("DIRECCIÓN"),"changed URL diagnostic");
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
  const fromPopup=sender=>new Promise(resolve=>{if(!listener({type:"listTargets"},sender,resolve))resolve(null);});

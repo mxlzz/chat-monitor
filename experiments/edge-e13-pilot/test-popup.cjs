@@ -15,7 +15,8 @@ async function verifyPopup(profileSource,popupSource){
  if(m.type==="forgetTarget"){rows.splice(rows.indexOf(row),1);return {status:"ACCESO RETIRADO"};}
  return {status:m.type,active:false,terminal:"UNKNOWN"};}}};
  const navigator={clipboard:{writeText:async s=>{clip=s;}}};
- new Function("chrome","document","navigator","confirm","CMF4",popupSource)(chrome,document,navigator,()=>confirmed,g.CMF4);
+ const savedDrafts=new Map(),localStorage={getItem:k=>savedDrafts.get(k)??null,setItem:(k,v)=>savedDrafts.set(k,String(v)),removeItem:k=>savedDrafts.delete(k)};
+ const reopen=()=>new Function("chrome","document","navigator","confirm","CMF4","localStorage",popupSource)(chrome,document,navigator,()=>confirmed,g.CMF4,localStorage);reopen();
  for(let i=0;i<12;i++)await Promise.resolve();
  ok(calls[0].type==="listTargets"&&!calls.some(x=>x.type==="sendTarget"),"no automatic action");
  els.alias.value="A";registerReply="missing";await els.register.onclick();ok(els.notice.textContent.includes("no respondió")&&rows.length===0,"missing worker reply visible");
@@ -43,6 +44,8 @@ async function verifyPopup(profileSource,popupSource){
  await els.pilotStart.onclick();ok(calls.filter(x=>x.type==="pilotStart").length===pcount,"pilot confirmation required");
  confirmed=true;await els.pilotStart.onclick();const start=calls.findLast(x=>x.type==="pilotStart");ok(start?.supervised===true&&start.explicit===true&&start.alias==="B","explicit supervised start");
  await els.pilotPause.onclick();ok(calls.some(x=>x.type==="pilotPause"&&x.explicit===true),"explicit pause");
+ els.message.value="  Borrador sin enviar  ";els.message.oninput();els.message.value="Continuá";reopen();for(let i=0;i<30;i++)await Promise.resolve();ok(els.target.value==="B"&&els.message.value==="  Borrador sin enviar  ","draft and selection survive popup recreation");
+ els.message.value="";els.message.oninput();reopen();for(let i=0;i<30;i++)await Promise.resolve();ok(els.message.value==="","empty draft stays empty");
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
