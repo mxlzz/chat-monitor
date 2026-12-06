@@ -97,3 +97,6 @@ Adelantar únicamente módulo puro de política de continuación en fixture, sin
 
 ### 2026-12-06 — Reanudación funcional independiente tras confirmación del alcance
 Con procedencia atestiguada por propietario se cierra solicitud de aclaración personal específica. No confundir con autorización general. El bloqueo técnico F2 afecta R4, no la preparación de una integración candidata de R3 explícito ya aprobada en E12. Priorizar candidato único E13, sin autoenvío, permisos nuevos ni rediseño, agrupar aceptación y no repetir positivos. R4 sigue pendiente de evidencia discriminante; no alterar OBJECTIVE ni declarar producto terminado.
+
+### E13 — Propuesta de piloto supervisado (pendiente de decisión)
+Tras 0.6.1 positiva local, ciclo fixture y MV3 propio verificados, considerar una única prueba supervisada en chat descartable, dos continuaciones máximas y demora propuesta 10 s, con criterio de cierre observable correlacionado, sin certificar éxito interno. Requiere aceptación específica del titular del riesgo residual, integración/CI del coordinador entre worker/documento y paquete único; sin nuevo permiso ni ejecución por agente en cuenta real. No cambiar R4 definitivo, no imponer límites de piloto como límites de producto.

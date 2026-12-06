@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.ADAPTER.CI",
+  "task": "H0.12.E13.F3.PILOT.CONSENT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -121,7 +121,10 @@
     "H0.12.E13.F2.ROLLOUT.PACKAGE",
     "H0.12.E13.F2.ROLLOUT.LOCAL",
     "H0.12.E13.F3.CYCLE.FIXTURE",
-    "H0.12.E13.F3.CYCLE.CI"
+    "H0.12.E13.F3.CYCLE.CI",
+    "H0.12.E13.F3.PILOT.ADAPTER.PREP",
+    "H0.12.E13.F3.PILOT.ADAPTER.CI",
+    "H0.12.E13.F3.PILOT.ADAPTER.MV3"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -210,7 +213,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "R3 positivo comunicado; cierre estructural nuevo adquirido en 0.6.1; ciclo completo verificado en fixture (123 aserciones, oráculo/tiempo/storage simulados). R4 real pendiente de adaptador lifecycle, persistencia y suficiencia operacional/piloto específico. No garantía universal de terminal. Permiso personal atestiguado, UI congelada."
+    "R3 positivo comunicado; cierre estructural 0.6.1 adquirido; ciclo fixture y adaptador continuo verificados; MV3 propio 11 aserciones de temporizador/storage/reinicio positivas. R4 real pendiente de decisión específica de piloto, coordinador worker/documento y aceptación. Oráculo real de éxito no establecido, riesgo residual de fallo silencioso. Permiso personal atestiguado, UI congelada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -218,13 +221,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.ADAPTER.CI",
-    "description": "Verificar ejecución MV3 propia y regresiones, corregir defectos concretos. Sin host real; si no se acredita, registrar bloqueo y decidir piloto.",
-    "expected_evidence": "evidence/H0.12-e13-f3-pilot-adapter.md",
-    "acceptance": "Lease creado antes de cierre de observador, mutación transitoria en handoff y gap bloquean, guardia consume una vez, ciclo y reserva en storage fixture sin regresiones."
+    "task": "H0.12.E13.F3.PILOT.CONSENT",
+    "description": "Titular: aprobar o rechazar alcance de un piloto supervisado en un chat descartable existente, máximo dos continuaciones, demora propuesta 10 s, READY/desafío fresco y señal estructural, reconocer residual de fallo silencioso indistinguible. Sin nuevas consultas de permiso. Si aprueba, integrar coordinador MV3 y guardia en candidata única, validar y empaquetar; no activar desde agente ni ampliar permisos. No declarar R4 definitivo.",
+    "expected_evidence": "evidence/H0.12-e13-f3-pilot-adapter.md (decisión específica y ruta de integración)",
+    "acceptance": "Decisión explícita del titular sobre piloto acotado y criterio observable; separar validación de piloto de certificación de R4, conservar 0.6.1 hasta candidato verificado."
   },
-  "last_confirmed_base": "d7a6dbe418bfa21352c4b43e50b1052de764bd4d",
-  "last_change": "677 regresiones aprobadas; ensayo MV3 inicial inconcluso por timeout sin resultado, ajuste arranque/diagnóstico del harness pendiente CI.",
+  "last_confirmed_base": "4bf53a6746e7b2075c5f2991ab6d4c41b5a0bb0a",
+  "last_change": "688/688 CI (incluye 11 MV3 reales propias); WAITING decisión piloto acotado, no nueva versión.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -243,9 +246,10 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "Adaptador continuo integrado en fixture nativo, CI pendiente; no instalación real",
-      "next": "H0.12.E13.F3.PILOT.ADAPTER.CI"
+      "status": "waiting",
+      "scope": "Lifecycle y persistencia en extensión propia verificados; integración de coordinador real y piloto supervisado pendientes de decisión específica",
+      "next": "H0.12.E13.F3.PILOT.CONSENT",
+      "evidence": "evidence/H0.12-e13-f3-pilot-adapter.md"
     },
     "F4": {
       "status": "completed",
