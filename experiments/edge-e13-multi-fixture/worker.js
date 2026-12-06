@@ -56,7 +56,7 @@ async function renameTarget(m){
  if(t&&locks.has(t.tabId))return err('OPERACIÓN EN CURSO');
  const nextPrefs={...prefs,[m.name]:prefs[m.alias]},nextTs={...ts};delete nextPrefs[m.alias];
  if(t){Object.defineProperty(nextTs,m.name,{value:t,enumerable:true,configurable:true,writable:true});delete nextTs[m.alias];}
- await db.set({[prefsKey]:nextPrefs});await chrome.storage.session.set({[targetKey]:nextTs});
+ await db.set({[prefsKey]:nextPrefs});try{await chrome.storage.session.set({[targetKey]:nextTs});}catch{try{await db.set({[prefsKey]:prefs});}catch{}return err('NO SE PUDO CONFIRMAR EL RENOMBRADO; RECONECTÁ EL CHAT');}
  return err('NOMBRE ACTUALIZADO');});
 }
 async function forgetTarget(m){
@@ -92,11 +92,11 @@ async function registerTarget(m){
  return await indexTxn(async()=>{const targets=await aliases(),prefs=await get(prefsKey)||{};const prior=Object.hasOwn(targets,m.alias)?targets[m.alias]:null,existing=Object.hasOwn(prefs,m.alias)?prefs[m.alias]:null;
  if((prior&&prior.chat!==entry.chat)||(existing&&existing.chat!==entry.chat))return err('ALIAS YA ASIGNADO');
  if(prior&&prior.tabId!==entry.tabId&&await verifyTarget(prior))return err('DESTINO YA REGISTRADO EN OTRA PESTAÑA');
- if(Object.entries(targets).some(([a,t])=>a!==m.alias&&(t.chat===entry.chat||t.tabId===entry.tabId))||Object.entries(prefs).some(([a,t])=>a!==m.alias&&t.chat===entry.chat))return err('DESTINO DUPLICADO');
+ if(Object.entries(targets).some(([a,t])=>a!==m.alias&&(t.chat===entry.chat||t.tabId===entry.tabId)&&!(t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat))||Object.entries(prefs).some(([a,t])=>a!==m.alias&&t.chat===entry.chat))return err('DESTINO DUPLICADO');
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
  await db.set({[prefsKey]:{...prefs,[m.alias]:{chat:entry.chat,url:entry.url,message:existing?.message||'Continuá',expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||{delayMs:10000,limit:2}}}});
- await chrome.storage.session.set({[targetKey]:{...targets,[m.alias]:entry}});return {status:'REGISTRADA',alias:m.alias};});
+ const next={...targets,[m.alias]:entry};for(const [a,t] of Object.entries(targets))if(a!==m.alias&&t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat)delete next[a];await chrome.storage.session.set({[targetKey]:next});return {status:'REGISTRADA',alias:m.alias};});
  }catch(e){return err(e?.message==='DOCUMENT_TIMEOUT'?'EL DOCUMENTO NO RESPONDE; POSIBLE SUSPENSIÓN REAL DEL NAVEGADOR':'NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
 }
 async function reconcileTarget(m,t,tab){
@@ -137,8 +137,9 @@ async function dispatch(m,pilot=null){
  let registered=null;
  if(['sendTarget','observeTarget','statusTarget','stopTarget','reconcileTarget'].includes(m.type)){
   if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
-  const targets=await aliases();registered=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
+  const targets=await aliases(),prefs=await get(prefsKey)||{};registered=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
   if(registered&&registered.chat!==m.chat)return err('DESTINO CAMBIÓ');
+  if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');
   const tab=await verifyTarget(registered);if(!tab)return err('DESTINO CAMBIÓ O NO REGISTRADO');
   if(m.type==='reconcileTarget')return reconcileTarget(m,registered,tab);
   if(m.type==='sendTarget'&&(m.explicit!==true||typeof m.text!=='string'||!m.text.trim()))return err('ORDEN NO AUTORIZADA O TEXTO VACÍO');
@@ -154,7 +155,8 @@ async function dispatch(m,pilot=null){
  const tab=await chrome.tabs.get(m.tabId);if(!CMF4.route(tab.url)||tab.url!==m.url)return err('DESTINO CAMBIÓ O NO ADMITIDO');
  if(locks.has(tab.id)){if(m.type==='stop')return err('OPERACIÓN EN CURSO; DETENÉ LA GENERACIÓN DESDE EL CHAT SI ES NECESARIO');return err('OPERACIÓN EN CURSO');}locks.add(tab.id);
  try{
-  const currentTargets=await aliases(),current=Object.hasOwn(currentTargets,m.alias)?currentTargets[m.alias]:null;
+  const currentTargets=await aliases(),currentPrefs=await get(prefsKey)||{},current=Object.hasOwn(currentTargets,m.alias)?currentTargets[m.alias]:null;
+  if(!Object.hasOwn(currentPrefs,m.alias)||currentPrefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ O NO REGISTRADO');
   if(!current||current.chat!==registered.chat||current.tabId!==registered.tabId||current.documentId!==registered.documentId||current.url!==registered.url)return err('DESTINO CAMBIÓ O NO REGISTRADO');
   let j=await currentJob(tab.id);if(j&&(j.chat!==registered.chat||j.documentId!==registered.documentId))j=null;let r=j?await status(tab,j):null;
   if(m.type==='status')return {job:j,report:r?(r.active?r:{...r,archived:true}):err('SIN PRUEBA')};

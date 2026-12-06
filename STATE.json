@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.TEST",
+  "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -236,13 +236,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.TEST",
-    "description": "Completar regresiones específicas de coordinador multidestino y DOM en fixture, incluida carrera pausa global, reserva, renombrado y pérdida de sesión. Integrar UI mínima y pruebas de frontera popup. Sin host real ni ZIP.",
+    "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
+    "description": "Verificar CI exacta de suite DOM multidestino; corregir negativos. Integrar popup mínimo y pruebas de frontera, pausa global, pérdida de sesión, renombrado. No activar host real ni publicar ZIP.",
     "expected_evidence": "evidence/H0.12-e13-f3-multidestination.md",
     "acceptance": "Dos sesiones independientes en fixture, parámetros configurables finitos, pausa individual/global, no envío cruzado o duplicado, desconexión/reinicio y cierre observable; nombres legibles; conservar permisos; piloto real ampliado requiere aceptación específica."
   },
-  "last_confirmed_base": "312188aed4bb1b8d4cafe1ada82227df44668770",
-  "last_change": "Copia aislada de coordinador/motor preparada; 74 regresiones worker positivas en V8; pruebas multidestino específicas, DOM y UI pendientes.",
+  "last_confirmed_base": "bd0e11dfa160e3d939028e368385c1005fd52781",
+  "last_change": "Suite DOM multidestino incorporada al CI, sintaxis válida, 74 regresiones worker V8; CI y popup pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -262,8 +262,8 @@
     },
     "F3": {
       "status": "ready",
-      "scope": "Coordinador y motor por chat en fixture, pruebas específicas/DOM/UI pendientes",
-      "next": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.TEST",
+      "scope": "Coordinador fixture y suite DOM preparados, CI y popup pendientes",
+      "next": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
       "evidence": "evidence/H0.12-e13-f3-multidestination.md"
     },
     "F4": {

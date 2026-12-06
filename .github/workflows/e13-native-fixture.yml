@@ -9,6 +9,7 @@ on:
       - 'experiments/e13-cycle-fixture/**'
       - 'experiments/e13-pilot-adapter/**'
       - 'experiments/edge-e13-pilot/**'
+      - 'experiments/edge-e13-multi-fixture/**'
       - '.github/workflows/e13-native-fixture.yml'
 permissions: {}
 jobs:
@@ -43,6 +44,9 @@ jobs:
           node experiments/edge-e13-pilot/test-core.cjs
           CHROME_BIN=google-chrome node experiments/edge-e13-pilot/test-native.cjs
           node experiments/edge-e13-pilot/test-popup.cjs
+          node experiments/e13-functional-core-offline/test-multi-config.cjs
+          node experiments/edge-e13-multi-fixture/test-core.cjs
+          CHROME_BIN=google-chrome node experiments/edge-e13-multi-fixture/test-native.cjs
       - name: Verify earlier standalone MV3 lifecycle regression
         shell: bash
         run: |

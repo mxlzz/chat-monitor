@@ -505,3 +505,6 @@ Titular confirma registro 0.7.5 positivo. Se implementa alias con espacios y til
 
 ## 2026-12-06 — E13 coordinador multidestino fixture
 Copia aislada por chat, demora/límite configurables, cancelación y renombrado; 74 worker V8 positivas. Pruebas específicas, DOM y UI pendientes; sin manifest ni ZIP. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).
+
+## 2026-12-06 — E13 suite DOM multidestino preparada
+Se agrupan regresiones anteriores y nuevos recorridos aislados en CI; 74 worker V8 positivas, CI pendiente. Renombrado con contraste de identidad y recuperación explícita ante fallo parcial. Sin host real ni ZIP.
