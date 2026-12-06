@@ -400,3 +400,6 @@ Informe completo revisado: generación y detención manual reconocidas, interrup
 
 ## 2026-12-06 — E13 corrección de cierre de cancelación
 Se incorpora cierre explícito CANCELADA POR USUARIO y cierre interrumpido sin éxito al núcleo offline, con contraste de READY antes de cancelar y ausencia de marcador en harness nativo (callback confiable simulado). Sin manifest/host real ni UI. Sintaxis verificada, CI pendiente. Suficiencia residual: cancelación visible no descarta interrupción silenciosa indistinguible. Procedencia aún pendiente. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-06 — E13 regresión de cierre aprobada
+Run 47634299912 / job 146033749290 success: 41+105+40, 12 nuevas aserciones nativas con callback humano simulado. Cierre de cancelación offline aceptado. No nueva versión ni cambios de UI. F2 sigue sin discriminar fallos silenciosos y sin procedencia acreditada; WAITING, no repetir diagnósticos. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
