@@ -475,3 +475,6 @@ Registro parcial; seed no iniciada. Hipótesis null omitido Chromium, sentinelas
 
 ## 2026-12-06 — E13 paquete 0.7.2
 Run 47643694095 primer intento timeout de Chromium previo a candidata; reejecución exacta job 146063903484 success, 859 aserciones (688+63+84+24). ZIP 72488 bytes, blob 0306cc5077f0aa0e16805699772be74ac795bdaf, fuente/CRC/directorio verificados. Protocolo sin null, borradores y diagnósticos; causa local no confirmada. Sin permisos nuevos ni modificación de límites. WAITING prueba local.
+
+## 2026-12-06 — E13 primer envío piloto real positivo
+Titular confirma seed 0.7.2 enviada, ninguna continuación. Avance respecto de rechazo previo, no R4 completo. WAITING estado/motivo del intento existente, sin repetición ni ZIP por hipótesis. [Evidencia](evidence/H0.12-e13-f3-pilot-real-candidate.md).

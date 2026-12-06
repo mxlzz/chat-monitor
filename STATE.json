@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.WIRE.LOCAL",
+  "task": "H0.12.E13.F3.PILOT.COUNTDOWN.DIAG",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -129,7 +129,8 @@
     "H0.12.E13.F3.PILOT.COORDINATOR.CI",
     "H0.12.E13.F3.PILOT.PACKAGE",
     "H0.12.E13.F3.PILOT.REGISTRATION.CI",
-    "H0.12.E13.F3.PILOT.WIRE.CI"
+    "H0.12.E13.F3.PILOT.WIRE.CI",
+    "H0.12.E13.F3.PILOT.SEED.LOCAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -227,13 +228,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.WIRE.LOCAL",
-    "description": "Titular recarga 0.7.2, reconecta chat descartable, verifica borrador al reabrir popup e inicia piloto ya consentido. Si falla registro informar causa nueva; si piloto falla aportar informe. No repetir positivos ni borrar historial.",
+    "task": "H0.12.E13.F3.PILOT.COUNTDOWN.DIAG",
+    "description": "Titular informa estado de piloto/motivo tras Actualizar estado del intento existente 0.7.2, con informe solo si necesario. Seed enviada positiva; no repetir ni reinstalar. Aislar rechazo durante cierre, espera o preflight y corregir según evidencia.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Persistencia borrador y selección, registro y envío inicial real, dos continuaciones de 10 s sin duplicados y detención al límite, o diagnóstico concreto."
+    "acceptance": "Motivo localizado y corrección focalizada, sin relajar identidad o controles materiales ni afirmar éxito a partir de simulación."
   },
-  "last_confirmed_base": "ce25092bb7230b28f6985d4119f6ee9c31e517ac",
-  "last_change": "859 CI positivas tras reejecución por timeout de Chromium; 0.7.2 empaquetada, WAITING contraste local.",
+  "last_confirmed_base": "a22c36c35811c1491e512caafa06dc88969d482b",
+  "last_change": "0.7.2 envío inicial positivo, no continuación; WAITING motivo de detención del intento existente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -253,8 +254,8 @@
     },
     "F3": {
       "status": "waiting",
-      "scope": "0.7.2 CI positiva con serialización simulada; piloto real pendiente",
-      "next": "H0.12.E13.F3.PILOT.WIRE.LOCAL",
+      "scope": "0.7.2 seed local positiva comunicada; ninguna continuación; diagnóstico del coordinador pendiente",
+      "next": "H0.12.E13.F3.PILOT.COUNTDOWN.DIAG",
       "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
     },
     "F4": {
