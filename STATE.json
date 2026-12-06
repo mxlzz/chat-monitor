@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.CYCLE.CI",
+  "task": "H0.12.E13.F3.PILOT.ADAPTER.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -119,7 +119,9 @@
     "H0.12.E13.F2.TERMINAL.DECISION",
     "H0.12.E13.F2.ROLLOUT.CI",
     "H0.12.E13.F2.ROLLOUT.PACKAGE",
-    "H0.12.E13.F2.ROLLOUT.LOCAL"
+    "H0.12.E13.F2.ROLLOUT.LOCAL",
+    "H0.12.E13.F3.CYCLE.FIXTURE",
+    "H0.12.E13.F3.CYCLE.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -207,7 +209,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "R3 positivo comunicado en 0.6.0, señal de cierre estructural nueva adquirida en 0.6.1. R4 real pendiente: suficiencia operacional, ciclo de vida/persistencia/preflight y piloto autorizado. Fallo silencioso indistinguible no descartado. Permiso personal atestiguado, UI congelada."
+    "R3 positivo comunicado; cierre estructural nuevo adquirido en 0.6.1; ciclo completo verificado en fixture (123 aserciones, oráculo/tiempo/storage simulados). R4 real pendiente de adaptador lifecycle, persistencia y suficiencia operacional/piloto específico. No garantía universal de terminal. Permiso personal atestiguado, UI congelada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -215,13 +217,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.CYCLE.CI",
-    "description": "Verificar CI del ciclo fixture, corregir fallos concretos y auditar límites. No host real, no modificar 0.6.1. Evaluar decisión de piloto posterior.",
-    "expected_evidence": "evidence/H0.12-e13-f3-cycle-fixture.md",
-    "acceptance": "Ciclo acotado y regresiones, reserva durable simulada, no duplicados, cancelación y reinicio, rechazo de error con footer sin oráculo de éxito."
+    "task": "H0.12.E13.F3.PILOT.ADAPTER.PREP",
+    "description": "Preparar adaptador único de piloto con observación viva sin vacío, persistencia y preflight/guardia de clic, sin permisos nuevos ni activar ChatGPT. Evaluar criterio de cierre operacional y residual sin usar oráculo sintético como éxito real. Validar en entorno propio, antes de solicitar consentimiento específico de piloto acotado. No repetir pruebas positivas ni alterar interfaz definitiva.",
+    "expected_evidence": "evidence/H0.12-e13-f3-pilot-adapter.md",
+    "acceptance": "Preparación verificable y separación de observación/certificación, vigilancia continua, reserva persistente, pausa y revalidación ante suspensión; sin ciclo real hasta decisión de suficiencia y consentimiento específico."
   },
-  "last_confirmed_base": "231d2da734bc8dd3d5b20a523c5f319fc174e414",
-  "last_change": "CI inicial 520 comprobaciones; revisión de eventos durante espera, armado vivo y conciliación explícita, CI final pendiente.",
+  "last_confirmed_base": "dc49017e4e9b5597c1bf879e8f6b4ce25d083305",
+  "last_change": "543/543 CI, 123 ciclo fixture. READY preparación de adaptador de piloto sin activación real.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -241,8 +243,9 @@
     },
     "F3": {
       "status": "ready",
-      "scope": "Ciclo completo en fixture con política original, reloj/almacenamiento simulados y transporte nativo aislado; CI pendiente",
-      "next": "H0.12.E13.F3.CYCLE.CI"
+      "scope": "Ciclo fixture verificado, 123 aserciones; preparar adaptador piloto con lifecycle continuo y persistencia real, sin activar host",
+      "next": "H0.12.E13.F3.PILOT.ADAPTER.PREP",
+      "evidence": "evidence/H0.12-e13-f3-cycle-fixture.md"
     },
     "F4": {
       "status": "completed",
