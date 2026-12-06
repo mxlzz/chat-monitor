@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.ADAPTER.PREP",
+  "task": "H0.12.E13.F3.PILOT.ADAPTER.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -185,7 +185,8 @@
     "evidence/H0.12-e13-f2-authority-terminal.md",
     "evidence/H0.12-e13-f4-explicit-candidate.md",
     "evidence/H0.12-e13-f2-rollout-terminal.md",
-    "evidence/H0.12-e13-f3-cycle-fixture.md"
+    "evidence/H0.12-e13-f3-cycle-fixture.md",
+    "evidence/H0.12-e13-f3-pilot-adapter.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -217,13 +218,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.ADAPTER.PREP",
-    "description": "Preparar adaptador único de piloto con observación viva sin vacío, persistencia y preflight/guardia de clic, sin permisos nuevos ni activar ChatGPT. Evaluar criterio de cierre operacional y residual sin usar oráculo sintético como éxito real. Validar en entorno propio, antes de solicitar consentimiento específico de piloto acotado. No repetir pruebas positivas ni alterar interfaz definitiva.",
+    "task": "H0.12.E13.F3.PILOT.ADAPTER.CI",
+    "description": "Verificar CI de handoff continuo y guardia, corregir defectos; no promover oráculo sintético ni activar host. Decidir alcance de piloto.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-adapter.md",
-    "acceptance": "Preparación verificable y separación de observación/certificación, vigilancia continua, reserva persistente, pausa y revalidación ante suspensión; sin ciclo real hasta decisión de suficiencia y consentimiento específico."
+    "acceptance": "Lease creado antes de cierre de observador, mutación transitoria en handoff y gap bloquean, guardia consume una vez, ciclo y reserva en storage fixture sin regresiones."
   },
-  "last_confirmed_base": "dc49017e4e9b5597c1bf879e8f6b4ce25d083305",
-  "last_change": "543/543 CI, 123 ciclo fixture. READY preparación de adaptador de piloto sin activación real.",
+  "last_confirmed_base": "cf5142770b3db88320c0d08af5f61b3565366883",
+  "last_change": "Adaptador piloto continuo preparado solo fixture; intento de prueba MV3 local no obtuvo service worker; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -243,9 +244,8 @@
     },
     "F3": {
       "status": "ready",
-      "scope": "Ciclo fixture verificado, 123 aserciones; preparar adaptador piloto con lifecycle continuo y persistencia real, sin activar host",
-      "next": "H0.12.E13.F3.PILOT.ADAPTER.PREP",
-      "evidence": "evidence/H0.12-e13-f3-cycle-fixture.md"
+      "scope": "Adaptador continuo integrado en fixture nativo, CI pendiente; no instalación real",
+      "next": "H0.12.E13.F3.PILOT.ADAPTER.CI"
     },
     "F4": {
       "status": "completed",
