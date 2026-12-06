@@ -508,3 +508,6 @@ Copia aislada por chat, demora/límite configurables, cancelación y renombrado;
 
 ## 2026-12-06 — E13 suite DOM multidestino preparada
 Se agrupan regresiones anteriores y nuevos recorridos aislados en CI; 74 worker V8 positivas, CI pendiente. Renombrado con contraste de identidad y recuperación explícita ante fallo parcial. Sin host real ni ZIP.
+
+## 2026-12-06 — E13 interfaz mínima multidestino fixture
+30 aserciones popup V8 positivas; UI de operación/configuración integrada solo en fixture. CI exacta y pruebas DOM/lifecycle pendientes. No manifest ni ZIP.

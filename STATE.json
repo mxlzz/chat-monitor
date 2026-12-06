@@ -237,12 +237,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
-    "description": "Verificar CI exacta de suite DOM multidestino; corregir negativos. Integrar popup mínimo y pruebas de frontera, pausa global, pérdida de sesión, renombrado. No activar host real ni publicar ZIP.",
+    "description": "Verificar CI exacta del coordinador, suite DOM y popup; resolver negativos, probar carreras globales y fallo parcial de renombrado, contrastar persistencia/reinicio real antes de preparar candidata. Sin host real ni ZIP.",
     "expected_evidence": "evidence/H0.12-e13-f3-multidestination.md",
     "acceptance": "Dos sesiones independientes en fixture, parámetros configurables finitos, pausa individual/global, no envío cruzado o duplicado, desconexión/reinicio y cierre observable; nombres legibles; conservar permisos; piloto real ampliado requiere aceptación específica."
   },
-  "last_confirmed_base": "bd0e11dfa160e3d939028e368385c1005fd52781",
-  "last_change": "Suite DOM multidestino incorporada al CI, sintaxis válida, 74 regresiones worker V8; CI y popup pendientes.",
+  "last_confirmed_base": "0cf6b6b9cf7c55eabee78f8a8e14bded23ad6774",
+  "last_change": "Popup mínimo de fixture integrado; 30 comprobaciones V8; CI agrupada pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -262,7 +262,7 @@
     },
     "F3": {
       "status": "ready",
-      "scope": "Coordinador fixture y suite DOM preparados, CI y popup pendientes",
+      "scope": "Coordinador y popup fixture integrados; aceptación DOM/lifecycle/CI pendientes",
       "next": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
       "evidence": "evidence/H0.12-e13-f3-multidestination.md"
     },
