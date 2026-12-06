@@ -82,3 +82,5 @@ E4: resultado real positivo reportado por propietario en escritura y envío. Fal
 [F7 — Auditoría UI y marcadores](audits/A-E13-011-product-ui-marker-review.md): referencias NN/g, Linear, Carbon, Primer, WCAG y Chrome; lista comparable, divulgación progresiva, estado legible y popup compacto. No dependencia nueva; diseño conceptual, sin inspección de sesión real.
 
 [F9 — Propuesta de recuperación e intervenciones](audits/A-E13-0121-approval-and-recovery-proposal.md): separar aviso y pérdida, autorización predelegada, payload opcional y límites de extracción. Pendiente decisión y permiso; no implementar integración real.
+
+[Auditoría Antigravity 1.0.0](audits/A-E13-ANTIGRAVITY-100-comparison.md): modularidad y diseño aprovechables, panel lateral, backup, proyectos; regresiones de protocolo, espera, retención, exactitud y privacidad. Reutilización selectiva, no sustituir motor 0.12.x.

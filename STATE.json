@@ -268,7 +268,8 @@
     "audits/A-E13-011-product-ui-marker-review.md",
     "evidence/H0.12-e13-f7-waiting-navigation.md",
     "evidence/H0.12-e13-f8-compact-protocol.md",
-    "audits/A-E13-0121-approval-and-recovery-proposal.md"
+    "audits/A-E13-0121-approval-and-recovery-proposal.md",
+    "audits/A-E13-ANTIGRAVITY-100-comparison.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -276,7 +277,8 @@
     "audits/A-E13-functional.md",
     "audits/A-E13-CLAUDE-011-comparison.md",
     "audits/A-E13-011-product-ui-marker-review.md",
-    "audits/A-E13-0121-approval-and-recovery-proposal.md"
+    "audits/A-E13-0121-approval-and-recovery-proposal.md",
+    "audits/A-E13-ANTIGRAVITY-100-comparison.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -308,8 +310,8 @@
     "expected_evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
     "acceptance": "Popup utilizable en extensión real o fixture MV3; espera previa sin envío durante generación, pausa y revalidación, protocolo compacto/recordatorio/legado en DOM, regresiones positivas. Contraste de recuperación transitoria, frontera 30 min, pérdida real, pausa y no duplicación."
   },
-  "last_confirmed_base": "457a20452642c01615f35d80d6033c106224a7bb",
-  "last_change": "Evaluación conceptual de recuperación y aprobaciones/novedades; F8 sigue pendiente, F9 propuesta no aprobada ni implementada.",
+  "last_confirmed_base": "fca1dd5625c2a7f5b00f51c38fbfc2588e17001d",
+  "last_change": "Auditoría Antigravity 1.0.0: arquitectura/UI aprovechables, 19 hallazgos, 13 comprobaciones sintéticas; no integrar automáticamente. F8 sigue READY.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
