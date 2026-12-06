@@ -397,3 +397,6 @@ Resultado puntual de marcador ausente no contiene traza de cancelación. El cód
 
 ## 2026-12-06 — E13 F2 contraste negativo satisfactorio
 Informe completo revisado: generación y detención manual reconocidas, interrupción registrada, sin habilitar envío. Observador seguía activo sin marcador; no acredita éxito terminal ni cobertura de fallos silenciosos. Criterio específico satisfecho, no repetir. Sin código ni datos de ejecución publicados. WAITING procedencia y suficiencia terminal. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-06 — E13 corrección de cierre de cancelación
+Se incorpora cierre explícito CANCELADA POR USUARIO y cierre interrumpido sin éxito al núcleo offline, con contraste de READY antes de cancelar y ausencia de marcador en harness nativo (callback confiable simulado). Sin manifest/host real ni UI. Sintaxis verificada, CI pendiente. Suficiencia residual: cancelación visible no descarta interrupción silenciosa indistinguible. Procedencia aún pendiente. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).

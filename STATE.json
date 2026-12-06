@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
+  "task": "H0.12.E13.F2.CANCEL.CLOSURE.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -202,22 +202,23 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
-    "description": "Contraste de cancelación manual satisfecho; no repetirlo. Confirmar procedencia de la aclaración favorable (soporte oficial, sin otra consulta idéntica); reevaluar suficiencia operativa de señales y límites residuales antes de integrar R4. No activar ciclos mientras no se satisfaga criterio.",
-    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y decisión de suficiencia)",
-    "acceptance": "Procedencia y alcance acreditados; decisión justificada sobre discriminante terminal, sin confundir cancelación visible con cobertura de fallos silenciosos."
+    "task": "H0.12.E13.F2.CANCEL.CLOSURE.CI",
+    "description": "Comprobar CI del cierre explícito de cancelación del motor E13. Si positivo, guardar resultado, cerrar corrección y mantener F2/R4 en espera de procedencia y discriminante suficiente; no repetir pruebas del propietario.",
+    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (resultado CI)",
+    "acceptance": "Cancelación con y sin marcador cierra observador sin éxito ni reintento, regresiones previas positivas, no host real."
   },
-  "last_confirmed_base": "cb719acbcd2e936fc1b6ade7e5ceeb2f5be51c40",
-  "last_change": "Contraste manual de cancelación positivo, no repetir; observación activa sin marcador, terminal desconocido. WAITING procedencia y decisión terminal.",
+  "last_confirmed_base": "7f43c2ae17a2879cec244157c53f9efc7310782b",
+  "last_change": "Evaluación de suficiencia y corrección offline de cierre de cancelación; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
-      "status": "completed",
-      "evidence": "evidence/H0.12-e13-f1-native.md"
+      "status": "ready",
+      "next": "H0.12.E13.F2.CANCEL.CLOSURE.CI",
+      "scope": "Corrección offline de cierre de cancelación"
     },
     "F2": {
       "status": "waiting",
-      "reason": "Cancelación visible reconocida: contraste negativo satisfecho. Falta confirmar procedencia de aclaración y cerrar suficiencia terminal; R4 deshabilitado."
+      "reason": "Cancelación visible contrastada; no acredita fallos silenciosos ni procedencia. R4 no activado."
     },
     "UI": {
       "status": "deferred",

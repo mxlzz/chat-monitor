@@ -12,6 +12,11 @@ async function nativeFixture(src){
    const w=iframe.contentWindow,d=w.document;
    d.open();d.write('<!doctype html><html><body><main></main><form><textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Send">Send</button></form></body></html>');d.close();
    w.loc={href:url};w.clock=0;w.sent=[];w.chrome={storage:{local:db}};
+   // Capture the actual engine's DOM click listener solely to simulate trusted input.
+   // No trusted event is forged on any real site; this is a fixture callback test.
+   const nativeAdd=d.addEventListener.bind(d),nativeRemove=d.removeEventListener.bind(d);
+   d.addEventListener=(type,fn,...rest)=>{if(type==="click")w.fixtureClick=fn;return nativeAdd(type,fn,...rest);};
+   d.removeEventListener=(type,fn,...rest)=>{if(type==="click"&&w.fixtureClick===fn)w.fixtureClick=null;return nativeRemove(type,fn,...rest);};
    d.querySelector("form").addEventListener("submit",ev=>{
      ev.preventDefault();const ed=d.querySelector("textarea");w.sent.push(ed.value);ed.value="";
      const stop=d.createElement("button");stop.type="button";stop.setAttribute("aria-label","Stop");stop.id="stop";stop.textContent="Stop";d.querySelector("form").append(stop);
@@ -76,6 +81,32 @@ async function nativeFixture(src){
  a.doc=old;
  dispatch=boot();
  ok((await send("A","no restart retry")).status.includes("INCIERTA")&&a.w.sent.length===2,"restart uncertain latch");
+ // Explicit cancellation after a fresh marker: exercise the actual engine handler.
+ c.w.document.querySelector("textarea").value="";
+ const cancel=await send("C","cancel fixture {{CM_NONCE}}");
+ ok(cancel.report.active&&cancel.report.observedGeneration,"cancel case generation");
+ marker(c,"READY",cancel.job.challenge);
+ r=await tick(c,"C",350);ok(r.match&&r.active,"ready before cancel");
+ const stop=c.w.document.querySelector("#stop");
+ stop.click(); // synthetic DOM event: must not be treated as trusted intervention
+ r=(await status("C")).report;ok(r.active&&!r.interrupted,"untrusted click ignored");
+ const cancelHandler=c.w.fixtureClick;ok(typeof cancelHandler==="function","actual click listener installed");
+ cancelHandler({isTrusted:true,target:stop}); // synthetic callback input only
+ end(c);await Promise.resolve();await Promise.resolve();
+ r=(await status("C")).report;
+ ok(!r.active&&r.status==="CANCELADA POR USUARIO"&&r.interrupted,"cancel closes observer");
+ ok(r.trace.some(x=>x.event==="DETENER MANUAL")&&r.trace.some(x=>x.event==="FIN"),"cancel event and closure");
+ ok(r.terminal==="UNKNOWN"&&r.maySend===false&&r.delivery==="UNCERTAIN"&&!r.captured,"no success from READY before cancellation");
+ ok(c.w.fixtureClick===null,"listener removed");
+ ok((await send("C","retry")).status.includes("INCIERTA")&&c.w.sent.length===1,"canceled order not retried");
+ // Reconcile explicitly, then verify canceled observation without a marker.
+ ok((await dispatch({type:"reconcileTarget",alias:"C",humanVerified:true})).status==="ENTREGA CONCILIADA","explicit reconciliation C");
+ const c2=await send("C","without marker");
+ ok(c2.report.active&&c2.report.observedGeneration,"second case generation");
+ c.w.fixtureClick({isTrusted:true,target:c.w.document.querySelector("#stop")});end(c);
+ await Promise.resolve();await Promise.resolve();
+ r=(await status("C")).report;
+ ok(!r.active&&r.interrupted&&r.status==="CANCELADA POR USUARIO"&&!r.match&&r.maySend===false,"cancel without marker closes");
  const count=trace.length;ok((await dispatch({type:"auto",alias:"B"})).status==="ACCIÓN NO ADMITIDA"&&trace.length===count,"no autonomous path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/B"},()=>{})===false,"sender check");
  return n;
