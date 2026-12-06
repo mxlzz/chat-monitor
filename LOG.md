@@ -421,3 +421,6 @@ Run 47635381569/job 146037199765 success, 298/298 incluyendo 112 de candidata y 
 
 ## 2026-12-06 — E13 F4 aceptación local comunicada
 Propietario confirma dos pruebas satisfactorias de envío en 0.6.0. No repetir. No desglosa foco, proyecto, duplicados e informes. Registro de chat vacío rechazado por diseño (falta identidad existente); no modificar. R4 continúa bloqueado técnicamente; READY decisión focalizada. [Evidencia](evidence/H0.12-e13-f4-explicit-candidate.md).
+
+## 2026-12-06 — E13 nueva pista terminal de rollout
+Fuentes públicas recientes describen formas DOM y barra de acciones nuevas; no prueba API oficial ni éxito universal. Candidato 0.6.1 conserva R3 y permisos, candidato de cierre estructural, sin autoridad de envío. Sintaxis verificada; CI pendiente. [Evidencia](evidence/H0.12-e13-f2-rollout-terminal.md).

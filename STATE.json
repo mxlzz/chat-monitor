@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F2.TERMINAL.DECISION",
+  "task": "H0.12.E13.F2.ROLLOUT.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -177,7 +177,8 @@
     "evidence/H0.12-e13-f1-native.md",
     "evidence/H0.12-e13-f3-policy.md",
     "evidence/H0.12-e13-f2-authority-terminal.md",
-    "evidence/H0.12-e13-f4-explicit-candidate.md"
+    "evidence/H0.12-e13-f4-explicit-candidate.md",
+    "evidence/H0.12-e13-f2-rollout-terminal.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -209,13 +210,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F2.TERMINAL.DECISION",
-    "description": "Resolver siguiente decisión funcional sobre R4 tras resultado local positivo de R3. Revisar solo nueva evidencia discriminante concreta o alternativa autorizada compatible con finalización confirmada; no repetir pruebas de envío o cancelación, no activar ciclos si persiste incertidumbre. Si no existe vía suficiente, plantear decisión de alcance al propietario; mantener UI congelada.",
-    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (decisión técnica posterior a R3)",
-    "acceptance": "Discriminante terminal verificable o bloqueo explícito y decisión de alcance, sin inferir éxito de ausencia de error."
+    "task": "H0.12.E13.F2.ROLLOUT.CI",
+    "description": "Verificar candidato de observación de barra de acciones nueva en fixture DOM nativo y regresiones; si pasa, paquete 0.6.1 y contraste focalizado por propietario. No activar R4 hasta evidencia.",
+    "expected_evidence": "evidence/H0.12-e13-f2-rollout-terminal.md",
+    "acceptance": "Señal nueva solo en unidad assistant fresca, acción posterior nueva, no durante Stop ni en turno previo, sin terminal certificado; CI positiva."
   },
-  "last_confirmed_base": "7ab895a9bf407f07b7c3e9d79ed1d0786fe147e4",
-  "last_change": "Ambas pruebas de envío de 0.6.0 satisfactorias según propietario; registro de chat vacío excluido por identidad. READY para decisión focalizada R4.",
+  "last_confirmed_base": "1261fa343e0d5a3aa0115f6bc1230764927a715d",
+  "last_change": "Nueva hipótesis discriminante rollout 2026; candidato 0.6.1 solo observación + R3, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -224,9 +225,9 @@
       "correction": "Cierre cancelación offline verificado en run 47634299912"
     },
     "F2": {
-      "status": "blocked",
-      "authority": "Aclaración favorable específica y procedencia confirmadas por titular; no autenticación independiente",
-      "reason": "Discriminante de éxito terminal frente a fallo silencioso no establecido; R4 no habilitado."
+      "status": "ready",
+      "authority": "Alcance personal atestiguado por titular, no autenticación independiente",
+      "reason": "Nueva evidencia pública de rollout DOM y controles de cierre; candidato preparado, pendiente CI y contraste local; R4 deshabilitado."
     },
     "UI": {
       "status": "deferred",
