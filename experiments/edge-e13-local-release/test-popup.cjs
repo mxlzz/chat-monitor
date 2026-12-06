@@ -1,0 +1,75 @@
+// Popup behavior with DOM/browser mocks, no real host.
+async function verifyPopup(profileSource,popupSource){
+ let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
+ const g={};new Function("globalThis",profileSource)(g);
+ let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true,registerReply="normal",blockOpen=null;
+ const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>{opened.push(x.url);if(blockOpen)await blockOpen;}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
+ const row=rows.find(r=>r.alias===m.alias);
+ if(m.type==="registerTarget"){if(registerReply==="missing")return undefined;if(registerReply==="denied")return {status:"DESTINO NO DISPONIBLE"};if(row)return {status:"REGISTRADA"};rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
+ if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg,...(m.auto?{auto:m.auto}:{})});return {status:"AJUSTES GUARDADOS"};}
+ if(m.type==='renameTarget'){row.alias=m.name;return {status:'NOMBRE ACTUALIZADO'};}if(m.type==='pilotStatus')return {sessions:rows.filter(r=>r.chat==='F').map(r=>({chat:r.chat,alias:r.alias,status:'WATCHING',active:true,attempt:1,limit:7}))};
+ if(m.type==="sendTarget"||m.type==="observeTarget")return {job:{challenge:"SYNTH0000000000000000"},report:{status:"OBSERVANDO",active:true,observedGeneration:true,delivery:"GENERATION_OBSERVED",terminal:"UNKNOWN",maySend:false}};
+ if(m.type==="latestTarget")return {job:{date:'2026-01-01T00:00:00Z'},report:{status:"RESULTADO GUARDADO",archived:true,active:false,state:"WAITING",terminal:"UNKNOWN"}};
+ if(m.type==="forgetTarget"){rows.splice(rows.indexOf(row),1);return {status:"ACCESO RETIRADO"};}
+ return {status:m.type,active:false,terminal:"UNKNOWN"};}}};
+ const navigator={clipboard:{writeText:async s=>{clip=s;}}};
+ const savedDrafts=new Map(),localStorage={getItem:k=>savedDrafts.get(k)??null,setItem:(k,v)=>savedDrafts.set(k,String(v)),removeItem:k=>savedDrafts.delete(k)};
+ const reopen=()=>new Function("chrome","document","navigator","confirm","CMF4","localStorage",popupSource)(chrome,document,navigator,()=>confirmed,g.CMF4,localStorage);reopen();
+ for(let i=0;i<12;i++)await Promise.resolve();
+ ok(calls[0].type==="listTargets"&&!calls.some(x=>x.type==="sendTarget"),"no automatic action");
+ els.alias.value="A";registerReply="missing";await els.register.onclick();ok(els.notice.textContent.includes("no respondió")&&rows.length===0,"missing worker reply visible");
+ registerReply="denied";await els.register.onclick();ok(els.notice.textContent==="DESTINO NO DISPONIBLE","registration failure visible");
+ registerReply="normal";await els.register.onclick();ok(rows[0].alias==="A"&&els.target.value==="A","register A");
+ els.alias.value="";await els.register.onclick();ok(els.alias.value==="A"&&rows.length===1&&els.notice.textContent==="Destino registrado: A","blank alias reconnects exact chat");
+ els.alias.value="B";await els.register.onclick();ok(els.notice.textContent.includes("ya tiene el alias A")&&rows.length===1,"existing alias feedback");
+ tab={id:2,url:"https://fixture.invalid/g/P/c/B"};els.alias.value="B";await els.register.onclick();ok(rows.length===2&&els.target.value==="B","register project B");
+ els.target.value="A";await els.target.onchange();els.message.value="  texto A\\n";els.expected.value="WAITING";
+ const sendCount=calls.filter(x=>x.type==="sendTarget").length;
+ await els.send.onclick();const sent=calls.filter(x=>x.type==="sendTarget");
+ ok(sent.length===sendCount+1&&sent.at(-1).alias==="A"&&sent.at(-1).chat==="A"&&sent.at(-1).text==="  texto A\\n"&&sent.at(-1).explicit===true,"explicit exact destination and text");
+ ok(opened.length===0,"send does not open or focus");
+ ok(els.summary.textContent.includes("Finalización: no certificada"),"unknown terminal displayed");
+ await els.target.onchange();await els.latest.onclick();ok(els.summary.textContent.startsWith("Informe histórico"),"history display");
+ await els.copy.onclick();ok(JSON.parse(clip).archived===true,"copy historical report");
+ await els.observe.onclick();ok(calls.at(-1).type==="observeTarget","observe without send");
+ await els.stop.onclick();ok(calls.at(-1).type==="stopTarget","stop observer");
+ confirmed=false;let before=calls.length;await els.reconcile.onclick();ok(calls.length===before,"reconcile canceled");
+ confirmed=true;await els.reconcile.onclick();ok(calls.at(-1).type==="reconcileTarget"&&calls.at(-1).humanVerified,"explicit reconcile");
+ await els.open.onclick();ok(opened.at(-1)==="https://fixture.invalid/c/A","explicit open");
+ await els.forget.onclick();ok(rows.length===1&&rows[0].alias==="B","remove access only");
+ ok(calls.filter(x=>x.type==="sendTarget").length===1,"no auto send");
+ els.message.value="Test [[CM:READY:{{CM_NONCE}}]]";confirmed=false;let pcount=calls.filter(x=>x.type==="pilotStart").length;
+ await els.pilotStart.onclick();ok(calls.filter(x=>x.type==="pilotStart").length===pcount,"pilot confirmation required");
+ confirmed=true;await els.pilotStart.onclick();const start=calls.findLast(x=>x.type==="pilotStart");ok(start?.supervised===true&&start.explicit===true&&start.alias==="B"&&start.auto.delayMs===10000&&start.auto.limit===2,"explicit supervised start");
+ await els.pilotPause.onclick();ok(calls.some(x=>x.type==="pilotPause"&&x.explicit===true&&x.chat==='B'),"explicit pause B");await els.pilotPauseAll.onclick();ok(calls.some(x=>x.type==='pilotPauseAll'&&x.explicit===true),'explicit pause all');
+ els.message.value="  Borrador sin enviar  ";els.message.oninput();els.message.value="Continuá";reopen();for(let i=0;i<30;i++)await Promise.resolve();ok(els.target.value==="B"&&els.message.value==="  Borrador sin enviar  ","draft and selection survive popup recreation");
+ els.message.value="";els.message.oninput();reopen();for(let i=0;i<30;i++)await Promise.resolve();ok(els.message.value==="","empty draft stays empty");
+ tab={id:6,url:"https://fixture.invalid/c/F"};els.alias.value="  Investigación de prueba (2)  ";await els.register.onclick();
+ ok(els.target.value==="Investigación de prueba (2)"&&rows.at(-1).chat==="F","popup accepts spaced accented name");
+ els.alias.value="";await els.register.onclick();ok(els.alias.value==="Investigación de prueba (2)"&&rows.length===2,"reconnect preserves name");
+ els.delay.value='4.5';els.limit.value='7';els.delay.oninput();await els.save.onclick();ok(rows.at(-1).auto.delayMs===4500&&rows.at(-1).auto.limit===7,'save configurable values');
+ els.renameName.value='Proyecto Renombrado';await els.rename.onclick();ok(els.target.value==='Proyecto Renombrado'&&els.delay.value==='4.5'&&els.limit.value==='7','rename retains draft settings by identity');
+ els.limit.value='0';const beforeInvalid=calls.length;await els.pilotStart.onclick();ok(!calls.slice(beforeInvalid).some(x=>x.type==='pilotStart'),'invalid config blocks start');
+ els.message.value='  Continuá  ';const prevSend=calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length;await els.addProtocol.onclick();
+ ok(els.message.value.startsWith('  Continuá  \n\n')&&g.CMF4.states.every(s=>els.message.value.includes('[[CM:'+s+':{{CM_NONCE}}]]')),'visible explicit protocol, all six states');
+ const composed=els.message.value;await els.addProtocol.onclick();ok(els.message.value===composed,'protocol addition idempotent');
+ ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'protocol insertion does not send');
+ els.message.value='Broken [[CM:WAITING:{{CM_NONCE}}]]';await els.addProtocol.onclick();ok(els.message.value==='Broken [[CM:WAITING:{{CM_NONCE}}]]'&&els.notice.textContent.includes('revisalo'),'custom marker not overwritten');
+ await els.openPanel.onclick();ok(opened.at(-1)==='chrome-extension://fixture/popup.html','same extension page in tab');
+ await els.overviewRefresh.onclick();ok(els.overviewCount.textContent==='2 destinos · 1 sesiones habilitadas'&&els.overviewCards.children.length===2,'one shared registry and status per destination');
+ const card=els.overviewCards.children.find(c=>c.children[0].textContent==='Proyecto Renombrado');ok(card.children.some(c=>c.textContent.includes('Último informe guardado'))&&card.children.some(c=>c.textContent.includes('Inicio de la última orden')),'historical report and date labeled');
+ const lastActions=card.children.at(-1);await lastActions.children[1].onclick();ok(calls.some(x=>x.type==='pilotPause'&&x.chat==='F'&&x.explicit),'card pause uses stable chat identity');
+ await lastActions.children[0].onclick();ok(els.target.value==='Proyecto Renombrado','card selects correct existing target');
+ ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'overview no sends');
+ const liveCard=els.overviewCards.children.find(c=>c.children[0].textContent==='Proyecto Renombrado'),idleCard=els.overviewCards.children.find(c=>c!==liveCard);
+ const livePause=liveCard.children.at(-1).children[1],idlePause=idleCard.children.at(-1).children[1];
+ let release;blockOpen=new Promise(resolve=>release=resolve);const opening=els.openPanel.onclick();
+ ok(!livePause.disabled&&idlePause.disabled&&!els.pilotPauseAll.disabled,'busy UI keeps available pauses and inactive pause disabled');
+ release();await opening;blockOpen=null;
+ ok(!livePause.disabled&&idlePause.disabled,'unlock preserves prior disabled state');
+ return n;
+}
+const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

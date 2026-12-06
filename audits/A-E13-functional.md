@@ -35,3 +35,6 @@ Autoevaluación en [evidencia F5](../evidence/H0.12-e13-f5-local-release.md). Se
 
 ## Adenda — CI final del panel local y alcance
 Autoevaluación: run 47657757734 success, 1208 aserciones acumuladas; engine fixture/0.8.0 mismo blob. Panel y protocolo preparados, sin prueba real nueva. Retirar restricciones de ensayo solo tras aceptación específica de uso local personal supervisado configurable, conservar guardias y residual terminal. No exigir nueva consulta idéntica ni repetir piloto positivo. R4 definitivo y R5 pendientes. WAITING.
+
+## Adenda — candidata 0.9.0
+Autoevaluación: titular aprueba alcance local supervisado configurable; fuente fixture CI 47657757734 (1208 acumuladas), 107 worker y 42 popup V8 de candidata con ruta aislada, permisos idénticos y ZIP verificado. No CI integral exacta de variante ni prueba real 0.9.0. R4 residual, R5 pendiente. WAITING aceptación focalizada.

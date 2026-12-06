@@ -118,3 +118,6 @@ Reutilizar popup y layout 0.5.0 como página propia con registro único, resumen
 
 ### E13 F5 — Panel validado, candidata local 0.9.0
 CI 47657757734 positiva. Propuesta de candidata única con motor intacto, panel compartido y configuración finita libre de topes de ensayo; alcance personal local supervisado sujeto a decisión explícita, sin permisos nuevos ni remoto. No repetir piloto. Después de aceptación local focalizada, evaluar acceso privado iPhone. No cambiar OBJECTIVE.
+
+### E13 F5 — Uso local personal supervisado aprobado
+0.9.0 empaquetada con configuración finita libre de restricciones de ensayo, panel/protocolo y guardias existentes. Aceptación focalizada en nuevas capacidades, no repetir A/B; luego evaluar R5. No autorización desatendida general ni cambio de objetivo.

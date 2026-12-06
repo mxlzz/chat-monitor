@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
+  "task": "H0.12.E13.F5.LOCAL.RELEASE.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -147,7 +147,9 @@
     "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
     "H0.12.E13.F5.LOCAL.PANEL.FIXTURE",
     "H0.12.E13.F5.LOCAL.PANEL.CI",
-    "H0.12.E13.F5.LOCAL.RELEASE.SCOPE.REVIEW"
+    "H0.12.E13.F5.LOCAL.RELEASE.SCOPE.REVIEW",
+    "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
+    "H0.12.E13.F5.LOCAL.RELEASE.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -239,7 +241,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "Registro 0.7.5 y piloto multidestino 0.8.0 positivos comunicados por titular; conteos/estado final no desglosados, no repetir positivos. Uso general fuera del piloto y R4 definitivo pendientes; R5 remoto diferido."
+    "Registro 0.7.5 y piloto 0.8.0 positivos reportados; 0.9.0 uso personal local supervisado aprobado y empaquetado, aceptación pendiente; R4 definitivo y R5 pendientes."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -247,13 +249,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
-    "description": "Titular decide ampliar del piloto 0.8.0 al uso personal local supervisado de chats expresamente elegidos, con texto, demora y límite finito por sesión configurables, opt-in, marcador voluntario, pausa/cancelación y criterio de cierre observable residual. No nuevos permisos, lectura de cuerpos, remoto ni uso desatendido fuera de alcance. Tras aceptación preparar única candidata 0.9.0 con panel, sin topes específicos de ensayo y sin repetir pruebas positivas.",
+    "task": "H0.12.E13.F5.LOCAL.RELEASE.ACCEPTANCE",
+    "description": "Titular pausa pilotos, actualiza misma carpeta a 0.9.0, abre panel, verifica registros y protocolo añadido, elige configuración propia y activa una sesión supervisada. Informar si funciona, sin repetir A/B ni exigir conteos de ensayos previos. Luego evaluar R5 privado.",
     "expected_evidence": "evidence/H0.12-e13-f5-local-release.md",
-    "acceptance": "Alcance explícito del titular compatible con aclaración personal atestiguada, misma identidad/permiso/guardias y motor de 0.8.0, configuración libre finita, no reanudación implícita, panel de registro único. Validar cambios específicos y paquete, no certificar R4 universal."
+    "acceptance": "Panel y popup comparten destinos, mensaje/protocolo editable, demora y límite finito elegidos sin cupos de ensayo, inicio explícito y pausa disponible; resultado reportado y límites conocidos. No certificar R4 universal."
   },
-  "last_confirmed_base": "600909f229d455ea2a3fe3a335425f1fe9a0cb01",
-  "last_change": "CI 47657757734 success (1208 aserciones acumuladas); motor SHA idéntico a 0.8.0. Panel y protocolo listos en fixture; decisión del titular pendiente para retirar restricciones numéricas de ensayo en candidata real de uso personal local.",
+  "last_confirmed_base": "8b0f3c7e04d44dc0e520314a8b5614dfad5d4071",
+  "last_change": "Uso personal local supervisado aprobado; 0.9.0 empaquetada, 107 worker y 42 popup V8; ZIP c80463c1fdcb69e09bc6560d6e0196ecae42b704; aceptación local focalizada pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -284,8 +286,8 @@
     },
     "F5": {
       "status": "waiting",
-      "scope": "CI positiva; candidata local de uso cotidiano pendiente de consentimiento acotado.",
-      "next": "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
+      "next": "H0.12.E13.F5.LOCAL.RELEASE.ACCEPTANCE",
+      "scope": "0.9.0 empaquetada, uso personal local supervisado aprobado; aceptación focalizada pendiente.",
       "evidence": "evidence/H0.12-e13-f5-local-release.md"
     }
   }
