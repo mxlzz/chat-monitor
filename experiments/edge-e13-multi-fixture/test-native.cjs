@@ -25,7 +25,7 @@ async function nativeFixture(src){
    d.addEventListener=(type,fn,...rest)=>{if(type==="click")w.fixtureClick=fn;return nativeAdd(type,fn,...rest);};
    d.removeEventListener=(type,fn,...rest)=>{if(type==="click"&&w.fixtureClick===fn)w.fixtureClick=null;return nativeRemove(type,fn,...rest);};
    d.querySelector("form").addEventListener("submit",ev=>{
-     ev.preventDefault();const ed=d.querySelector("textarea");w.sent.push(ed.value);ed.value="";
+     ev.preventDefault();const ed=d.querySelector("textarea")||d.querySelector('[contenteditable="true"]');if(ed instanceof w.HTMLTextAreaElement){w.sent.push(ed.value);Object.getOwnPropertyDescriptor(w.HTMLTextAreaElement.prototype,'value').set.call(ed,'');}else{w.sent.push(ed.innerText);ed.innerText='';}
      const stop=d.createElement("button");stop.type="button";stop.setAttribute("aria-label","Stop");stop.id="stop";stop.textContent="Stop";d.querySelector("form").append(stop);
    });
    const tab={id,url,active:true,doc:"DOC"+(++nextDoc),iframe,w};tabs.set(id,tab);return tab;
@@ -211,6 +211,22 @@ async function nativeFixture(src){
  routeTab.url='https://fixture.invalid/g/PROJECT/c/QUERY?model=other';routeTab.w.loc.href=routeTab.url;
  await leaseTick(routeTab,4000);ok(routeTab.w.sent.length===2,'same chat project route change during countdown');
  await finishPilot(routeTab,'QUERY');
+ const editorTab=makeTab(++nextTab,'https://fixture.invalid/c/EDITOR');const ed=editorTab.w.document.querySelector('textarea');
+ const valueDesc=Object.getOwnPropertyDescriptor(editorTab.w.HTMLTextAreaElement.prototype,'value');
+ let ownSetter=0,inputs=0;Object.defineProperty(ed,'value',{configurable:true,get(){return valueDesc.get.call(ed);},set(){ownSetter++;}});
+ ed.addEventListener('input',()=>inputs++);
+ ok((await reg('EDITOR',editorTab)).status==='REGISTRADA','native controlled editor registered');
+ const editorText='  Primera línea\nSegunda línea\n\nFinal  ';
+ const editorResult=await send('EDITOR',editorText);ok(editorResult.report?.active&&editorTab.w.sent[0]===editorText&&ownSetter===0&&inputs===1,'native setter exact multiline controlled textarea');
+ await dispatch({type:'stopTarget',alias:'EDITOR',chat:'EDITOR'});
+ const ce=makeTab(++nextTab,'https://fixture.invalid/c/EDITCE'),ced=ce.w.document.createElement('div');ced.id='prompt-textarea';ced.contentEditable='true';ced.setAttribute('role','textbox');ced.style.minHeight='25px';ce.w.document.querySelector('textarea').replaceWith(ced);
+ ok((await reg('EDITCE',ce)).status==='REGISTRADA','contenteditable fixture registered');
+ const ceResult=await send('EDITCE','Línea uno\n\nLínea dos');ok(ceResult.report?.active&&ce.w.sent[0]==='Línea uno\n\nLínea dos','native contenteditable exact multiline');await dispatch({type:'stopTarget',alias:'EDITCE',chat:'EDITCE'});
+ const readTab=await seed('READONLY',{delayMs:4000,limit:1});const readDone=await finishPilot(readTab,'READONLY');const readHandler=readTab.w.fixtureClick;
+ ok(typeof readHandler==='function','lease trusted-click listener installed');readHandler({isTrusted:true,type:'click',target:readDone.m.root});readHandler({isTrusted:true,type:'click',target:readDone.m.turn.querySelector('.turn-action-controls button')});
+ await leaseTick(readTab,4000);ok(readTab.w.sent.length===2,'read and copy do not veto same turn');await finishPilot(readTab,'READONLY');
+ const manualTab=await seed('MANUALCONTROL',{delayMs:4000,limit:1});await finishPilot(manualTab,'MANUALCONTROL');
+ manualTab.w.fixtureClick({isTrusted:true,type:'click',target:manualTab.w.document.querySelector('form button[type="submit"]')});await drain();await leaseTick(manualTab,4000);ok(manualTab.w.sent.length===1&&!(await pilotStatus('MANUALCONTROL')).active,'manual submit control still vetoes');
  const paused=await seed("PAUSE");await finishPilot(paused,"PAUSE");await leaseTick(paused,5000);
  await dispatch({type:"pilotPause",chat:selectedPilot,explicit:true});await leaseTick(paused,10000);
  ok(paused.w.sent.length===1&&!(await pilotStatus()).active,"pause before due");

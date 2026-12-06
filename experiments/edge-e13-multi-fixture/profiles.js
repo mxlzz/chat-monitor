@@ -24,12 +24,12 @@ globalThis.CMF4=(()=>{
   return text+'\n\nAl finalizar tu respuesta, incluí exactamente uno de los siguientes marcadores en un párrafo independiente de texto plano, sin formato ni texto posterior. Elegí READY solo si podés continuar sin intervención humana; WAITING si necesitás una decisión o intervención; AUDIT_REQUIRED si hace falta auditoría; BLOCKED si no podés avanzar; ERROR si hubo un error; COMPLETED si el trabajo terminó. No inventes avance ni uses READY si no corresponde.\n'+states.map(s=>'[[CM:'+s+':{{CM_NONCE}}]]').join('\n');
  }
  function validAuto(a){return !!a&&Number.isSafeInteger(a.delayMs)&&a.delayMs>=0&&a.delayMs<=2147483647&&Number.isSafeInteger(a.limit)&&a.limit>0;}
- function validAlias(a){return typeof a==='string'&&a.length>=1&&a.length<=120&&a.trim()===a&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(a);}
+ function validAlias(a){return typeof a==='string'&&a.length>=1&&a.trim()===a&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(a);}
  const projects=(()=>{
 const clone=x=>JSON.parse(JSON.stringify(x));
 const fail=m=>{throw Error(m);};
 const validId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]+$/.test(x);
-const validName=x=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=120&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(x);
+const validName=x=>typeof x==='string'&&x.trim()===x&&x.length>0&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(x);
 const empty=()=>({version:1,projects:[],links:[]});
 function project(state,id){return state.projects.find(x=>x.id===id)||fail('Proyecto inexistente');}
 function linked(state,chat){return state.links.find(x=>x.chat===chat);}

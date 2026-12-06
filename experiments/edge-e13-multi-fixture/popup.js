@@ -82,6 +82,16 @@ async function reconnectOne(row){
 $('reconnectAll').onclick=lock(async()=>{const r=await call('reconnectAll',{explicit:true});for(const x of r.results||[])connectionResults.set(x.chat,x.status);await refreshOverview();tell((r.results||[]).map(x=>x.alias+': '+x.status).join(' · ')||'Sin destinos');});
 $('enableNotifications').onclick=async()=>{try{if(!chrome.permissions?.request)throw Error('Notificaciones no disponibles en esta versión.');const granted=await chrome.permissions.request({permissions:['notifications']});tell(granted?'Notificaciones de Windows habilitadas.':'Permiso no concedido. Los avisos del panel siguen disponibles.');await showAlerts();}catch(e){tell(e.message||'No se pudo solicitar permiso.');}};
 $('disableNotifications').onclick=async()=>{try{await chrome.permissions.remove({permissions:['notifications']});tell('Permiso de notificaciones retirado.');}catch{tell('No se pudo retirar el permiso.');}};
+async function refreshReview(){
+ const row=selected();if(!row){$('reconcile').hidden=true;return;}
+ try{const r=await call('reviewState',{alias:row.alias,chat:row.chat});if(selected()?.chat!==row.chat)return;$('reconcile').hidden=!(r.pending>0&&!r.sessionActive);}catch{$('reconcile').hidden=true;}
+}
+async function refreshStorage(){
+ try{if(typeof db.getBytesInUse!=='function')return;const bytes=await db.getBytesInUse(null),quota=db.QUOTA_BYTES;
+  const fmt=x=>(x/1048576).toLocaleString(undefined,{maximumFractionDigits:2})+' MiB';
+  $('storageUsage').textContent='Almacenamiento local: '+fmt(bytes)+(Number.isFinite(quota)&&quota>0?' de '+fmt(quota)+' ('+Math.round(bytes/quota*100)+'%)':'');
+ }catch{$('storageUsage').textContent='Almacenamiento local: no confirmado';}
+}
 function overviewNode(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 async function refreshOverview(){
  const rev=++overviewRevision;
@@ -98,8 +108,8 @@ async function refreshOverview(){
    const link=projectData.links.find(x=>x.chat===row.chat),project=projectData.projects.find(x=>x.id===link?.projectId);
    card.append(overviewNode('small',project?'Proyecto: '+project.name:'Sin proyecto','muted'));
    card.append(overviewNode('p',connectionResults.has(row.chat)?'Última comprobación: '+connectionResults.get(row.chat):(row.registered?'Registro de sesión · acceso no verificado ahora':'Reconectar desde chat original'),'muted'));
-   card.append(overviewNode('p',session?.active?'Sesión habilitada · '+session.status+' · '+(session.attempt||0)+'/'+session.limit:session?.status||'Sin sesión automática'));
-   card.append(overviewNode('p',report?'Último informe guardado: '+(report.status||'UNKNOWN')+' · marcador '+(report.state||'UNKNOWN'):'Sin informe guardado','muted'));
+   card.append(overviewNode('p',session?.active?(session.status==='WATCHING'?'Observando respuesta':session.status)+' · '+(session.attempt||0)+'/'+session.limit+' continuaciones':(session?.status||'Sin sesión automática')+(session?.reason?' · '+session.reason:'')));
+   card.append(overviewNode('p',report?(report.storedActive?'Último registro: observación en curso, no confirmada en vivo · ':'Último informe final: ')+(report.status||'UNKNOWN')+' · marcador '+(report.state||'UNKNOWN'):'Sin informe guardado','muted'));
    const date=snap?.job?.date;card.append(overviewNode('small',date&&Number.isFinite(Date.parse(date))?'Inicio de la última orden: '+new Date(date).toLocaleString():'Sin fecha de orden'));
    const actions=overviewNode('div',undefined,'row');
    const select=overviewNode('button','Seleccionar');select.onclick=lock(async()=>{keep();await load(row.alias);if(selected()?.chat!==row.chat){tell('El destino cambió; actualizá el panel.');return;}renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
@@ -112,7 +122,7 @@ async function refreshOverview(){
    const management=overviewNode('details',undefined,'card-management');
    management.open=cardExpanded.has(row.chat);management.ontoggle=()=>{if(management.open)cardExpanded.add(row.chat);else cardExpanded.delete(row.chat);};
    management.append(overviewNode('summary','Administrar'));
-   const name=overviewNode('input');name.value=cardNames.get(row.chat)??row.alias;name.oninput=()=>cardNames.set(row.chat,name.value);name.maxLength=120;name.setAttribute?.('aria-label','Nuevo nombre de '+row.alias);
+   const name=overviewNode('input');name.value=cardNames.get(row.chat)??row.alias;name.oninput=()=>cardNames.set(row.chat,name.value);name.setAttribute?.('aria-label','Nuevo nombre de '+row.alias);
    const rename=overviewNode('button','Renombrar');rename.onclick=lock(()=>renameRow(row,name.value.trim()));
    const remove=overviewNode('button','Quitar del monitor');remove.onclick=lock(()=>removeRow(row));
    management.append(name);management.append(rename);management.append(remove);
@@ -136,13 +146,13 @@ async function refreshOverview(){
   }
   if(!items.length)cards.append(overviewNode('p','Todavía no hay destinos registrados.','muted'));
   const historical=projectData.links.filter(l=>l.archived||!items.some(r=>r.chat===l.chat));
-  await showAlerts();
+  await showAlerts();await Promise.all([refreshReview(),refreshStorage()]);
   $('projectHistory').textContent=historical.length?historical.map(l=>(projectData.projects.find(p=>p.id===l.projectId)?.name||'Proyecto')+' · '+(l.label||'Conversación histórica')+(l.archived?' · reemplazada':' · retirada')).join('\n'):'Sin conversaciones históricas.';
  }catch{if(rev===overviewRevision){$('overviewCards').replaceChildren();$('overviewCount').textContent='No se pudo actualizar el resumen; estado desconocido.';}}
 }
 $('overviewRefresh').onclick=()=>refreshOverview();
 chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k==='cmF8Projects'||k==='cmF8AlertsRead'||k==='cmF8NewsRead'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;if(!busy&&!document.activeElement?.closest?.('.card-management'))refreshOverview();},750);});
-$('register').onclick=lock(async()=>{tell('Registrando chat…');keep();const [tab]=await chrome.tabs.query({active:true,currentWindow:true});const route=CMF4.route(tab?.url);if(!route)throw Error('Abrí un chat existente de ChatGPT.');const prior=rows.find(r=>r.chat===route.chat);const alias=$('alias').value.trim()||prior?.alias||'';if(!CMF4.validAlias(alias))throw Error('Ingresá un nombre de hasta 120 caracteres, sin saltos de línea ni caracteres de control.');if(prior&&prior.alias!==alias)throw Error('Este chat ya tiene el alias '+prior.alias+'. Usá ese nombre para reconectarlo.');$('alias').value=alias;const r=await call('registerTarget',{alias,tabId:tab.id,url:tab.url,explicit:true});tell(r.status||'No se confirmó el registro.');if(r.status==='REGISTRADA'){await load(alias);tell('Destino registrado: '+alias);await refreshOverview();}});
+$('register').onclick=lock(async()=>{tell('Registrando chat…');keep();const [tab]=await chrome.tabs.query({active:true,currentWindow:true});const route=CMF4.route(tab?.url);if(!route)throw Error('Abrí un chat existente de ChatGPT.');const prior=rows.find(r=>r.chat===route.chat);const alias=$('alias').value.trim()||prior?.alias||'';if(!CMF4.validAlias(alias))throw Error('Ingresá un nombre sin saltos de línea ni caracteres de control.');if(prior&&prior.alias!==alias)throw Error('Este chat ya tiene el alias '+prior.alias+'. Usá ese nombre para reconectarlo.');$('alias').value=alias;const r=await call('registerTarget',{alias,tabId:tab.id,url:tab.url,explicit:true});tell(r.status||'No se confirmó el registro.');if(r.status==='REGISTRADA'){await load(alias);tell('Destino registrado: '+alias);await refreshOverview();}});
 $('rename').onclick=lock(async()=>{requireTarget();await renameRow(selected(),$('renameName').value.trim());});
 $('send').onclick=lock(async()=>{requireTarget();keep();const v=settings();const saved=await call('saveTarget',v);if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);renderReport(await call('sendTarget',v));});
 async function refreshPilot(){const r=await call('pilotStatus');const sessions=(r.sessions||[]).filter(p=>p.alias||p.chat);$('pilotStatus').textContent=sessions.length?sessions.map(p=>(p.alias||p.chat)+' · '+p.status+' · '+(p.attempt||0)+'/'+(p.limit||'—')+(p.reason?' · '+p.reason:'')).join('\n'):'Sin sesiones';await refreshOverview();}
@@ -162,7 +172,7 @@ $('pilotPauseAll').onclick=async()=>{try{const r=await call('pilotPauseAll',{exp
 $('observe').onclick=lock(async()=>{requireTarget();keep();const v=settings();renderReport(await call('observeTarget',{alias:chosen,expected:v.expected,cfg:v.cfg,explicit:true}));});
 $('refresh').onclick=lock(async()=>{requireTarget();renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
 $('stop').onclick=lock(async()=>{requireTarget();renderReport(await call('stopTarget',{alias:chosen}));});
-$('reconcile').onclick=lock(async()=>{requireTarget();if(confirm('Confirmá que revisaste el chat original y que no hay un envío en curso. Esto no reenvía nada.'))renderReport(await call('reconcileTarget',{alias:chosen,humanVerified:true}));});
+$('reconcile').onclick=lock(async()=>{requireTarget();if(confirm('Confirmá que revisaste el chat original y que no hay un envío en curso. Esto no reenvía nada.')){renderReport(await call('reconcileTarget',{alias:chosen,humanVerified:true}));await refreshReview();}});
 $('save').onclick=lock(async()=>{requireTarget();keep();const r=await call('saveTarget',{...settings(),auto:automaticSettings()});tell(r.status);await refreshPilot();});
 $('forget').onclick=lock(async()=>{requireTarget();await removeRow(selected());});
 $('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');tell((await call('openTarget',{alias:r.alias,chat:r.chat,explicit:true})).status);});

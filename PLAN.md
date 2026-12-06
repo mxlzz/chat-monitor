@@ -157,3 +157,6 @@ Retardo no invalida por sí solo, conservar eventos materiales y cierre; compact
 
 ### F6 — Reconexión e identidad
 Distinguir probe inconcluso de pérdida verificada; preservar misma identidad lógica y documento, sin tiempo fijo de veto en probe de transporte vivo. Continuar editor/UX/indicador.
+
+### F6 — Compatibilidad y UX
+Setter nativo, intervención material, latch por chat, conciliación contextual, uso storage, nombres libres y código muerto; revisar CI y candidata agrupada.

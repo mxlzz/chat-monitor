@@ -249,6 +249,12 @@ async function verify(profiles,engine,worker){
  ok((await dispatch(recheck)).status==='CONEXIÓN VERIFICADA'&&(await dispatch({type:'pilotStatus',chat:'RECHECK'})).active,'query/hash same chat no pause');
  const checkStatus=await dispatch({type:'statusTarget',alias:'RECHECK',chat:'RECHECK'});ok(checkStatus.report?.active,'same document observation survives route params');
  tabs.get(41).doc='D41NEW';ok((await dispatch(recheck)).status.startsWith('RECONECTADO')&&!(await dispatch({type:'pilotStatus',chat:'RECHECK'})).active,'actual reload stops old lease and rebinds');
+ ok(CMF4.validAlias('a'.repeat(500))&&!CMF4.validAlias('a\nb'),'no arbitrary alias cap');
+ ok(CMF4.projects.addProject(CMF4.projects.empty(),'L','Proyecto '.repeat(60).trim()).projects[0].name.length>120,'no arbitrary project name cap');
+ const reviewBefore=await dispatch({type:'reviewState',alias:'RECHECK',chat:'RECHECK'});ok(reviewBefore.pending>0&&!reviewBefore.sessionActive,'uncertain prior order surfaced after reload');
+ const oldLatch=local['cm046-latch-41'];ok(!!oldLatch,'prior latch exists');await dispatch({type:'pilotPause',chat:'RECHECK',explicit:true});delete session.cmF4Targets.RECHECK;delete local.cmF4Preferences.RECHECK;tabs.get(41).url='https://fixture.invalid/c/OTHERCHAT';tabs.get(41).doc='D41OTHER';
+ ok((await reg('OTHERCHAT',41)).status==='REGISTRADA','new independent chat in reused tab');const otherSend=await send('OTHERCHAT','Mensaje distinto');ok(otherSend.report?.active&&!!local['cm046-report-'+oldLatch],'old other-chat latch does not block independent send or erase history');
+ ok((await dispatch({type:'deleteHistory'})).status==='ACCIÓN NO ADMITIDA','no destructive history route');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

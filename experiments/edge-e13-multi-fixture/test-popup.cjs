@@ -2,15 +2,17 @@
 async function verifyPopup(profileSource,popupSource){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
- const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol","generalNews","newsTitle","newsReport","projectName","createProject","projectHistory","ackNews","alertsCount","alertsList","ackAlerts","reconnectAll","enableNotifications","disableNotifications"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol","generalNews","newsTitle","newsReport","projectName","createProject","projectHistory","ackNews","alertsCount","alertsList","ackAlerts","reconnectAll","enableNotifications","disableNotifications","storageUsage"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
  const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
  const g={};new Function("globalThis",profileSource)(g);
- let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let projectState=g.CMF4.projects.empty(),newsRead=false,alertRead=false,permissionRequests=0,permissionRemovals=0;let clip="",confirmed=true,registerReply="normal",blockOpen=null;
- const chrome={permissions:{request:async p=>{permissionRequests++;return p.permissions[0]==='notifications';},remove:async()=>{permissionRemovals++;return true;}},storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>{opened.push(x.url);if(blockOpen)await blockOpen;}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
+ let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let projectState=g.CMF4.projects.empty(),newsRead=false,alertRead=false,permissionRequests=0,permissionRemovals=0,reviewPending=1;let clip="",confirmed=true,registerReply="normal",blockOpen=null;
+ const chrome={permissions:{request:async p=>{permissionRequests++;return p.permissions[0]==='notifications';},remove:async()=>{permissionRemovals++;return true;}},storage:{local:{QUOTA_BYTES:10485760,getBytesInUse:async()=>2097152}},tabs:{query:async()=>[tab],create:async x=>{opened.push(x.url);if(blockOpen)await blockOpen;}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
  const row=rows.find(r=>r.alias===m.alias);
  if(m.type==='reconnectTarget')return {status:'RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR'};
  if(m.type==='reconnectAll')return {results:rows.map(x=>({chat:x.chat,alias:x.alias,status:'CONEXIÓN VERIFICADA'}))};
  if(m.type==='openTarget'){if(row)opened.push(row.url);return {status:'PESTAÑA EXISTENTE ABIERTA'};}
+ if(m.type==='reviewState')return {pending:reviewPending,sessionActive:false};
+ if(m.type==='reconcileTarget'){reviewPending=0;return {status:'ENTREGA CONCILIADA'};}
  if(m.type==='listProjects')return {projects:projectState};
  if(m.type==='listAlerts')return {entries:rows.filter(x=>x.chat==='F').map(x=>({chat:x.chat,alias:x.alias,kind:'WAITING',reason:'RESULTADO GUARDADO',signature:'test-alert',read:alertRead}))};
  if(m.type==='ackAlerts'){alertRead=true;return {status:'AVISOS REVISADOS'};}
@@ -49,7 +51,7 @@ async function verifyPopup(profileSource,popupSource){
  await els.observe.onclick();ok(calls.at(-1).type==="observeTarget","observe without send");
  await els.stop.onclick();ok(calls.at(-1).type==="stopTarget","stop observer");
  confirmed=false;let before=calls.length;await els.reconcile.onclick();ok(calls.length===before,"reconcile canceled");
- confirmed=true;await els.reconcile.onclick();ok(calls.at(-1).type==="reconcileTarget"&&calls.at(-1).humanVerified,"explicit reconcile");
+ confirmed=true;await els.reconcile.onclick();ok(calls.some(x=>x.type==="reconcileTarget"&&x.humanVerified),"explicit reconcile");ok(els.reconcile.hidden===true,"resolved reconciliation hidden");ok(els.storageUsage.textContent.includes("20%"),"real storage usage shown");
  await els.open.onclick();ok(opened.at(-1)==="https://fixture.invalid/c/A"&&calls.at(-1).type==="openTarget"&&calls.at(-1).explicit,"explicit open routed through shared worker");
  await els.forget.onclick();ok(rows.length===1&&rows[0].alias==="B","remove access only");
  ok(calls.filter(x=>x.type==="sendTarget").length===1,"no auto send");
@@ -72,7 +74,7 @@ async function verifyPopup(profileSource,popupSource){
  els.message.value='Broken [[CM:WAITING:{{CM_NONCE}}]]';await els.addProtocol.onclick();ok(els.message.value==='Broken [[CM:WAITING:{{CM_NONCE}}]]'&&els.notice.textContent.includes('revisalo'),'custom marker not overwritten');
  await els.openPanel.onclick();ok(opened.at(-1)==='chrome-extension://fixture/popup.html','same extension page in tab');
  await els.overviewRefresh.onclick();ok(els.overviewCount.textContent==='2 destinos · 1 sesiones habilitadas'&&els.overviewCards.children.length===2,'one shared registry and status per destination');
- const card=els.overviewCards.children.find(c=>c.children[0].textContent==='Proyecto Renombrado');ok(card.children.some(c=>c.textContent.includes('Último informe guardado'))&&card.children.some(c=>c.textContent.includes('Inicio de la última orden')),'historical report and date labeled');
+ const card=els.overviewCards.children.find(c=>c.children[0].textContent==='Proyecto Renombrado');ok(card.children.some(c=>c.textContent.includes('Último informe final'))&&card.children.some(c=>c.textContent.includes('Inicio de la última orden')),'historical report and date labeled');
  const lastActions=card.children.at(-1);await lastActions.children[1].onclick();ok(calls.some(x=>x.type==='pilotPause'&&x.chat==='F'&&x.explicit),'card pause uses stable chat identity');
  await lastActions.children[0].onclick();ok(els.target.value==='Proyecto Renombrado','card selects correct existing target');
  ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'overview no sends');
@@ -143,6 +145,7 @@ async function verifyPopup(profileSource,popupSource){
  await els.reconnectAll.onclick();ok(calls.some(x=>x.type==='reconnectAll'&&x.explicit)&&els.notice.textContent.includes('CONEXIÓN VERIFICADA'),'batch reconnect');
  ok(permissionRequests===0,'no permission requested automatically');await els.enableNotifications.onclick();ok(permissionRequests===1,'optional permission via gesture');await els.disableNotifications.onclick();ok(permissionRemovals===1,'permission revocable');
  ok(calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length===beforeReconnect,'reconnect and permission controls no sends');
+ reviewPending=1;await els.overviewRefresh.onclick();ok(els.reconcile.hidden===false,'unresolved reconciliation visible');reviewPending=0;await els.overviewRefresh.onclick();ok(els.reconcile.hidden===true,'no unnecessary reconcile button');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
