@@ -88,7 +88,7 @@ async function reconcileTarget(m,t,tab){
 async function dispatch(m,pilot=null){
  if(!m||typeof m.type!=='string')return err('ACCIÓN NO ADMITIDA');
  if(!pilot){
-  if(m.type==='pilotStart')return pilotTxn(()=>startPilot(m));
+  if(m.type==='pilotStart'){const epoch=pauseEpoch;return pilotTxn(()=>startPilot(m,epoch));}
   if(m.type==='pilotStatus')return pilotView();
   if(m.type==='pilotPause')return pausePilot(m);
   if(['sendTarget','observeTarget','stopTarget','forgetTarget','registerTarget','reconcileTarget','saveTarget'].includes(m.type)){
@@ -157,8 +157,8 @@ async function pausePilot(m){if(m.explicit!==true)return err('PAUSA NO CONFIRMAD
  return {status:'PILOTO PAUSADO; REVISÁ SI HABÍA UN ENVÍO EN CURSO',active:false,attempt:p.attempt,alias:p.alias};
 }
 function validTemplate(text){return typeof text==='string'&&text.trim()&&text.includes('[[CM:READY:{{CM_NONCE}}]]');}
-async function startPilot(m){
- const epoch=pauseEpoch;
+async function startPilot(m,epoch){
+ if(epoch!==pauseEpoch)return err('PILOTO PAUSADO');
  if(m.explicit!==true||m.supervised!==true||!validAlias(m.alias)||!validTemplate(m.text))return err('PILOTO NO AUTORIZADO O FALTA MARCADOR');
  const old=await currentPilot();if(old&&await enabledPilot(old))return err('YA HAY UN PILOTO ACTIVO');
  const ts=await aliases(),t=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!t||t.chat!==m.chat||!await verifyTarget(t)||epoch!==pauseEpoch)return err('DESTINO CAMBIÓ O NO REGISTRADO');
@@ -171,6 +171,7 @@ async function startPilot(m){
 }
 async function stopPilotRecord(token,reason){
  const p=await currentPilot();if(p?.token!==token)return;
+ if(await get(cancelKey(token))&&reason==='LIMIT')reason='PAUSED';
  await db.set({[cancelKey(token)]:true,[pilotKey]:{...p,active:false,phase:reason==='LIMIT'?'PILOTO COMPLETADO':'PILOTO DETENIDO',reason}});
  await chrome.storage.session.remove(pilotSession);
 }
@@ -188,7 +189,8 @@ async function pilotEvent(m,s){
  if(!await enabledPilot(p)||p.token!==m.token||p.job!==m.job||s.tab?.id!==p.tabId||s.documentId!==p.documentId||s.frameId!==0||s.url!==p.url)return {accepted:false};
  if(m.type==='pilotCaptured'){await db.set({[pilotKey]:{...p,stage:'COUNTDOWN'}});return {accepted:true};}
  if(m.type==='pilotEnded'){
-  let reason='DOCUMENT_STOP';
+  const reasons=new Set(['HUMAN','PAGEHIDE','OFFLINE','FREEZE','DOM_CHANGED','GAP','PREFLIGHT','STOP','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','BLOQUEO VISIBLE','OBSERVACIÓN INTERRUMPIDA','DOCUMENTO O CHAT CAMBIÓ','SIN CONEXIÓN','SUSPENSIÓN','ERROR DE OBSERVACIÓN','FIN APARENTE SIN MARCADOR','RESULTADO GUARDADO','NO ENVIADO','ENTREGA INCIERTA','STORAGE_ERROR','PILOTO PAUSADO']);
+  let reason=reasons.has(m.reason)?m.reason:'DOCUMENT_STOP';
   if(p.attempt===2&&m.reason==='LIMIT'){const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);const j=tab&&await currentJob(tab.id);if(j?.id===p.job){try{if(goodPilotReport(await inject(tab,j,'read')))reason='LIMIT';}catch{}}}
   await stopPilotRecord(p.token,reason);return {accepted:true};
  }

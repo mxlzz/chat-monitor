@@ -454,3 +454,6 @@ Run 47639776187/job 146051253313 success, 677 regresiones + 11 MV3 propias = 688
 
 ## 2026-12-06 — E13 piloto 0.7.0 autorizado e integrado
 Titular aprueba piloto supervisado 2 continuaciones/10 s y criterio observable residual. Candidato en commit e3715a0b084988b105f56dc159b406282d2656f5, pruebas de coordinador y corrección de mutaciones propias. CI y paquete pendientes; no host real ni permisos nuevos. [Evidencia](evidence/H0.12-e13-f3-pilot-real-candidate.md).
+
+## 2026-12-06 — E13 CI inicial 0.7.0 positiva
+Run 47641044227/job 146055269378: 841 aserciones incluyendo 153 de candidata. Corrección de pausa en inicio encolado y reserva, motivos de detención fijos; CI final pendiente antes de ZIP. Sin host real.

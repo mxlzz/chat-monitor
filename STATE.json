@@ -228,8 +228,8 @@
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
     "acceptance": "Opt-in, dos continuaciones 10 s, lease y sesión, reserva durable, no replay, pausa, reinicio y regresiones sin host real."
   },
-  "last_confirmed_base": "e3715a0b084988b105f56dc159b406282d2656f5",
-  "last_change": "Piloto supervisado aprobado, candidato 0.7.0 y pruebas de coordinador preparados; CI pendiente.",
+  "last_confirmed_base": "a34c37bd96eac30d0e449a36d99102387a18a068",
+  "last_change": "CI inicial 841 comprobaciones; cierre de carrera pausa en arranque encolado y reserva antes de inyección, CI final pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

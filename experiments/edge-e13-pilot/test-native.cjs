@@ -4,8 +4,8 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spa
 async function nativeFixture(src){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};
  const local={},session={},clone=x=>x===undefined?undefined:structuredClone(x);
- const storageListeners=new Set();
- const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local)for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));},remove:async k=>{delete store[k];}});
+ const storageListeners=new Set();let onWrite=null;
+ const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local){for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));if(onWrite)await onWrite(v);}},remove:async k=>{delete store[k];}});
  const pending=new Set();
  function message(t,m,sender={}){const s={url:t.url,tab:{id:t.id},documentId:t.doc,frameId:0,...sender};const p=new Promise(resolve=>{if(!listener(m,s,resolve))resolve(null);});pending.add(p);p.finally(()=>pending.delete(p));return p;}
  async function drain(){for(let i=0;i<8;i++){await Promise.resolve();if(pending.size)await Promise.all([...pending]);}}
@@ -191,6 +191,15 @@ async function nativeFixture(src){
  await leaseTick(wait,10000);ok(wait.w.sent.length===1&&!(await pilotStatus()).active,"WAITING veto");
  const nofooter=await seed("NOFOOTER");await finishPilot(nofooter,"NOFOOTER","READY",false);
  await leaseTick(nofooter,10000);ok(nofooter.w.sent.length===1&&!(await pilotStatus()).active,"no footer veto");
+ const q=makeTab(++nextTab,"https://fixture.invalid/c/QUEUED");ok((await reg("QUEUED",q)).status==="REGISTRADA","register queued");
+ const queued=dispatch({type:"pilotStart",alias:"QUEUED",chat:"QUEUED",text:template,explicit:true,supervised:true});
+ const stopQueued=dispatch({type:"pilotPause",explicit:true});
+ await Promise.all([queued,stopQueued]);ok(q.w.sent.length===0&&!(await pilotStatus()).active,"pause vetoes queued start");
+ const reserveRace=await seed("RESERVEP");await finishPilot(reserveRace,"RESERVEP");
+ onWrite=async value=>{if(value.cmF6Pilot?.alias==="RESERVEP"&&value.cmF6Pilot.attempt===1){onWrite=null;await dispatch({type:"pilotPause",explicit:true});}};
+ await leaseTick(reserveRace,10000);onWrite=null;
+ ok(reserveRace.w.sent.length===1&&!(await pilotStatus()).active,"pause after reservation before injection");
+ ok(journal().attempt===1&&local["cmF6PilotCancel-"+journal().token]===true,"reserved attempt cannot replay");
  const lost=await seed("LOST");await finishPilot(lost,"LOST");
  delete session.cmF6PilotSession;dispatch=boot();await leaseTick(lost,10000);
  ok(lost.w.sent.length===1&&!(await pilotStatus()).active,"browser session loss no continuation");
