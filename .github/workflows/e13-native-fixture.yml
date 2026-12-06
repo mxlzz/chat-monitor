@@ -52,3 +52,7 @@ jobs:
         shell: bash
         run: |
           CHROMIUM_BIN=chromium node experiments/e13-pilot-adapter/test-mv3.cjs
+      - name: Verify multidestination real storage and restart (owned fixture)
+        shell: bash
+        run: |
+          CHROMIUM_BIN=chromium node experiments/edge-e13-multi-fixture/test-mv3-storage.cjs

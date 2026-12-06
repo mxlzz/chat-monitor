@@ -238,12 +238,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
-    "description": "Verificar CI de pruebas de recuperación añadidas (pausa global en carrera, pausa individual simultánea, pérdida de una sesión, renombrado con fallo parcial). Después contrastar almacenamiento/reinicio real de registros multidestino en entorno propio, revisar alcance y solicitar aceptación real acotada antes de paquete.",
+    "description": "Verificar CI exacta de recuperación y nuevo harness MV3 storage/reinicio en entorno propio; corregir negativos. Si cumple, autoauditar y solicitar aceptación real supervisada multidestino antes de paquete. Sin host real ni ZIP.",
     "expected_evidence": "evidence/H0.12-e13-f3-multidestination.md",
     "acceptance": "Dos sesiones independientes en fixture, parámetros configurables finitos, pausa individual/global, no envío cruzado o duplicado, desconexión/reinicio y cierre observable; nombres legibles; conservar permisos; piloto real ampliado requiere aceptación específica."
   },
-  "last_confirmed_base": "2febd62405b527a2fe6347ef77a4f3ada8aa3e1d",
-  "last_change": "CI 47652374298 positiva: 111 DOM, 74 worker, 30 popup multidestino; 87 worker incl. recuperación añadida positivas en V8, nuevas pruebas DOM pendientes.",
+  "last_confirmed_base": "f8acc3dd024cb6f58129829c266296f65c38f01d",
+  "last_change": "Pruebas de recuperación y harness MV3 multidestino de storage/reinicio real preparados; resultados CI pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
