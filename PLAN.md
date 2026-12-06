@@ -219,3 +219,5 @@ F9/F12: añadir lectura informativa de estado de repo público ya publicado al p
 60 aserciones de journal/estado; UI offline con persistencia local por Web Locks, pendiente contraste navegador y reutilización de sucesión del worker. No publicar hasta CI y cierre de límites de datos/identidad.
 
 F12/F9: reserva previa del seed asistido y corrección caché por binding; CI aislada preparada, contrastar resultado exacto antes de integrar.
+
+F12/F9: CI contrato 199 positivas, UI native fallo arranque; corregido fixture. Candidata 0.14.0 asistida preparada con alias estable y respuesta manual explícita, contrastar CI exacta antes de publicar y resolver presupuesto/creación/canal de solicitudes por separado.

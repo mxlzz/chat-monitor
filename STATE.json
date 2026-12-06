@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
+  "task": "H0.12.E13.F12.F9.0140.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -210,7 +210,9 @@
     "H0.12.E13.F9.DECISION.FIXTURE",
     "H0.12.E13.F9.PUBLIC_STATE.PROJECTION",
     "H0.12.E13.F12.F9.STALE_REQUEST.PROJECTION",
-    "H0.12.E13.F12.F9.ASSISTED.MODEL_UI"
+    "H0.12.E13.F12.F9.ASSISTED.MODEL_UI",
+    "H0.12.E13.F12.F9.ASSISTED.CONTRACT.CI",
+    "H0.12.E13.F12.F9.0140.ASSISTED.STAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -326,13 +328,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
-    "description": "Contrastar CI exacta del fixture asistido, corregir fallos y reutilizar sucesión del worker 0.13.1; no host real.",
+    "task": "H0.12.E13.F12.F9.0140.CI",
+    "description": "Contrastar CI de fixture nativo corregido y candidata 0.14.0, resolver incidencias. Conservar 0.13.1 y no publicar hasta resultados.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Interfaz, journal y proyección reproducibles; una tarjeta y presupuesto conservados, sin acciones obsoletas, sin doble confirmación ni nuevos permisos."
+    "acceptance": "Pruebas de interfaz y regresión positivas; alias estable, mismo proyecto, decisión explícita sin modificar recurrencia, sin envío extra ni nuevos permisos."
   },
-  "last_confirmed_base": "67bd032a4ae0a4d2a60a7a3a86ca3507c2a62835",
-  "last_change": "Prototipo asistido corregido: reserva del seed antes del efecto, caché por binding y prueba Chromium preparada; CI pendiente.",
+  "last_confirmed_base": "e2b657688ae42e51f5a41f3be8f92524505baf9d",
+  "last_change": "199 aserciones CI de contrato positivas; native no inicia, fixture corregido. Candidata 0.14.0 asistida preparada, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -414,12 +416,12 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
+      "next": "H0.12.E13.F12.F9.0140.CI",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
+      "next": "H0.12.E13.F12.F9.0140.CI",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
       "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     }
