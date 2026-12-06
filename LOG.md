@@ -532,3 +532,6 @@ Titular: «anduvo perfecto». Aceptación global reportada, sin conteos/estados 
 
 ## 2026-12-06 — E13 F5 panel local unificado en fixture
 Revisión de brechas R1–R6, reutilización popup y layout 0.5.0 sin registro duplicado. Protocolo visible opt-in y tarjetas históricas/estado de sesión; 40 popup y 87 worker V8 positivas. CI pendiente; 0.8.0 intacta. [Evidencia](evidence/H0.12-e13-f5-local-release.md). READY.
+
+## 2026-12-06 — F5 pausa accesible durante operación de panel
+Se mantiene disponible pausa de tarjeta y global mientras controles ordinarios están bloqueados por una orden; se conserva estado disabled previo. 42 popup V8 positivas. CI pendiente, sin host real.

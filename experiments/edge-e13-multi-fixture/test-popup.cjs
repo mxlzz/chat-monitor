@@ -3,10 +3,10 @@ async function verifyPopup(profileSource,popupSource){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
  const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
- const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els)};
+ const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
  const g={};new Function("globalThis",profileSource)(g);
- let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true,registerReply="normal";
- const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>opened.push(x.url)},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
+ let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true,registerReply="normal",blockOpen=null;
+ const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>{opened.push(x.url);if(blockOpen)await blockOpen;}},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
  const row=rows.find(r=>r.alias===m.alias);
  if(m.type==="registerTarget"){if(registerReply==="missing")return undefined;if(registerReply==="denied")return {status:"DESTINO NO DISPONIBLE"};if(row)return {status:"REGISTRADA"};rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
  if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg,...(m.auto?{auto:m.auto}:{})});return {status:"AJUSTES GUARDADOS"};}
@@ -64,6 +64,12 @@ async function verifyPopup(profileSource,popupSource){
  const lastActions=card.children.at(-1);await lastActions.children[1].onclick();ok(calls.some(x=>x.type==='pilotPause'&&x.chat==='F'&&x.explicit),'card pause uses stable chat identity');
  await lastActions.children[0].onclick();ok(els.target.value==='Proyecto Renombrado','card selects correct existing target');
  ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'overview no sends');
+ const liveCard=els.overviewCards.children.find(c=>c.children[0].textContent==='Proyecto Renombrado'),idleCard=els.overviewCards.children.find(c=>c!==liveCard);
+ const livePause=liveCard.children.at(-1).children[1],idlePause=idleCard.children.at(-1).children[1];
+ let release;blockOpen=new Promise(resolve=>release=resolve);const opening=els.openPanel.onclick();
+ ok(!livePause.disabled&&idlePause.disabled&&!els.pilotPauseAll.disabled,'busy UI keeps available pauses and inactive pause disabled');
+ release();await opening;blockOpen=null;
+ ok(!livePause.disabled&&idlePause.disabled,'unlock preserves prior disabled state');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
