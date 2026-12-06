@@ -193,7 +193,8 @@
     "H0.12.E13.F7.012.CI",
     "H0.12.E13.F7.RELEASE.0120",
     "H0.12.E13.F8.COMPACT.STAGE",
-    "H0.12.E13.F8.0121.INTEGRATION"
+    "H0.12.E13.F8.0121.INTEGRATION",
+    "H0.12.E13.F8.0121.CONFIG_BACKUP"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -311,8 +312,8 @@
     "expected_evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
     "acceptance": "CI y casos negativos positivos, no reenvíos ni nuevos permisos; comprobar popup MV3 real si posible; documentar límites de recuperación y mejoras restantes."
   },
-  "last_confirmed_base": "a158c78a4a369f88eeaf33206b550c0caa923b3f",
-  "last_change": "Aprobada incorporación selectiva Antigravity; F8 primera integración espera previa, recuperación de probe, popup 440 y estilo/progreso. CI pendiente.",
+  "last_confirmed_base": "24eb31750616d1b0c8701e93bc17230d1acdb6fa",
+  "last_change": "Primera CI candidata positiva; segunda unidad agrega espera de control no bloqueante, movimiento de proyectos y respaldo con preview, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

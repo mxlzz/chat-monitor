@@ -78,7 +78,7 @@ async function projectAction(m){
    else if(m.type==='attachProject'){
     if(!validAlias(m.alias)||!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');
     next=CMF4.projects.attach(state,m.projectId,m.chat,Object.values(prefs).map(x=>x.chat));status='CONVERSACIÓN VINCULADA';
-   }else return err('ACCIÓN NO ADMITIDA');
+   }else if(m.type==='moveProjectChat'){if(!validAlias(m.alias)||!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');next=CMF4.projects.move(state,m.chat,m.projectId??null,Object.values(prefs).map(x=>x.chat));status=m.projectId?'CONVERSACIÓN MOVIDA':'CONVERSACIÓN DESVINCULADA';}else return err('ACCIÓN NO ADMITIDA');
   }catch(ex){return err(ex.message);}
   await db.set({[projectsKey]:next});return err(status);
  });
@@ -175,8 +175,8 @@ async function reconnectTarget(m){
  const prefs=await get(prefsKey)||{},ts=await aliases(),old=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;
  if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');
  if(!old||old.chat!==m.chat)return err('ABRÍ EL CHAT ORIGINAL Y PULSÁ REGISTRAR / RECONECTAR');
- let tab;try{tab=await chrome.tabs.get(old.tabId);}catch{await pausePilot({explicit:true,chat:m.chat});return err('PESTAÑA CERRADA; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');}
- if(tab.discarded===true){await pausePilot({explicit:true,chat:m.chat});return err('PESTAÑA DESCARGADA; ABRILA Y ESPERÁ QUE CARGUE');}
+ let tab;try{tab=await chrome.tabs.get(old.tabId);}catch{return err('PESTAÑA NO LOCALIZADA; COMPROBACIÓN PENDIENTE');}
+ if(tab.discarded===true){return err('PESTAÑA DESCARGADA; ABRILA Y ESPERÁ QUE CARGUE');}
  if(!tab.url)return err('ACCESO NO CONFIRMADO; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');
  if(!CMF4.sameChat(tab.url,old.url)){await pausePilot({explicit:true,chat:m.chat});return err('CHAT CAMBIÓ; ABRÍ EL CHAT ORIGINAL');}
  let doc;try{doc=await probeDocument(tab);}catch(ex){return err(ex?.message==='DOCUMENT_TIMEOUT'?'COMPROBACIÓN PENDIENTE; EL DOCUMENTO NO RESPONDIÓ A TIEMPO, SESIÓN SIN CAMBIOS':'NO SE PUDO CONFIRMAR EL ACCESO; ABRÍ EL CHAT ORIGINAL');}
@@ -382,10 +382,12 @@ async function dispatch(m,pilot=null){
   }
  }
  if(['historyPreview','historyExport','historyDelete','historyFinishCleanup','historySavePolicy'].includes(m.type))return historyAction(m);
- if(['listProjects','createProject','renameProject','attachProject','replaceProjectChat'].includes(m.type))return projectAction(m);
+ if(['listProjects','createProject','renameProject','attachProject','moveProjectChat','replaceProjectChat'].includes(m.type))return projectAction(m);
  if(['targetNews','generalNews'].includes(m.type))return operationalNews({...m,allVersions:false});
  if(m.type==='activityFeed')return operationalNews({...m,type:'generalNews',allVersions:true});
  if(m.type==='monitorSnapshot')return monitorSnapshot();
+ if(m.type==='configExport'&&m.explicit===true)return {backup:CMF4.backup.exportConfig(await get(prefsKey)||{},await projectsState())};
+ if(['configPreview','configImport'].includes(m.type)&&m.explicit===true)return indexTxn(async()=>{try{const plan=CMF4.backup.plan(m.backup,await get(prefsKey)||{},await projectsState());if(m.type==='configPreview')return {summary:plan.summary,signature:plan.signature};if(m.signature!==plan.signature)return err('AJUSTES CAMBIARON; VOLVÉ A PREVISUALIZAR');await db.set({[prefsKey]:plan.prefs,[projectsKey]:plan.projects});return {...err('RESPALDO IMPORTADO; RECONECTÁ LOS NUEVOS CHATS'),summary:plan.summary};}catch(ex){return err(ex.message);}});
  if(m.type==='getDefaults')return readDefaults();
  if(m.type==='saveDefaults')return saveDefaults(m);
  if(m.type==='ackNews')return acknowledgeNews(m);
@@ -460,7 +462,7 @@ async function endedReport(p){
  return typeof r.status==='string'?r.status:'OBSERVACIÓN TERMINADA';
 }
 async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};
- const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token)),stored=p.job?await get(reportKey(p.job)):null,policy=CMF4.nextPolicy(p,stored?.state),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE','ESPERANDO FIN DE GENERACIÓN'].includes(stored.status)?stored.status:null;
+ const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token)),stored=p.job?await get(reportKey(p.job)):null,policy=CMF4.nextPolicy(p,stored?.state),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE','ESPERANDO FIN DE GENERACIÓN','ESPERANDO BOTÓN ENVIAR'].includes(stored.status)?stored.status:null;
  return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(Number.isFinite(p.connectionPendingSince)?'RECUPERANDO CONEXIÓN':p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,connectionPendingSince:enabled?p.connectionPendingSince??null:null,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&p.stage==='COUNTDOWN'&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);

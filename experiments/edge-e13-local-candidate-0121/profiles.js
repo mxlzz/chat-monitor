@@ -20,7 +20,7 @@ globalThis.CMF4=(()=>{
  const s=row.session||{},r=row.report||{},reason=s.reason||'',state=r.match&&!r.ambiguous&&!r.storedActive&&r.correlated&&r.delivery==='MARKER_RECEIVED'?r.state:null;
  const out=(key,label,detail)=>({key,label,detail});
  const remaining=()=>{if(!Number.isFinite(s.estimatedDueAt))return s.status?.toLowerCase()||'espera programada';const sec=Math.max(0,Math.ceil((s.estimatedDueAt-now)/1000));return sec===0?'demora cumplida; comprobación pendiente':'restan aprox. '+(sec>=60?Math.floor(sec/60)+' min ':'')+(sec%60)+' s';};
- if(s.active){if(s.status==='RECUPERANDO CONEXIÓN')return out('running','Recuperando conexión',Number.isFinite(s.connectionPendingSince)&&now-s.connectionPendingSince>=1800000?'Más de 30 min sin confirmar; continúa comprobando':'Esperando confirmación del navegador');if(s.status==='ESPERANDO FIN DE GENERACIÓN')return out('running','Esperando respuesta','La sesión iniciará al terminar la generación');if(s.temporaryWait)return out('running','Espera temporal','WAITING '+s.waitStreak+'/3 · '+remaining());if(s.status?.startsWith('ESPERA DE'))return out('running','Continuación programada',remaining()+' · sesión habilitada');if(r.storedActive&&r.observedGeneration)return out('running','En curso','Última observación: generando');return out('running','Sesión habilitada','Comprobación o respuesta en curso');}
+ if(s.active){if(s.status==='RECUPERANDO CONEXIÓN')return out('running','Recuperando conexión',Number.isFinite(s.connectionPendingSince)&&now-s.connectionPendingSince>=1800000?'Más de 30 min sin confirmar; continúa comprobando':'Esperando confirmación del navegador');if(s.status==='ESPERANDO BOTÓN ENVIAR')return out('running','Esperando control de envío','Texto preparado; todavía no se envió');if(s.status==='ESPERANDO FIN DE GENERACIÓN')return out('running','Esperando respuesta','La sesión iniciará al terminar la generación');if(s.temporaryWait)return out('running','Espera temporal','WAITING '+s.waitStreak+'/3 · '+remaining());if(s.status?.startsWith('ESPERA DE'))return out('running','Continuación programada',remaining()+' · sesión habilitada');if(r.storedActive&&r.observedGeneration)return out('running','En curso','Última observación: generando');return out('running','Sesión habilitada','Comprobación o respuesta en curso');}
  if(reason==='WAITING_ESCALATED')return out('attention','Necesita intervención','Tercer WAITING consecutivo');
  if(reason==='LIMIT')return out('paused','Límite alcanzado','Sesión detenida; podés iniciar otra');
  if(row.pending&&(!r.storedActive||!row.registered))return out('attention','Revisar entrega','No está confirmada; revisá el chat original');
@@ -68,6 +68,13 @@ function linked(state,chat){return state.links.find(x=>x.chat===chat);}
 function addProject(state,id,name){if(!validId(id)||!validName(name)||state.projects.some(p=>p.id===id))fail('Proyecto inválido o duplicado');const next=clone(state);next.projects.push({id,name});return next;}
 function renameProject(state,id,name){project(state,id);if(!validName(name))fail('Nombre inválido');const next=clone(state);next.projects.find(x=>x.id===id).name=name;return next;}
 function attach(state,projectId,chat,registered){project(state,projectId);if(!validId(chat)||!registered.includes(chat)||linked(state,chat))fail('Chat no registrado o ya vinculado');const next=clone(state);next.links.push({projectId,chat,previous:null,archived:false});return next;}
+function move(state,chat,projectId,registered){
+ if(!validId(chat)||!registered.includes(chat))fail('Chat no registrado');if(projectId!==null)project(state,projectId);
+ const old=linked(state,chat);if(old?.archived)fail('Chat histórico; revisá la sucesión');
+ const next=clone(state),link=next.links.find(x=>x.chat===chat);
+ if(projectId===null){if(!link)return next;if(link.previous)fail('La conversación tiene una sucesión histórica; mové la agrupación en lugar de desvincular');next.links=next.links.filter(x=>x.chat!==chat);return next;}
+ if(link)link.projectId=projectId;else next.links.push({projectId,chat,previous:null,archived:false});return next;
+}
 function replace(state,oldChat,newChat,registered,confirmed,oldStopped){
  const previous=linked(state,oldChat);if(confirmed!==true||oldStopped!==true||!previous||previous.archived||oldChat===newChat||!validId(newChat)||!registered.includes(newChat)||linked(state,newChat))fail('Reemplazo no confirmado, activo o inválido');
  const next=clone(state);next.links.find(x=>x.chat===oldChat).archived=true;next.links.push({projectId:previous.projectId,chat:newChat,previous:oldChat,archived:false});return next;
@@ -83,8 +90,29 @@ function groups(state,rows){
  return {projects,ungrouped:rows.filter(x=>!linked(state,x.chat))};
 }
 
-return {empty,addProject,renameProject,attach,replace,inheritedSettings,groups};})();
+return {empty,addProject,renameProject,attach,move,replace,inheritedSettings,groups};})();
 
+ const backup=(()=>{
+ function exportConfig(prefs,projects){return {format:'chat-monitor-config',version:1,targets:Object.entries(prefs).map(([alias,v])=>({alias,chat:v.chat,url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto})),projects:JSON.parse(JSON.stringify(projects))};}
+ function plan(data,prefs,state){
+  if(!data||data.format!=='chat-monitor-config'||data.version!==1||!Array.isArray(data.targets)||data.projects?.version!==1||!Array.isArray(data.projects.projects)||!Array.isArray(data.projects.links))throw Error('RESPALDO NO COMPATIBLE');
+  const nextPrefs={...prefs},nextState=JSON.parse(JSON.stringify(state)),skipped=[],added=[],addedProjects=[],seenAlias=new Set(),seenChat=new Set(),known=new Set(),incomingProjects=new Set(),incomingLinks=new Set();
+  for(const x of data.targets){
+   if(!validAlias(x?.alias)||route(x.url)?.chat!==x.chat||!x.chat||typeof x.message!=='string'||!x.message.trim()||!states.includes(x.expected)||!validAuto(x.auto)||seenAlias.has(x.alias)||seenChat.has(x.chat))throw Error('DESTINO INVÁLIDO O DUPLICADO EN RESPALDO');
+   const cfg=config(x.cfg||{});seenAlias.add(x.alias);seenChat.add(x.chat);
+   if(Object.hasOwn(prefs,x.alias)||Object.values(prefs).some(v=>v.chat===x.chat)){skipped.push(x.alias);continue;}
+   Object.defineProperty(nextPrefs,x.alias,{value:{chat:x.chat,url:x.url,message:x.message,expected:x.expected,cfg,auto:{delayMs:x.auto.delayMs,limit:x.auto.limit}},enumerable:true,writable:true,configurable:true});added.push(x.alias);known.add(x.chat);
+  }
+  for(const x of data.projects.projects){if(typeof x?.id!=='string'||!/^PRJ[A-Za-z0-9_-]+$/.test(x.id)||!validAlias(x.name)||incomingProjects.has(x.id))throw Error('PROYECTO INVÁLIDO O DUPLICADO');incomingProjects.add(x.id);const old=nextState.projects.find(y=>y.id===x.id);if(old){if(old.name!==x.name)skipped.push('Proyecto: '+x.name);continue;}nextState.projects.push({id:x.id,name:x.name});addedProjects.push(x.name);}
+  for(const l of data.projects.links){if(typeof l?.chat!=='string'||!/^[A-Za-z0-9_-]+$/.test(l.chat)||!incomingProjects.has(l.projectId)||typeof l.archived!=='boolean'||!(l.previous===null||typeof l.previous==='string'&&/^[A-Za-z0-9_-]+$/.test(l.previous))||incomingLinks.has(l.chat))throw Error('VÍNCULO INVÁLIDO O DUPLICADO');incomingLinks.add(l.chat);}
+  // A configuration import never moves existing chats or overwrites their project links.
+  // Preserve only links whose project identity matches and whose new chat was added, and historical chains that do not conflict.
+  const candidates=data.projects.links.filter(l=>!nextState.links.some(x=>x.chat===l.chat)&&nextState.projects.some(x=>x.id===l.projectId&&x.name===data.projects.projects.find(y=>y.id===l.projectId).name)&&(known.has(l.chat)||l.archived&&!Object.values(prefs).some(x=>x.chat===l.chat)));
+  for(const l of candidates){if(l.previous!==null&&!candidates.some(x=>x.chat===l.previous)&&!nextState.links.some(x=>x.chat===l.previous))continue;nextState.links.push({projectId:l.projectId,chat:l.chat,previous:l.previous,archived:l.archived,...(typeof l.label==='string'&&validAlias(l.label)?{label:l.label}:{})});}
+  const summary={added,addedProjects,skipped};return {prefs:nextPrefs,projects:nextState,summary,signature:JSON.stringify([prefs,state,data])};
+ }
+ return {exportConfig,plan};
+ })();
  const history=(()=>{
  const index='cm046Index',journal='cmF8HistoryCleanup',readKey='cmF8NewsRead',policyKey='cmF8HistoryPolicy';
  const terminal=new Set(['MARKER_RECEIVED','NOT_SENT','RECONCILED','MANUAL']);
@@ -139,5 +167,5 @@ return {empty,addProject,renameProject,attach,replace,inheritedSettings,groups};
  }
  return {entries,selection,exportEntries,plan,cleanup,journal,policyKey,policy,retention};
  })();
- return {history,compactReport,projects,states,v2States,canonical,knownState,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,withContinuationProtocol};
+ return {backup,history,compactReport,projects,states,v2States,canonical,knownState,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,withContinuationProtocol};
 })();
