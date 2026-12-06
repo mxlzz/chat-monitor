@@ -171,7 +171,12 @@ async function nativeFixture(src){
  const p0={...journal()};ok(p0.attempt===0&&p0.job===job().id&&p0.source==="","seed reservation survives null stripping");
  ok((await message(t,{type:"pilotDue",token:p0.token,job:p0.job},{documentId:"WRONG"})).accepted===false,"wrong document rejected");
  ok(listener({type:"pilotDue",token:p0.token,job:p0.job},{url:"chrome-extension://fixture/popup.html"},()=>{})===false,"popup cannot request auto send");
- await finishPilot(t,"PILOT");ok((await pilotStatus()).status==="ESPERA DE 10 S","countdown visible");
+ const initialDone=await finishPilot(t,"PILOT");ok((await pilotStatus()).status==="ESPERA DE 10 S","countdown visible");
+ const chromeNoise=t.w.document.createElement("div");chromeNoise.className="scroll-decoration";t.w.document.querySelector("main").append(chromeNoise);
+ initialDone.m.turn.classList.add("animated");initialDone.m.root.style.opacity="1";
+ initialDone.m.footer;const icon=t.w.document.createElement("span");icon.textContent="icon";initialDone.m.turn.querySelector(".turn-action-controls button").append(icon);
+ t.w.document.querySelector("form").classList.add("idle");chromeNoise.remove();await Promise.resolve();await drain();
+ ok((await pilotStatus()).active,"cosmetic main, answer, footer and composer mutations do not cancel");
  await leaseTick(t,9999);ok(t.w.sent.length===1,"10 seconds not elapsed");
  dispatch=boot(); // MV3 service worker is recreated; storage.session persists.
  await leaseTick(t,1);ok(t.w.sent.length===2&&journal().attempt===1,"due after worker restart");
@@ -187,6 +192,10 @@ async function nativeFixture(src){
  const changed=await seed("CHANGE");const cr2=await finishPilot(changed,"CHANGE");
  cr2.m.p.textContent="transient";cr2.m.p.textContent="[[CM:READY:"+cr2.j.challenge+"]]";
  await Promise.resolve();await leaseTick(changed,10000);ok(changed.w.sent.length===1&&!(await pilotStatus()).active,"transient mutation veto");
+ const structural=await seed("STRUCT");await finishPilot(structural,"STRUCT");const tmp=modern(structural,"SYNTH0000000000000000");tmp.turn.remove();await Promise.resolve();await leaseTick(structural,10000);ok(structural.w.sent.length===1&&!(await pilotStatus()).active,"transient new turn veto");
+ const block=await seed("BLOCK");await finishPilot(block,"BLOCK");const bnode=block.w.document.createElement("div");bnode.setAttribute("data-testid","conversation-turn-error-message");block.w.document.body.append(bnode);bnode.remove();await Promise.resolve();await leaseTick(block,10000);ok(block.w.sent.length===1&&!(await pilotStatus()).active,"transient block veto");
+ const stopAgain=await seed("STOPAGAIN");await finishPilot(stopAgain,"STOPAGAIN");const stp=stopAgain.w.document.createElement("button");stp.setAttribute("aria-label","Stop");stopAgain.w.document.querySelector("form").append(stp);stp.remove();await Promise.resolve();await leaseTick(stopAgain,10000);ok(stopAgain.w.sent.length===1&&!(await pilotStatus()).active,"transient stop veto");
+ const footerGone=await seed("FOOTGONE");const fg=await finishPilot(footerGone,"FOOTGONE");fg.m.turn.querySelector(".turn-action-controls button").remove();await Promise.resolve();await leaseTick(footerGone,10000);ok(footerGone.w.sent.length===1&&!(await pilotStatus()).active,"footer disappearance veto");
  const wait=await seed("WAIT");await finishPilot(wait,"WAIT","WAITING");
  await leaseTick(wait,10000);ok(wait.w.sent.length===1&&!(await pilotStatus()).active,"WAITING veto");
  const nofooter=await seed("NOFOOTER");await finishPilot(nofooter,"NOFOOTER","READY",false);

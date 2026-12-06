@@ -478,3 +478,6 @@ Run 47643694095 primer intento timeout de Chromium previo a candidata; reejecuci
 
 ## 2026-12-06 — E13 primer envío piloto real positivo
 Titular confirma seed 0.7.2 enviada, ninguna continuación. Avance respecto de rechazo previo, no R4 completo. WAITING estado/motivo del intento existente, sin repetición ni ZIP por hipótesis. [Evidencia](evidence/H0.12-e13-f3-pilot-real-candidate.md).
+
+## 2026-12-06 — E13 veto de espera localizado
+Informe local 0.7.2 confirma cierre observable positivo, DOM_CHANGED durante demora. Corrección 0.7.3 de alcance semántico, cambios visuales benignos y vetos materiales; CI pendiente. Sin ampliar permisos ni límites.

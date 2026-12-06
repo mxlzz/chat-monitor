@@ -1,16 +1,48 @@
 // Document-local lease. No transport or terminal authority.
 // Attach synchronously at stable capture, before disconnecting the generation observer.
-function createCMF6Hold({doc,win,scope,root,inspect,now=()=>performance.now(),wall=()=>Date.now(),gapMs=2500,onInvalid=()=>{}}){
+function createCMF6Hold({doc,win,scope,root,turn,marker,editor,criticalSelector,inspect,now=()=>performance.now(),wall=()=>Date.now(),gapMs=2500,onInvalid=()=>{}}){
  let valid=true,reason='LIVE',writing=false,last=now(),lastWall=wall();
  const subscribers=new Set();
  const invalidate=why=>{if(!valid)return;valid=false;reason=why;observer.disconnect();clearInterval(timer);for(const e of events)doc.removeEventListener(e,human,true);win.removeEventListener('pagehide',leave);win.removeEventListener('offline',offline);doc.removeEventListener('freeze',freeze);onInvalid(why);for(const fn of [...subscribers])fn(why);subscribers.clear();};
  const human=e=>{if(e.isTrusted)invalidate('HUMAN');};
  const leave=()=>invalidate('PAGEHIDE'),offline=()=>invalidate('OFFLINE'),freeze=()=>invalidate('FREEZE');
  const events=['click','input','keydown','submit','pointerdown'];
+ // Observe material changes, not animations, layout, tooltips or old-turn repaint.
  const touches=(n,target)=>n===target||target.contains(n)||n.nodeType===1&&n.contains(target);
- function mutations(records){if(!valid)return;for(const r of records){if(writing&&scope.contains(r.target))continue;if(root.contains(r.target)||(!writing&&scope.contains(r.target))||[...r.addedNodes,...r.removedNodes].some(n=>touches(n,root)||(!writing&&touches(n,scope)))){invalidate('DOM_CHANGED');return;}}}
+ const structural='[data-turn-key],[data-content-search-unit-key],[data-chatgpt-search-unit-key],[data-markdown-text-style="assistant-message"],[data-user-message-bubble]';
+ const identity=new Set(['data-turn-key','data-content-search-unit-key','data-chatgpt-search-unit-key','data-markdown-text-style','data-conversation-role','data-user-message-bubble','data-message-author-role','data-turn','contenteditable','id']);
+ const safety=new Set(['disabled','aria-disabled','aria-busy','hidden','inert','aria-hidden','data-testid','aria-label','role','type']);
+ const matchesTree=(n,s)=>n.nodeType===1&&(n.matches(s)||!!n.querySelector(s));
+ const after=n=>n.nodeType===1&&n.isConnected&&!!(turn.compareDocumentPosition(n)&4)&&!turn.contains(n);
+ function mutations(records){
+  if(!valid)return;
+  for(const r of records){
+   const target=r.target.nodeType===1?r.target:r.target.parentElement;
+   if(r.type==='characterData'&&marker.contains(r.target)){invalidate('MARKER_CHANGED');return;}
+   if(r.type==='attributes'){
+    const a=r.attributeName;
+    if((identity.has(a)&&target&&(turn.contains(target)||target.contains(turn)||scope.contains(target)))||
+       (safety.has(a)&&target&&(marker.contains(target)||target.contains(marker)||(!writing&&scope.contains(target)&&target.matches('textarea,[contenteditable="true"],button,[role="button"]'))||target.matches(criticalSelector)))||
+       (a==='aria-busy'&&(r.oldValue==='true'||target?.getAttribute(a)==='true')&&scope.contains(target))){
+      invalidate('CONTROL_CHANGED');return;
+    }
+    continue;
+   }
+   if(r.type!=='childList')continue;
+   const added=[...r.addedNodes],removed=[...r.removedNodes],nodes=[...added,...removed];
+   if(marker.contains(r.target)||(!writing&&editor.contains(r.target))||
+      removed.some(n=>touches(n,marker)||touches(n,editor)||n===turn||n.nodeType===1&&n.contains(turn)||n===scope||n.nodeType===1&&n.contains(scope)||n===root||n.nodeType===1&&n.contains(root))||
+      nodes.some(n=>matchesTree(n,criticalSelector))||
+      nodes.some(n=>matchesTree(n,structural)&&(turn.contains(r.target)||r.target===root||after(r.target)||after(n)))){
+    invalidate('STRUCTURE_CHANGED');return;
+   }
+  }
+  // Each batch also checks current semantic state. Cosmetic changes are allowed
+  // only while the same marker, owner, footer, composer and idle state remain valid.
+  try{if(!root.isConnected||!scope.isConnected||!inspect(writing))invalidate('PREFLIGHT');}catch{invalidate('PREFLIGHT');}
+ }
  const observer=new win.MutationObserver(mutations);
- observer.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});
+ observer.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,attributeOldValue:true,characterData:true});
  for(const e of events)doc.addEventListener(e,human,true);
  win.addEventListener('pagehide',leave);win.addEventListener('offline',offline);doc.addEventListener('freeze',freeze);
  function check(){if(!valid)return false;const t=now(),w=wall();if(!Number.isFinite(t)||!Number.isFinite(w)||t<last||w<lastWall||t-last>gapMs||w-lastWall>gapMs){invalidate('GAP');return false;}last=t;lastWall=w;mutations(observer.takeRecords());if(!valid)return false;try{if(!root.isConnected||!scope.isConnected||!inspect(writing)){invalidate('PREFLIGHT');return false;}}catch{invalidate('PREFLIGHT');return false;}return true;}
@@ -107,9 +139,9 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
      const scope=c.scope,editor=c.editor,root=node.closest('main'),fixed=node,turn=node.closest('[data-turn-key]'),due=performance.now()+10000;
      let timerId=null,lease=null;
      const cancelHeld=(changes,area)=>{if(area==='local'&&changes[cancelKey(p.token)]?.newValue===true)lease?.stop();};
-     lease=createCMF6Hold({doc:document,win:window,scope,root,now:()=>performance.now(),
+     lease=createCMF6Hold({doc:document,win:window,scope,root,turn,marker:fixed,editor,criticalSelector:S.stop+','+S.block+', [aria-busy="true"]',now:()=>performance.now(),
       onInvalid:why=>{clearTimeout(timerId);chrome.storage.onChanged?.removeListener(cancelHeld);if(why!=='CONSUMED')event(p,t.id,'pilotEnded',why);},
-      inspect:ownWrite=>{const c2=controls(S),m2=detect(t,S,q=>!baseline.has(q)||dirty.has(q));return location.href===url&&navigator.onLine&&c2.scope===scope&&c2.editor===editor&&(!ownWrite?empty(editor):true)&&c2.stop===0&&c2.block===0&&c2.busy===0&&m2.node===fixed&&m2.state==='READY'&&fixed.closest('[data-turn-key]')===turn&&metadata(fixed,baselineUnits,baselineActions,baselineTurns).eligible;}});
+      inspect:ownWrite=>{const c2=controls(S),m2=detect(t,S,q=>!baseline.has(q)||dirty.has(q));return location.href===url&&navigator.onLine&&c2.scope===scope&&c2.editor===editor&&(!ownWrite?empty(editor):true)&&c2.stop===0&&c2.block===0&&c2.busy===0&&m2.node===fixed&&!m2.ambiguous&&m2.state==='READY'&&fixed.closest('[data-turn-key]')===turn&&metadata(fixed,baselineUnits,baselineActions,baselineTurns).eligible;}});
      pilotHold={job:t.id,token:p.token,attempt:p.attempt,lease,due};pilotCaptured=true;
      chrome.storage.onChanged?.addListener(cancelHeld);
      timerId=setTimeout(async()=>{try{await writes;if(storageError||!lease.check()||performance.now()-due>2500||!await authorized(t)||!lease.check()){lease.stop();return;}const out=await chrome.runtime.sendMessage({type:'pilotDue',token:p.token,job:t.id});if(!out?.accepted)lease.stop();}catch{lease.stop();}},10000);

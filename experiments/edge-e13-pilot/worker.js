@@ -193,7 +193,7 @@ async function pilotEvent(m,s){
  if(!await enabledPilot(p)||p.token!==m.token||p.job!==m.job||s.tab?.id!==p.tabId||s.documentId!==p.documentId||s.frameId!==0||s.url!==p.url)return {accepted:false};
  if(m.type==='pilotCaptured'){await db.set({[pilotKey]:{...p,stage:'COUNTDOWN'}});return {accepted:true};}
  if(m.type==='pilotEnded'){
-  const reasons=new Set(['HUMAN','PAGEHIDE','OFFLINE','FREEZE','DOM_CHANGED','GAP','PREFLIGHT','STOP','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','BLOQUEO VISIBLE','OBSERVACIÓN INTERRUMPIDA','DOCUMENTO O CHAT CAMBIÓ','SIN CONEXIÓN','SUSPENSIÓN','ERROR DE OBSERVACIÓN','FIN APARENTE SIN MARCADOR','RESULTADO GUARDADO','NO ENVIADO','ENTREGA INCIERTA','STORAGE_ERROR','PILOTO PAUSADO']);
+  const reasons=new Set(['HUMAN','PAGEHIDE','OFFLINE','FREEZE','DOM_CHANGED','MARKER_CHANGED','CONTROL_CHANGED','STRUCTURE_CHANGED','GAP','PREFLIGHT','STOP','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','BLOQUEO VISIBLE','OBSERVACIÓN INTERRUMPIDA','DOCUMENTO O CHAT CAMBIÓ','SIN CONEXIÓN','SUSPENSIÓN','ERROR DE OBSERVACIÓN','FIN APARENTE SIN MARCADOR','RESULTADO GUARDADO','NO ENVIADO','ENTREGA INCIERTA','STORAGE_ERROR','PILOTO PAUSADO']);
   let reason=reasons.has(m.reason)?m.reason:'DOCUMENT_STOP';
   if(p.attempt===2&&m.reason==='LIMIT'){const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);const j=tab&&await currentJob(tab.id);if(j?.id===p.job){try{if(goodPilotReport(await inject(tab,j,'read')))reason='LIMIT';}catch{}}}
   await stopPilotRecord(p.token,reason);return {accepted:true};
