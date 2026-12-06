@@ -66,6 +66,7 @@ jobs:
           - experiments/edge-e13-local-candidate-0120/test-mv3-history.cjs
           - experiments/edge-e13-local-candidate-0121/test-mv3-history.cjs
           - experiments/edge-e13-local-candidate-0130/test-mv3-history.cjs
+          - experiments/edge-e13-local-candidate-0130/test-mv3-ui.cjs
     steps:
       - name: Fetch exact public commit (no credentials)
         shell: bash

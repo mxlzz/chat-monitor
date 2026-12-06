@@ -4,8 +4,8 @@ globalThis.CMAlertAudio=(()=>{
  function create({chrome,get,set,alerts,clients}){
   let queue=Promise.resolve(),lastError='';
   const serial=fn=>{const p=queue.catch(()=>{}).then(fn);queue=p;return p;};
-  const available=()=>!!(chrome.offscreen?.createDocument&&chrome.permissions?.contains&&chrome.runtime?.sendMessage);
-  const permitted=async()=>available()&&await chrome.permissions.contains({permissions:['offscreen']});
+  const available=()=>!!(chrome.permissions?.contains&&chrome.runtime?.sendMessage&&(chrome.offscreen?.createDocument||chrome.runtime.getManifest?.().optional_permissions?.includes('offscreen')));
+  const permitted=async()=>available()&&await chrome.permissions.contains({permissions:['offscreen']})&&!!chrome.offscreen?.createDocument;
   async function status(){return {available:available(),enabled:(await get(settingsKey))?.enabled===true&&await permitted(),lastError};}
   async function exists(){if(chrome.runtime.getContexts){return (await chrome.runtime.getContexts({contextTypes:['OFFSCREEN_DOCUMENT'],documentUrls:[chrome.runtime.getURL('alert-tone.html')]})).length>0;}if(clients?.matchAll)return (await clients.matchAll({includeUncontrolled:true})).some(c=>c.url===chrome.runtime.getURL('alert-tone.html'));return false;}
   async function play(){if(!await permitted())throw Error('Permiso de audio no disponible');if(!await exists())await chrome.offscreen.createDocument({url:'alert-tone.html',reasons:['AUDIO_PLAYBACK'],justification:'Reproducir un aviso acústico local solicitado por el usuario'});if((await get(settingsKey))?.enabled!==true||!await permitted())return false;const result=await chrome.runtime.sendMessage({target:'cm-alert-tone',type:'play'});if(result?.played!==true)throw Error('El navegador no confirmó reproducción');return true;}

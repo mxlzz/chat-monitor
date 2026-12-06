@@ -162,7 +162,7 @@ let badgeRunning=false,badgeDirty=false;
 function refreshBadge(){
  if(!chrome.action?.setBadgeText)return;
  badgeDirty=true;if(badgeRunning)return;badgeRunning=true;
- (async()=>{try{while(badgeDirty){badgeDirty=false;const entries=(await alertList()).entries,n=entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(n):''});await nativeNotices(entries);await audio?.notify(entries);}}catch{}finally{badgeRunning=false;if(badgeDirty)refreshBadge();}})();
+ (async()=>{try{while(badgeDirty){badgeDirty=false;const entries=(await alertList()).entries,n=entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(n):''});try{await nativeNotices(entries);}catch{}try{await audio?.notify(entries);}catch{}}}catch{}finally{badgeRunning=false;if(badgeDirty)refreshBadge();}})();
 }
 chrome.storage.onChanged?.addListener((changes,area)=>{
  if(!['local','session'].includes(area))return;
