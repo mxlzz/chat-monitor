@@ -394,3 +394,6 @@ El cuerpo de la captura confirma alcance favorable personal y afirma ausencia de
 
 ## 2026-12-06 — E13 F2 recuperación de informe
 Resultado puntual de marcador ausente no contiene traza de cancelación. El código conserva informe de observación separado; indicar recuperación desde Actualizar/historial, sin repetir ensayo ni instalar. WAITING. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).
+
+## 2026-12-06 — E13 F2 contraste negativo satisfactorio
+Informe completo revisado: generación y detención manual reconocidas, interrupción registrada, sin habilitar envío. Observador seguía activo sin marcador; no acredita éxito terminal ni cobertura de fallos silenciosos. Criterio específico satisfecho, no repetir. Sin código ni datos de ejecución publicados. WAITING procedencia y suficiencia terminal. [Evidencia](evidence/H0.12-e13-f2-authority-terminal.md).

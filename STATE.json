@@ -108,7 +108,8 @@
     "H0.12.E13.F1.OFFLINE",
     "H0.12.E13.F1.NATIVE",
     "H0.12.E13.F3.POLICY.PREP",
-    "H0.12.E13.F3.POLICY.CI.RESULT"
+    "H0.12.E13.F3.POLICY.CI.RESULT",
+    "H0.12.E13.F2.CANCEL.CONTRAST"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -202,12 +203,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F2.AUTHORIZATION_AND_TERMINAL",
-    "description": "Recuperar informe temporal del ensayo observe existente mediante Actualizar o Historial y diagnóstico > Ver informe guardado; no repetir prueba ni comprobar marcador. Evaluar cancelación y procedencia de aclaración antes de avanzar R4.",
-    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y resultado de contraste)",
-    "acceptance": "Procedencia acreditada y cancelación reconocida sin clasificar éxito; documentar incertidumbre residual de terminal. No activar ciclos por un único negativo."
+    "description": "Contraste de cancelación manual satisfecho; no repetirlo. Confirmar procedencia de la aclaración favorable (soporte oficial, sin otra consulta idéntica); reevaluar suficiencia operativa de señales y límites residuales antes de integrar R4. No activar ciclos mientras no se satisfaga criterio.",
+    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (procedencia y decisión de suficiencia)",
+    "acceptance": "Procedencia y alcance acreditados; decisión justificada sobre discriminante terminal, sin confundir cancelación visible con cobertura de fallos silenciosos."
   },
-  "last_confirmed_base": "15786124a6ef51b3eedc11b2a91c95ec06c83f19",
-  "last_change": "Informe puntual recibido; contraste inconcluso, recuperación desde historial sin reinstalar ni repetir.",
+  "last_confirmed_base": "cb719acbcd2e936fc1b6ade7e5ceeb2f5be51c40",
+  "last_change": "Contraste manual de cancelación positivo, no repetir; observación activa sin marcador, terminal desconocido. WAITING procedencia y decisión terminal.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -216,7 +217,7 @@
     },
     "F2": {
       "status": "waiting",
-      "reason": "Informe puntual de marcador ausente, insuficiente para contraste. Recuperar informe de observación existente; procedencia de aclaración aún no acreditada."
+      "reason": "Cancelación visible reconocida: contraste negativo satisfecho. Falta confirmar procedencia de aclaración y cerrar suficiencia terminal; R4 deshabilitado."
     },
     "UI": {
       "status": "deferred",
