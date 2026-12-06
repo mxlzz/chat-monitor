@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F4.EXPLICIT.LOCAL.ACCEPTANCE",
+  "task": "H0.12.E13.F2.TERMINAL.DECISION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -114,7 +114,8 @@
     "H0.12.E13.F2.AUTHORITY.ATTESTED",
     "H0.12.E13.F4.EXPLICIT.CANDIDATE",
     "H0.12.E13.F4.EXPLICIT.CI",
-    "H0.12.E13.F4.EXPLICIT.PACKAGE"
+    "H0.12.E13.F4.EXPLICIT.PACKAGE",
+    "H0.12.E13.F4.EXPLICIT.LOCAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -200,7 +201,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "F1/F3 offline verificados (41 worker/perfiles + 105 política + 28 DOM nativo). R4 bloqueado: terminal/autor UNKNOWN, sin fuente discriminante ni permiso oficial verificable; falta integración real, persistencia/temporizador y aceptación. Interfaz congelada."
+    "R3 explícito positivo comunicado en 0.6.0; 298 comprobaciones controladas. R4 bloqueado por terminal no discriminado, falta integración autónoma/persistencia y aceptación. Alcance personal favorable atestiguado por titular, sin autenticación independiente. UI congelada."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -208,13 +209,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F4.EXPLICIT.LOCAL.ACCEPTANCE",
-    "description": "Propietario: recargar 0.6.0 en carpeta existente, registrar dos chats descartables (uno de proyecto) y ejecutar una orden explícita por destino desde otra pestaña, verificar texto, foco, unicidad y estado. Aportar resultado breve; no repetir cancelación ni instalar otra variante. Corregir únicamente defectos observados. R4 permanece bloqueado hasta discriminante suficiente, sin rediseño.",
-    "expected_evidence": "evidence/H0.12-e13-f4-explicit-candidate.md (resultado de aceptación local)",
-    "acceptance": "Registro de ambos destinos, entrega exacta por orden, foco conservado y ausencia de duplicados confirmados por propietario, informes correctos; sin autoenvío ni nuevos permisos. No declarar cumplimiento R4/R5."
+    "task": "H0.12.E13.F2.TERMINAL.DECISION",
+    "description": "Resolver siguiente decisión funcional sobre R4 tras resultado local positivo de R3. Revisar solo nueva evidencia discriminante concreta o alternativa autorizada compatible con finalización confirmada; no repetir pruebas de envío o cancelación, no activar ciclos si persiste incertidumbre. Si no existe vía suficiente, plantear decisión de alcance al propietario; mantener UI congelada.",
+    "expected_evidence": "evidence/H0.12-e13-f2-authority-terminal.md (decisión técnica posterior a R3)",
+    "acceptance": "Discriminante terminal verificable o bloqueo explícito y decisión de alcance, sin inferir éxito de ausencia de error."
   },
-  "last_confirmed_base": "2e7d16e3562a429389875f138840c655bb674f0b",
-  "last_change": "CI 298/298 positiva, candidato explícito 0.6.0 empaquetado; WAITING contraste local agrupado. R4 no activado.",
+  "last_confirmed_base": "7ab895a9bf407f07b7c3e9d79ed1d0786fe147e4",
+  "last_change": "Ambas pruebas de envío de 0.6.0 satisfactorias según propietario; registro de chat vacío excluido por identidad. READY para decisión focalizada R4.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -237,9 +238,8 @@
       "evidence": "evidence/H0.12-e13-f3-policy.md"
     },
     "F4": {
-      "status": "waiting",
-      "scope": "Candidato 0.6.0 explícito empaquetado; no R4",
-      "next": "H0.12.E13.F4.EXPLICIT.LOCAL.ACCEPTANCE",
+      "status": "completed",
+      "scope": "Envío explícito multidestino positivo comunicado por operador; subcriterios de proyecto/foco/multiplicidad/informes no desglosados; R4 no activado",
       "evidence": "evidence/H0.12-e13-f4-explicit-candidate.md"
     }
   }
