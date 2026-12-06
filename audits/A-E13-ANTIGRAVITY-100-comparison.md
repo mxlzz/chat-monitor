@@ -31,3 +31,6 @@ Adoptar selectivamente: CSS tokens y estética, diálogo de confirmación, panel
 
 ## Adenda de integración aprobada
 Titular aprueba incorporación selectiva. 0.12.1 integra estética inspirada, progreso, alias accesible, movimiento de agrupación y respaldo con preview, además de correcciones F8. CI 9/9, paquete verificado. No se incorporaron regresiones ni código externo, retención destructiva, permisos host o captura de snippets. Panel lateral/sonido y modularidad incremental siguientes; F9 permanece separado.
+
+## Cierre de incorporación selectiva
+0.13.0 incorpora panel lateral, aviso sonoro opcional, gestión reversible de agrupaciones, confirmación visual y módulo de audio/actividad por snapshot. CI 12/12 y ZIP 17/17. Se preserva motor 0.12.1 byte a byte, no se adopta código externo, límites, host, fragmentos ni retención destructiva. No se justifica refactor completo ni otro presupuesto temporal; F9 separado. Aceptación real pendiente.

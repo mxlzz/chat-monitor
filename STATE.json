@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F10.0130.CI",
+  "task": "H0.12.E13.F10.0130.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -197,7 +197,9 @@
     "H0.12.E13.F8.0121.CONFIG_BACKUP",
     "H0.12.E13.F8.0121.CI",
     "H0.12.E13.F8.RELEASE.0121",
-    "H0.12.E13.F10.0130.STAGE"
+    "H0.12.E13.F10.0130.STAGE",
+    "H0.12.E13.F10.0130.CI",
+    "H0.12.E13.F10.RELEASE.0130"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -311,13 +313,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F10.0130.CI",
-    "description": "Verificar CI 0.13.0, contrastar panel lateral y audio en MV3 aislado, corregir incidencias y empaquetar solo si positivo; revisar mejoras restantes compatibles y aceptación real.",
+    "task": "H0.12.E13.F10.0130.ACCEPTANCE",
+    "description": "Titular actualiza 0.13.0 en carpeta existente; comprueba uso cotidiano, especialmente popup, apertura de chat existente, panel lateral y sonido opcional; informa incidencia concreta. No repetir pruebas de releases anteriores.",
     "expected_evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
-    "acceptance": "Sin regresiones del motor, panel/sender y audio opt-in deduplicado, proyectos preservados, permisos UI/audio mínimos; evidencia real limitada a fixture."
+    "acceptance": "Resultado operativo informado por titular, sin extrapolar a compatibilidad universal ni recuperación de documento destruido."
   },
-  "last_confirmed_base": "8b9cb9d998232f9129d6474004a1a574050f9847",
-  "last_change": "Reproducción real reportada iniciada, fallo contradictorio de aserción textual; contrato booleano de ACK y nueva CI.",
+  "last_confirmed_base": "c47d4109e423a43cad50135de3eb78649a08b4ad",
+  "last_change": "0.13.0 publicada, 12/12 jobs y 727 comprobaciones, ZIP 17/17 verificado. Incorporación selectiva compatible cerrada; aceptación real pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -348,9 +350,9 @@
     },
     "F5": {
       "status": "waiting",
-      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
+      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "R5": {
       "status": "deferred",
@@ -358,38 +360,39 @@
     },
     "F6": {
       "status": "waiting",
-      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
+      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "HISTORY": {
       "status": "waiting",
-      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
+      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "EDITOR": {
       "status": "waiting",
-      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
+      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "UI_REDESIGN": {
       "status": "waiting",
-      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
+      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "COMPACT_PROTOCOL": {
       "status": "waiting",
-      "next": "H0.12.E13.F8.0121.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-      "scope": "0.12.1 publicada, aceptación real focalizada pendiente."
+      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "ANTIGRAVITY": {
-      "status": "ready",
-      "next": "H0.12.E13.F10.0130.CI",
-      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md"
+      "status": "waiting",
+      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
+      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     }
   }
 }

@@ -198,3 +198,6 @@ CI 9/9, ZIP 14/14, espera previa, protocolo compacto, recuperación parcial de p
 
 ### F10 — Candidata 0.13.0
 Panel lateral y audio opcional con API oficial, gestión reversible de proyectos, confirmaciones y modularidad incremental. CI y aceptación pendientes. Host y extracción fuera de alcance.
+
+### F10 — Publicación agrupada 0.13.0
+CI 12/12, 727 comprobaciones de candidata, ZIP 17/17. Panel lateral, sonido opcional, gestión reversible, confirmaciones y módulo de audio/lectura conjunta. Incorporación compatible concluida; aceptación focalizada pendiente. Host persistente y F9 requieren evaluación/autorización aparte; no añadir presupuesto temporal ni refactor masivo sin necesidad.
