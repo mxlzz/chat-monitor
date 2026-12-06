@@ -514,3 +514,6 @@ Se agrupan regresiones anteriores y nuevos recorridos aislados en CI; 74 worker 
 
 ## 2026-12-06 — E13 CI multidestino inicial negativa
 Run 47652172526/job 146090491487: regresiones previas positivas, DOM nuevo falla por null.limit al cerrar orden manual. Se corrige condición nula y veto durante pausa en curso; 74 worker V8 positivas; CI exacta pendiente. No ZIP.
+
+## 2026-12-06 — E13 CI multidestino positiva y recuperación focalizada
+Run 47652374298/job 146091128391 success, 215 de copia multidestino (74 worker+111 DOM+30 popup), 45 contrato; MV3 anterior 11. 87 worker V8 tras añadir fallos de storage/renombrado; nuevas carreras DOM pendientes de CI. Sin host real ni ZIP. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).

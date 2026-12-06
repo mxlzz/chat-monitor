@@ -21,7 +21,11 @@ async function verify(profiles,engine,worker){
  ok(engine.includes("const calm=endCandidate(c,m,seen,disappeared);")&&engine.includes("FIN APARENTE SIN MARCADOR"),"actual engine uses classification");
  ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
  const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
- const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>Object.assign(store,clone(v)),remove:async k=>{delete store[k];}});
+ let failSessionRename=false,failRollback=false;
+ const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>{
+ if(store===session&&failSessionRename&&Object.hasOwn(v,'cmF4Targets')){failSessionRename=false;throw Error('synthetic session write failure');}
+ if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
+ Object.assign(store,clone(v));},remove:async k=>{delete store[k];}});
  let listener,expireProbe=false;const starts=[],running=new Map();
  const chrome={storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);}},runtime:{getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
@@ -90,6 +94,25 @@ async function verify(profiles,engine,worker){
  ok((await reg("Otro nombre",6)).status==="DESTINO DUPLICADO","same chat cannot silently acquire different identity");
  ok((await reg("  ",6)).status==="REGISTRO NO AUTORIZADO","blank name");
  ok((await reg("A\nB",6)).status==="REGISTRO NO AUTORIZADO","control characters");
+ const oldAlias='Rollback name',newAlias='Recovered name';
+ tabs.set(7,{id:7,url:'https://fixture.invalid/c/G',active:true,doc:'D7'});
+ ok((await reg(oldAlias,7)).status==='REGISTRADA','register rename failure fixture');
+ ok((await dispatch({type:'saveTarget',alias:oldAlias,chat:'G',text:'Exact settings',expected:'READY',cfg:{},auto:{delayMs:4567,limit:9},explicit:true})).status==='AJUSTES GUARDADOS','persist automatic settings');
+ const rename=()=>dispatch({type:'renameTarget',alias:oldAlias,chat:'G',name:newAlias,explicit:true});
+ failSessionRename=true;
+ ok((await rename()).status.includes('NO SE PUDO CONFIRMAR'),'rename session write failure visible');
+ ok(Object.hasOwn(local.cmF4Preferences,oldAlias)&&Object.hasOwn(session.cmF4Targets,oldAlias)&&!Object.hasOwn(local.cmF4Preferences,newAlias),'successful rollback preserves identity');
+ failSessionRename=true;failRollback=true;
+ ok((await rename()).status.includes('NO SE PUDO CONFIRMAR'),'double failure visible');
+ ok(Object.hasOwn(local.cmF4Preferences,newAlias)&&Object.hasOwn(session.cmF4Targets,oldAlias),'partial state fixture');
+ const beforeRepair=starts.length;
+ ok((await send(oldAlias,'Wrong alias',{chat:'G'})).status.includes('DESTINO CAMBIÓ'),'orphan session alias rejected');
+ ok((await send(newAlias,'Unbound alias',{chat:'G'})).status.includes('NO REGISTRADO'),'unbound new alias rejected');
+ ok(starts.length===beforeRepair,'no send during mismatch');
+ ok((await reg(newAlias,7)).status==='REGISTRADA','explicit same-chat repair');
+ const repaired=(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='G');
+ ok(repaired.alias===newAlias&&repaired.registered&&repaired.message==='Exact settings'&&repaired.auto.delayMs===4567&&repaired.auto.limit===9&&!Object.hasOwn(session.cmF4Targets,oldAlias),'repair retains exact settings and removes orphan');
+ ok((await send(newAlias,'Explicit after repair',{chat:'G'})).report.active&&starts.at(-1).tab===7,'only exact reconnected chat admitted');
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/A"},()=>{})===false,"sender rejection");
  const fromPopup=sender=>new Promise(resolve=>{if(!listener({type:"listTargets"},sender,resolve))resolve(null);});

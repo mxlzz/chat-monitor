@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
+  "task": "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -137,7 +137,8 @@
     "H0.12.E13.F3.REGISTRATION.PROBE.CI",
     "H0.12.E13.F3.REGISTRATION.PROBE.LOCAL",
     "H0.12.E13.F3.ALIAS.SPACES.FIXTURE",
-    "H0.12.E13.F3.MULTI.CONFIG.CONTRACT"
+    "H0.12.E13.F3.MULTI.CONFIG.CONTRACT",
+    "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -236,13 +237,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
-    "description": "Verificar CI exacta de la corrección de cierre manual y suite multidestino; corregir negativos, contrastar carreras globales y fallo parcial de renombrado y persistencia/reinicio. Sin host real ni ZIP.",
+    "task": "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
+    "description": "Verificar CI de pruebas de recuperación añadidas (pausa global en carrera, pausa individual simultánea, pérdida de una sesión, renombrado con fallo parcial). Después contrastar almacenamiento/reinicio real de registros multidestino en entorno propio, revisar alcance y solicitar aceptación real acotada antes de paquete.",
     "expected_evidence": "evidence/H0.12-e13-f3-multidestination.md",
     "acceptance": "Dos sesiones independientes en fixture, parámetros configurables finitos, pausa individual/global, no envío cruzado o duplicado, desconexión/reinicio y cierre observable; nombres legibles; conservar permisos; piloto real ampliado requiere aceptación específica."
   },
-  "last_confirmed_base": "6297be042c133ca7ce104387222861e2ade307cf",
-  "last_change": "CI inicial detectó cierre manual null.limit; corregido solo en fixture. 74 regresiones V8; CI exacta pendiente.",
+  "last_confirmed_base": "2febd62405b527a2fe6347ef77a4f3ada8aa3e1d",
+  "last_change": "CI 47652374298 positiva: 111 DOM, 74 worker, 30 popup multidestino; 87 worker incl. recuperación añadida positivas en V8, nuevas pruebas DOM pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -262,8 +263,8 @@
     },
     "F3": {
       "status": "ready",
-      "scope": "Coordinador y popup fixture integrados; aceptación DOM/lifecycle/CI pendientes",
-      "next": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION.CI",
+      "scope": "Flujo multidestino DOM/worker/popup CI positivo; recuperación específica y storage real multidestino pendientes",
+      "next": "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
       "evidence": "evidence/H0.12-e13-f3-multidestination.md"
     },
     "F4": {
