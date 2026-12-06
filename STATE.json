@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
+  "task": "H0.12.E13.F7.UI.PROTOTYPE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -186,7 +186,8 @@
     "H0.12.E13.F6.EDITOR.RICH.FIXTURE",
     "H0.12.E13.F6.CANDIDATE.011.CI.CONTRAST",
     "H0.12.E13.F6.CANDIDATE.011.CI",
-    "H0.12.E13.F6.RELEASE.0110"
+    "H0.12.E13.F6.RELEASE.0110",
+    "H0.12.E13.F7.UI.AUDIT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -258,13 +259,15 @@
     "evidence/H0.12-e13-f6-local-management.md",
     "audits/A-E13-010-restrictions.md",
     "audits/A-E13-CLAUDE-011-comparison.md",
-    "evidence/H0.12-e13-f6-history-011.md"
+    "evidence/H0.12-e13-f6-history-011.md",
+    "audits/A-E13-011-product-ui-marker-review.md"
   ],
   "audits": [
     "audits/A-H0.md",
     "audits/A-E11-045.md",
     "audits/A-E13-functional.md",
-    "audits/A-E13-CLAUDE-011-comparison.md"
+    "audits/A-E13-CLAUDE-011-comparison.md",
+    "audits/A-E13-011-product-ui-marker-review.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -291,13 +294,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
-    "description": "Titular actualiza 0.11.0 en misma carpeta tras pausar y realiza uso normal. Verifica continuidad, reconexión, panel de historial y exportación; eliminación o retención solo si desea, con respaldo. Comunica incidencia concreta o resultado; no repetir baterías positivas.",
-    "expected_evidence": "evidence/H0.12-e13-f6-history-011.md",
-    "acceptance": "Confirmación operativa del titular o incidencia concreta de 0.11.0; no certificación universal."
+    "task": "H0.12.E13.F7.UI.PROTOTYPE",
+    "description": "Crear contrato puro de tres marcadores y proyección de estados, prototipo visual sintético reversible de popup y panel/lista+detalle; no modificar release ni ampliar permisos. Contrastar con auditoría y criterios.",
+    "expected_evidence": "audits/A-E13-011-product-ui-marker-review.md",
+    "acceptance": "Prototipo y pruebas sintéticas de proyección/compatibilidad; decisión visual antes de sustitución; preservar pausa/identidad/entrega/nonce. 0.11.0 aceptación real independiente pendiente."
   },
-  "last_confirmed_base": "1339dbb0a9c93e501a1636558d26a97e49363035",
-  "last_change": "0.11.0 publicada y releída 11/11; CI 47691039062 cinco jobs success, candidata 541 aserciones incluidas 17 MV3. Aceptación focalizada titular pendiente.",
+  "last_confirmed_base": "3e3e507643fb4ab51d7a56ae967e542051b6c779",
+  "last_change": "Auditoría UI y propuesta tres marcadores; sin cambios de código o permisos. READY prototipo reversible, aceptación 0.11.0 sigue pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -353,6 +356,11 @@
       "next": "H0.12.E13.F6.RELEASE.0110.ACCEPTANCE",
       "evidence": "evidence/H0.12-e13-f6-history-011.md",
       "scope": "Candidata 0.11.0 publicada; CI positiva, uso real pendiente."
+    },
+    "UI_REDESIGN": {
+      "status": "ready",
+      "next": "H0.12.E13.F7.UI.PROTOTYPE",
+      "evidence": "audits/A-E13-011-product-ui-marker-review.md"
     }
   }
 }

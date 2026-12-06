@@ -78,3 +78,5 @@ Reevaluación E1/E3: mismo clic estándar sobre distintos controles. No hay evid
 E4: resultado real positivo reportado por propietario en escritura y envío. Falta ensayo combinado en pestaña inactiva, estabilidad y condiciones R4; E5.PREP es siguiente unidad. No confundir texto preencolado por usuario con autorización de ciclos autónomos.
 
 [H0.12.E5](evidence/H0.12-e5.md): copia de E4 con diagnóstico de visibilidad al envío. 8/8 casos aislados; visibilidad simulada, ensayo real pendiente. Mantener separación entre entrega y finalización.
+
+[F7 — Auditoría UI y marcadores](audits/A-E13-011-product-ui-marker-review.md): referencias NN/g, Linear, Carbon, Primer, WCAG y Chrome; lista comparable, divulgación progresiva, estado legible y popup compacto. No dependencia nueva; diseño conceptual, sin inspección de sesión real.

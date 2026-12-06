@@ -172,3 +172,6 @@ Gestión explícita de historial, exportación y protección referencial en cand
 
 ### F6 — Candidata instalable 0.11.0
 Cinco suites CI positivas; ZIP y fuentes verificados. Aceptación focalizada única sobre versión actual; retención opt-in, editor rico conservador, mínimo Chrome 106 documentado. R5 pausado.
+
+### F7 — Simplificación de marcadores y rediseño de interfaz
+Titular solicita tres decisiones visibles y reducción de controles experimentales. Auditoría A-E13-011-product-ui-marker-review: contrato compatible, proyección de estados separada, popup rápido y panel lista+detalle, actividad/configuración/diagnóstico. Prototipo reversible con fixtures primero; integración y candidata agrupada solo tras contraste. Aceptación real 0.11.0 independiente, R5 diferido.
