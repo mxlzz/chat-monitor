@@ -109,3 +109,6 @@ Registro 0.7.5 positivo informado y dos continuaciones 0.7.3 positivas en alcanc
 
 ### E13 — Piloto multidestino aprobado
 Titular aprueba dos chats descartables, 4 s/1 y 7 s/2 continuaciones; aceptación agrupada de 0.8.0, no uso general ni límites de producto. R4 definitivo y remoto pendientes.
+
+### E13 — Piloto multidestino positivo informado
+0.8.0 aceptada globalmente por titular en alcance del ensayo. No repetir. F5 revisión de cierre funcional local, configuración de uso cotidiano con autorización aplicable y conservación de guardias; retomar acceso remoto privado después de estabilizar uso local. Sin cambio del objetivo ni autorización general implícita.

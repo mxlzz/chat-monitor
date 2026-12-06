@@ -26,3 +26,6 @@ Autoevaluación. CI 47652748233 positiva para coordinador y motor aislados: fluj
 
 ## Adenda — 0.8.0 candidata piloto
 Autoevaluación: CI fixture 47652874396 positiva, 97 worker y 30 popup V8 sobre candidata con ruta aislada; guardia de alcance nueva sin CI integral exacta. Paquete único sin permisos nuevos, prueba real no realizada. Se mantiene 0.7.5 y R4/R5 pendientes. WAITING.
+
+## Adenda — 0.8.0 aceptación local reportada
+Titular confirma éxito global del ensayo multidestino. Autoevaluación: evidencia favorable de operación R4 acotada al piloto; no datos detallados ni comprobación independiente de cierre o ausencia de duplicados. R1/R2/R6 siguen parciales, R3 positivo en alcance previo, R4 general pendiente, R5 diferido. F5 revisa brechas reales sin repetir ensayos positivos; preservar seguridad y retirar solo restricciones de ensayo cuando haya alcance aplicable. No cambios de código ni permisos. READY.

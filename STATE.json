@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.MULTI.CONFIG.LOCAL",
+  "task": "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -142,7 +142,8 @@
     "H0.12.E13.F3.MULTI.CONFIG.RECOVERY.CI",
     "H0.12.E13.F3.MULTI.CONFIG.STORAGE.CI",
     "H0.12.E13.F3.MULTI.CONFIG.CONSENT",
-    "H0.12.E13.F3.MULTI.CONFIG.PACKAGE"
+    "H0.12.E13.F3.MULTI.CONFIG.PACKAGE",
+    "H0.12.E13.F3.MULTI.CONFIG.LOCAL.REPORTED"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -233,7 +234,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "Registro 0.7.5 positivo comunicado; 0.7.3 tres envíos reales positivos (estado terminal final no acreditado por error de marcador del asistente). R4 configurable/multidestino pendiente de preparación y aceptación acotada; R5 diferido. No repetir positivos."
+    "Registro 0.7.5 y piloto multidestino 0.8.0 positivos comunicados por titular; conteos/estado final no desglosados, no repetir positivos. Uso general fuera del piloto y R4 definitivo pendientes; R5 remoto diferido."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -241,13 +242,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.MULTI.CONFIG.LOCAL",
-    "description": "Titular recarga 0.8.0 en la misma extensión, reconecta dos chats descartables y ejecuta una sola prueba supervisada A=4 s/1 continuación B=7 s/2; informa conteos y estado final o motivo de detención. No reintentos ciegos ni uso en investigaciones activas.",
-    "expected_evidence": "evidence/H0.12-e13-f3-multidestination.md",
-    "acceptance": "Dos y tres envíos respectivos, sin cruces ni duplicados, cierre observable y parada por límite; no certificar terminal interno ni uso general. No repetir transporte previo positivo."
+    "task": "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
+    "description": "Autoauditar brechas para uso local cotidiano, en particular autorización y configuración general opt-in, protocolo de continuación con marcadores, interfaz y estado agregado, conservación de guardias y eliminación de restricciones exclusivamente de ensayo cuando corresponda. Preparar en fixture las mejoras independientes, sin activar nuevo alcance real hasta permiso aplicable. Planificar R5 privado reutilizando soluciones existentes después del cierre funcional local.",
+    "expected_evidence": "audits/A-E13-functional.md",
+    "acceptance": "Distinguir capacidades verificadas y reportadas, alcance permitido y brechas R1–R6; ruta mínima hacia versión local de uso cotidiano y acceso remoto privado. No repetir piloto positivo ni declarar R4 universal."
   },
-  "last_confirmed_base": "a6b0e5d184f360cd53d68022f805062d2139a3d7",
-  "last_change": "Piloto multidestino aprobado y paquete 0.8.0 preparado; 97 worker y 30 popup V8; ZIP 66d0dd1938ef1f3f22d36427a544685ca21b16e0; aceptación local pendiente.",
+  "last_confirmed_base": "dad8e93b64804cf34a0a866ba6094e967bc1e847",
+  "last_change": "Titular informa éxito global de 0.8.0 en piloto multidestino supervisado; aceptación operativa reportada, no desglosada. No repetir piloto positivo.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -266,15 +267,21 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "waiting",
-      "scope": "Piloto 0.8.0 acotado empaquetado; aceptación local pendiente.",
-      "next": "H0.12.E13.F3.MULTI.CONFIG.LOCAL",
+      "status": "completed",
+      "scope": "Piloto supervisado multidestino 0.8.0 positivo según titular, aceptación operativa acotada; no certificación general.",
+      "next": "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
       "evidence": "evidence/H0.12-e13-f3-multidestination.md"
     },
     "F4": {
       "status": "completed",
       "scope": "Envío explícito multidestino positivo comunicado por operador; subcriterios de proyecto/foco/multiplicidad/informes no desglosados; R4 no activado",
       "evidence": "evidence/H0.12-e13-f4-explicit-candidate.md"
+    },
+    "F5": {
+      "status": "ready",
+      "scope": "Revisión de cierre funcional local y ruta a uso cotidiano; sin ampliación de alcance real automática",
+      "next": "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
+      "evidence": "audits/A-E13-functional.md"
     }
   }
 }

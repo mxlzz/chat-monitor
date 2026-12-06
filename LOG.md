@@ -526,3 +526,6 @@ Run 47652748233/job 146092248385 success: 87 worker, 129 DOM, 30 popup; 1176 acu
 
 ## 2026-12-06 — E13 piloto multidestino aprobado y paquete 0.8.0
 Titular aprueba 4/7 s y 1/2 continuaciones en dos descartables. Fuente fixture validada; guardia de alcance y slot de piloto, 97 worker + 30 popup V8, sin nuevos permisos; ZIP 82731 bytes, blob 66d0dd1938ef1f3f22d36427a544685ca21b16e0, CRC/directorio verificados. CI integral previa del fixture, no CI exacta de nueva guardia. WAITING prueba local. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).
+
+## 2026-12-06 — E13 piloto multidestino 0.8.0 positivo comunicado
+Titular: «anduvo perfecto». Aceptación global reportada, sin conteos/estados desglosados; no repetir. F5 revisión de cierre local y alcance antes de uso general, remoto posterior. READY. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).
