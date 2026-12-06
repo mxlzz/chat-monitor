@@ -38,7 +38,7 @@ async function latestTarget(m){
  if(!validAlias(m.alias))return err('DESTINO NO ADMITIDO');
  const prefs=await get(prefsKey)||{};if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO NO REGISTRADO O CAMBIÓ');
  const idx=await get(indexKey)||[];
- for(const item of idx.slice().reverse()){const j=await get(jobKey(item.id));if(j?.chat!==prefs[m.alias].chat)continue;const r=await get(reportKey(item.id));if(r)return {job:{id:j.id,challenge:j.challenge},report:{...r,active:false,archived:true}};}
+ for(const item of idx.slice().reverse()){const j=await get(jobKey(item.id));if(j?.chat!==prefs[m.alias].chat)continue;const r=await get(reportKey(item.id));if(r)return {job:{id:j.id,challenge:j.challenge,date:j.date},report:{...r,active:false,archived:true}};}
  return err('SIN INFORME GUARDADO');
 }
 async function saveTarget(m){

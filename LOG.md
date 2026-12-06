@@ -529,3 +529,6 @@ Titular aprueba 4/7 s y 1/2 continuaciones en dos descartables. Fuente fixture v
 
 ## 2026-12-06 — E13 piloto multidestino 0.8.0 positivo comunicado
 Titular: «anduvo perfecto». Aceptación global reportada, sin conteos/estados desglosados; no repetir. F5 revisión de cierre local y alcance antes de uso general, remoto posterior. READY. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).
+
+## 2026-12-06 — E13 F5 panel local unificado en fixture
+Revisión de brechas R1–R6, reutilización popup y layout 0.5.0 sin registro duplicado. Protocolo visible opt-in y tarjetas históricas/estado de sesión; 40 popup y 87 worker V8 positivas. CI pendiente; 0.8.0 intacta. [Evidencia](evidence/H0.12-e13-f5-local-release.md). READY.

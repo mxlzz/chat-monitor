@@ -29,3 +29,6 @@ Autoevaluación: CI fixture 47652874396 positiva, 97 worker y 30 popup V8 sobre 
 
 ## Adenda — 0.8.0 aceptación local reportada
 Titular confirma éxito global del ensayo multidestino. Autoevaluación: evidencia favorable de operación R4 acotada al piloto; no datos detallados ni comprobación independiente de cierre o ausencia de duplicados. R1/R2/R6 siguen parciales, R3 positivo en alcance previo, R4 general pendiente, R5 diferido. F5 revisa brechas reales sin repetir ensayos positivos; preservar seguridad y retirar solo restricciones de ensayo cuando haya alcance aplicable. No cambios de código ni permisos. READY.
+
+## Adenda — revisión F5 local
+Autoevaluación en [evidencia F5](../evidence/H0.12-e13-f5-local-release.md). Se conserva residual terminal, sin cuerpo completo ni permiso nuevo; panel compartido y protocolo explícito preparados en fixture, 40 popup y 87 worker V8; CI pendiente. R4 uso general pendiente de alcance y R5 diferido. No repetir piloto 0.8.0 positivo. READY.

@@ -112,3 +112,6 @@ Titular aprueba dos chats descartables, 4 s/1 y 7 s/2 continuaciones; aceptació
 
 ### E13 — Piloto multidestino positivo informado
 0.8.0 aceptada globalmente por titular en alcance del ensayo. No repetir. F5 revisión de cierre funcional local, configuración de uso cotidiano con autorización aplicable y conservación de guardias; retomar acceso remoto privado después de estabilizar uso local. Sin cambio del objetivo ni autorización general implícita.
+
+### E13 F5 — Convergencia local
+Reutilizar popup y layout 0.5.0 como página propia con registro único, resumen histórico y sesión, protocolo de marcador visible voluntario. Preparar fixture y CI, luego candidata única de alcance personal explícito; no trasladar límites numéricos de ensayo ni cambiar guardias materiales. R5 tras local.

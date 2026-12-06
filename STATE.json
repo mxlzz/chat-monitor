@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
+  "task": "H0.12.E13.F5.LOCAL.PANEL.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -143,7 +143,9 @@
     "H0.12.E13.F3.MULTI.CONFIG.STORAGE.CI",
     "H0.12.E13.F3.MULTI.CONFIG.CONSENT",
     "H0.12.E13.F3.MULTI.CONFIG.PACKAGE",
-    "H0.12.E13.F3.MULTI.CONFIG.LOCAL.REPORTED"
+    "H0.12.E13.F3.MULTI.CONFIG.LOCAL.REPORTED",
+    "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
+    "H0.12.E13.F5.LOCAL.PANEL.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -210,7 +212,8 @@
     "evidence/H0.12-e13-f3-cycle-fixture.md",
     "evidence/H0.12-e13-f3-pilot-adapter.md",
     "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "evidence/H0.12-e13-f3-multidestination.md"
+    "evidence/H0.12-e13-f3-multidestination.md",
+    "evidence/H0.12-e13-f5-local-release.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -242,13 +245,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
-    "description": "Autoauditar brechas para uso local cotidiano, en particular autorización y configuración general opt-in, protocolo de continuación con marcadores, interfaz y estado agregado, conservación de guardias y eliminación de restricciones exclusivamente de ensayo cuando corresponda. Preparar en fixture las mejoras independientes, sin activar nuevo alcance real hasta permiso aplicable. Planificar R5 privado reutilizando soluciones existentes después del cierre funcional local.",
-    "expected_evidence": "audits/A-E13-functional.md",
-    "acceptance": "Distinguir capacidades verificadas y reportadas, alcance permitido y brechas R1–R6; ruta mínima hacia versión local de uso cotidiano y acceso remoto privado. No repetir piloto positivo ni declarar R4 universal."
+    "task": "H0.12.E13.F5.LOCAL.PANEL.CI",
+    "description": "Verificar CI exacta de panel/protocolo fixture; revisar operaciones de panel, una sola candidata local posterior con alcance personal supervisado explícito, sin permisos adicionales; no activar host fuera del piloto hasta decisión del titular.",
+    "expected_evidence": "evidence/H0.12-e13-f5-local-release.md",
+    "acceptance": "Panel único con registro compartido, sin host real, control por identidad, protocolo añadido voluntariamente al texto visible, informes históricos y estado de sesión diferenciados, sin envíos por actualización ni cambio de configuración. R4 residual y R5 pendientes."
   },
-  "last_confirmed_base": "dad8e93b64804cf34a0a866ba6094e967bc1e847",
-  "last_change": "Titular informa éxito global de 0.8.0 en piloto multidestino supervisado; aceptación operativa reportada, no desglosada. No repetir piloto positivo.",
+  "last_confirmed_base": "8b72710670880734f788e0b7c0338859a5a2e970",
+  "last_change": "Revisión de brechas y panel local compartido con popup en fixture; 40 popup y 87 worker V8 positivas. CI pendiente. 0.8.0 intacta.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -263,8 +266,9 @@
       "evidence": "evidence/H0.12-e13-f2-rollout-terminal.md"
     },
     "UI": {
-      "status": "deferred",
-      "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
+      "status": "ready",
+      "scope": "Reutilización mínima de layout 0.5.0 en fixture, sin nuevo registro",
+      "next": "H0.12.E13.F5.LOCAL.PANEL.CI"
     },
     "F3": {
       "status": "completed",
@@ -279,9 +283,9 @@
     },
     "F5": {
       "status": "ready",
-      "scope": "Revisión de cierre funcional local y ruta a uso cotidiano; sin ampliación de alcance real automática",
-      "next": "H0.12.E13.F5.LOCAL.RELEASE.REVIEW",
-      "evidence": "audits/A-E13-functional.md"
+      "scope": "Panel compartido/protocolo fixture preparados, CI pendiente; ampliación de uso real no autorizada implícitamente",
+      "next": "H0.12.E13.F5.LOCAL.PANEL.CI",
+      "evidence": "evidence/H0.12-e13-f5-local-release.md"
     }
   }
 }

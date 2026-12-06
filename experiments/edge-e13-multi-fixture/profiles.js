@@ -9,7 +9,14 @@ globalThis.CMF4=(()=>{
  function id(prefix){return prefix+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();}
  function prompt(t){if(typeof t?.text!=='string'||!t.text.trim())throw Error('TEXTO VACÍO');return t.text.replaceAll('{{CM_NONCE}}',t.challenge);}
  function endCandidate(c,m,seen,disappeared){return !!c.scope&&c.stop===0&&c.block===0&&c.busy===0&&(m.match===true||(seen&&disappeared));}
+ // Explicitly chosen UI helper: the message is visible and editable before any send.
+ function withContinuationProtocol(text){
+  if(typeof text!=='string'||!text.trim())throw Error('Ingresá un mensaje primero.');
+  if(text.includes('[[CM:READY:{{CM_NONCE}}]]'))return text;
+  if(text.includes('[[CM:')||text.includes('{{CM_NONCE}}'))throw Error('El mensaje ya contiene un marcador; revisalo manualmente.');
+  return text+'\n\nAl finalizar tu respuesta, incluí exactamente uno de los siguientes marcadores en un párrafo independiente de texto plano, sin formato ni texto posterior. Elegí READY solo si podés continuar sin intervención humana; WAITING si necesitás una decisión o intervención; AUDIT_REQUIRED si hace falta auditoría; BLOCKED si no podés avanzar; ERROR si hubo un error; COMPLETED si el trabajo terminó. No inventes avance ni uses READY si no corresponde.\n'+states.map(s=>'[[CM:'+s+':{{CM_NONCE}}]]').join('\n');
+ }
  function validAuto(a){return !!a&&Number.isSafeInteger(a.delayMs)&&a.delayMs>=0&&a.delayMs<=2147483647&&Number.isSafeInteger(a.limit)&&a.limit>0;}
  function validAlias(a){return typeof a==='string'&&a.length>=1&&a.length<=120&&a.trim()===a&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(a);}
- return {states,defaults,config,route,selectors,id,prompt,endCandidate,validAlias,validAuto};
+ return {states,defaults,config,route,selectors,id,prompt,endCandidate,validAlias,validAuto,withContinuationProtocol};
 })();

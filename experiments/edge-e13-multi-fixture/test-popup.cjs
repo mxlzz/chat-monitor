@@ -2,17 +2,17 @@
 async function verifyPopup(profileSource,popupSource){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
- const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
  const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els)};
  const g={};new Function("globalThis",profileSource)(g);
  let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true,registerReply="normal";
- const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>opened.push(x.url)},runtime:{sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
+ const chrome={storage:{local:{}},tabs:{query:async()=>[tab],create:async x=>opened.push(x.url)},runtime:{getURL:p=>'chrome-extension://fixture/'+p,sendMessage:async m=>{calls.push(m);if(m.type==="listTargets")return {targets:rows.map(r=>({...r}))};
  const row=rows.find(r=>r.alias===m.alias);
  if(m.type==="registerTarget"){if(registerReply==="missing")return undefined;if(registerReply==="denied")return {status:"DESTINO NO DISPONIBLE"};if(row)return {status:"REGISTRADA"};rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
  if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg,...(m.auto?{auto:m.auto}:{})});return {status:"AJUSTES GUARDADOS"};}
- if(m.type==='renameTarget'){row.alias=m.name;return {status:'NOMBRE ACTUALIZADO'};}if(m.type==='pilotStatus')return {sessions:[]};
+ if(m.type==='renameTarget'){row.alias=m.name;return {status:'NOMBRE ACTUALIZADO'};}if(m.type==='pilotStatus')return {sessions:rows.filter(r=>r.chat==='F').map(r=>({chat:r.chat,alias:r.alias,status:'WATCHING',active:true,attempt:1,limit:7}))};
  if(m.type==="sendTarget"||m.type==="observeTarget")return {job:{challenge:"SYNTH0000000000000000"},report:{status:"OBSERVANDO",active:true,observedGeneration:true,delivery:"GENERATION_OBSERVED",terminal:"UNKNOWN",maySend:false}};
- if(m.type==="latestTarget")return {report:{status:"RESULTADO GUARDADO",archived:true,active:false,state:"WAITING",terminal:"UNKNOWN"}};
+ if(m.type==="latestTarget")return {job:{date:'2026-01-01T00:00:00Z'},report:{status:"RESULTADO GUARDADO",archived:true,active:false,state:"WAITING",terminal:"UNKNOWN"}};
  if(m.type==="forgetTarget"){rows.splice(rows.indexOf(row),1);return {status:"ACCESO RETIRADO"};}
  return {status:m.type,active:false,terminal:"UNKNOWN"};}}};
  const navigator={clipboard:{writeText:async s=>{clip=s;}}};
@@ -53,6 +53,17 @@ async function verifyPopup(profileSource,popupSource){
  els.delay.value='4.5';els.limit.value='7';els.delay.oninput();await els.save.onclick();ok(rows.at(-1).auto.delayMs===4500&&rows.at(-1).auto.limit===7,'save configurable values');
  els.renameName.value='Proyecto Renombrado';await els.rename.onclick();ok(els.target.value==='Proyecto Renombrado'&&els.delay.value==='4.5'&&els.limit.value==='7','rename retains draft settings by identity');
  els.limit.value='0';const beforeInvalid=calls.length;await els.pilotStart.onclick();ok(!calls.slice(beforeInvalid).some(x=>x.type==='pilotStart'),'invalid config blocks start');
+ els.message.value='  Continuá  ';const prevSend=calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length;await els.addProtocol.onclick();
+ ok(els.message.value.startsWith('  Continuá  \n\n')&&g.CMF4.states.every(s=>els.message.value.includes('[[CM:'+s+':{{CM_NONCE}}]]')),'visible explicit protocol, all six states');
+ const composed=els.message.value;await els.addProtocol.onclick();ok(els.message.value===composed,'protocol addition idempotent');
+ ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'protocol insertion does not send');
+ els.message.value='Broken [[CM:WAITING:{{CM_NONCE}}]]';await els.addProtocol.onclick();ok(els.message.value==='Broken [[CM:WAITING:{{CM_NONCE}}]]'&&els.notice.textContent.includes('revisalo'),'custom marker not overwritten');
+ await els.openPanel.onclick();ok(opened.at(-1)==='chrome-extension://fixture/popup.html','same extension page in tab');
+ await els.overviewRefresh.onclick();ok(els.overviewCount.textContent==='2 destinos · 1 sesiones habilitadas'&&els.overviewCards.children.length===2,'one shared registry and status per destination');
+ const card=els.overviewCards.children.find(c=>c.children[0].textContent==='Proyecto Renombrado');ok(card.children.some(c=>c.textContent.includes('Último informe guardado'))&&card.children.some(c=>c.textContent.includes('Inicio de la última orden')),'historical report and date labeled');
+ const lastActions=card.children.at(-1);await lastActions.children[1].onclick();ok(calls.some(x=>x.type==='pilotPause'&&x.chat==='F'&&x.explicit),'card pause uses stable chat identity');
+ await lastActions.children[0].onclick();ok(els.target.value==='Proyecto Renombrado','card selects correct existing target');
+ ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'overview no sends');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
