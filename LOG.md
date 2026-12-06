@@ -502,3 +502,6 @@ Titular confirma registro 0.7.5 positivo. Se implementa alias con espacios y til
 
 ## 2026-12-06 — E13 contrato de configuración multidestino
 45 aserciones V8 positivas sobre política existente, configuración y alias independientes de identidad. Renombrado conserva estado/reserva; editar pausa; no transporte, permisos nuevos ni ZIP. Integración coordinador/DOM siguiente. READY. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).
+
+## 2026-12-06 — E13 coordinador multidestino fixture
+Copia aislada por chat, demora/límite configurables, cancelación y renombrado; 74 worker V8 positivas. Pruebas específicas, DOM y UI pendientes; sin manifest ni ZIP. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).
