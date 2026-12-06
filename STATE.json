@@ -302,12 +302,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F8.0121.POPUP_BUSY",
-    "description": "Corregir popup real estrecho y arranque supervisado mientras ChatGPT genera, sobre candidata 0.12.1 con protocolo compacto ya preparado; ejecutar CI integral y empaquetar solo si validado.",
+    "description": "Corregir popup real estrecho y arranque supervisado mientras ChatGPT genera, sobre candidata 0.12.1 con protocolo compacto ya preparado; ejecutar CI integral y empaquetar solo si validado. Incorporar gracia de 30 minutos ante conexión transitoriamente no verificable, distinguiendo pérdida confirmada y sin limitar generación.",
     "expected_evidence": "evidence/H0.12-e13-f8-compact-protocol.md",
-    "acceptance": "Popup utilizable en extensión real o fixture MV3; espera previa sin envío durante generación, pausa y revalidación, protocolo compacto/recordatorio/legado en DOM, regresiones positivas."
+    "acceptance": "Popup utilizable en extensión real o fixture MV3; espera previa sin envío durante generación, pausa y revalidación, protocolo compacto/recordatorio/legado en DOM, regresiones positivas. Contraste de recuperación transitoria, frontera 30 min, pérdida real, pausa y no duplicación."
   },
-  "last_confirmed_base": "6b122985a60106b929e321416b314777d9b1a11a",
-  "last_change": "Candidata 0.12.1: protocolo compacto y bootstrap con verificación opcional, core V8 positivo. Popup y arranque ocupado reportados, pendientes.",
+  "last_confirmed_base": "e3e9f298474718d7b61ddfbf5415248ac28a620d",
+  "last_change": "Diagnóstico de sesión perdida: sin timeout global; gracia 30 min solicitada para fallos transitorios, pendiente junto a F8.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

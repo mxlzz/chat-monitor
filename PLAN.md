@@ -187,3 +187,5 @@ CI 7/7 y ZIP 14/14 verificados. WAITING v2 temporal, rediseño, navegación no d
 
 ### F8 — Correcciones de uso real y protocolo compacto
 Titular reporta popup estrecho y arranque durante generación; solicita protocolo inicial, verificación de reglas persistentes si autorizado y recordatorio cada diez. Candidata 0.12.1 separada, protocolo preparado; integrar popup y espera previa antes de CI/publicación.
+
+F8: incorporar tolerancia de 30 min a comprobaciones de conexión inconclusas, no a duración de generación ni a pérdida demostrada del documento/permiso. No mantener un único probe pendiente durante 30 min; contrastar recuperación y autorización.
