@@ -10,10 +10,11 @@ globalThis.CMF4=(()=>{
  function withProtocolV2(text){const clean=cleanMessage(text);if(!clean.trim())throw Error('Ingresá un mensaje primero.');if(clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}'))throw Error('El mensaje contiene un protocolo personalizado; revisalo antes de iniciar.');return clean+suffixV2;}
  function protocolVersion(text){return typeof text==='string'&&text.endsWith(suffixV2)?2:1;}
  function nextPolicy(p,state){const streak=p?.waitStreak??0;if(!Number.isSafeInteger(streak)||streak<0||streak>2)return {allow:false,reason:'INVALID_WAIT_STREAK'};if(state==='READY')return {allow:true,delayMs:p.delayMs,streak:0};if(state==='WAITING'&&p.protocolVersion===2){const next=streak+1;return next===3?{allow:false,reason:'WAITING_ESCALATED',streak:next}:{allow:true,delayMs:next===1?60000:300000,streak:next};}return {allow:false,reason:state==='COMPLETED'?'COMPLETED':'INTERVENTION'};}
- function presentation(row){
+ function presentation(row,now=Date.now()){
  const s=row.session||{},r=row.report||{},reason=s.reason||'',state=r.match&&!r.ambiguous&&!r.storedActive&&r.correlated&&r.delivery==='MARKER_RECEIVED'?r.state:null;
  const out=(key,label,detail)=>({key,label,detail});
- if(s.active){if(s.temporaryWait)return out('running','Espera temporal','WAITING '+s.waitStreak+'/3 · '+s.status.toLowerCase());if(s.status?.startsWith('ESPERA DE'))return out('running','Continuación programada',s.status.toLowerCase()+' · sesión habilitada');if(r.storedActive&&r.observedGeneration)return out('running','En curso','Última observación: generando');return out('running','Sesión habilitada','Comprobación o respuesta en curso');}
+ const remaining=()=>{if(!Number.isFinite(s.estimatedDueAt))return s.status?.toLowerCase()||'espera programada';const sec=Math.max(0,Math.ceil((s.estimatedDueAt-now)/1000));return sec===0?'demora cumplida; comprobación pendiente':'restan aprox. '+(sec>=60?Math.floor(sec/60)+' min ':'')+(sec%60)+' s';};
+ if(s.active){if(s.temporaryWait)return out('running','Espera temporal','WAITING '+s.waitStreak+'/3 · '+remaining());if(s.status?.startsWith('ESPERA DE'))return out('running','Continuación programada',remaining()+' · sesión habilitada');if(r.storedActive&&r.observedGeneration)return out('running','En curso','Última observación: generando');return out('running','Sesión habilitada','Comprobación o respuesta en curso');}
  if(reason==='WAITING_ESCALATED')return out('attention','Necesita intervención','Tercer WAITING consecutivo');
  if(reason==='LIMIT')return out('paused','Límite alcanzado','Sesión detenida; podés iniciar otra');
  if(row.pending&&(!r.storedActive||!row.registered))return out('attention','Revisar entrega','No está confirmada; revisá el chat original');

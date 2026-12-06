@@ -32,6 +32,9 @@ async function verifyTarget(t,bounded=true){
  if(tab.discarded===true)return null;
  return await probeDocument(tab,t.documentId,bounded)?tab:null;}catch{return null;}
 }
+const defaultsKey='cmF9Defaults';
+async function readDefaults(){const d=await get(defaultsKey);return typeof d?.message==='string'&&d.message.trim()&&CMF4.validAuto(d.auto)?{message:d.message,auto:d.auto}:{message:'Continuá',auto:{delayMs:10000,limit:2}};}
+async function saveDefaults(m){if(m.explicit!==true||typeof m.message!=='string'||!CMF4.validAuto(m.auto))return err('VALORES INICIALES INVÁLIDOS');try{const message=CMF4.cleanMessage(m.message);CMF4.withProtocolV2(message);await db.set({[defaultsKey]:{message,auto:{delayMs:m.auto.delayMs,limit:m.auto.limit}}});return err('VALORES INICIALES GUARDADOS');}catch{return err('VALORES INICIALES INVÁLIDOS');}}
 const prefsKey='cmF4Preferences',projectsKey='cmF8Projects',newsReadKey='cmF8NewsRead',alertsReadKey='cmF8AlertsRead';
 async function projectsState(){const v=await get(projectsKey);if(v===undefined||v===null)return CMF4.projects.empty();if(v.version!==1||!Array.isArray(v.projects)||!Array.isArray(v.links))throw Error('PROYECTOS NO DISPONIBLES');return v;}
 // The successor is independently registered. Only preferences and project metadata move.
@@ -301,7 +304,8 @@ async function registerTarget(m){
  if(Object.entries(targets).some(([a,t])=>a!==m.alias&&(t.chat===entry.chat||t.tabId===entry.tabId)&&!(t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat))||Object.entries(prefs).some(([a,t])=>a!==m.alias&&t.chat===entry.chat))return err('DESTINO DUPLICADO');
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
- await db.set({[prefsKey]:{...prefs,[m.alias]:{chat:entry.chat,url:entry.url,message:existing?.message||'Continuá',expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||{delayMs:10000,limit:2}}}});
+ const initial=await readDefaults();
+ await db.set({[prefsKey]:{...prefs,[m.alias]:{chat:entry.chat,url:entry.url,message:existing?.message||initial.message,expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||initial.auto}}});
  const next={...targets,[m.alias]:entry};for(const [a,t] of Object.entries(targets))if(a!==m.alias&&t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat)delete next[a];await chrome.storage.session.set({[targetKey]:next});return {status:'REGISTRADA',alias:m.alias};});
  }catch(e){return err(e?.message==='DOCUMENT_TIMEOUT'?'EL DOCUMENTO NO RESPONDE; POSIBLE SUSPENSIÓN REAL DEL NAVEGADOR':'NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
 }
@@ -381,6 +385,8 @@ async function dispatch(m,pilot=null){
  if(['targetNews','generalNews'].includes(m.type))return operationalNews({...m,allVersions:false});
  if(m.type==='activityFeed')return operationalNews({...m,type:'generalNews',allVersions:true});
  if(m.type==='monitorSnapshot')return monitorSnapshot();
+ if(m.type==='getDefaults')return readDefaults();
+ if(m.type==='saveDefaults')return saveDefaults(m);
  if(m.type==='ackNews')return acknowledgeNews(m);
  if(m.type==='listAlerts'){refreshBadge();return alertList();}
  if(m.type==='ackAlerts')return acknowledgeAlerts(m);
@@ -454,7 +460,7 @@ async function endedReport(p){
 }
 async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};
  const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null,canceled=p.active&&await get(cancelKey(p.token)),stored=p.job?await get(reportKey(p.job)):null,policy=CMF4.nextPolicy(p,stored?.state),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE'].includes(stored.status)?stored.status:null;
- return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
+ return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&p.stage==='COUNTDOWN'&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));
