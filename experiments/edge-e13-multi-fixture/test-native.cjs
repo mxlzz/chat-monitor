@@ -198,6 +198,15 @@ async function nativeFixture(src){
  const footerGone=await seed("FOOTGONE");const fg=await finishPilot(footerGone,"FOOTGONE");fg.m.turn.querySelector(".turn-action-controls button").remove();await Promise.resolve();await leaseTick(footerGone,10000);ok(footerGone.w.sent.length===1&&!(await pilotStatus()).active,"footer disappearance veto");
  const wait=await seed("WAIT");await finishPilot(wait,"WAIT","WAITING");
  await leaseTick(wait,10000);ok(wait.w.sent.length===1&&!(await pilotStatus()).active,"WAITING veto");
+ // A stopped WAITING run can only restart with a new explicit, one-off seed.
+ const prevToken=journal('WAIT').token;
+ const intervention=CMF4.withContinuationProtocol('Apruebo la propuesta.');
+ const continuation=await dispatch({type:'pilotStart',alias:'WAIT',chat:'WAIT',text:template,seedText:intervention,explicit:true,supervised:true,auto:{delayMs:4000,limit:1}});
+ ok(continuation.report?.active&&journal('WAIT').token!==prevToken,'explicit restart after WAITING creates fresh session');
+ ok(wait.w.sent.length===2&&wait.w.sent.at(-1)===CMF4.prompt({text:intervention,challenge:continuation.job.challenge}),'approval sent once');
+ await finishPilot(wait,'WAIT');await leaseTick(wait,4000);
+ ok(wait.w.sent.length===3&&wait.w.sent.at(-1)===CMF4.prompt({text:template,challenge:job('WAIT').challenge}),'next continuation returns to recurring message');
+ await finishPilot(wait,'WAIT');ok((await pilotStatus('WAIT')).status==='PILOTO COMPLETADO','resumed session respects finite limit');
  const nofooter=await seed("NOFOOTER");await finishPilot(nofooter,"NOFOOTER","READY",false);
  await leaseTick(nofooter,10000);ok(nofooter.w.sent.length===1&&!(await pilotStatus()).active,"no footer veto");
  const q=makeTab(++nextTab,"https://fixture.invalid/c/QUEUED");ok((await reg("QUEUED",q)).status==="REGISTRADA","register queued");

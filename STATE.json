@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.PROJECTS.CONTRACT",
+  "task": "H0.12.E13.F6.PROJECTS.INTEGRATION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -151,7 +151,9 @@
     "H0.12.E13.F5.LOCAL.RELEASE.CONSENT",
     "H0.12.E13.F5.LOCAL.RELEASE.PACKAGE",
     "H0.12.E13.F6.LOCAL.PRIORITIES",
-    "H0.12.E13.F6.CARD.MANAGEMENT.FIXTURE"
+    "H0.12.E13.F6.CARD.MANAGEMENT.FIXTURE",
+    "H0.12.E13.F6.PROJECTS.CONTRACT",
+    "H0.12.E13.F6.RESUME.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -252,13 +254,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.PROJECTS.CONTRACT",
-    "description": "Diseñar y probar contrato de proyecto estable y sucesión de chats, migración no destructiva del registro 0.9.0, reemplazo explícito sin transferencia de sesiones/leases ni borrado de historial; agrupar UI y novedades operativas en candidata única tras CI. F5 aceptación 0.9.0 sigue independiente pendiente.",
+    "task": "H0.12.E13.F6.PROJECTS.INTEGRATION",
+    "description": "Verificar CI exacta de reanudación, integrar metadata de proyectos en storage serializado y UI, validar sucesión preservando historial y sin transferir autoridad, luego novedades operativas y avisos. 0.9.0 aceptación independiente pendiente; iPhone pausado.",
     "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "Proyecto independiente de chat/alias, varias líneas activas, sucesor vinculado explícitamente, historial antiguo preservado, no reenvío/activación implícita, sin permiso nuevo."
+    "acceptance": "Proyecto estable y múltiples chats, vinculación/sucesión explícitas, viejo chat efectivamente detenido, ajustes permitidos sin token/lease, sin envío implícito; reanudación nueva sesión con aprobación una sola vez."
   },
-  "last_confirmed_base": "0533993aac1694da03b1e8049db595c4922ebaaa",
-  "last_change": "iPhone/R5 pausado por titular; gestión desde tarjetas en fixture 49 popup positivas; novedades y avisos planificados con alcance separado; 0.9.0 aceptación real pendiente.",
+  "last_confirmed_base": "370d2fff8e88384954a3b1f8dab2ca7b93f68b8f",
+  "last_change": "Contrato de proyectos 21 pruebas; reanudación explícita con mensaje inicial único, 55 popup y 93 worker V8. CI nativa pendiente; 0.9.0 intacta.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -299,8 +301,8 @@
     },
     "F6": {
       "status": "ready",
-      "scope": "Gestión local, proyectos, novedades y avisos; tarjeta fixture positiva, contrato de proyecto/reemplazo siguiente; sin permisos nuevos.",
-      "next": "H0.12.E13.F6.PROJECTS.CONTRACT",
+      "scope": "Contrato de proyectos y reanudación explícita fixture positivos V8; integración de proyectos y CI pendientes.",
+      "next": "H0.12.E13.F6.PROJECTS.INTEGRATION",
       "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }

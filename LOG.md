@@ -544,3 +544,6 @@ Titular aprueba configuración libre finita y uso supervisado. Motor y worker fi
 
 ## 2026-12-06 — F6 prioridad local, iPhone pausado
 Titular pide novedades individual/general, gestión de destinos y pausa R5. Tarjetas Administrar reutilizan renombrado/retirada, 49 popup V8 positivas, CI pendiente. Contrato proyecto/sucesión siguiente; novedades sustantivas requieren alcance de lectura, avisos Windows permiso opcional pendiente. 0.9.0 intacta, aceptación F5 no comunicada. [Evidencia](evidence/H0.12-e13-f6-local-management.md). READY.
+
+## 2026-12-06 — F6 reanudación y contrato de proyectos
+Titular pide reanudar estados no READY y agrupar avances. Fixture: reanudación nueva sesión explícita, respuesta inicial única y recurrencia separada; 55 popup, 93 worker V8. Contrato puro proyecto/sucesión 21 pruebas. CI exacta y persistencia/UI de proyectos pendientes. Sin permisos nuevos, 0.9.0 intacta, iPhone pausado. READY.

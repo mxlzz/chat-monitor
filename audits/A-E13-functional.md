@@ -41,3 +41,6 @@ Autoevaluación: titular aprueba alcance local supervisado configurable; fuente 
 
 ## Adenda — F6 gestión local
 Autoevaluación: R5 diferido por titular; tarjeta renombrar/quitar reutiliza operaciones verificadas, 49 popup V8, CI pendiente. No borrar chat ni informes, no modificar worker ni permisos. Novedades sustantivas no autorizadas por permiso de marcador; alternativa manual, avisos nativos requieren permiso opcional. Proyecto/sucesión siguiente. F5 aceptación real pendiente. READY.
+
+## Adenda — F6 reanudación y proyectos
+Autoevaluación: 55 popup, 93 worker y 21 contrato V8 positivos. Mensaje inicial no se convierte en recurrente, sesión explícita nueva, guardias del motor intactas. Contrato proyecto puro no equivale a integración; CI nativa pendiente. R5 diferido. READY.

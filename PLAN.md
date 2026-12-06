@@ -124,3 +124,6 @@ CI 47657757734 positiva. Propuesta de candidata única con motor intacto, panel 
 
 ### E13 F6 — Prioridad local y pausa R5 (2026-12-06)
 Por decisión del titular se pausa iPhone/remoto sin eliminar R5 del objetivo. Avanzar gestión por tarjeta, contrato de proyectos y reemplazo de conversación, novedades individuales y generales, avisos Windows. Reutilizar registro y guardias; separar eventos operativos de informes sustantivos, no ampliar extracción; permiso notifications sujeto a aprobación antes de activar. Agrupar una sola candidata, aceptación F5 independiente pendiente.
+
+### E13 F6 — Reanudación explícita
+Ante no READY, preparar sin enviar, revisar intervención y nueva sesión con respuesta inicial opcional distinta de recurrencia. Nunca convertir marcador anterior a READY ni reanudar lease/presupuesto anterior automáticamente. Agrupar contrato de proyectos/sucesión, novedades operativas y avisos; continuar sin reabrir remoto.

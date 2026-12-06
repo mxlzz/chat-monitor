@@ -119,6 +119,16 @@ async function verify(profiles,engine,worker){
  ok(Array.isArray((await fromPopup({url:"chrome-extension://fixture/popup.html",tab:{id:9}}))?.targets),"own popup opened in tab remains admitted");
  ok(await fromPopup({url:"https://fixture.invalid/c/A",tab:{id:9}})===null,"web page cannot masquerade as popup");
  ok(listener({type:"pilotDue",token:"x",job:"y"},{url:"chrome-extension://fixture/popup.html"},()=>{})===false,"popup cannot trigger due event");
+ tabs.set(8,{id:8,url:'https://fixture.invalid/c/H',active:true,doc:'D8'});
+ ok((await reg('H',8)).status==='REGISTRADA','resume fixture registration');
+ const recurring=CMF4.withContinuationProtocol('Continuá'),initial=CMF4.withContinuationProtocol('Apruebo la decisión.');
+ const request={type:'pilotStart',alias:'H',chat:'H',text:recurring,seedText:initial,explicit:true,supervised:true,auto:{delayMs:15000,limit:5}};
+ const beforeSeed=starts.length;
+ ok((await dispatch({...request,seedText:'without protocol'})).status.includes('FALTA MARCADOR')&&starts.length===beforeSeed,'seed cannot bypass protocol');
+ const seeded=await dispatch(request);
+ ok(seeded.report?.active&&starts.at(-1).text===CMF4.prompt({text:initial,challenge:seeded.job.challenge}),'exact separate initial message');
+ ok(local['cmF7Pilot-H'].message===recurring&&local['cmF7Pilot-H'].limit===5&&!Object.hasOwn(local['cmF7Pilot-H'],'seedText'),'journal retains recurrence only');
+ ok((await dispatch(request)).status.includes('YA HAY UN PILOTO ACTIVO'),'duplicate resume rejected');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js'),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

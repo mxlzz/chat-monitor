@@ -2,7 +2,7 @@
 async function verifyPopup(profileSource,popupSource){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  class El{constructor(tag){this.tagName=tag;this.children=[];this.value="";this.textContent="";this.disabled=false;}append(x){this.children.push(x);if(this.children.length===1)this.value=x.value;}replaceChildren(){this.children=[];}focus(){}select(){}}
- const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
+ const ids=["alias","target","open","refresh","message","send","summary","notice","observe","stop","reconcile","expected","cfg","save","challenge","report","copy","forget","register","latest","pilotStart","pilotPause","pilotStatus","pilotPauseAll","delay","limit","rename","renameName","openPanel","addProtocol","overviewRefresh","overviewCount","overviewCards","seedMessage","seedProtocol"];const els=Object.fromEntries(ids.map(k=>[k,new El(k)]));
  const descendants=e=>[e,...e.children.flatMap(descendants)];const document={getElementById:k=>els[k],createElement:k=>new El(k),querySelectorAll:()=>Object.values(els).flatMap(descendants)};for(const [id,el] of Object.entries(els))el.id=id;
  const g={};new Function("globalThis",profileSource)(g);
  let tab={id:1,url:"https://fixture.invalid/c/A"};const rows=[],calls=[],opened=[];let clip="",confirmed=true,registerReply="normal",blockOpen=null;
@@ -11,7 +11,7 @@ async function verifyPopup(profileSource,popupSource){
  if(m.type==="registerTarget"){if(registerReply==="missing")return undefined;if(registerReply==="denied")return {status:"DESTINO NO DISPONIBLE"};if(row)return {status:"REGISTRADA"};rows.push({alias:m.alias,url:m.url,chat:m.url.split("/").at(-1),message:"Continuá",expected:"READY",cfg:{base:"auto"},registered:true});return {status:"REGISTRADA"};}
  if(m.type==="saveTarget"){Object.assign(row,{message:m.text,expected:m.expected,cfg:m.cfg,...(m.auto?{auto:m.auto}:{})});return {status:"AJUSTES GUARDADOS"};}
  if(m.type==='renameTarget'){row.alias=m.name;return {status:'NOMBRE ACTUALIZADO'};}if(m.type==='pilotStatus')return {sessions:rows.filter(r=>r.chat==='F').map(r=>({chat:r.chat,alias:r.alias,status:'WATCHING',active:true,attempt:1,limit:7}))};
- if(m.type==="sendTarget"||m.type==="observeTarget")return {job:{challenge:"SYNTH0000000000000000"},report:{status:"OBSERVANDO",active:true,observedGeneration:true,delivery:"GENERATION_OBSERVED",terminal:"UNKNOWN",maySend:false}};
+ if(m.type==="pilotStart"||m.type==="sendTarget"||m.type==="observeTarget")return {job:{challenge:"SYNTH0000000000000000"},report:{status:"OBSERVANDO",active:true,observedGeneration:true,delivery:"GENERATION_OBSERVED",terminal:"UNKNOWN",maySend:false}};
  if(m.type==="latestTarget")return {job:{date:'2026-01-01T00:00:00Z'},report:{status:"RESULTADO GUARDADO",archived:true,active:false,state:"WAITING",terminal:"UNKNOWN"}};
  if(m.type==="forgetTarget"){rows.splice(rows.indexOf(row),1);return {status:"ACCESO RETIRADO"};}
  return {status:m.type,active:false,terminal:"UNKNOWN"};}}};
@@ -84,6 +84,21 @@ async function verifyPopup(profileSource,popupSource){
  ok(!rows.some(r=>r.chat==='B')&&rows.some(r=>r.chat==='F'),'card remove exact target only');
  ok(calls.some(m=>m.type==='forgetTarget'&&m.chat==='B'&&m.alias==='Nombre nuevo B'&&m.explicit),'card removal uses existing confirmed path');
  ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'management does not send');
+ // Select a stopped destination and prepare a one-off intervention without sending.
+ tab={id:8,url:'https://fixture.invalid/c/H'};els.alias.value='H';await els.register.onclick();
+ const hCard=getCard('H'),beforeResume=calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length;
+ await hCard.children.at(-1).children[2].onclick();
+ ok(els.target.value==='H'&&els.notice.textContent.includes('decisión'),'WAITING resume guidance selects correct chat');
+ ok(calls.filter(x=>x.type==='pilotStart'||x.type==='sendTarget').length===beforeResume,'preparing resume does not send');
+ els.message.value=g.CMF4.withContinuationProtocol('Continuá');els.message.oninput();
+ els.seedMessage.value='Apruebo la propuesta.';els.seedMessage.oninput();
+ const previousCount=calls.filter(x=>x.type==='pilotStart').length;
+ await els.pilotStart.onclick();ok(calls.filter(x=>x.type==='pilotStart').length===previousCount,'initial intervention requires protocol');
+ await els.seedProtocol.onclick();const first=els.seedMessage.value;
+ confirmed=false;await els.pilotStart.onclick();ok(calls.filter(x=>x.type==='pilotStart').length===previousCount,'explicit resume confirmation required');
+ confirmed=true;await els.pilotStart.onclick();const restarted=calls.filter(x=>x.type==='pilotStart').at(-1);
+ ok(restarted.chat==='H'&&restarted.seedText===first&&restarted.text===g.CMF4.withContinuationProtocol('Continuá'),'one-off approval separated from recurrence');
+ ok(els.seedMessage.value===''&&els.message.value===restarted.text,'successful start clears only seed');
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyPopup(get('profiles.js'),get('popup.js')).then(n=>console.log(n+' popup assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

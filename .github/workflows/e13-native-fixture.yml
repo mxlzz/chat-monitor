@@ -48,6 +48,7 @@ jobs:
           node experiments/edge-e13-multi-fixture/test-core.cjs
           CHROME_BIN=google-chrome node experiments/edge-e13-multi-fixture/test-native.cjs
           node experiments/edge-e13-multi-fixture/test-popup.cjs
+          node experiments/edge-e13-multi-fixture/test-projects.cjs
       - name: Verify earlier standalone MV3 lifecycle regression
         shell: bash
         run: |

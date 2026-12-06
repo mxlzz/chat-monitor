@@ -209,13 +209,13 @@ async function pauseAll(m){
 function validTemplate(text){return typeof text==='string'&&text.trim()&&text.includes('[[CM:READY:{{CM_NONCE}}]]');}
 async function startPilot(m,epoch){
  if(!unchanged(m.chat,epoch))return err('PILOTO PAUSADO');
- if(m.explicit!==true||m.supervised!==true||!validAlias(m.alias)||!validTemplate(m.text)||!CMF4.validAuto(m.auto))return err('PILOTO NO AUTORIZADO O FALTA MARCADOR');
+ if(m.explicit!==true||m.supervised!==true||!validAlias(m.alias)||!validTemplate(m.text)||(m.seedText!==undefined&&!validTemplate(m.seedText))||!CMF4.validAuto(m.auto))return err('PILOTO NO AUTORIZADO O FALTA MARCADOR');
  const old=await currentPilot(m.chat);if(old&&await enabledPilot(old))return err('YA HAY UN PILOTO ACTIVO');
  const ts=await aliases(),t=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!t||t.chat!==m.chat||!await verifyTarget(t)||!unchanged(m.chat,epoch))return err('DESTINO CAMBIÓ O NO REGISTRADO');
  const token=CMF4.id('PILOT'),p={...t,alias:m.alias,token,active:true,phase:'STARTING',attempt:0,source:'',job:'',cfg:CMF4.config(m.cfg||{}),message:m.text,limit:m.auto.limit,delayMs:m.auto.delayMs};
  await db.set({[pilotKey(p.chat)]:p});await chrome.storage.session.set({[pilotSession(p.chat)]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});
  if(!unchanged(p.chat,epoch)||!await enabledPilot(p)){await stopPilotRecord(p.chat,token,'PAUSE_DURING_START');return err('PILOTO PAUSADO');}
- const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:p.message,expected:'READY',cfg:p.cfg,explicit:true},{token,attempt:0,source:''});
+ const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:m.seedText??p.message,expected:'READY',cfg:p.cfg,explicit:true},{token,attempt:0,source:''});
  if(!r?.job||!r.report?.active){await stopPilotRecord(p.chat,token,r?.report?.status==='PILOTO INVÁLIDO'?'SEED_INVALID_PROTOCOL':'SEED_NOT_CONFIRMED');return r;}
  return r;
 }
