@@ -18,7 +18,7 @@ function automaticSettings(){const d=$('delay').value.trim(),l=$('limit').value.
 $('seedMessage').oninput=keep;$('delay').oninput=keep;$('limit').oninput=keep;$('message').oninput=keep;$('expected').onchange=keep;$('cfg').oninput=keep;
 function requireTarget(){if(!selected())throw Error('Seleccioná un destino.');return chosen;}
 $('target').onchange=lock(async()=>{keep();choose($('target').value);if(chosen)renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
-$('openPanel').onclick=lock(async()=>{await chrome.tabs.create({url:chrome.runtime.getURL('popup.html')});});
+$('openPanel').onclick=lock(async()=>{await chrome.tabs.create({url:chrome.runtime.getURL('monitor.html')+'?panel=1'});});
 $('addProtocol').onclick=lock(async()=>{const previous=$('message').value;const next=CMF4.withContinuationProtocol(previous);$('message').value=next;keep();tell(next===previous?'El mensaje ya tiene marcador READY.':'Protocolo añadido al mensaje. Revisalo antes de iniciar.');});
 async function renameRow(row,name){
  if(!CMF4.validAlias(name))throw Error('Ingresá un nombre válido.');
@@ -64,7 +64,7 @@ async function showNews(row=null){
 }
 $('generalNews').onclick=lock(()=>showNews());
  $('ackNews').onclick=lock(async()=>{const result=await call('ackNews',{explicit:true,entries:newsSnapshot.filter(x=>!x.read).map(x=>({id:x.id,signature:x.signature}))});await showNews(newsRow);tell(result.status);});
- const alertLabels={WAITING:'Requiere tu intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida o desconexión observada',REVIEW:'Revisar detención'};
+ const alertLabels={INTERVENCION:'Requiere tu intervención',WAITING:'Requiere tu intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida o desconexión observada',REVIEW:'Revisar detención'};
  async function showAlerts(){
   const r=await call('listAlerts');if(!Array.isArray(r.entries))throw Error('No se pudieron comprobar los avisos.');
   alertSnapshot=r.entries.filter(x=>!x.read);

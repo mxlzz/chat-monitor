@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F7.012.UI.INTEGRATION",
+  "task": "H0.12.E13.F7.012.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -188,7 +188,8 @@
     "H0.12.E13.F6.CANDIDATE.011.CI",
     "H0.12.E13.F6.RELEASE.0110",
     "H0.12.E13.F7.UI.AUDIT",
-    "H0.12.E13.F7.012.CORE.STAGE"
+    "H0.12.E13.F7.012.CORE.STAGE",
+    "H0.12.E13.F7.012.UI.INTEGRATION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -296,13 +297,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F7.012.UI.INTEGRATION",
-    "description": "Integrar interfaz aprobada, protocolo v2 automático y navegación explícita; probar WAITING real en fixture DOM con racha, cierre, tiempo, pausa y legado; ejecutar suites 0.12.0 y revisión antes de empaquetar.",
+    "task": "H0.12.E13.F7.012.CI",
+    "description": "Verificar suites CI de candidata 0.12.0, corregir incidencias de integración y contrastar UI/WAITING/navegación antes de empaquetar; no publicar hasta validado.",
     "expected_evidence": "evidence/H0.12-e13-f7-waiting-navigation.md",
-    "acceptance": "Regresiones positivas, flujo 60s/300s/intervención, no duplicación ni nuevos permisos; popup y panel accesibles."
+    "acceptance": "CI positiva, 60/300/tercer WAITING, legado, no duplicado, flujos y responsive UI, regresión de historial. Aceptación real posterior."
   },
   "last_confirmed_base": "bb76106ced93e86b02e43a1c5b29478751f00389",
-  "last_change": "Candidata 0.12.0: motor WAITING y navegación sin creación implícita; pruebas CI/UI pendientes.",
+  "last_change": "Candidata 0.12.0: UI compacta y panel completo, protocolo v2 automático, navegación; 216 core V8 positivos, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -361,7 +362,7 @@
     },
     "UI_REDESIGN": {
       "status": "ready",
-      "next": "H0.12.E13.F7.012.UI.INTEGRATION",
+      "next": "H0.12.E13.F7.012.CI",
       "evidence": "evidence/H0.12-e13-f7-waiting-navigation.md"
     }
   }

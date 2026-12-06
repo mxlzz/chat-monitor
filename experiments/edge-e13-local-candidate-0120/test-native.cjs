@@ -15,7 +15,7 @@ async function nativeFixture(src){
    const iframe=document.createElement("iframe");iframe.style.cssText="width:450px;height:300px";document.body.append(iframe);
    const w=iframe.contentWindow,d=w.document;
    d.open();d.write('<!doctype html><html><body><main></main><form><textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Send">Send</button></form></body></html>');d.close();
-   w.loc={href:url};w.clock=0;w.sent=[];w.pilotTimers=new Map();w.fixtureDelays=new Set([10000,4000,7000]);let counter=0;
+   w.loc={href:url};w.clock=0;w.sent=[];w.pilotTimers=new Map();w.fixtureDelays=new Set([10000,4000,7000,60000,300000]);let counter=0;
    w.fixtureSetTimeout=(fn,ms)=>{if(!w.fixtureDelays?.has(ms))return w.setTimeout(fn,ms);const id=1000000+(++counter);w.pilotTimers.set(id,{fn,due:w.clock+ms});return id;};
    w.fixtureClearTimeout=id=>{if(id>=1000000)w.pilotTimers.delete(id);else w.clearTimeout(id);};
    w.chrome={storage:{local:db,onChanged:{addListener:f=>storageListeners.add(f),removeListener:f=>storageListeners.delete(f)}},runtime:{sendMessage:m=>message(tabs.get(id),m)}};
@@ -148,9 +148,9 @@ async function nativeFixture(src){
  // Actual candidate coordinator and document lease, synthetic host and timer.
  let nextTab=10;
  const template="Three sentences. [[CM:READY:{{CM_NONCE}}]]";
- let selectedPilot='';const seed=async (alias,auto={delayMs:10000,limit:2})=>{const t=makeTab(++nextTab,"https://fixture.invalid/c/"+alias);
+ let selectedPilot='';const seed=async (alias,auto={delayMs:10000,limit:2},text=template)=>{const t=makeTab(++nextTab,"https://fixture.invalid/c/"+alias);
    ok((await reg(alias,t)).status==="REGISTRADA","register pilot "+alias);
-   const out=await dispatch({type:"pilotStart",alias,chat:alias,text:template,explicit:true,supervised:true,auto});selectedPilot=alias;
+   const out=await dispatch({type:"pilotStart",alias,chat:alias,text,explicit:true,supervised:true,auto});selectedPilot=alias;
    ok(out.report?.active&&out.report.observedGeneration&&t.w.sent.length===1,"explicit pilot seed "+alias);return t;};
  const journal=(chat=selectedPilot)=>local['cmF7Pilot-'+chat];
  const job=(chat=selectedPilot)=>local['cm046-job-'+journal(chat).job];
@@ -187,6 +187,21 @@ async function nativeFixture(src){
  ok(t.w.sent.length===3&&journal().attempt===2,"second continuation");
  await finishPilot(t,"PILOT");await leaseTick(t,20000);
  ok(t.w.sent.length===3&&(await pilotStatus()).status==="PILOTO COMPLETADO","finite limit and confirmed final observation");
+ const v2Template=CMF4.withProtocolV2("Continuá");
+ const backoff=await seed("BACKOFF",{delayMs:10000,limit:6},v2Template);
+ const first=await finishPilot(backoff,"BACKOFF","WAITING");ok(first.r.protocolVersion===2&&first.r.state==="WAITING"&&(await pilotStatus("BACKOFF")).temporaryWait,"v2 first WAITING recognized");
+ await leaseTick(backoff,59999);ok(backoff.w.sent.length===1,"first waiting not before 60s");
+ await leaseTick(backoff,1);ok(backoff.w.sent.length===2&&journal("BACKOFF").waitStreak===1,"first waiting continuation");
+ await finishPilot(backoff,"BACKOFF","WAITING");ok((await pilotStatus("BACKOFF")).status==="ESPERA DE 300 S","second delay");
+ await leaseTick(backoff,299999);ok(backoff.w.sent.length===2,"second waiting not before 300s");
+ await leaseTick(backoff,1);ok(backoff.w.sent.length===3&&journal("BACKOFF").waitStreak===2,"second waiting continuation");
+ await finishPilot(backoff,"BACKOFF","WAITING");await leaseTick(backoff,600000);ok(backoff.w.sent.length===3&&journal("BACKOFF").reason==="WAITING_ESCALATED"&&!(await pilotStatus("BACKOFF")).active,"third waiting escalates, no send");
+ const reset=await seed("BACKRESET",{delayMs:10000,limit:5},v2Template);await finishPilot(reset,"BACKRESET","WAITING");await leaseTick(reset,60000);await finishPilot(reset,"BACKRESET","CONTINUAR");ok((await pilotStatus("BACKRESET")).status==="ESPERA DE 10 S","ready restores configured delay");
+ await leaseTick(reset,10000);ok(journal("BACKRESET").waitStreak===0&&reset.w.sent.length===3,"ready resets streak");
+ await finishPilot(reset,"BACKRESET","WAITING");ok((await pilotStatus("BACKRESET")).status==="ESPERA DE 60 S","next waiting starts from first");
+ await dispatch({type:'pilotPause',chat:'BACKRESET',explicit:true});await leaseTick(reset,60000);ok(reset.w.sent.length===3,"pause during temporary wait");
+ const needs=await seed("NEEDS",{delayMs:10000,limit:3},v2Template);await finishPilot(needs,"NEEDS","INTERVENCION");await leaseTick(needs,600000);ok(needs.w.sent.length===1&&!(await pilotStatus("NEEDS")).active,"intervention immediate");
+ const final=await seed("FINALV2",{delayMs:10000,limit:3},v2Template);const finalDone=await finishPilot(final,"FINALV2","FINALIZADO");ok(finalDone.r.state==="COMPLETED"&&!(await pilotStatus("FINALV2")).active,"new finalized mapped without continuing");
  const lateTab=await seed('LATE',{delayMs:4000,limit:1});await finishPilot(lateTab,'LATE');
  // Remove the timer from the scheduler but keep lease checks running. A delayed callback must not expire solely because it is late.
  const lateTimer=[...lateTab.w.pilotTimers.entries()][0];ok(!!lateTimer,'late timer scheduled');lateTab.w.pilotTimers.delete(lateTimer[0]);

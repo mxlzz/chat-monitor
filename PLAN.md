@@ -178,3 +178,6 @@ Titular solicita tres decisiones visibles y reducción de controles experimental
 
 ### F7 — Aprobación de rediseño y WAITING temporal
 Titular aprueba implementación agrupada. Cuatro marcadores v2; WAITING 60s/300s/tercero intervención. Navegación prioritaria sin duplicar, interfaz propuesta aprobada. Candidata 0.12.0 separada. Integrar UI y pruebas DOM/MV3 antes de empaquetar.
+
+### F7 — Candidata integrada 0.12.0
+Nuevo monitor principal, panel, historial y actividad; herramientas anteriores avanzadas; CI y contraste real pendientes. No publicar todavía.

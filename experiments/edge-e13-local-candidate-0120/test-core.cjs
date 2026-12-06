@@ -14,6 +14,11 @@ async function verify(profiles,engine,worker){
  const v2=CMF4.withProtocolV2("  Continuá  ");ok(CMF4.protocolVersion(v2)===2&&CMF4.cleanMessage(v2)==="  Continuá  "&&CMF4.withProtocolV2(v2)===v2,"v2 round trip exact");ok(CMF4.cleanMessage(CMF4.withContinuationProtocol("old"))==="old","generated legacy suffix migrates");
  const pol=(streak,state,version=2)=>CMF4.nextPolicy({delayMs:1234,waitStreak:streak,protocolVersion:version},state);
  ok(pol(0,"WAITING").delayMs===60000&&pol(0,"WAITING").streak===1,"first waiting");ok(pol(1,"WAITING").delayMs===300000&&pol(1,"WAITING").streak===2,"second waiting");ok(!pol(2,"WAITING").allow&&pol(2,"WAITING").reason==="WAITING_ESCALATED","third intervention");ok(pol(2,"READY").delayMs===1234&&pol(2,"READY").streak===0,"ready restores");ok(!pol(0,"WAITING",1).allow&&!pol(0,"INTERVENCION").allow&&!pol(0,"COMPLETED").allow&&!pol(0,"UNKNOWN").allow,"legacy waiting and non-ready stop");
+ ok(CMF4.presentation({registered:true,session:{active:true,temporaryWait:true,waitStreak:1,status:"ESPERA DE 60 S"}}).label==="Espera temporal","waiting projection");
+ ok(CMF4.presentation({registered:true,session:{reason:"WAITING_ESCALATED"}}).key==="attention","third visible intervention");
+ ok(CMF4.presentation({registered:false,session:{},report:{storedActive:true,observedGeneration:true}}).key==="attention","historical not running after lost registration");
+ ok(CMF4.presentation({registered:true,session:{reason:"LIMIT"}}).key==="paused","budget not completed");
+ ok(CMF4.presentation({registered:true,session:{},report:{state:"COMPLETED",match:true,correlated:true,delivery:"MARKER_RECEIVED"}}).key==="finished","completed marker");
  const calm={scope:true,stop:0,block:0,busy:0};
  ok(CMF4.endCandidate(calm,{match:false},true,true),"finish apparent without marker");
  ok(!CMF4.endCandidate(calm,{match:false},false,false),"idle alone not finish");
@@ -25,7 +30,7 @@ async function verify(profiles,engine,worker){
  ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
  const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
  let failSessionRename=false,failRollback=false,failProjectWrite=false;
- const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>{
+ const area=store=>({get:async k=>k===null?clone(store):({[k]:clone(store[k])}),set:async v=>{
  if(store===session&&failSessionRename&&Object.hasOwn(v,'cmF4Targets')){failSessionRename=false;throw Error('synthetic session write failure');}
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
  if(store===local&&failProjectWrite&&Object.hasOwn(v,'cmF8Projects')&&Object.hasOwn(v,'cmF4Preferences')){failProjectWrite=false;throw Error('synthetic local write failure');}
@@ -227,6 +232,7 @@ async function verify(profiles,engine,worker){
  const aToken=local['cmF7Pilot-SAVE'].token;
  ok((await dispatch({type:'saveTarget',alias:'SAVE',chat:'SAVE',text:'Next session',expected:'READY',cfg:{},auto:{delayMs:5000,limit:5},explicit:true})).status==='AJUSTES GUARDADOS','save while session running');
  ok((await dispatch({type:'pilotStatus',chat:'SAVE'})).active&&local['cmF7Pilot-SAVE'].token===aToken&&local['cmF7Pilot-SAVE'].message===recurring,'save does not stop or mutate current approved session');
+ const overview=await dispatch({type:'monitorSnapshot'});ok(overview.rows.some(x=>x.chat==='SAVE'&&x.session.active&&x.report.storedActive),'dashboard aggregates metadata');
  const snapshot=await dispatch({type:'latestTarget',alias:'SAVE',chat:'SAVE'});
  ok(snapshot.report.storedActive===true&&snapshot.report.archived&&!snapshot.report.active,'stored live flag distinct from live proof');
  local['cm046-report-'+aStart.job.id]={status:'OBSERVACIÓN INTERRUMPIDA',active:false,state:'READY',match:true,delivery:'UNCERTAIN'};

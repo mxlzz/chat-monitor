@@ -10,6 +10,22 @@ globalThis.CMF4=(()=>{
  function withProtocolV2(text){const clean=cleanMessage(text);if(!clean.trim())throw Error('Ingresá un mensaje primero.');if(clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}'))throw Error('El mensaje contiene un protocolo personalizado; revisalo antes de iniciar.');return clean+suffixV2;}
  function protocolVersion(text){return typeof text==='string'&&text.endsWith(suffixV2)?2:1;}
  function nextPolicy(p,state){const streak=p?.waitStreak??0;if(!Number.isSafeInteger(streak)||streak<0||streak>2)return {allow:false,reason:'INVALID_WAIT_STREAK'};if(state==='READY')return {allow:true,delayMs:p.delayMs,streak:0};if(state==='WAITING'&&p.protocolVersion===2){const next=streak+1;return next===3?{allow:false,reason:'WAITING_ESCALATED',streak:next}:{allow:true,delayMs:next===1?60000:300000,streak:next};}return {allow:false,reason:state==='COMPLETED'?'COMPLETED':'INTERVENTION'};}
+ function presentation(row){
+ const s=row.session||{},r=row.report||{},reason=s.reason||'',state=r.match&&!r.ambiguous&&!r.storedActive&&r.correlated&&r.delivery==='MARKER_RECEIVED'?r.state:null;
+ const out=(key,label,detail)=>({key,label,detail});
+ if(s.active){if(s.temporaryWait)return out('running','Espera temporal','WAITING '+s.waitStreak+'/3 · '+s.status.toLowerCase());if(s.status?.startsWith('ESPERA DE'))return out('running','Continuación programada',s.status.toLowerCase()+' · sesión habilitada');if(r.storedActive&&r.observedGeneration)return out('running','En curso','Última observación: generando');return out('running','Sesión habilitada','Comprobación o respuesta en curso');}
+ if(reason==='WAITING_ESCALATED')return out('attention','Necesita intervención','Tercer WAITING consecutivo');
+ if(reason==='LIMIT')return out('paused','Límite alcanzado','Sesión detenida; podés iniciar otra');
+ if(row.pending&&(!r.storedActive||!row.registered))return out('attention','Revisar entrega','No está confirmada; revisá el chat original');
+ if(state==='COMPLETED')return out('finished','Finalizado','El agente informó que terminó');
+ if(['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR'].includes(state))return out('attention','Necesita intervención','El agente solicitó atención');
+ if(!row.registered)return out('attention','Reconectar','Acceso de sesión no registrado');
+ if(['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SESSION_LOST','PREFLIGHT','JOB_CHANGED','STORAGE_ERROR','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)||s.status?.includes('SESIÓN PERDIDA'))return out('attention','Revisar conexión','Sesión detenida o sin confirmar');
+ if(r.storedActive)return out('running','Observación registrada','Último dato guardado; no confirmado en vivo');
+ if(['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','HUMAN','STOP','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN'].includes(reason)||s.status?.includes('PAUSADO'))return out('paused','Pausado','Sin continuación automática');
+ if(reason&&reason!=='RESULTADO GUARDADO')return out('attention','Revisar sesión','El monitor detuvo la sesión');
+ return out('idle','Sin sesión activa',state==='READY'?'Última respuesta permite continuar':'Elegí iniciar o enviar un mensaje');
+ }
  const defaults={base:'auto',editorId:'',composerId:'',sendTestId:'',sendLabel:'',stopTestId:'',stopLabel:'',paragraphComponent:''};
  function config(v){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!Object.hasOwn(defaults,k)))throw Error('Perfil inválido');const c={...defaults,...v};if(!['auto','component','legacy'].includes(c.base))throw Error('Base inválida');for(const k of Object.keys(defaults).filter(k=>k!=='base'))if(typeof c[k]!=='string'||(c[k]&&!(k.endsWith('Label')?/^[\p{L}][\p{L}\p{N} ._-]{0,60}$/u:/^[A-Za-z][A-Za-z0-9_-]{0,79}$/).test(c[k])))throw Error('Atributo técnico inválido: '+k);return c;}
  // Only existing conversations on the normal user interface, never a new-chat route.
@@ -116,5 +132,5 @@ return {empty,addProject,renameProject,attach,replace,inheritedSettings,groups};
  }
  return {entries,selection,exportEntries,plan,cleanup,journal,policyKey,policy,retention};
  })();
- return {history,compactReport,projects,states,v2States,canonical,knownState,cleanMessage,withProtocolV2,protocolVersion,nextPolicy,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,withContinuationProtocol};
+ return {history,compactReport,projects,states,v2States,canonical,knownState,cleanMessage,withProtocolV2,protocolVersion,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,withContinuationProtocol};
 })();
