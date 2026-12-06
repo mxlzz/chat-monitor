@@ -223,8 +223,8 @@
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-adapter.md",
     "acceptance": "Lease creado antes de cierre de observador, mutación transitoria en handoff y gap bloquean, guardia consume una vez, ciclo y reserva en storage fixture sin regresiones."
   },
-  "last_confirmed_base": "f8008aa5d0b41e014fc52c52ba8d8361b935bf3a",
-  "last_change": "677 comprobaciones nativas aprobadas; nuevo ensayo MV3 propio con Chromium preinstalado, storage y temporizador reales, reinicio; CI pendiente.",
+  "last_confirmed_base": "d7a6dbe418bfa21352c4b43e50b1052de764bd4d",
+  "last_change": "677 regresiones aprobadas; ensayo MV3 inicial inconcluso por timeout sin resultado, ajuste arranque/diagnóstico del harness pendiente CI.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

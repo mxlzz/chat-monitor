@@ -9,7 +9,8 @@ const id=createHash('sha256').update(publicKey).digest('hex').slice(0,32).replac
 function put(n,s){fs.writeFileSync(path.join(ext,n),s);}
 put('manifest.json',JSON.stringify({manifest_version:3,name:'Owned Chat Monitor pilot test',version:'0.0.1',key:publicKey.toString('base64'),permissions:['storage'],background:{service_worker:'worker.js'}}));
 put('worker.js','chrome.runtime.onInstalled.addListener(()=>{});');
-put('test.html','<!doctype html><html><body><main></main><form><textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Send">Send</button></form><script src="engine.js"></script><script src="policy.js"></script><script src="controller.js"></script><script src="test.js"></script></body></html>');
+put('boot.js',"window.addEventListener('error',e=>{window.result={error:e.message||'script error'}});window.addEventListener('unhandledrejection',e=>{window.result={error:String(e.reason)}});window.booted=true;");
+put('test.html','<!doctype html><html><body><main></main><form><textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Send">Send</button></form><script src="boot.js"></script><script src="engine.js"></script><script src="policy.js"></script><script src="controller.js"></script><script src="test.js"></script></body></html>');
 let profiles=read('edge-e13-terminal','profiles.js');
 const oldRoute=profiles.split('\n').find(x=>x.trim().startsWith('function route('));if(!oldRoute)throw Error('missing route');
 profiles=profiles.replace(oldRoute,` function route(raw){return raw==='https://fixture.invalid/c/A'?{chat:'A'}:null;}`);
@@ -28,15 +29,18 @@ async function socket(url){const ws=new WebSocket(url);await new Promise((res,re
 async function phase(hash){
  const start='chrome-extension://'+id+'/test.html#'+hash;
  fs.rmSync(path.join(profile,'DevToolsActivePort'),{force:true});
- const child=spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--disable-default-apps','--disable-sync','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'--disable-extensions-except='+ext,'--load-extension='+ext,start],{stdio:['ignore','ignore','pipe']});
+ const child=spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--disable-default-apps','--disable-sync','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'--disable-extensions-except='+ext,'--load-extension='+ext,'about:blank'],{stdio:['ignore','ignore','pipe']});
  let errors='';child.stderr.on('data',b=>{errors=(errors+b.toString()).slice(-2000);});
  let ws,bs;
  try{
   const port=await wait(()=>{if(child.exitCode!==null)throw Error('browser exited '+child.exitCode);return fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];});
   const http='http://127.0.0.1:'+port;
-  const target=await wait(async()=>{const a=await (await fetch(http+'/json/list')).json();return a.find(t=>t.type==='page'&&t.url===start);});
+  const target=await wait(async()=>{const a=await (await fetch(http+'/json/list')).json();return a.find(t=>t.type==='page'&&t.url==='about:blank');});
   ws=await socket(target.webSocketDebuggerUrl);
-  const result=await wait(async()=>{const r=await call(ws,'Runtime.evaluate',{expression:'window.result||null',returnByValue:true});return r.result?.value;},35000);
+  // Browser is initialized before visiting the extension-owned page. No other targets read.
+  const nav=await call(ws,'Page.navigate',{url:start});if(nav.errorText)throw Error('owned page navigation: '+nav.errorText);
+  const describe=async()=>{const r=await call(ws,'Runtime.evaluate',{expression:'({booted:!!window.booted,ready:document.readyState,owned:location.protocol==="chrome-extension:",engine:typeof CMF5Engine,controller:typeof createFixtureCycle,storage:!!globalThis.chrome?.storage?.local,result:window.result||null})',returnByValue:true});return r.result?.value;};
+  let result;try{result=await wait(async()=>{const v=await describe();if(v?.ready==='complete'&&!v.booted)throw Error('owned page scripts did not load');return v?.result;},35000);}catch(e){throw Error(e.message+'; owned-page diagnostic '+JSON.stringify(await describe().catch(()=>null)));}
   if(result.error)throw Error(result.error);
   console.log('MV3 '+hash+' '+result.n+' assertions passed');
   const ver=await (await fetch(http+'/json/version')).json();bs=await socket(ver.webSocketDebuggerUrl);

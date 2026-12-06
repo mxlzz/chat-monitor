@@ -445,3 +445,6 @@ Lease continuo desde captura, vigilancia y consumo previo a clic en fixture prop
 
 ## 2026-12-06 — E13 handoff y ensayo MV3 propio
 CI 47639230504 success, 677 aserciones. Se añade ensayo de extensión propia storage/temporizador real y reinicio con Chromium de runner preinstalado; entorno local bloqueó chrome://extensions/, no sortear. Sin host real, CI pendiente.
+
+## 2026-12-06 — E13 ensayo MV3 inconcluso
+Run 47639581634: 677 regresiones positivas, timeout de harness MV3 sin resultado. Ajuste de arranque y diagnóstico de página propia, CI pendiente. No declarar persistencia real.
