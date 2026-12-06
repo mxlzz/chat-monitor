@@ -511,3 +511,6 @@ Se agrupan regresiones anteriores y nuevos recorridos aislados en CI; 74 worker 
 
 ## 2026-12-06 — E13 interfaz mínima multidestino fixture
 30 aserciones popup V8 positivas; UI de operación/configuración integrada solo en fixture. CI exacta y pruebas DOM/lifecycle pendientes. No manifest ni ZIP.
+
+## 2026-12-06 — E13 CI multidestino inicial negativa
+Run 47652172526/job 146090491487: regresiones previas positivas, DOM nuevo falla por null.limit al cerrar orden manual. Se corrige condición nula y veto durante pausa en curso; 74 worker V8 positivas; CI exacta pendiente. No ZIP.

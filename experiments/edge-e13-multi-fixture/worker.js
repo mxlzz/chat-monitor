@@ -187,7 +187,7 @@ const currentPilot=c=>validChat(c)?get(pilotKey(c)):null;
 const aliasFor=async chat=>Object.entries(await aliases()).find(([,t])=>t.chat===chat)?.[0]||null;
 const knownChats=async()=>[...new Set(Object.values(await get(prefsKey)||{}).map(t=>t.chat).filter(validChat))];
 async function sessionMatches(p){if(!p)return false;const k=pilotSession(p.chat),s=(await chrome.storage.session.get(k))[k];return !!p&&s?.token===p.token&&s?.documentId===p.documentId&&s?.tabId===p.tabId&&s?.chat===p.chat;}
-async function enabledPilot(p){return !!p?.active&&await sessionMatches(p)&&!await get(cancelKey(p.token));}
+async function enabledPilot(p){return !!p?.active&&!globalPausing&&!pausing.get(p.chat)&&await sessionMatches(p)&&!await get(cancelKey(p.token));}
 const bindMatches=(p,t)=>!!t&&p.chat===t.chat&&p.tabId===t.tabId&&p.documentId===t.documentId&&p.url===t.url;
 async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const enabled=await enabledPilot(p);return {status:enabled?(p.stage==='COUNTDOWN'?'ESPERA DE '+(p.delayMs/1000)+' S':p.phase):p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,chat:p.chat,alias:await aliasFor(p.chat)||p.alias,reason:p.reason||null};}
 async function cancelCurrent(chat,token){
