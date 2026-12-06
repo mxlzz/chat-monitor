@@ -499,3 +499,6 @@ Run 47648590067 timeout Chromium de regresión antigua. Reordenamiento sin omiti
 
 ## 2026-12-06 — E13 registro aceptado, nombres legibles
 Titular confirma registro 0.7.5 positivo. Se implementa alias con espacios y tildes, validación común; 74+26 comprobaciones V8 positivas. No nueva versión instalable intermedia; agrupar en siguiente candidata multidestino configurable. READY preparación en fixture; piloto real ampliado pendiente de consentimiento.
+
+## 2026-12-06 — E13 contrato de configuración multidestino
+45 aserciones V8 positivas sobre política existente, configuración y alias independientes de identidad. Renombrado conserva estado/reserva; editar pausa; no transporte, permisos nuevos ni ZIP. Integración coordinador/DOM siguiente. READY. [Evidencia](evidence/H0.12-e13-f3-multidestination.md).

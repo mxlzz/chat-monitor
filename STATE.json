@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.MULTI.CONFIG.PREP",
+  "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -136,7 +136,8 @@
     "H0.12.E13.F3.PILOT.DOM.LOCAL.SENDS.REPORTED",
     "H0.12.E13.F3.REGISTRATION.PROBE.CI",
     "H0.12.E13.F3.REGISTRATION.PROBE.LOCAL",
-    "H0.12.E13.F3.ALIAS.SPACES.FIXTURE"
+    "H0.12.E13.F3.ALIAS.SPACES.FIXTURE",
+    "H0.12.E13.F3.MULTI.CONFIG.CONTRACT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -202,7 +203,8 @@
     "evidence/H0.12-e13-f2-rollout-terminal.md",
     "evidence/H0.12-e13-f3-cycle-fixture.md",
     "evidence/H0.12-e13-f3-pilot-adapter.md",
-    "evidence/H0.12-e13-f3-pilot-real-candidate.md"
+    "evidence/H0.12-e13-f3-pilot-real-candidate.md",
+    "evidence/H0.12-e13-f3-multidestination.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -234,13 +236,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.MULTI.CONFIG.PREP",
-    "description": "Preparar versión integrada configurable multidestino, reutilizando motor 0.7.3 y registro 0.7.5 positivos: sesiones por identidad de chat, demora y límite editables, pausa individual/global, aislamiento de reservas, borradores y estado por chat. Probar en fixture propio, mantener modo real opt-in y no ampliar permiso ni ejecutar más allá del piloto sin autorización específica. Incorporar cambio de alias con espacios ya validado; no publicar ZIP intermedio. Evaluar renombrado sin perder asociación/ajustes antes de versión. Agrupar regresiones y solicitar una única aceptación real multidestino acotada cuando esté preparada.",
+    "task": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION",
+    "description": "Adaptar copia exclusivamente fixture del coordinador worker/engine existente a sesiones por identidad y capacidad, ajustes finitos por chat, pausa individual/global, reserva durable y guardia lease; UI mínima con renombrado seguro y estado. Reutilizar contrato multi-config verificado; ejecutar regresiones agrupadas. No ampliar piloto real sin aceptación específica.",
     "expected_evidence": "evidence/H0.12-e13-f3-multidestination.md",
     "acceptance": "Dos sesiones independientes en fixture, parámetros configurables finitos, pausa individual/global, no envío cruzado o duplicado, desconexión/reinicio y cierre observable; nombres legibles; conservar permisos; piloto real ampliado requiere aceptación específica."
   },
-  "last_confirmed_base": "5668171c15da12ff5315ccc72905478418d24d06",
-  "last_change": "Registro local 0.7.5 aceptado; nombres con espacios y tildes implementados y comprobados en fixture, sin ZIP intermedio; READY preparación multidestino.",
+  "last_confirmed_base": "64eb7d98cf22f55373b6e31f66cc5f4e3662ebcc",
+  "last_change": "Contrato multidestino aislado validado: 45 aserciones V8; integración real no activada, sin ZIP.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -260,9 +262,9 @@
     },
     "F3": {
       "status": "ready",
-      "scope": "Registro 0.7.5 positivo informado y transporte automático 0.7.3 positivo; alias con espacios validado en fixture; preparación multidestino siguiente",
-      "next": "H0.12.E13.F3.MULTI.CONFIG.PREP",
-      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
+      "scope": "Contrato por identidad, ajustes y renombrado validado en fixture puro; integración de coordinador/DOM pendiente",
+      "next": "H0.12.E13.F3.MULTI.CONFIG.INTEGRATION",
+      "evidence": "evidence/H0.12-e13-f3-multidestination.md"
     },
     "F4": {
       "status": "completed",
