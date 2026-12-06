@@ -1,7 +1,7 @@
 // Only for an owned fixture. No manifest, browser APIs, real host, or host terminal authority.
 // Policy is reused without alteration. The fixture supplies its independent success oracle.
 function createFixtureCycle({clock,timers,store,io,createPolicy}){
- const rows=new Map(),terminalProofs=new WeakSet(),preflightProofs=new WeakSet();
+ const rows=new Map(),reconciling=new Set(),terminalProofs=new WeakSet(),preflightProofs=new WeakSet();
  const policy=createPolicy({clock,verifyTerminal:e=>terminalProofs.has(e),verifyPreflight:e=>preflightProofs.has(e)});
  let stopped=false,globalPause=false,last=clock();
  const fixture=b=>!!b&&typeof b.chat==="string"&&typeof b.document==="string"&&typeof b.alias==="string"&&typeof b.job==="string"&&/^https:\/\/fixture\.invalid\/(?:g\/[A-Za-z0-9_-]+\/)?c\/[A-Za-z0-9_-]+$/.test(b.url);
@@ -9,9 +9,10 @@ function createFixtureCycle({clock,timers,store,io,createPolicy}){
  const key=chat=>"cycle-fixture-"+chat;
  const good=p=>p?.status==="RESULTADO GUARDADO"&&p.active===false&&p.archived!==true&&p.interrupted===false&&p.gaps===0&&p.storageError===false&&p.delivery==="MARKER_RECEIVED"&&p.captured?.closeSignal?.candidate===true;
  const clean=(r,x)=>same(r.binding,x?.binding)&&x.connected===true&&x.continuous===true&&x.idle===true&&x.blocked===false&&x.draftEmpty===true&&x.revision===r.revision&&x.outcome==="success";
+ function stopWatch(r){const stop=r.unwatch;r.unwatch=null;if(stop)stop();}
  function invalidate(r,reason){
   if(!r||r.invalid)return;
-  r.invalid=true;r.reason=reason;r.epoch++;policy.human(r.alias);
+  r.invalid=true;r.reason=reason;r.epoch++;policy.human(r.alias);stopWatch(r);
   if(r.timer!==null)timers.clear(r.timer);r.timer=null;
  }
  function pause(alias){invalidate(rows.get(alias),"PAUSED");}
@@ -22,14 +23,27 @@ function createFixtureCycle({clock,timers,store,io,createPolicy}){
   r.timer=timers.set(()=>{r.timer=null;return pump(r.alias);},100);
  }
  async function arm(binding,cfg,explicit){
-  if(stopped||globalPause||explicit!==true||!fixture(binding)||rows.has(binding.alias)||[...rows.values()].some(r=>r.binding.chat===binding.chat))return false;
+  const available=()=>!stopped&&!globalPause&&explicit===true&&fixture(binding)&&!reconciling.has(binding.chat)&&!rows.has(binding.alias)&&![...rows.values()].some(r=>r.binding.chat===binding.chat);
+  if(!available())return false;
   // Even a settled previous session may not replay the same source job. An uncertain
   // durable reservation never re-arms automatically or on a mere opt-in.
   const old=await store.get(key(binding.chat));
-  if(old&&(old.state!=="SETTLED"||old.source===binding.job||old.next===binding.job))return false;
+  if(old&&(!["SETTLED","RECONCILED"].includes(old.state)||old.source===binding.job||old.next===binding.job))return false;
+  const start=await io.read(binding);
+  if(!available()||!same(binding,start?.binding)||!start.connected||!start.continuous||start.report?.archived===true||start.report?.active!==true||start.report?.interrupted!==false||start.report?.gaps!==0||start.report?.storageError!==false)return false;
   if(!policy.register(binding)||!policy.begin(binding)||!policy.arm(binding.alias,cfg,true))return false;
-  const r={alias:binding.alias,binding:{...binding},revision:null,epoch:0,seq:0,timer:null,running:false,invalid:false,reason:"WATCHING",pending:null,closed:false};
+  const r={alias:binding.alias,binding:{...binding},revision:null,epoch:0,seq:0,timer:null,running:false,invalid:false,reason:"WATCHING",pending:null,closed:false,unwatch:null};
   rows.set(r.alias,r);tickLater(r);return true;
+ }
+ // Explicit human reconciliation never sends, never restores a previous timer, and
+ // never removes the source/next job identities from the durable record.
+ async function reconcile(chat,reservationKey,humanVerified){
+  if(humanVerified!==true||typeof chat!=="string"||typeof reservationKey!=="string"||reconciling.has(chat))return false;
+  if([...rows.values()].some(r=>r.binding.chat===chat&&(!r.invalid||r.running)))return false;
+  reconciling.add(chat);
+  try{const old=await store.get(key(chat));if(!old||old.key!==reservationKey||!["RESERVED","AWAITING_RECEIPT"].includes(old.state))return false;
+   await store.set(key(chat),{...old,state:"RECONCILED"});return true;
+  }catch{return false;}finally{reconciling.delete(chat);}
  }
  async function pump(alias){
   const r=rows.get(alias);if(!r||r.running||r.invalid||stopped||globalPause)return;
@@ -63,6 +77,8 @@ function createFixtureCycle({clock,timers,store,io,createPolicy}){
     // The oracle is supplied by the fixture itself; closeSignal alone NEVER mints proof.
     const proof={...r.binding,outcome:"success",at:clock()};terminalProofs.add(proof);
     if(!policy.terminal(proof)){invalidate(r,"TERMINAL_REJECTED");return;}
+    r.unwatch=io.watch(r.binding,()=>invalidate(r,"INTERVENTION_DURING_DELAY"));
+    if(!valid()||!clean(r,io.snapshot(r.binding))){invalidate(r,"WATCH_START_CHANGED");return;}
    }else if(!clean(r,x)){invalidate(r,"CHANGED_DURING_DELAY");return;}
    const v=policy.view(alias);
    if(v.remaining===0){invalidate(r,"LIMIT");return;}
@@ -77,21 +93,23 @@ function createFixtureCycle({clock,timers,store,io,createPolicy}){
    if(!clean(r,io.snapshot(r.binding))){invalidate(r,"PRE_SEND_CHANGED");return;}
    // The transport must call guard synchronously immediately before its actual click.
    // Its own draft is expected at that point; it still validates exact text itself.
-   let called=false;
+   let called=false,granted=false;
    const guard=()=>{
     if(called)return false;called=true;
     const y=io.snapshot(r.binding,true);
-    return valid()&&same(r.binding,y?.binding)&&y.connected&&y.continuous&&y.idle&&!y.blocked&&y.revision===r.revision&&y.outcome==="success";
+    granted=valid()&&same(r.binding,y?.binding)&&y.connected&&y.continuous&&y.idle&&!y.blocked&&y.revision===r.revision&&y.outcome==="success";
+    if(granted)stopWatch(r); // Same synchronous task as the fixture click.
+    return granted;
    };
    const next=await io.send(reservation,guard);
    if(!valid())return;
-   if(!called||!next||!fixture(next.binding)||next.binding.chat!==r.binding.chat||next.binding.document!==r.binding.document||next.binding.alias!==alias||next.binding.url!==r.binding.url||next.binding.job===r.binding.job||next.report?.active!==true||next.report?.observedGeneration!==true){policy.settle(alias,reservation.key,"uncertain");invalidate(r,"UNCERTAIN_SEND");return;}
+   if(!called||!granted||!next||!fixture(next.binding)||next.binding.chat!==r.binding.chat||next.binding.document!==r.binding.document||next.binding.alias!==alias||next.binding.url!==r.binding.url||next.binding.job===r.binding.job||next.report?.active!==true||next.report?.observedGeneration!==true){policy.settle(alias,reservation.key,"uncertain");invalidate(r,"UNCERTAIN_SEND");return;}
    r.binding={...next.binding};r.reason="AWAITING_RECEIPT";r.closed=false;r.revision=null;
    await store.set(key(record.chat),{...record,state:"AWAITING_RECEIPT",next:r.binding.job});
   }catch{invalidate(r,"ERROR");}
   finally{r.running=false;tickLater(r);}
  }
  function view(alias){const r=rows.get(alias);if(!r)return null;return {...policy.view(alias),reason:r.reason,invalid:r.invalid,binding:{...r.binding},pending:r.pending?.key||null};}
- return {arm,pump,pause,pauseAll,shutdown,human:alias=>invalidate(rows.get(alias),"HUMAN"),view};
+ return {arm,pump,pause,pauseAll,shutdown,reconcile,human:alias=>invalidate(rows.get(alias),"HUMAN"),view};
 }
 module.exports={createFixtureCycle};

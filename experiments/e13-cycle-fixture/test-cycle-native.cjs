@@ -67,6 +67,7 @@ async function nativeFixture(src){
  const bind=(alias,t,j)=>({alias,chat:alias,document:t.doc,url:t.url,job:j.id});
  function snapshot(b,ownWrite=false){
   const x=tracked.get(b.alias),t=x?.t,doc=t?.w.document;if(!t||!tabs.has(t.id))return {connected:false};
+  x.flush?.();
   const current=x.job;
   const binding=bind(b.alias,t,current);
   // The fixture explicitly records success/failure independently of UI controls.
@@ -80,6 +81,19 @@ async function nativeFixture(src){
  }
  const io={
   snapshot,
+  watch(b,changed){
+   const x=tracked.get(b.alias),t=x.t,doc=t.w.document;
+   let closed=false;
+   const mark=()=>{if(closed)return;x.rev++;changed();};
+   const observer=new t.w.MutationObserver(records=>{if(records.length)mark();});
+   observer.observe(doc.querySelector("main"),{subtree:true,childList:true,attributes:true,characterData:true});
+   observer.observe(doc.querySelector("form"),{subtree:true,childList:true,attributes:true,characterData:true});
+   // A native trusted event cancels; the fixture can invoke the same handler to test it.
+   const manual=e=>{if(e.isTrusted&&doc.querySelector("form").contains(e.target))mark();};
+   for(const type of ["input","keydown","click"])doc.addEventListener(type,manual,true);
+   t.w.fixtureHuman=manual;x.flush=()=>{if(observer.takeRecords().length)mark();};
+   return ()=>{closed=true;observer.disconnect();for(const type of ["input","keydown","click"])doc.removeEventListener(type,manual,true);t.w.fixtureHuman=null;x.flush=null;};
+  },
   async read(b){const x=tracked.get(b.alias);if(!x)return null;
    const report=await x.t.w.CMF5Engine.run("read",x.t.url,x.job);
    return {...snapshot(b),report};},
@@ -141,13 +155,24 @@ async function nativeFixture(src){
   ["K","success",async a=>{tracked.get(a).t.doc="CHANGED";},"CONTEXT_LOST"],
   ["L","success",async a=>{tracked.get(a).t.w.document.querySelector("textarea").value="draft";},"NO_CONFIRMED_READY"],
   ["M","success",async a=>{tracked.get(a).blocked=true;},"NO_CONFIRMED_READY"],
-  ["N","success",async a=>{tracked.get(a).turn.querySelector(".turn-action-controls").remove();},"CHANGED_DURING_DELAY"],
+  ["N","success",async a=>{tracked.get(a).turn.querySelector(".turn-action-controls").remove();},"INTERVENTION_DURING_DELAY"],
   ["O","success",async a=>{tracked.get(a).continuous=false;},"CONTEXT_LOST"]
  ];
  for(const [alias,outcome,change,reason] of cases){
   const b=await seed(alias);ok(await ctl.arm(b,cfg,true),"arm "+alias);await finish(alias,outcome);await advance(100);await change(alias);await advance(500);
   ok(tracked.get(alias).t.w.sent.length===1&&ctl.view(alias).reason===reason,"reject "+alias+" "+ctl.view(alias).reason);
  }
+ // Transient DOM change and trusted human input must cancel even when state is restored.
+ const trans=await seed("TRANS");ok(await ctl.arm(trans,cfg,true),"arm transient");await finish("TRANS");await advance(100);
+ const tx=tracked.get("TRANS"),p0=tx.turn.querySelector("p"),txt=p0.textContent;p0.textContent="changed";p0.textContent=txt;
+ await Promise.resolve();await advance(500);
+ ok(tx.t.w.sent.length===1&&ctl.view("TRANS").reason==="INTERVENTION_DURING_DELAY","transient mutation cancels");
+ ok(tx.t.w.fixtureHuman===null,"watcher removed");
+ const hm=await seed("INPUT");ok(await ctl.arm(hm,cfg,true),"arm human input");await finish("INPUT");await advance(100);
+ const ht=tracked.get("INPUT").t;ht.w.fixtureHuman({isTrusted:false,target:ht.w.document.querySelector("textarea")});
+ ok(!ctl.view("INPUT").invalid,"untrusted input does not cancel");
+ ht.w.fixtureHuman({isTrusted:true,target:ht.w.document.querySelector("textarea")});await advance(500);
+ ok(ht.w.sent.length===1&&ctl.view("INPUT").reason==="INTERVENTION_DURING_DELAY","trusted input cancels");
  const wait=await seed("W");ok(await ctl.arm(wait,cfg,true),"arm waiting");await finish("W","success","WAITING");await advance(500);
  ok(tracked.get("W").t.w.sent.length===1,"WAITING never continues");
  const race=await seed("R");ok(await ctl.arm(race,cfg,true),"arm race");await finish("R");await advance(100);
@@ -164,6 +189,15 @@ async function nativeFixture(src){
  ctl.shutdown();ctl=makeController();await advance(1000);
  ok(tracked.get("T").t.w.sent.length===2,"restart no catchup");
  ok(!(await ctl.arm(bind("T",tracked.get("T").t,tracked.get("T").job),cfg,true)),"uncertain restart cannot rearm");
+ const rec=durable["cycle-fixture-T"];
+ ok(!(await ctl.reconcile("T",rec.key,false)),"no implicit reconciliation");
+ ok(!(await ctl.reconcile("T","wrong",true)),"no wrong reservation reconciliation");
+ ok(await ctl.reconcile("T",rec.key,true)&&durable["cycle-fixture-T"].state==="RECONCILED","explicit reconciliation preserves record");
+ ok(!(await ctl.arm(bind("T",tracked.get("T").t,tracked.get("T").job),cfg,true)),"reconciled next job cannot replay");
+ await finish("T");const fresh=await send("T","new explicit {{CM_NONCE}}");ok(fresh.report.active,"new explicit job after review");
+ const tr=tracked.get("T");tr.job=fresh.job;tr.outcome="generating";tr.turn=null;tr.rev++;
+ ok(await ctl.arm(bind("T",tr.t,tr.job),cfg,true),"new job can arm after reconciliation");ctl.pause("T");
+ const stale=await seed("STALE");await finish("STALE");ok(!(await ctl.arm(stale,cfg,true)),"no arm from already closed report");
  const x=await seed("X"),y=await seed("Y");ok(await ctl.arm(x,cfg,true)&&await ctl.arm(y,cfg,true),"two destinations armed");
  await finish("X");await finish("Y");await advance(100);ctl.pauseAll();await advance(500);
  ok(tracked.get("X").t.w.sent.length===1&&tracked.get("Y").t.w.sent.length===1,"global pause");

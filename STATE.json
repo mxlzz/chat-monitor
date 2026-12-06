@@ -220,8 +220,8 @@
     "expected_evidence": "evidence/H0.12-e13-f3-cycle-fixture.md",
     "acceptance": "Ciclo acotado y regresiones, reserva durable simulada, no duplicados, cancelación y reinicio, rechazo de error con footer sin oráculo de éxito."
   },
-  "last_confirmed_base": "7dd70788cdbb3f2d2ef6a5edcdad5aeba826f715",
-  "last_change": "Integración de ciclo fixture preparada; sintaxis validada, CI pendiente.",
+  "last_confirmed_base": "231d2da734bc8dd3d5b20a523c5f319fc174e414",
+  "last_change": "CI inicial 520 comprobaciones; revisión de eventos durante espera, armado vivo y conciliación explícita, CI final pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

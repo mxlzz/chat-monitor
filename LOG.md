@@ -433,3 +433,6 @@ Informe local 0.6.1 satisface criterio de adquisición estructural: READY nuevo 
 
 ## 2026-12-06 — E13 integración ciclo en fixture
 Controlador de ciclo exclusivo fixture, política original, transporte y DOM del harness 0.6.1, guardia justo antes de clic y reserva persistente simulada. No host real ni versión instalada. Sintaxis verificada, CI pendiente. [Evidencia](evidence/H0.12-e13-f3-cycle-fixture.md).
+
+## 2026-12-06 — E13 revisión de ciclo
+CI inicial 47638251823 success: 420 regresiones + 100 ciclo. Autoauditoría agrega vigilancia por eventos durante demora, conciliación explícita sin replay y armado solo vivo; CI final pendiente. No host real ni nueva versión.
