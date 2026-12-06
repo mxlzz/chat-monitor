@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F10.0130.ACCEPTANCE",
+  "task": "H0.12.E13.F11.0131.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -199,7 +199,9 @@
     "H0.12.E13.F8.RELEASE.0121",
     "H0.12.E13.F10.0130.STAGE",
     "H0.12.E13.F10.0130.CI",
-    "H0.12.E13.F10.RELEASE.0130"
+    "H0.12.E13.F10.RELEASE.0130",
+    "H0.12.E13.F10.0130.ACCEPTANCE.INITIAL",
+    "H0.12.E13.F11.0131.STAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -277,7 +279,8 @@
     "evidence/H0.12-e13-f8-compact-protocol.md",
     "audits/A-E13-0121-approval-and-recovery-proposal.md",
     "audits/A-E13-ANTIGRAVITY-100-comparison.md",
-    "evidence/H0.12-e13-f10-antigravity-ui.md"
+    "evidence/H0.12-e13-f10-antigravity-ui.md",
+    "evidence/H0.12-e13-f11-panel-shortcut.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -313,13 +316,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F10.0130.ACCEPTANCE",
-    "description": "Titular actualiza 0.13.0 en carpeta existente; comprueba uso cotidiano, especialmente popup, apertura de chat existente, panel lateral y sonido opcional; informa incidencia concreta. No repetir pruebas de releases anteriores.",
-    "expected_evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
-    "acceptance": "Resultado operativo informado por titular, sin extrapolar a compatibilidad universal ni recuperación de documento destruido."
+    "task": "H0.12.E13.F11.0131.CI",
+    "description": "Contrastar CI candidata 0.13.1 y paquete de atajo; corregir incidencias. Después investigar F9 transporte autorizado y prototipo sintético, sin ampliar permisos ni extracción ni aprobar automáticamente.",
+    "expected_evidence": "evidence/H0.12-e13-f11-panel-shortcut.md",
+    "acceptance": "Comando registrado, foco/reutilización de panel, no duplicación por carrera, regresiones y manifiesto sin nuevos permisos."
   },
-  "last_confirmed_base": "c47d4109e423a43cad50135de3eb78649a08b4ad",
-  "last_change": "0.13.0 publicada, 12/12 jobs y 727 comprobaciones, ZIP 17/17 verificado. Incorporación selectiva compatible cerrada; aceptación real pendiente.",
+  "last_confirmed_base": "01232c0ab0d742310aeaee22504646c3a95ef981",
+  "last_change": "0.13.0 aceptación inicial favorable reportada. Atajo Ctrl+Shift+Y preparado en candidata 0.13.1; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -389,10 +392,14 @@
       "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "ANTIGRAVITY": {
-      "status": "waiting",
-      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
-      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
+      "status": "completed",
+      "scope": "0.13.0 funcional según titular, sin verificación independiente desglosada.",
+      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md"
+    },
+    "SHORTCUT": {
+      "status": "ready",
+      "next": "H0.12.E13.F11.0131.CI",
+      "evidence": "evidence/H0.12-e13-f11-panel-shortcut.md"
     }
   }
 }

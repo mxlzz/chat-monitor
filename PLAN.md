@@ -201,3 +201,6 @@ Panel lateral y audio opcional con API oficial, gestión reversible de proyectos
 
 ### F10 — Publicación agrupada 0.13.0
 CI 12/12, 727 comprobaciones de candidata, ZIP 17/17. Panel lateral, sonido opcional, gestión reversible, confirmaciones y módulo de audio/lectura conjunta. Incorporación compatible concluida; aceptación focalizada pendiente. Host persistente y F9 requieren evaluación/autorización aparte; no añadir presupuesto temporal ni refactor masivo sin necesidad.
+
+### F11 — Retorno rápido al panel
+0.13.0 aceptación inicial positiva del titular. Candidata 0.13.1 con comando nativo Ctrl+Shift+Y reasignable y navegación compartida. CI y paquete pendientes. F9 investigación de transporte y decisiones próxima propuesta; host persistente y remoto separados.
