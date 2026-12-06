@@ -139,3 +139,6 @@ Badge y panel a partir de metadatos existentes, acuse explícito de versión exa
 
 ### E13 F6 — Prioridad recuperación
 Reconexión individual/masiva explícita con permiso vigente, mantener ajustes, informes y guardias; no reanudar lease anterior. Notificaciones opcionales aprobadas; verificar CI y candidata. iPhone pausado, resúmenes sustantivos diferidos.
+
+### E13 F6 — Candidata local 0.10.0
+Entrega agrupada de gestión, reanudación, proyectos/sucesión, novedades operativas, avisos y reconexión; permiso notifications opcional aprobado. Validación funcional positiva y limitación CI de infraestructura registrada; aceptación focalizada de nueva versión. iPhone y resúmenes sustantivos diferidos.

@@ -559,3 +559,6 @@ CI 47666951990 funcionales positivas, MV3 previo timeout de arranque; 65 popup y
 
 ## 2026-12-06 — F6 reconexión y notificaciones
 Titular aprueba permiso notifications opcional y prioriza reconexión. 77 popup y 143 worker V8. Recuperación mismo tab/documento con acceso vigente sin reenvío; avisos opt-in, dedup y revocación. CI y paquete pendientes. READY.
+
+## 2026-12-06 — F6 candidata 0.10.0
+CI exacta 47668696189 funcionales positivas (143 worker,77 popup,133 DOM,21 contrato); viejo MV3 falla arranque Chromium. Candidata con 163 worker + 77 popup V8, permiso notifications opcional aprobado, motor intacto. ZIP 122912 bytes, blob ac87e7852925c2fbaf0bb2294bd91822ca9313ec, CRC y directorio verificados. WAITING aceptación local focalizada.

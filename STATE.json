@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F6.RECONNECT.CI",
+  "task": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -162,7 +162,9 @@
     "H0.12.E13.F6.PROJECTS.RECOVERY.FIXTURE",
     "H0.12.E13.F6.NOTIFICATIONS.CONSENT",
     "H0.12.E13.F6.RECONNECT.FIXTURE",
-    "H0.12.E13.F6.NOTIFICATIONS.FIXTURE"
+    "H0.12.E13.F6.NOTIFICATIONS.FIXTURE",
+    "H0.12.E13.F6.RECONNECT.CI.REVIEW",
+    "H0.12.E13.F6.LOCAL.RELEASE.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -263,13 +265,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F6.RECONNECT.CI",
-    "description": "Verificar CI exacta, contrastar recuperación nativa y empaquetar candidata local con notifications opcional aprobado, sin host permissions nuevos. Mantener informes sustantivos y iPhone diferidos.",
+    "task": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
+    "description": "Titular pausa sesiones, actualiza misma carpeta, recarga, reconecta desde popup si perdió permisos. En un chat elegido prueba panel, recarga de página y reconexión, activa opcionalmente avisos Windows y revisa un estado no READY; informar resultado o problema. No repetir ensayos anteriores ni exigir prueba de cada función. Luego corregir incidencias y evaluar novedades sustantivas si se solicita.",
     "expected_evidence": "evidence/H0.12-e13-f6-local-management.md",
-    "acceptance": "Reconexión misma identidad/documento actualizado sin envío ni reactivación, preservación de entregas inciertas, fallback explícito si permiso perdido, avisos nativos opt-in deduplicados, CI exacta y paquete verificado."
+    "acceptance": "Instalación real y reconexión conservando ajustes sin reenvío; aviso nativo si OS permite y permiso concedido; usuario confirma funcionamiento o describe incidencia. No afirmar cierre universal."
   },
-  "last_confirmed_base": "0f9aeffb93013c58608fa7b2858306c694eaee3e",
-  "last_change": "Reconexión explícita individual/masiva y notificaciones opcionales aprobadas, 77 popup y 143 worker V8; CI pendiente, sin ZIP.",
+  "last_confirmed_base": "7eded2f633ea0b055eefbad39ffea24a7f9f823c",
+  "last_change": "0.10.0 empaquetada: 163 worker y 77 popup candidata V8, CI fixture funcional positiva y MV3 previo falla arranque. ZIP ac87e7852925c2fbaf0bb2294bd91822ca9313ec; aceptación focalizada pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -300,8 +302,8 @@
     },
     "F5": {
       "status": "waiting",
-      "next": "H0.12.E13.F5.LOCAL.RELEASE.ACCEPTANCE",
-      "scope": "0.9.0 empaquetada, uso personal local supervisado aprobado; aceptación focalizada pendiente.",
+      "next": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
+      "scope": "Aceptación 0.9.0 no comunicada; consolidada en aceptación focalizada 0.10.0, sin repetir pruebas.",
       "evidence": "evidence/H0.12-e13-f5-local-release.md"
     },
     "R5": {
@@ -309,9 +311,9 @@
       "scope": "Pausado explícitamente por titular el 2026-12-06; no desarrollar remoto ni push iPhone hasta nueva decisión."
     },
     "F6": {
-      "status": "ready",
-      "scope": "Reconexión y notificación opt-in fixture; CI y candidata pendientes.",
-      "next": "H0.12.E13.F6.RECONNECT.CI",
+      "status": "waiting",
+      "scope": "0.10.0 candidata instalable, reconexión y avisos opcionales; aceptación real focalizada pendiente.",
+      "next": "H0.12.E13.F6.LOCAL.RELEASE.ACCEPTANCE",
       "evidence": "evidence/H0.12-e13-f6-local-management.md"
     }
   }

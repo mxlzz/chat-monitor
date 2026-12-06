@@ -56,3 +56,6 @@ Autoevaluación: 71 popup, 129 worker V8. Badge y avisos locales, no notificaci�
 
 ## Adenda — reconexión y notificaciones fixture
 Autoevaluación: 77 popup, 143 worker V8; no host nuevo ni reenvío, permiso opcional aprobado no concedido aún. CI y verificación real pendientes. READY.
+
+## Adenda — candidata 0.10.0
+Autoevaluación: CI exacta funcional positiva pero antiguo MV3 no arranca; candidata V8 163 worker, 77 popup, manifiesto y ZIP verificados. Notificaciones opcionales aprobadas, no comprobadas en Windows real; reconexión misma identidad sin replay no probada en ChatGPT real. Sin CI integral de candidata; no cierre R4 universal. WAITING aceptación focalizada.

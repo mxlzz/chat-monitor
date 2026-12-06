@@ -1,0 +1,17 @@
+Chat Monitor 0.10.0 — uso personal local supervisado
+ACTUALIZAR DESDE 0.9.0
+Pausá todos los chats; guardá una copia de la carpeta actual. Extraé el ZIP y reemplazá los archivos en la MISMA carpeta instalada. En edge://extensions o chrome://extensions pulsá Recargar. No desinstales: conservar identidad conserva preferencias, borradores e informes. La recarga puede perder acceso temporal; abrí cada chat y pulsá Registrar / reconectar con alias existente o vacío. No se reanuda ninguna sesión automáticamente.
+PANEL
+Abrir panel abre una pestaña propia, con el mismo registro. Cada tarjeta tiene Seleccionar, Pausar, Reanudar, Novedades, Reconectar y Administrar. Renombrar conserva identidad. Quitar del monitor no elimina ChatGPT ni informes; si hay órdenes pendientes revisalas primero.
+RECONEXIÓN
+Comprobar / reconectar todos verifica los destinos registrados; si cambió el documento y el permiso sigue vigente, recupera el binding de la misma pestaña. No recarga ni despierta pestañas. Si el navegador descargó una pestaña, abrila y esperá que cargue; si está cerrada o se perdió el permiso, abrí el chat original y registrá/reconectá desde su popup. La comprobación es puntual, no señal viva permanente. Nunca reenvía ni reinicia una sesión; ante entrega incierta revisá el chat y conciliá explícitamente.
+CONTINUAR
+Elegí destino, escribí mensaje recurrente y pulsá Añadir protocolo de continuación. Configurá demora y límite finito. Iniciar sesión seleccionada requiere confirmación y envía una vez + hasta el límite elegido. Para reanudar tras WAITING u otro estado, revisá primero el chat, pulsá Reanudar, escribí respuesta inicial opcional (solo una vez), añadí protocolo a esa respuesta y confirmá nueva sesión. No cambia mensaje recurrente. Pausar individual o global cancela futuras continuaciones, no revierte un envío realizado. Si la entrega es incierta, revisá y conciliá antes de iniciar.
+PROYECTOS
+Creá proyecto y vinculá chats desde Administrar. Para cambiar de chat, registrá primero sucesor con otro alias, detené ambos y conciliá si corresponde. Seleccioná sucesor en Administrar del anterior. Confirmá reemplazo: copia mensaje, demora y límite guardados; preserva historial y proyecto; no transfiere sesión o permisos. El chat anterior sigue existiendo en ChatGPT. Guardá primero los ajustes que querés heredar.
+NOVEDADES
+Novedades individuales muestra operaciones guardadas; general agrupa por proyecto y muestra el último registro no revisado por chat (o el último si todos fueron revisados). Marcar como revisadas afecta únicamente registros mostrados. No es un resumen intelectual de investigaciones.
+AVISOS WINDOWS
+Activar avisos Windows pide solo el permiso opcional notifications; podés rechazar o desactivar. El panel y contador funcionan sin permiso. Se intenta notificar una vez por evento de sesión detenida, salvo pausa ordinaria; no READY rutinario. El sistema operativo puede bloquear avisos; en ese caso revisá panel. Clic en aviso abre chat, no envía.
+ALCANCE
+Sin permisos de host nuevos, sin extracción de cuerpos, endpoints privados, keepalive artificial, reintentos automáticos, servicio remoto o coste. Uso local supervisado. Cierre observable no certifica éxito interno de ChatGPT frente a fallos silenciosos. iPhone pausado.
