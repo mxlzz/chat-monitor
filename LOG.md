@@ -466,3 +466,6 @@ Titular reporta imposibilidad de registro. Comparación con 0.6.1: función y pe
 
 ## 2026-12-06 — E13 corrección registro 0.7.1
 Titular informa que no sucede nada. Defectos concretos de interfaz (aviso desplazado), respuesta vacía no explícita y filtro más restrictivo de popup propio corregidos; causa local no confirmada. Reconexión por alias existente sin borrar historial. Sin cambiar motor, permisos ni alcance piloto; CI pendiente.
+
+## 2026-12-06 — E13 paquete correctivo 0.7.1
+Run 47642414587/job 146059560827 success: 854 aserciones (7 nuevas). ZIP 71124 bytes, blob dd0badaae7253b6a661983a9e2c68093d8cd7471, fuentes y CRC verificados. Corrección de feedback/compatibilidad; causa local no confirmada. WAITING registro local antes de piloto. Sin nuevos permisos.

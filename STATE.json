@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.REGISTRATION.CI",
+  "task": "H0.12.E13.F3.PILOT.REGISTRATION.LOCAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -127,7 +127,8 @@
     "H0.12.E13.F3.PILOT.ADAPTER.MV3",
     "H0.12.E13.F3.PILOT.CONSENT",
     "H0.12.E13.F3.PILOT.COORDINATOR.CI",
-    "H0.12.E13.F3.PILOT.PACKAGE"
+    "H0.12.E13.F3.PILOT.PACKAGE",
+    "H0.12.E13.F3.PILOT.REGISTRATION.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -225,13 +226,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.REGISTRATION.CI",
-    "description": "Verificar regresión de registro 0.7.1 en CI, empaquetar si pasa. No afirmar causa local confirmada; validar únicamente registro y luego piloto consentido.",
+    "task": "H0.12.E13.F3.PILOT.REGISTRATION.LOCAL",
+    "description": "Titular recarga 0.7.1 en carpeta existente, abre chat descartable ya existente y registra/reconecta. Confirmar registro; si positivo, seguir piloto consentido; si negativo, comunicar aviso visible junto al botón. No borrar configuración ni repetir ensayos positivos.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Aviso visible inmediato, errores de transporte explícitos, reconexión de alias existente, restauración de ruta de popup propia sin aceptar páginas web ni vencimientos desde popup; regresiones positivas."
+    "acceptance": "Registro real confirmado; piloto solo si registro correcto. Si falla, aviso exacto para causa concreta."
   },
-  "last_confirmed_base": "5335de26305e6ad1359f66ff4827eefb81e5e2bf",
-  "last_change": "Titular informa ausencia de reacción visible. Se corrige aviso desplazado, respuesta vacía, reconexión por alias existente y filtro de popup propio. Causa local todavía no confirmada.",
+  "last_confirmed_base": "e8343e3f1d99cde16e5c381bc727760181fc044a",
+  "last_change": "854 CI positivas; 0.7.1 empaquetada, WAITING registro local.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -250,9 +251,10 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "Corrección focalizada de registro 0.7.1, CI pendiente",
-      "next": "H0.12.E13.F3.PILOT.REGISTRATION.CI"
+      "status": "waiting",
+      "scope": "0.7.1 corrección de feedback y compatibilidad de registro, CI positiva; causa local aún no confirmada",
+      "next": "H0.12.E13.F3.PILOT.REGISTRATION.LOCAL",
+      "evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md"
     },
     "F4": {
       "status": "completed",
