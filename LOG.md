@@ -481,3 +481,6 @@ Titular confirma seed 0.7.2 enviada, ninguna continuación. Avance respecto de r
 
 ## 2026-12-06 — E13 veto de espera localizado
 Informe local 0.7.2 confirma cierre observable positivo, DOM_CHANGED durante demora. Corrección 0.7.3 de alcance semántico, cambios visuales benignos y vetos materiales; CI pendiente. Sin ampliar permisos ni límites.
+
+## 2026-12-06 — E13 paquete 0.7.3
+Run 47645388164/job 146069024004 success: 872 aserciones (688+63+97+24). Corrección de vigilancia semántica, 13 nuevas comprobaciones. ZIP 75134 bytes, blob a4c50d735807c2b7a057019f760c7262e58f945a, fuente/CRC/directorio verificados. Sin nuevos permisos ni cambio de límites. WAITING aceptación local.

@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.F3.PILOT.DOM.CI",
+  "task": "H0.12.E13.F3.PILOT.DOM.LOCAL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -130,7 +130,9 @@
     "H0.12.E13.F3.PILOT.PACKAGE",
     "H0.12.E13.F3.PILOT.REGISTRATION.CI",
     "H0.12.E13.F3.PILOT.WIRE.CI",
-    "H0.12.E13.F3.PILOT.SEED.LOCAL.REPORTED"
+    "H0.12.E13.F3.PILOT.SEED.LOCAL.REPORTED",
+    "H0.12.E13.F3.PILOT.COUNTDOWN.DIAG",
+    "H0.12.E13.F3.PILOT.DOM.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -220,7 +222,7 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "0.7.0 piloto consentido, CI 847 aserciones (159 candidata), ZIP verificado. R4 local pendiente del piloto específico. Criterio observable con residual aceptado, no certificación interna; worker/documento real del candidato pendiente de contraste. R5/UI diferidos."
+    "0.7.3 CI 872 aserciones acumuladas. En 0.7.2 seed y cierre observable reales positivos, cancelación DOM_CHANGED durante espera; corrección semántica pendiente de aceptación local. R4 definitivo y R5 pendientes."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -228,13 +230,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F3.PILOT.DOM.CI",
-    "description": "Verificar CI de vigilancia semántica 0.7.3, corregir defectos y empaquetar si pasa.",
+    "task": "H0.12.E13.F3.PILOT.DOM.LOCAL",
+    "description": "Titular recarga 0.7.3, reconecta chat descartable e inicia piloto consentido. Confirmar dos continuaciones y detención al límite, o informar motivo de detención. No repetir ensayos positivos aislados.",
     "expected_evidence": "evidence/H0.12-e13-f3-pilot-real-candidate.md",
-    "acceptance": "Cambios visuales benignos permiten ciclo; marcador, nuevo turno, bloqueo, Stop, footer perdido, intervención, pausa y reinicio conservan veto."
+    "acceptance": "Ciclo real completo, sin duplicados; si falla, motivo concreto."
   },
-  "last_confirmed_base": "6d45f7970c1aa30abab4b72ce3e83760f5a742ae",
-  "last_change": "0.7.2 cierre candidato positivo, DOM_CHANGED durante demora; 0.7.3 vigilancia semántica preparada.",
+  "last_confirmed_base": "853225582f7e3efb7545e35bf5e991a854ed4c84",
+  "last_change": "872 CI positivas; 0.7.3 empaquetada; WAITING piloto local.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -253,9 +255,9 @@
       "reason": "Prioridad funcional explícita del propietario; preservar 0.5.0."
     },
     "F3": {
-      "status": "ready",
-      "scope": "Cierre real positivo, veto DOM_CHANGED localizado; corrección semántica en CI",
-      "next": "H0.12.E13.F3.PILOT.DOM.CI"
+      "status": "waiting",
+      "scope": "0.7.3 corrige veto DOM indiscriminado, 872 CI positivas; cierre real positivo y continuación pendiente",
+      "next": "H0.12.E13.F3.PILOT.DOM.LOCAL"
     },
     "F4": {
       "status": "completed",
