@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
+  "task": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -209,7 +209,8 @@
     "H0.12.E13.F9.PAYLOAD.REVIEW",
     "H0.12.E13.F9.DECISION.FIXTURE",
     "H0.12.E13.F9.PUBLIC_STATE.PROJECTION",
-    "H0.12.E13.F12.F9.STALE_REQUEST.PROJECTION"
+    "H0.12.E13.F12.F9.STALE_REQUEST.PROJECTION",
+    "H0.12.E13.F12.F9.ASSISTED.MODEL_UI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -325,13 +326,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
-    "description": "Prototipo local asistido aislado de UI/persistencia, sucesión y decisiones, reutilizando 0.13.1; contrastar carreras y cancelación; canal privado condicionado a autorización. Añadir proyección informativa del repo público ya publicado, separada de aprobación.",
+    "task": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
+    "description": "Contrastar prototipo asistido en Chromium aislado con dos vistas, reload y persistencia; reutilizar pruebas de sucesión del worker y corregir caché de proyección por binding; sin host real.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Flujo reproducible sin acceso real; una tarjeta, historial preservado, solicitud vigente, no doble envío, no nuevos permisos."
+    "acceptance": "Interfaz, journal y proyección reproducibles; una tarjeta y presupuesto conservados, sin acciones obsoletas, sin doble confirmación ni nuevos permisos."
   },
-  "last_confirmed_base": "b478e7e3f5c17fb2c9e4090a4092cd1e511508da",
-  "last_change": "F9/F12 99+23 aserciones sintéticas y proyección de STATE.json real del propio repo; siguiente prototipo asistido local, sin permisos nuevos.",
+  "last_confirmed_base": "ef77871320fe9c33eec6bb70650c51118bdf93d0",
+  "last_change": "Prototipo asistido HTML/journal preparado, 60 aserciones V8; native y cache binding pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -413,12 +414,12 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
+      "next": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.ASSISTED.FIXTURE",
+      "next": "H0.12.E13.F12.F9.ASSISTED.NATIVE",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
       "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     }

@@ -92,3 +92,5 @@ E4: resultado real positivo reportado por propietario en escritura y envío. Fal
 F9/F12 contraste conjunto: entrada asistida primero; posible canal privado de publicación voluntaria con lector autenticado propio, no extracción de DOM ni repositorio público. 99 aserciones de contrato puro; sin prueba host. Ver evidencias F9 y F12.
 
 Alternativa F9 adicional: lectura informativa de STATE.json público existente, sin token ni publicaciones nuevas, permiso de red y cuota por contrastar; no inferir autorización o identidad de chat. Ver auditoría F9.
+
+F12/F9: prototipo asistido HTML/journal aislado preparado; mantener operación manual explícita y proyección de repo separada de autorización. Ver evidencia F12.

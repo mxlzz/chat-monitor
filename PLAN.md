@@ -214,3 +214,6 @@ Solicitado por titular. Evaluación inicial y contrato en evidence/H0.12-e13-f12
 99 aserciones aisladas; conservar exclusión por tarjeta, registro de intención antes de efectos, conciliación y presupuesto. Próxima unidad: integración asistida local aislada con UI y persistencia, invalidación de solicitudes al cambiar de turno/chat, prueba de flujo de sucesión reutilizando código existente; no habilitar creación automática, extracción ni autoaprobación real sin permiso. F9 canal privado condicionado; R5 diferido.
 
 F9/F12: añadir lectura informativa de estado de repo público ya publicado al prototipo asistido, como opción independiente sin convertirlo en autorización; proyección histórica validada.
+
+### F12/F9 — Prototipo asistido preparado
+60 aserciones de journal/estado; UI offline con persistencia local por Web Locks, pendiente contraste navegador y reutilización de sucesión del worker. No publicar hasta CI y cierre de límites de datos/identidad.
