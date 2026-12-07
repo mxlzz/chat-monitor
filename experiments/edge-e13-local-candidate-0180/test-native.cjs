@@ -5,7 +5,7 @@ async function nativeFixture(src){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};
  const local={},session={},clone=x=>x===undefined?undefined:structuredClone(x);
  const storageListeners=new Set();let onWrite=null;
- const area=store=>({get:async k=>Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local){for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));if(onWrite)await onWrite(v);}},remove:async k=>{delete store[k];}});
+ const area=store=>({get:async k=>k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local){for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));if(onWrite)await onWrite(v);}},remove:async k=>{delete store[k];}});
  const pending=new Set();
  function message(t,m,sender={}){const s={url:t.url,tab:{id:t.id},documentId:t.doc,frameId:0,...sender};const p=new Promise(resolve=>{if(!listener(m,s,resolve))resolve(null);});pending.add(p);p.finally(()=>pending.delete(p));return p;}
  async function drain(){for(let i=0;i<8;i++){await Promise.resolve();if(pending.size)await Promise.all([...pending]);}}
@@ -168,6 +168,7 @@ async function nativeFixture(src){
     await drain();}
  };
  ok((await dispatch({type:"pilotStart",alias:"D",chat:"D",text:template,explicit:false,supervised:true,auto:{delayMs:10000,limit:2}})).status.includes("NO AUTORIZADO"),"no implicit pilot");
+ ok((await db.get(null)).cmF4Preferences.A.chat==='A','full storage read matches chrome.storage.get(null)');
  const prebusy=async alias=>{const t=makeTab(++nextTab,'https://fixture.invalid/c/'+alias);ok((await reg(alias,t)).status==='REGISTRADA','register busy');const stop=t.w.document.createElement('button');stop.id='stop';stop.type='button';stop.setAttribute('aria-label','Stop');t.w.document.querySelector('form').append(stop);const out=await dispatch({type:'pilotStart',alias,chat:alias,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:2}});ok(out.report?.active&&out.report.status==='ESPERANDO FIN DE GENERACIÓN'&&t.w.sent.length===0,'initial waiting not error');return t;};
  const occupied=await prebusy('BUSYFIRST');await tick(occupied,'BUSYFIRST',1900000);ok(occupied.w.sent.length===0&&(await pilotStatus('BUSYFIRST')).active,'generation wait over 30 min');end(occupied);await tick(occupied,'BUSYFIRST',350);for(let i=0;i<30&&!occupied.w.sent.length;i++)await new Promise(r=>setTimeout(r,0));ok(occupied.w.sent.length===1,'initial sends once after idle');await finishPilot(occupied,'BUSYFIRST','FINALIZADO');
  const pausedBusy=await prebusy('BUSYPAUSE');await dispatch({type:'pilotPause',chat:'BUSYPAUSE',explicit:true});end(pausedBusy);await tick(pausedBusy,'BUSYPAUSE',350);ok(pausedBusy.w.sent.length===0,'pause before initial send');

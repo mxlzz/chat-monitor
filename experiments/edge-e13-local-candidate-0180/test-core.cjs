@@ -293,6 +293,15 @@ async function verify(profiles,engine,worker){
  ok((await dispatch(flat)).status.includes('CONFIRMÁ MANUALMENTE'),'missing project route requires manual attestation');
  ok((await dispatch({...flat,projectConfirmed:true})).status==='CONVERSACIÓN REEMPLAZADA','explicit attestation with disconnected origin');
  ok(local.cmF4Preferences.J103.chat==='J104'&&session.cmF4Targets.J103.chat==='J104','stable alias after lost binding');
+ tabs.set(105,{id:105,url:'https://fixture.invalid/g/P_NATIVE/c/J105',active:true,doc:'D105'});tabs.set(106,{id:106,url:'https://fixture.invalid/g/P_NATIVE/c/J106',active:true,doc:'D106'});
+ ok((await reg('J105',105)).status==='REGISTRADA'&&(await reg('J106',106)).status==='REGISTRADA','register recovery pair');
+ const lineBefore=(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='J105').lineId;
+ failSessionRename=true;
+ ok((await dispatch({type:'replaceProjectChat',alias:'J105',chat:'J105',newAlias:'J106',newChat:'J106',inherit:true,keepAlias:true,explicit:true})).status.includes('RELEVO GUARDADO'),'interrupted local-first handoff');
+ delete session.cmF4Targets.J105;delete session.cmF4Targets.J106;tabs.get(106).doc='D106new';dispatch=boot();
+ ok((await dispatch({type:'reconnectTarget',alias:'J105',chat:'J106',explicit:true})).status.includes('RELEVO GUARDADO'),'old document cannot repair implicitly');
+ ok((await reg('J105',106)).status==='REGISTRADA'&&session.cmF4Targets.J105.documentId==='D106new'&&!local.cmC2Handoff,'explicit registration repairs lost bindings with new document');
+ ok((await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='J106').lineId===lineBefore&&starts.length===beforeReplacement,'recovery retains line without dispatch');
  const news=await dispatch({type:'targetNews',alias:newAlias,chat:'G'}),item=news.entries[0];
  ok(item&&!item.read,'new stored report unread');
  ok((await dispatch({type:'ackNews',entries:[item],explicit:false})).status.includes('NO CONFIRMADA'),'news acknowledgement explicit');

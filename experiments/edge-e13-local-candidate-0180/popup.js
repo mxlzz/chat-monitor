@@ -181,6 +181,14 @@ $('observe').onclick=lock(async()=>{requireTarget();keep();const v=settings();re
 $('refresh').onclick=lock(async()=>{requireTarget();keep();await load(chosen);requireTarget();renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
 $('stop').onclick=lock(async()=>{requireTarget();renderReport(await call('stopTarget',{alias:chosen}));});
 $('reconcile').onclick=lock(async()=>{requireTarget();if(confirm('Confirmá que revisaste el chat original y que no hay un envío en curso. Esto no reenvía nada.')){renderReport(await call('reconcileTarget',{alias:chosen,humanVerified:true}));await refreshReview();}});
+$('restoreSaved').onclick=lock(async()=>{
+ const r=selected();if(!r)return;
+ if(!confirm('¿Recuperar los ajustes guardados? Se conservará una copia local del borrador actual.'))return;
+ keep();const draft=localRead(draftKey(r.chat));
+ if(draft&&!localWrite(draftKey(r.chat)+'-previous',draft))throw Error('No se pudo conservar el borrador anterior');
+ const latest=await call('listTargets'),fresh=latest.targets?.find(x=>x.chat===r.chat&&x.alias===r.alias);if(!fresh)throw Error('DESTINO CAMBIÓ');
+ localRemove(draftKey(r.chat));await load(r.alias);keep();tell('Ajustes guardados recuperados; borrador anterior conservado localmente.');
+});
 $('save').onclick=lock(async()=>{requireTarget();keep();const r=await saveSettings({...settings(),auto:automaticSettings()});tell(r.status);await refreshPilot();});
 $('forget').onclick=lock(async()=>{requireTarget();await removeRow(selected());});
 $('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');tell((await call('openTarget',{alias:r.alias,chat:r.chat,explicit:true})).status);});
