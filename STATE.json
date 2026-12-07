@@ -232,7 +232,8 @@
     "H0.12.E13.F12.0171.RELEASE",
     "H0.12.E13.CONSOLIDATION.AUDIT",
     "H0.12.E13.CONSOLIDATION.C1.CI",
-    "H0.12.E13.CONSOLIDATION.C2.CONTRACT"
+    "H0.12.E13.CONSOLIDATION.C2.CONTRACT",
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.STORAGE_FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -350,12 +351,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "Integrar lineId estable y journal recuperable en 0180, migrar configuraciones y borradores sin pérdida, conservar selección explícita saldo/nuevo presupuesto en ambos paneles, contrastar pruebas de interrupción y compatibilidad. C3 bandeja/historial/cadencia después; C4 rendimiento/CI.",
+    "description": "Integrar adapter local-first validado en worker con serialización de mutaciones, recuperación explícita, lineId estable también para otros flujos, compatibilidad de backup y revisión de borrador; opción explícita de presupuesto y pruebas MV3/CI. No publicar parcial.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "4c630be8435c3b188aa349f17608c96a0d225de2",
-  "last_change": "C1 + contrato C2 CI 23/23 y 956 aserciones. Siguiente adapter C2; no publicar 0.18.0 parcial.",
+  "last_confirmed_base": "d0070820d94e3e512dd5526d0ed206f4acea09a6",
+  "last_change": "C2 adapter de almacenamiento aislado: 66 aserciones V8 positivas; integración runtime, revisión de borradores, saldo y CI pendientes.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {

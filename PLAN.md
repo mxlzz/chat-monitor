@@ -260,3 +260,7 @@ Base 363177ad4392608aad2b1db79e6c940a730239b1. Un único sobre autosuficiente (3
 C2: contrato puro de lineId, migración y journal local-first preparado en 0180; CI pendiente, adapter no integrado. 
 
 C1 candidata verificada; C2 contrato puro 23/23; CI global 23/23. Siguiente adapter C2 y elección explícita de presupuesto, conservar 0.17.1 estable hasta cierre conjunto.
+
+
+## C2 — Adapter de almacenamiento aislado (2026-12-07)
+Se añadió lineage-storage.cjs y test-lineage-storage.cjs a la candidata 0180; 66 aserciones ejecutadas en V8 con el contrato real de lineage leído desde HEAD. Escritura local única de prefs/proyectos/lineage/journal antes de sesión; cortes antes/después de escritura local, escritura de sesión y limpieza; relectura, reparación explícitamente verificada, conflicto de alias/documento y ausencia de autoridad. Conserva ajustes y registros ajenos; no concede permiso de envío ni modifica almacenamiento real. El adapter exige serialización externa, proyección de proyecto calculada por el worker y confirmaciones ya comprobadas. Alcance: relevo conservando alias e inherencia, no runtime ni otros flujos (renombrar, eliminar, restaurar backup, cambios de borrador, presupuesto independiente); no se afirma que C2 esté cerrado. Próximo: integrar en worker y contrastar todos los flujos existentes y MV3, incluir prueba en CI. No publicar candidata parcial.
