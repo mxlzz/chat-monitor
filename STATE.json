@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.CONSOLIDATION.C1.CI",
+  "task": "H0.12.E13.CONSOLIDATION.C1.C2.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -347,13 +347,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.CONSOLIDATION.C1.CI",
-    "description": "Contrastar CI candidata 0180 C1, corregir regresiones y preparar identidad lógica/journal C2 en la misma candidata. No publicar hasta consolidación compatible.",
+    "task": "H0.12.E13.CONSOLIDATION.C1.C2.CI",
+    "description": "Contrastar CI exacta C1 y contrato C2, corregir regresiones; integrar lineId/journal de forma compatible en candidata única y probar fallos de escritura antes de C3.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
-    "acceptance": "Migración v1/v2 exacta, WAITING sin regresión, plan compartido y saldo coherente; contrato C2 y pruebas posteriores."
+    "acceptance": "Protocolo y plan compartidos sin regresiones; migración determinista y reparación sin reactivar envío; adapter pendiente hasta validar contrato."
   },
-  "last_confirmed_base": "363177ad4392608aad2b1db79e6c940a730239b1",
-  "last_change": "0.18.0 candidata C1 preparada, CI pendiente.",
+  "last_confirmed_base": "deae6cebcf0c024a6df02c76dbe8611c1e161f73",
+  "last_change": "C1 CI parcial positiva, corregida expectativa popup; contrato C2 preparado; CI nueva pendiente.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {

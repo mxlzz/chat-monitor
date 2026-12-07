@@ -73,7 +73,7 @@ async function verifyPopup(profileSource,popupSource){
  els.renameName.value='Proyecto Renombrado';await els.rename.onclick();ok(els.target.value==='Proyecto Renombrado'&&els.delay.value==='4.5'&&els.limit.value==='7','rename retains draft settings by identity');
  els.limit.value='0';const beforeInvalid=calls.length;await els.pilotStart.onclick();ok(!calls.slice(beforeInvalid).some(x=>x.type==='pilotStart'),'invalid config blocks start');
  els.message.value='  Continuá  ';const prevSend=calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length;await els.addProtocol.onclick();
- ok(els.message.value.startsWith('  Continuá  \n\n')&&['CONTINUAR','WAITING','INTERVENCION','FINALIZADO'].every(s=>els.message.value.includes('[[CM:'+s+':{{CM_NONCE}}]]')),'visible explicit protocol v2');
+ ok(els.message.value.startsWith('  Continuá  \n\n')&&['CONTINUAR','WAITING','INTERVENCION','FINALIZADO'].every(s=>els.message.value.includes(s+'='))&&els.message.value.includes('[[CM:ESTADO:{{CM_NONCE}}]]')&&g.CMF4.fullV2Template(els.message.value),'visible explicit protocol v2');
  const composed=els.message.value;await els.addProtocol.onclick();ok(els.message.value===composed,'protocol addition idempotent');
  ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'protocol insertion does not send');
  els.message.value='Broken [[CM:WAITING:{{CM_NONCE}}]]';await els.addProtocol.onclick();ok(els.message.value==='Broken [[CM:WAITING:{{CM_NONCE}}]]'&&els.notice.textContent.includes('revisalo'),'custom marker not overwritten');

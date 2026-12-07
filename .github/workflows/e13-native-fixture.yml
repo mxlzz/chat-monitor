@@ -404,6 +404,7 @@ jobs:
           node --check monitor.js
           node --check popup.js
           node test-consolidation.cjs
+          node test-lineage.cjs
           node test-core.cjs
           node test-audio.cjs
           node test-history.cjs
