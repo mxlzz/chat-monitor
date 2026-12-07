@@ -218,6 +218,21 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({type:'pilotStart',alias:'J94',chat:'J95',text:recurring,auto:{delayMs:3200,limit:99},supervised:true,explicit:true,handoffId:receipt.id})).status==='SALDO NO DISPONIBLE','no repeated transfer');
  // Existing following tests assert no extra sends from unrelated news/alerts; retire synthetic pair's counted start from that comparison only.
  starts.pop();
+ // Same-tab navigation must not be treated as duplicate logical conversation.
+ tabs.set(96,{id:96,url:'https://fixture.invalid/g/P_NATIVE/c/J96',active:true,doc:'D96'});
+ ok((await reg('J96',96)).status==='REGISTRADA','original same tab registration');
+ const oldSettings=local.cmF4Preferences.J96,oldBinding=session.cmF4Targets.J96;
+ tabs.set(96,{id:96,url:'https://fixture.invalid/g/P_NATIVE/c/J97',active:true,doc:'D97'});
+ ok((await dispatch({type:'reconnectTarget',alias:'J96',chat:'J96',explicit:true})).status.includes('CHAT CAMBIÓ'),'old reconnect reports navigation');
+ ok((await reg('J97',96)).status==='REGISTRADA','new chat same tab registered');
+ ok(!Object.hasOwn(session.cmF4Targets,'J96')&&session.cmF4Targets.J97.chat==='J97'&&local.cmF4Preferences.J96.chat==='J96'&&local.cmF4Preferences.J96.message===oldSettings.message,'detach only obsolete authority');
+ ok((await send('J96','old',{chat:'J96'})).status.includes('NO REGISTRADO'),'no stale send');
+ ok((await dispatch({type:'replaceProjectChat',alias:'J96',chat:'J96',newAlias:'J97',newChat:'J97',inherit:true,keepAlias:true,explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','ungrouped same-project handoff');
+ ok(local.cmF4Preferences.J96.chat==='J97'&&session.cmF4Targets.J96.chat==='J97'&&!Object.hasOwn(local.cmF4Preferences,'J97'),'stable name and one authority');
+ tabs.set(96,{id:96,url:'https://fixture.invalid/g/P_NATIVE/c/J98',active:true,doc:'D98'});
+ ok((await reg('J98',96)).status==='REGISTRADA','second reuse same tab');
+ tabs.set(97,{id:97,url:'https://fixture.invalid/g/P_NATIVE/c/J98',active:true,doc:'D97X'});
+ ok((await reg('J98 duplicate',97)).status==='DESTINO DUPLICADO','still reject same chat twice');
  const news=await dispatch({type:'targetNews',alias:newAlias,chat:'G'}),item=news.entries[0];
  ok(item&&!item.read,'new stored report unread');
  ok((await dispatch({type:'ackNews',entries:[item],explicit:false})).status.includes('NO CONFIRMADA'),'news acknowledgement explicit');

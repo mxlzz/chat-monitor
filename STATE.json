@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.0150.CI",
+  "task": "H0.12.E13.F12.0150.SAME_TAB.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -215,7 +215,8 @@
     "H0.12.E13.F12.F9.0140.ASSISTED.STAGE",
     "H0.12.E13.F12.F9.0140.CI",
     "H0.12.E13.F12.F9.0140.RELEASE",
-    "H0.12.E13.F12.F9.BUDGET_TRANSPORT"
+    "H0.12.E13.F12.F9.BUDGET_TRANSPORT",
+    "H0.12.E13.F12.F9.0150.FIRST_CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -331,13 +332,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.0150.CI",
-    "description": "Contrastar CI 0.15.0 y añadir casos de saldo 1/0, fallo de storage/conciliación y UI; evaluar canal F9 con decisión de infraestructura, no ampliar permisos ni tocar host real.",
+    "task": "H0.12.E13.F12.0150.SAME_TAB.CI",
+    "description": "Contrastar CI de corrección misma pestaña y saldo, añadir pruebas UI popup y reconciliación/fallos; publicar candidata agrupada tras validación.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Saldo no reseteado, seed siguiente contabilizado, no duplicado, recuperación segura y regresiones positivas."
+    "acceptance": "Registrar chat distinto en misma pestaña, relevar alias conservando datos, no duplicar chat ni enviar al anterior; saldo y regresiones positivas."
   },
-  "last_confirmed_base": "ec912dd925028e63155d1415e96cf4aed3a0cbc2",
-  "last_change": "0.15.0 candidata saldo asistido preparada; CI pendiente y canal F9 requiere evaluación/decisión.",
+  "last_confirmed_base": "3478ed0787e3228c8fd4235815d4f921526f011d",
+  "last_change": "CI inicial 0.15.0 17/17; fallo titular mismo tab localizado y corregido candidata, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -419,7 +420,7 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.0150.CI",
+      "next": "H0.12.E13.F12.0150.SAME_TAB.CI",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {

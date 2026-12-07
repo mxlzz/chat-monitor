@@ -67,8 +67,13 @@ async function replaceProjectChat(m){
     const remaining=Math.max(0,oldRemaining-1);
     handoffBalance={id:CMF4.id('HANDOFF'),sourceChat:m.chat,originToken:p.token,remaining,status:remaining?'available':'exhausted',bootstrapCount:1};
    }
-   let projectNext,settings;try{projectNext=CMF4.projects.replace(state,m.chat,m.newChat,Object.values(prefs).map(x=>x.chat),true,true);settings=m.inherit===true?CMF4.projects.inheritedSettings(prefs[m.alias]):{};}catch(ex){return err(ex.message);}
-   projectNext.links.find(x=>x.chat===m.chat).label=m.alias;
+   let projectNext,settings;try{
+    const oldLink=state.links.find(x=>x.chat===m.chat),newLink=state.links.find(x=>x.chat===m.newChat);
+    // An ungrouped native-project chat may retain its alias without inventing a local project.
+    if(m.keepAlias===true&&!oldLink&&!newLink)projectNext=state;
+    else{projectNext=CMF4.projects.replace(state,m.chat,m.newChat,Object.values(prefs).map(x=>x.chat),true,true);projectNext.links.find(x=>x.chat===m.chat).label=m.alias;}
+    settings=m.inherit===true?CMF4.projects.inheritedSettings(prefs[m.alias]):{};
+   }catch(ex){return err(ex.message);}
    if([m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
    // Remove the old authority first. If local commit fails, reconnect the old registration;
    // project and preferences remain consistent. Never revive a lease or erase a latch.
@@ -196,7 +201,7 @@ async function reconnectTarget(m){
  let tab;try{tab=await chrome.tabs.get(old.tabId);}catch{return err('PESTAÑA NO LOCALIZADA; COMPROBACIÓN PENDIENTE');}
  if(tab.discarded===true){return err('PESTAÑA DESCARGADA; ABRILA Y ESPERÁ QUE CARGUE');}
  if(!tab.url)return err('ACCESO NO CONFIRMADO; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');
- if(!CMF4.sameChat(tab.url,old.url)){await pausePilot({explicit:true,chat:m.chat});return err('CHAT CAMBIÓ; ABRÍ EL CHAT ORIGINAL');}
+ if(!CMF4.sameChat(tab.url,old.url)){await pausePilot({explicit:true,chat:m.chat});return err('CHAT CAMBIÓ; ABRÍ EL ICONO DEL MONITOR EN LA PESTAÑA ACTUAL PARA REGISTRAR O RELEVAR');}
  let doc;try{doc=await probeDocument(tab);}catch(ex){return err(ex?.message==='DOCUMENT_TIMEOUT'?'COMPROBACIÓN PENDIENTE; EL DOCUMENTO NO RESPONDIÓ A TIEMPO, SESIÓN SIN CAMBIOS':'NO SE PUDO CONFIRMAR EL ACCESO; ABRÍ EL CHAT ORIGINAL');}
  if(!doc)return err('DOCUMENTO NO CONFIRMADO; SESIÓN SIN CAMBIOS');
  if(doc===old.documentId)return err('CONEXIÓN VERIFICADA');
@@ -266,7 +271,7 @@ chrome.commands?.onCommand?.addListener(command=>{if(command==='focus-monitor-pa
 async function monitorSnapshot(){
  const data=await db.get(null),ts=await aliases(),prefs=data[prefsKey]||{},project=data[projectsKey]||CMF4.projects.empty(),idx=data[indexKey]||[],byChat=new Map(),pending=new Map();
  for(const item of idx){const j=data[jobKey(item.id)];if(!j?.chat)continue;const r=data[reportKey(item.id)];if(item.mode==='send'&&(!r||r.active||uncertain.includes(r.delivery)))pending.set(j.chat,(pending.get(j.chat)||0)+1);if(r)byChat.set(j.chat,{date:j.date,state:r.state,match:r.match===true,ambiguous:r.ambiguous===true,storedActive:r.active===true,observedGeneration:r.observedGeneration===true,delivery:r.delivery,status:r.status,correlated:r.captured?.correlationCandidate===true,protocolVersion:r.protocolVersion??1});}
- const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',handoffBalance:balanceView(v),session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
+ const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',bindingTabId:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat?ts[alias].tabId:null,handoffBalance:balanceView(v),session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
  return {rows,projects:project.projects,checkedAt:new Date().toISOString()};
 }
 async function reviewState(m){
@@ -334,12 +339,17 @@ async function registerTarget(m){
  return await indexTxn(async()=>{const targets=await aliases(),prefs=await get(prefsKey)||{};const prior=Object.hasOwn(targets,m.alias)?targets[m.alias]:null,existing=Object.hasOwn(prefs,m.alias)?prefs[m.alias]:null;
  if((prior&&prior.chat!==entry.chat)||(existing&&existing.chat!==entry.chat))return err('ALIAS YA ASIGNADO');
  if(prior&&prior.tabId!==entry.tabId&&await verifyTarget(prior))return err('DESTINO YA REGISTRADO EN OTRA PESTAÑA');
- if(Object.entries(targets).some(([a,t])=>a!==m.alias&&(t.chat===entry.chat||t.tabId===entry.tabId)&&!(t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat))||Object.entries(prefs).some(([a,t])=>a!==m.alias&&t.chat===entry.chat))return err('DESTINO DUPLICADO');
+ if(Object.entries(targets).some(([a,t])=>a!==m.alias&&t.chat===entry.chat&&!( !Object.hasOwn(prefs,a)&&existing?.chat===entry.chat))||Object.entries(prefs).some(([a,t])=>a!==m.alias&&t.chat===entry.chat))return err('DESTINO DUPLICADO');
+ // A positively verified new conversation in the same tab supersedes only its old
+ // transient binding. Preferences, job history and uncertainty remain attached to the old chat.
+ const stale=Object.entries(targets).filter(([a,t])=>a!==m.alias&&t.tabId===entry.tabId&&t.chat!==entry.chat);
+ for(const [,t] of stale)await pausePilot({explicit:true,chat:t.chat});
+
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
  const initial=await readDefaults();
- await db.set({[prefsKey]:{...prefs,[m.alias]:{chat:entry.chat,url:entry.url,message:existing?.message||initial.message,expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||initial.auto}}});
- const next={...targets,[m.alias]:entry};for(const [a,t] of Object.entries(targets))if(a!==m.alias&&t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat)delete next[a];await chrome.storage.session.set({[targetKey]:next});return {status:'REGISTRADA',alias:m.alias};});
+ await db.set({[prefsKey]:{...prefs,[m.alias]:{...existing,chat:entry.chat,url:entry.url,message:existing?.message||initial.message,expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||initial.auto}}});
+ const next={...targets,[m.alias]:entry};for(const [a] of stale)delete next[a];for(const [a,t] of Object.entries(targets))if(a!==m.alias&&t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat)delete next[a];await chrome.storage.session.set({[targetKey]:next});return {status:'REGISTRADA',alias:m.alias};});
  }catch(e){return err(e?.message==='DOCUMENT_TIMEOUT'?'EL DOCUMENTO NO RESPONDE; POSIBLE SUSPENSIÓN REAL DEL NAVEGADOR':'NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
 }
 async function reconcileTarget(m,t,tab){
