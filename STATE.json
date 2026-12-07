@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.CONSOLIDATION.C1.C2.CI",
+  "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -230,7 +230,9 @@
     "H0.12.E13.F9.CHANNEL_DECISION.RESEARCH",
     "H0.12.E13.F12.0171.CI",
     "H0.12.E13.F12.0171.RELEASE",
-    "H0.12.E13.CONSOLIDATION.AUDIT"
+    "H0.12.E13.CONSOLIDATION.AUDIT",
+    "H0.12.E13.CONSOLIDATION.C1.CI",
+    "H0.12.E13.CONSOLIDATION.C2.CONTRACT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -347,13 +349,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.CONSOLIDATION.C1.C2.CI",
-    "description": "Contrastar CI exacta C1 y contrato C2, corregir regresiones; integrar lineId/journal de forma compatible en candidata única y probar fallos de escritura antes de C3.",
+    "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
+    "description": "Integrar lineId estable y journal recuperable en 0180, migrar configuraciones y borradores sin pérdida, conservar selección explícita saldo/nuevo presupuesto en ambos paneles, contrastar pruebas de interrupción y compatibilidad. C3 bandeja/historial/cadencia después; C4 rendimiento/CI.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
-    "acceptance": "Protocolo y plan compartidos sin regresiones; migración determinista y reparación sin reactivar envío; adapter pendiente hasta validar contrato."
+    "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "deae6cebcf0c024a6df02c76dbe8611c1e161f73",
-  "last_change": "C1 CI parcial positiva, corregida expectativa popup; contrato C2 preparado; CI nueva pendiente.",
+  "last_confirmed_base": "4c630be8435c3b188aa349f17608c96a0d225de2",
+  "last_change": "C1 + contrato C2 CI 23/23 y 956 aserciones. Siguiente adapter C2; no publicar 0.18.0 parcial.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {
