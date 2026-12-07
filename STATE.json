@@ -238,7 +238,9 @@
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.JOURNAL_CI",
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.REGISTRY",
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.REGISTRY_CI",
-    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.DRAFT_HISTORY"
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.DRAFT_HISTORY",
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.DRAFT_HISTORY_CI",
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.BUDGET"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -356,12 +358,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "Contrastar CI de historial/borradores y añadir pruebas UI revisión/cancelación. Completar elección explícita de presupuesto independiente, protección receipt/seed y recuperación de documento cambiado/MV3. C3 bandeja y C4 después.",
+    "description": "Contrastar CI presupuesto, verificar recuperación documento cambiado y MV3 actual; resolver selección de saldo de origen vs sesión posterior sin sumar saldos, pruebas específicas borradores y recuperar ajustes guardados. Cerrar C2 y continuar C3/C4.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "bea69b54c93d4f9056df2102ad6700b63cc2fbb9",
-  "last_change": "CI registry 23/23; historial por línea y revisión de borradores integrada, 325 core + 97 popup positivas; CI pendiente.",
+  "last_confirmed_base": "c166ef58a0907dc59888d0d29d9cb2ee41bc2858",
+  "last_change": "CI historial/borradores 23/23; selector presupuesto y preservación seed de reserva integrados; 327 core y 99 popup positivas; CI pendiente.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {

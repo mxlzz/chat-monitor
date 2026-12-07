@@ -54,7 +54,7 @@ function nativeProjectRoute(raw){if(typeof raw!=='string')return null;const r=CM
 function transferableBalance(p){return p&&typeof p.token==='string'&&p.token&&Number.isSafeInteger(p.limit)&&Number.isSafeInteger(p.attempt)&&p.limit>=p.attempt&&p.attempt>=0?p.limit-p.attempt:null;}
 function balanceRecovery(v,data){
  const h=v?.handoffBalance;if(h?.status!=='reserved'||!h.job)return null;
- const j=data[jobKey(h.job)],r=data[reportKey(h.job)],p=data[pilotKey(v.chat)];
+ const j=data[jobKey(h.job)],r=data[reportKey(h.job)],current=data[pilotKey(v.chat)],p=current?.token===h.pilotToken?current:h.seedProof;
  // Old receipts lack reservedMessages; recover their size only from the exact seed journal.
  if(j?.chat!==v.chat||j.mode!=='send'||r?.active!==false||r.delivery!=='NOT_SENT'||r.archived===true||r.storageError===true||r.observedGeneration===true)return null;
  const amount=h.pilotToken?(p?.token===h.pilotToken&&p.job===h.job&&p.attempt===0&&Number.isSafeInteger(p.limit)&&p.limit>0?p.limit+1:null):1;
@@ -71,7 +71,7 @@ async function recoverHandoffBalance(m){
   if(v?.chat!==m.chat||h?.id!==m.handoffId||pilotQueues.has(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
   const t=(await aliases())[m.alias];if(t&&locks.has(t.tabId))return err('OPERACIÓN EN CURSO');
   const amount=balanceRecovery(v,data);if(amount===null)return err('NO SE CONFIRMÓ QUE EL ENVÍO NO OCURRIÓ');
-  const {job,pilotToken,reservedMessages,...rest}=h;
+  const {job,pilotToken,reservedMessages,seedProof,...rest}=h;
   await db.set({[prefsKey]:{...prefs,[m.alias]:{...v,handoffBalance:{...rest,status:'available',remaining:amount}}}});
   return err('SALDO RECUPERADO; NO SE ENVIÓ NADA');
  });
@@ -633,7 +633,19 @@ async function startPilot(m,epoch){
  const ts=await aliases(),t=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!t||t.chat!==m.chat||!await verifyTarget(t)||!unchanged(m.chat,epoch))return err('DESTINO CAMBIÓ O NO REGISTRADO');
  if(await pendingHandoff(m.alias,m.chat)||locks.has(t.tabId))return err('OPERACIÓN EN CURSO; REVISÁ EL DESTINO');
  const token=CMF4.id('PILOT'),p={...t,alias:m.alias,token,active:true,phase:'STARTING',attempt:0,source:'',job:'',cfg:CMF4.config(m.cfg||{}),message:m.text,limit:m.auto.limit,delayMs:m.auto.delayMs,protocolVersion:CMF4.protocolVersion(m.text),waitStreak:0,periodic:m.auto.periodic?{...m.auto.periodic}:null,lastPeriodicAttempt:0};
- await db.set({[pilotKey(p.chat)]:p});await chrome.storage.session.set({[pilotSession(p.chat)]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});
+ const prepared=await indexTxn(async()=>{
+  const data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias],h=v?.handoffBalance,previous=data[pilotKey(p.chat)];
+  if(v?.chat!==p.chat||affected(data[handoffKey],m.alias,p.chat)||!unchanged(p.chat,epoch))return false;
+  for(const item of data[indexKey]||[]){const job=data[jobKey(item.id)],report=data[reportKey(item.id)];if(item.mode==='send'&&job?.chat===p.chat&&(!report||report.active||uncertain.includes(report.delivery)))return false;}
+  if(m.handoffId!==undefined&&(h?.id!==m.handoffId||h.status!=='available'||h.remaining!==p.limit+1))return false;
+  let preserve={};
+  if(h?.status==='reserved'&&h.pilotToken&&previous?.token===h.pilotToken&&previous.job===h.job&&previous.attempt===0&&balanceRecovery(v,data)!==null){
+   preserve={[prefsKey]:{...prefs,[m.alias]:{...v,handoffBalance:{...h,seedProof:{token:previous.token,job:previous.job,attempt:0,limit:previous.limit}}}}};
+  }
+  await db.set({...preserve,[pilotKey(p.chat)]:p});return true;
+ });
+ if(!prepared)return err('ESTE CHAT TIENE UNA ORDEN PENDIENTE O CAMBIÓ EL SALDO; REVISÁ EL INFORME');
+ await chrome.storage.session.set({[pilotSession(p.chat)]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});
  if(!unchanged(p.chat,epoch)||!await enabledPilot(p)){await stopPilotRecord(p.chat,token,'PAUSE_DURING_START');return err('PILOTO PAUSADO');}
  const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:CMF4.sessionMessage(m.seedText??p.message,0),expected:'READY',cfg:p.cfg,explicit:true,...(m.handoffId!==undefined?{handoffId:m.handoffId}:{})},{token,attempt:0,source:''});
  if(!r?.job||!r.report?.active){await stopPilotRecord(p.chat,token,r?.report?.status==='PILOTO INVÁLIDO'?'SEED_INVALID_PROTOCOL':'SEED_NOT_CONFIRMED');return r;}

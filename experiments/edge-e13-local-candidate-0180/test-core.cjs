@@ -248,7 +248,11 @@ async function verify(profiles,engine,worker){
  const recover={type:'recoverHandoffBalance',alias:'J94',chat:'J95',handoffId:receipt.id,explicit:true};
  ok((await dispatch(recover)).status.includes('NO SE CONFIRMÓ'),'received marker cannot restore');
  finish(resumed.job,'UNCERTAIN','UNKNOWN');ok((await dispatch(recover)).status.includes('NO SE CONFIRMÓ'),'uncertain cannot restore');
- finish(resumed.job,'NOT_SENT','UNKNOWN');ok((await dispatch(recover)).status==='SALDO RECUPERADO; NO SE ENVIÓ NADA','confirmed not sent restores exact receipt');
+ finish(resumed.job,'NOT_SENT','UNKNOWN');
+ const independent=await dispatch({type:'pilotStart',alias:'J94',chat:'J95',text:recurring,auto:{delayMs:3200,limit:4},supervised:true,explicit:true});
+ ok(independent.job&&local['cmF7Pilot-J95'].limit===4&&local.cmF4Preferences.J94.handoffBalance.seedProof?.job===resumed.job.id,'new pilot preserves exact prior seed evidence');
+ await dispatch({type:'pilotPause',chat:'J95',explicit:true});finish(independent.job,'MARKER_RECEIVED','WAITING');
+ ok((await dispatch(recover)).status==='SALDO RECUPERADO; NO SE ENVIÓ NADA','confirmed not sent restores exact receipt even after independent pilot');
  ok(local.cmF4Preferences.J94.handoffBalance.remaining===2&&local.cmF4Preferences.J94.handoffBalance.status==='available','restored full two message reservation');
  ok((await dispatch(recover)).status.includes('NO SE CONFIRMÓ'),'restore idempotent');
  tabs.set(101,{id:101,url:'https://fixture.invalid/g/P_NATIVE/c/J101',active:true,doc:'D101'});
@@ -264,7 +268,7 @@ async function verify(profiles,engine,worker){
  const zero=local.cmF4Preferences.J94.handoffBalance;ok(zero.status==='exhausted'&&zero.remaining===0,'zero remaining after manual bootstrap');
  ok((await dispatch({type:'sendTarget',alias:'J94',chat:'J102',text:recurring,expected:'READY',explicit:true,handoffId:zero.id})).status.includes('SALDO CAMBIÓ'),'exhausted receipt cannot send');
  // Restore counts used by unrelated existing tests.
- starts.pop();starts.pop();
+ starts.pop();starts.pop();starts.pop();
  // Same-tab navigation must not be treated as duplicate logical conversation.
  tabs.set(96,{id:96,url:'https://fixture.invalid/g/P_NATIVE/c/J96',active:true,doc:'D96'});
  ok((await reg('J96',96)).status==='REGISTRADA','original same tab registration');
