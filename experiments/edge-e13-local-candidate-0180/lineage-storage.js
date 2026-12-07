@@ -66,17 +66,22 @@ function adapter(C,local,session){
   if(j.kind!=='replacement-v1')return {status:'review',maySend:false};
   const removed=j.finalAlias===j.oldAlias?j.newAlias:j.oldAlias;
   if(s.prefs[j.finalAlias]?.chat!==j.newChat||Object.hasOwn(s.prefs,removed)||j.lineId&&(!C||C.membership(s.lineage,j.newChat).lineId!==j.lineId))return {status:'review',maySend:false};
-  const b=s.bindings[j.oldAlias],n=s.bindings[j.newAlias],candidate=explicitBinding??j.binding;
-  if(candidate.chat!==j.newChat||b&&!bound(b,j.oldBinding)&&!bound(b,j.binding)&&!bound(b,candidate)||n&&!bound(n,j.binding)&&!bound(n,candidate))return {status:'review',maySend:false};
-  if(!explicitBinding&&bound(s.bindings[j.finalAlias],j.binding)&&!Object.hasOwn(s.bindings,removed)){await local.remove(K.journal);return {status:'complete',maySend:false};}
+  const b=s.bindings[j.oldAlias],n=s.bindings[j.newAlias],candidate=explicitBinding??j.repairBinding??j.binding;
+  const allowed=(x,alias)=>!x||bound(x,j.binding)||bound(x,j.repairBinding)||bound(x,j.repairFrom?.[alias])||alias===j.oldAlias&&bound(x,j.oldBinding);
+  if(candidate.chat!==j.newChat||!allowed(b,j.oldAlias)||!allowed(n,j.newAlias))return {status:'review',maySend:false};
   if(!verify||!await verify(candidate))return {status:'reconnect',maySend:false};
   if(!equal(s,await snapshot()))return {status:'review',maySend:false};
+  if(bound(s.bindings[j.finalAlias],candidate)&&!Object.hasOwn(s.bindings,removed)){await local.remove(K.journal);return {status:'complete',maySend:false};}
   const next={...s.bindings};delete next[j.oldAlias];delete next[j.newAlias];
   if(Object.values(next).some(x=>x.chat===j.newChat))return {status:'review',maySend:false};
   Object.defineProperty(next,j.finalAlias,{value:candidate,enumerable:true,writable:true,configurable:true});
+  // A newly verified document is recorded durably BEFORE changing the session.
+  // Keep only the exact preceding bindings of the two affected aliases.
+  const intent={...j,repairBinding:candidate,repairFrom:{[j.oldAlias]:b??null,[j.newAlias]:n??null}};
+  await local.set({[K.journal]:intent});
   await session.set({[K.bindings]:next});
   const after=await snapshot();
-  if(!equal(after.journal,j)||after.prefs[j.finalAlias]?.chat!==j.newChat||Object.hasOwn(after.prefs,removed)||!bound(after.bindings[j.finalAlias],candidate)||Object.hasOwn(after.bindings,removed))return {status:'review',maySend:false};
+  if(!equal(after.journal,intent)||after.prefs[j.finalAlias]?.chat!==j.newChat||Object.hasOwn(after.prefs,removed)||!bound(after.bindings[j.finalAlias],candidate)||Object.hasOwn(after.bindings,removed))return {status:'review',maySend:false};
   await local.remove(K.journal);return {status:'complete',maySend:false};
  }
  return {snapshot,stage,finish,stageReplacement,finishReplacement};

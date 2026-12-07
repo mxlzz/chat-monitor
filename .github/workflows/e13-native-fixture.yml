@@ -415,3 +415,4 @@ jobs:
           node test-popup.cjs
           CHROME_BIN=google-chrome node test-native.cjs
           CHROME_BIN=google-chrome node test-monitor.cjs
+          CHROME_BIN=google-chrome node test-mv3-lineage.cjs

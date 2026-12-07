@@ -43,6 +43,21 @@ async function run(C,A){
  const l2=area({[K.prefs]:p,[K.projects]:projects}),s2=area({[K.bindings]:b}),a2=adapter(C,l2,s2);
  try{await a2.stage(input,projects,async()=>false);throw Error('unexpected');}catch(e){ok(e.message==='binding not verified','verification before commit');}
  ok((await a2.snapshot()).prefs.Research.chat==='A','no unverified durable change');
+ // Repeat a recovery after a new verified document and a second interruption.
+ for(const alias of ['Research','Next']){
+  let phase='stage';const l=area({[K.prefs]:p,[K.projects]:projects},(op,when)=>phase==='clear'&&op==='remove'&&when==='before'),s=area({[K.bindings]:b},(op,when)=>phase==='stage'&&op==='set'&&when==='before');
+  const nextPrefs={Other:p.Other,[alias]:p.Next},nextBindings={Other:b.Other,[alias]:b.Next},j={id:'TX2',oldAlias:'Research',newAlias:'Next',finalAlias:alias,oldChat:'A',newChat:'B',binding:b.Next};
+  let a=adapter(C,l,s);try{await a.stageReplacement({before:{prefs:p,projects,bindings:b},prefs:nextPrefs,projects,bindings:nextBindings,journal:j},async()=>true);}catch(e){ok(e.message==='cut','replacement initial cut');}
+  phase='clear';const doc2={...b.Next,documentId:'DOC_B2'};
+  try{await a.finishReplacement(async()=>true,doc2);}catch(e){ok(e.message==='cut','second cut after verified new document');}
+  a=adapter(C,l,s);const mid=await a.snapshot();
+  ok(mid.journal.repairBinding.documentId==='DOC_B2'&&mid.bindings[alias].documentId==='DOC_B2','new binding recorded durably');
+  ok((await a.finishReplacement(async()=>false)).status==='reconnect','stale committed document does not authorize repair');
+  phase='done';const doc3={...doc2,documentId:'DOC_B3'};
+  ok((await a.finishReplacement(async x=>x.documentId==='DOC_B3',doc3)).status==='complete','third document recovers exact verified target');
+  const end=await a.snapshot();ok(!end.journal&&end.bindings[alias].documentId==='DOC_B3'&&end.bindings.Other.chat==='C','unrelated binding preserved');
+  ok(C.membership(end.lineage,'A').lineId===C.membership(end.lineage,'B').lineId,'lineage preserved through repeated cuts');
+ }
  return count;
 }
 if(typeof module!=='undefined')module.exports=run;
