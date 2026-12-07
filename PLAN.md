@@ -242,3 +242,5 @@ F7: 0.15.1 publicada, CI 18/18 y ZIP 17/17. Semántica WAITING explícita en amb
 F7/F9: sustituir Revisar duplicado por Reanudar; candidata 0.16.1 pendiente CI, retomar F12/F9.
 
 F7/F9: 0.16.1 publicada, Reanudar sustituye Revisar; CI 20/20, ZIP 17/17. Retomar F12/F9.
+
+F12/F9: 0.17.0 candidata recuperación explícita NOT_SENT, sucesiones de saldo y respuesta+reanudar en un flujo. CI pendiente, canal privado todavía no autorizado/configurado.

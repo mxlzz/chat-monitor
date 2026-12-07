@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
+  "task": "H0.12.E13.F12.F9.0170.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -340,13 +340,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
-    "description": "Completar pruebas saldo 0/1, conciliación de reserva, siguiente relevo y alternativas de canal F9. Aceptación real 0.16.1 en paralelo; no ampliar permisos ni tocar host real.",
+    "task": "H0.12.E13.F12.F9.0170.CI",
+    "description": "Contrastar CI 0.17.0, corregir regresiones, evaluar pruebas de recuperación y respuesta con saldo, decidir canal privado antes de publicación.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "No reusar saldo/seed, recuperación demostrada o indicación clara de incertidumbre, propuesta canal voluntario con permisos y decisión explícita."
+    "acceptance": "Sin recuperación incierta ni duplicado, casos 0/1/sucesión y respuesta+reanudar verificados; regresiones positivas."
   },
-  "last_confirmed_base": "379ee9705db3a71c5152bff36e400d4366c2d1e5",
-  "last_change": "0.16.1 publicada: Reanudar en fila, CI 20/20, ZIP 17/17. Retomar saldo/canal F9.",
+  "last_confirmed_base": "c81457122b04625792c7eac68363e560ff218198",
+  "last_change": "0.17.0 candidata conciliación saldo y respuesta+reanudar; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -428,12 +428,12 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
+      "next": "H0.12.E13.F12.F9.0170.CI",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
       "status": "ready",
-      "next": "H0.12.E13.F9.CHANNEL_DECISION",
+      "next": "H0.12.E13.F12.F9.0170.CI",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
       "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     },
