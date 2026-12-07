@@ -133,7 +133,16 @@ function renderInbox(){
    if(!await confirmAction('Enviar una sola respuesta a «'+q.alias+'»? Confirmá que sigue correspondiendo a la solicitud actual.\n\n'+q.reply))return;
    const live=rows.find(x=>x.chat===q.chat);if(!live||live.alias!==q.alias||!live.registered||live.pending>0||live.session?.active)throw Error('Revisá el estado actual');
    await reply('sendTarget',live,{text:CMF4.withProtocolV2(q.reply),expected:'READY',cfg:CMF4.config(live.cfg||{}),inboxId:q.id,inboxSignature:q.signature});await loadActivity();
-  });node.append(body,open,answer);list.append(node);
+  });
+  const resume=el('button','Responder y reanudar');resume.disabled=answer.disabled;
+  resume.onclick=()=>run(q.chat,async()=>{
+   const live=rows.find(x=>x.chat===q.chat);if(!live||live.alias!==q.alias||!live.registered||live.pending>0||live.session?.active)throw Error('Revisá el estado actual');
+   const plan=CMF4.planSession({text:live.message,seed:q.reply,auto:live.auto,balance:live.handoffBalance,mode:'auto'});
+   const budget=plan.budget==='balance'?'Saldo transferido: '+plan.total+' mensajes en total.':'Nueva sesión: 1 respuesta + hasta '+plan.fields.auto.limit+' continuaciones.';
+   if(!await confirmAction('Responder y reanudar «'+q.alias+'» con los ajustes guardados? '+budget+'\n\n'+q.reply+'\n\nMensaje habitual: '+live.message+'\n\nConfirmá que la solicitud corresponde al turno actual.'))return;
+   const current=rows.find(x=>x.chat===q.chat);if(!current||current.alias!==live.alias||current.revision!==live.revision||JSON.stringify(current.handoffBalance)!==JSON.stringify(live.handoffBalance)||current.pending>0||current.session?.active)throw Error('Los ajustes o el saldo cambiaron');
+   await reply(plan.kind,current,{expected:'READY',cfg:CMF4.config(current.cfg||{}),...plan.fields,inboxId:q.id,inboxSignature:q.signature});await loadActivity();
+  });node.append(body,open,answer,resume);list.append(node);
  }
  if(!inbox.entries.some(a=>activityMatch(a,key)))list.append(el('p','No hay solicitudes locales registradas.'));
  $('inboxSave').disabled=!$('inboxTarget').value;

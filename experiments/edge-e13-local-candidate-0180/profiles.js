@@ -157,6 +157,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
  const jk=id=>'cm046-job-'+id,rk=id=>'cm046-report-'+id,ck=id=>'cm046-cancel-'+id;
  function references(data){
   const refs=new Set();
+  for(const q of Array.isArray(data.cmC3LocalInbox)?data.cmC3LocalInbox:[]){if(q?.job)refs.add(q.job);if(q?.responseJob)refs.add(q.responseJob);}
   for(const v of Object.values(data.cmF4Preferences||{})){if(v?.handoffBalance?.status==='reserved'&&v.handoffBalance.job)refs.add(v.handoffBalance.job);}
   for(const [k,v] of Object.entries(data)){
    if(k.startsWith('cm046-tab-')||k.startsWith('cm046-latch-')){if(typeof v==='string')refs.add(v);}
