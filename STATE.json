@@ -333,12 +333,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F12.0150.SAME_TAB.CI",
-    "description": "Contrastar CI de corrección misma pestaña y saldo, añadir pruebas UI popup y reconciliación/fallos; publicar candidata agrupada tras validación.",
+    "description": "Verificar CI focalizada popup/SPA, publicar 0.15.0 si positiva y conservar pendientes saldo/canal F9.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
     "acceptance": "Registrar chat distinto en misma pestaña, relevar alias conservando datos, no duplicar chat ni enviar al anterior; saldo y regresiones positivas."
   },
-  "last_confirmed_base": "3478ed0787e3228c8fd4235815d4f921526f011d",
-  "last_change": "CI inicial 0.15.0 17/17; fallo titular mismo tab localizado y corregido candidata, CI pendiente.",
+  "last_confirmed_base": "c48eca484e0b4cf2529616e981b4224353219f91",
+  "last_change": "CI corrección misma pestaña 17/17; pruebas focalizadas adicionales UI y SPA preparadas.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

@@ -208,6 +208,7 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({...bal,bootstrapConfirmed:false})).status.includes('CONFIRMÁ'),'bootstrap explicit');
  ok((await dispatch(bal)).status==='CONVERSACIÓN REEMPLAZADA','balance replacement');
  const receipt=local.cmF4Preferences.J94.handoffBalance;ok(receipt.remaining===2&&receipt.status==='available','remaining 5-2-1');
+ ok((await reg('J94',95)).status==='REGISTRADA'&&local.cmF4Preferences.J94.handoffBalance.id===receipt.id,'re-registration preserves transfer receipt');
  const badBalance=await dispatch({type:'pilotStart',alias:'J94',chat:'J95',text:recurring,auto:{delayMs:3200,limit:99},supervised:true,explicit:true,handoffId:'wrong'});
  ok(badBalance.status==='SALDO NO DISPONIBLE'&&local.cmF4Preferences.J94.handoffBalance.status==='available','wrong receipt');
  const beforeBalance=starts.length;
@@ -229,7 +230,7 @@ async function verify(profiles,engine,worker){
  ok((await send('J96','old',{chat:'J96'})).status.includes('NO REGISTRADO'),'no stale send');
  ok((await dispatch({type:'replaceProjectChat',alias:'J96',chat:'J96',newAlias:'J97',newChat:'J97',inherit:true,keepAlias:true,explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','ungrouped same-project handoff');
  ok(local.cmF4Preferences.J96.chat==='J97'&&session.cmF4Targets.J96.chat==='J97'&&!Object.hasOwn(local.cmF4Preferences,'J97'),'stable name and one authority');
- tabs.set(96,{id:96,url:'https://fixture.invalid/g/P_NATIVE/c/J98',active:true,doc:'D98'});
+ tabs.set(96,{id:96,url:'https://fixture.invalid/g/P_NATIVE/c/J98',active:true,doc:'D97'});
  ok((await reg('J98',96)).status==='REGISTRADA','second reuse same tab');
  tabs.set(97,{id:97,url:'https://fixture.invalid/g/P_NATIVE/c/J98',active:true,doc:'D97X'});
  ok((await reg('J98 duplicate',97)).status==='DESTINO DUPLICADO','still reject same chat twice');
