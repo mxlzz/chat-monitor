@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F13.0160.CI",
+  "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -220,7 +220,9 @@
     "H0.12.E13.F12.0150.SAME_TAB.CI",
     "H0.12.E13.F12.0150.RELEASE",
     "H0.12.E13.F7.0151.CI",
-    "H0.12.E13.F7.0151.RELEASE"
+    "H0.12.E13.F7.0151.RELEASE",
+    "H0.12.E13.F13.0160.CI",
+    "H0.12.E13.F13.0160.RELEASE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -336,13 +338,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F13.0160.CI",
-    "description": "Verificar CI de mensaje periódico opcional, corregir y publicar tras aceptación aislada; retomar F12/F9.RECONCILIATION_CHANNEL.",
-    "expected_evidence": "LOG.md",
-    "acceptance": "Cadencia editable por chat, sustitución sin aumentar envíos, WAITING prioritario, persistencia y regresiones positivas."
+    "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
+    "description": "Completar pruebas saldo 0/1, conciliación de reserva, siguiente relevo y alternativas de canal F9. Aceptación real 0.16.0 en paralelo; no ampliar permisos ni tocar host real.",
+    "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
+    "acceptance": "No reusar saldo/seed, recuperación demostrada o indicación clara de incertidumbre, propuesta canal voluntario con permisos y decisión explícita."
   },
-  "last_confirmed_base": "38108b0ed398d2086a8fc978ffabe1876e92ac8c",
-  "last_change": "Candidata 0.16.0 mensaje periódico preparada, CI pendiente.",
+  "last_confirmed_base": "fa097710926af484b0752b55898fc529eb75fa22",
+  "last_change": "0.16.0 publicada: mensaje periódico configurable; CI 19/19, ZIP 17/17. Retomar saldo/canal F9.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -434,10 +436,10 @@
       "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     },
     "F13": {
-      "status": "ready",
-      "next": "H0.12.E13.F13.0160.CI",
-      "evidence": "LOG.md",
-      "scope": "Mensaje periódico opt-in, no cambios de permiso."
+      "status": "waiting",
+      "next": "H0.12.E13.F13.0160.ACCEPTANCE",
+      "scope": "0.16.0 publicada, aceptación real pendiente",
+      "evidence": "LOG.md"
     }
   }
 }

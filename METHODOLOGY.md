@@ -24,3 +24,6 @@ Separar restricciones externas y requisitos de seguridad de heurísticas propias
 
 ## Decisión titular F7 — 2026-12-06
 WAITING v2 es espera temporal comprobable sin intervención, no autorización para sortear cuota, errores o bloqueos. Primer WAITING consecutivo: esperar 60s y enviar el mensaje configurado; segundo: esperar 300s y volver a enviarlo; tercero: detener y solicitar intervención sin envío. CONTINUAR reinicia racha. Mantener presupuesto finito, consentimiento, correlación, pausa y lease. WAITING v1 conserva significado de intervención. No crear pestaña duplicada de forma implícita; cuando identidad no sea comprobable, informar y ofrecer reconexión o apertura nueva explícita.
+
+## F13 — Decisión de diseño (2026-12-06)
+El mensaje periódico solicitado por el titular sustituye una continuación, nunca agrega envíos; configuración por chat, frecuencia y texto editables, vacío desactiva. El seed no cuenta. WAITING usa mensaje habitual y pospone reemplazo vencido hasta CONTINUAR; intervalo desde último reemplazo reservado. Guardado afecta próxima sesión; herencia de ajustes conserva regla, no fase. No modificar políticas de autorización ni interpretar una auditoría periódica como aprobación de intervención.

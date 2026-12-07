@@ -235,3 +235,6 @@ F12: 0.15.0 publicada con corrección misma pestaña y transferencia asistida de
 F7: coherencia WAITING v2 entre paneles; candidata 0.15.1 y CI exacta pendiente. Retomar F12/F9 tras verificar.
 
 F7: 0.15.1 publicada, CI 18/18 y ZIP 17/17. Semántica WAITING explícita en ambos paneles, aceptación real pendiente. Retomar F12/F9.
+
+### F13 — Mensaje periódico configurable
+0.16.0 publicada, CI 19/19 y ZIP 17/17; sustitución cada N continuaciones con prioridad WAITING, por chat, aplicada a próxima sesión. Aceptación real pendiente. Retomar F12/F9.
