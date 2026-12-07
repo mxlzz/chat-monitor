@@ -348,8 +348,8 @@
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
     "acceptance": "Relevo desde popup con/sin binding, sucesor ya registrado, confirmación explícita de proyecto cuando falta evidencia, preservar ajustes y no enviar; regresiones positivas."
   },
-  "last_confirmed_base": "c6c1840de97b21f23b98969eee9626f7ac783e8d",
-  "last_change": "0.17.1 candidata corrección flujo relevo; CI pendiente, síntoma real no precisado.",
+  "last_confirmed_base": "f12081da941b6969a95e2f7c7bc788506bb44449",
+  "last_change": "0.17.1 CI inicial falla expectativa anterior de rollback; fixture actualizado; CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

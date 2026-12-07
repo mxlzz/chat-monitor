@@ -191,7 +191,7 @@ async function verify(profiles,engine,worker){
  failSessionRename=true;let rejected=false;try{await dispatch(replacement);}catch{rejected=true;}
  ok(rejected&&Object.hasOwn(local.cmF4Preferences,'H')&&!local.cmF8Projects.links.find(x=>x.chat==='H').archived,'session write failure no local mutation');
  failProjectWrite=true;
- ok((await dispatch(replacement)).status.includes('NO CONFIRMADO')&&Object.hasOwn(local.cmF4Preferences,'H')&&!local.cmF8Projects.links.find(x=>x.chat==='H').archived&&!Object.hasOwn(session.cmF4Targets,'H'),'local write fails closed, old preferences and history retained');
+ ok((await dispatch(replacement)).status.includes('RELEVO NO GUARDADO')&&Object.hasOwn(local.cmF4Preferences,'H')&&!local.cmF8Projects.links.find(x=>x.chat==='H').archived&&session.cmF4Targets.H?.chat==='H'&&session.cmF4Targets.I?.chat==='I'&&!session['cmF7Session-H'],'local write failure restores original bindings without restoring pilot');
  ok((await reg('H',8)).status==='REGISTRADA','explicit old chat reconnect after failed replacement');
  ok((await dispatch(replacement)).status==='CONVERSACIÓN REEMPLAZADA','replace explicit registered stopped pair');
  ok(!Object.hasOwn(local.cmF4Preferences,'H')&&!Object.hasOwn(session.cmF4Targets,'H')&&local.cmF4Preferences.I.message===recurring&&local.cmF4Preferences.I.auto.limit===8,'old authority removed and settings copied');
