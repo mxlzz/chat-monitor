@@ -207,9 +207,20 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
  return {entries,selection,exportEntries,plan,cleanup,journal,policyKey,policy,retention};
  })();
  // Settings fingerprints are local revision tokens, not hashes or authorization.
+ // Notification policy is informational, never authority for dispatch.
+ function notificationMode(v){return v==='critical'?'critical':'all';}
+ function notificationEntries(entries,records,mode){
+  if(notificationMode(mode)==='all')return entries;
+  return entries.filter(a=>{
+   if(!['INTERVENCION','WAITING'].includes(a.kind)||a.reason==='WAITING_ESCALATED'||!a.job)return true;
+   const requests=records.filter(q=>q.chat===a.chat&&q.job===a.job&&q.signature===a.signature&&q.source==='manual-local');
+   // Missing, mixed or unknown severity is not silently treated as normal.
+   return !requests.length||requests.some(q=>q.severity!=='normal');
+  });
+ }
  function settingsRevision(row){
   return JSON.stringify([row.chat,row.lineId??null,row.message??null,row.expected??null,row.cfg??null,row.auto??null]);
  }
  function draftNeedsReview(draft,row){return !!draft&&typeof row?.revision==='string'&&draft.baseRevision!==row.revision;}
- return {settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
+ return {notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
 })();

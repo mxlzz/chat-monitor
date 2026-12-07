@@ -207,7 +207,9 @@ async function alertList(){
  return {entries};
 }
 // Voluntary, local-only request inbox. Operational alerts are not authorization.
-const inboxKey='cmC3LocalInbox';
+const inboxKey='cmC3LocalInbox',notificationModeKey='cmC3NotificationMode';
+async function notificationMode(){return CMF4.notificationMode(await get(notificationModeKey));}
+async function notificationEntries(entries){const records=await get(inboxKey);return CMF4.notificationEntries(entries,Array.isArray(records)?records:[],await notificationMode());}
 async function inboxView(){
  const alerts=(await alertList()).entries,data=await db.get(null),prefs=data[prefsKey]||{},latest=new Map();
  for(const item of data[indexKey]||[]){const j=data[jobKey(item.id)];if(j?.chat)latest.set(j.chat,j.id);}
@@ -272,12 +274,12 @@ let badgeRunning=false,badgeDirty=false;
 function refreshBadge(){
  if(!chrome.action?.setBadgeText)return;
  badgeDirty=true;if(badgeRunning)return;badgeRunning=true;
- (async()=>{try{while(badgeDirty){badgeDirty=false;const entries=(await alertList()).entries,n=entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(n):''});try{await nativeNotices(entries);}catch{}try{await audio?.notify(entries);}catch{}}}catch{}finally{badgeRunning=false;if(badgeDirty)refreshBadge();}})();
+ (async()=>{try{while(badgeDirty){badgeDirty=false;const entries=(await alertList()).entries,n=entries.filter(x=>!x.read).length;await chrome.action.setBadgeText({text:n?String(n):''});const visible=await notificationEntries(entries);try{await nativeNotices(visible);}catch{}try{await audio?.notify(visible);}catch{}}}catch{}finally{badgeRunning=false;if(badgeDirty)refreshBadge();}})();
 }
 chrome.storage.onChanged?.addListener((changes,area)=>{
  if(!['local','session'].includes(area))return;
  if(area==='local'&&Object.entries(changes).some(([k,v])=>k.startsWith('cm046-report-')&&v.newValue?.active===false&&v.oldValue?.active!==false))scheduleHistoryRetention();
- if(Object.keys(changes).some(k=>k===prefsKey||k===alertsReadKey||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))refreshBadge();
+ if(Object.keys(changes).some(k=>k===prefsKey||k===alertsReadKey||k===inboxKey||k===notificationModeKey||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))refreshBadge();
 });
 chrome.runtime.onStartup?.addListener(()=>{refreshBadge();scheduleHistoryRetention();});
 chrome.runtime.onInstalled?.addListener(()=>refreshBadge());
@@ -562,6 +564,8 @@ async function dispatch(m,pilot=null){
  if(m.type==='listAlerts'){refreshBadge();return alertList();}
  if(m.type==='ackAlerts')return acknowledgeAlerts(m);
  if(m.type==='listInbox')return inboxView();
+ if(m.type==='notificationMode')return {mode:await notificationMode()};
+ if(m.type==='saveNotificationMode'){if(m.explicit!==true||!['all','critical'].includes(m.mode))return err('PREFERENCIA NO CONFIRMADA');await db.set({[notificationModeKey]:m.mode});refreshBadge();return {mode:m.mode,status:'PREFERENCIA DE AVISOS GUARDADA'};}
  if(m.type==='saveInbox')return saveInbox(m);
  if(m.type==='reconnectTarget')return reconnectTarget(m);
  if(m.type==='reconnectAll')return reconnectAll(m);

@@ -7,6 +7,17 @@ async function verify(profiles,engine,worker){
  new Function("globalThis","crypto",profiles)(fakeGlobal,{getRandomValues:a=>{a.fill(++ctr);return a;}});
  const CMF4=fakeGlobal.CMF4;
  ok(CMF4.route("https://chatgpt.com/c/synthetic")===null,"real host forbidden");
+ {
+ const a={chat:'A',job:'J1',signature:'SIG',kind:'INTERVENCION',reason:'RESULTADO GUARDADO'},q={chat:'A',job:'J1',signature:'SIG',source:'manual-local',severity:'normal'};
+ const f=(entries,records,mode='critical')=>CMF4.notificationEntries(entries,records,mode);
+ ok(f([a],[q]).length===0&&f([a],[q],'all').length===1,'only exact normal intervention muted in critical mode');
+ for(const patch of [{chat:'B'},{job:'J2'},{signature:'OLD'},{severity:'critical'},{severity:'unknown'},{source:'other'}])ok(f([a],[{...q,...patch}]).length===1,'unverified normal classification never mutes');
+ ok(f([a],[q,{...q,severity:'critical'}]).length===1,'mixed severity remains notified');
+ for(const kind of ['ERROR','BLOCKED','AUDIT_REQUIRED','REVIEW','DISCONNECTED','LIMIT','COMPLETED','RECOVERING'])ok(f([{...a,kind}],[q]).length===1,'operational alert retained '+kind);
+ ok(f([{...a,reason:'WAITING_ESCALATED'}],[q]).length===1,'escalated waiting retained');
+ ok(f([a],[]).length===1&&f([a],[q],'invalid').length===1,'unknown or invalid preference defaults safe');
+ }
+
  ok(CMF4.route("https://fixture.invalid/g/P/c/B").chat==="B","fixture project");
  ok(CMF4.route("https://fixture.invalid.evil/c/A")===null,"wrong origin");
  ok(CMF4.prompt({text:"  Continuá\nAhora  ",challenge:"SYNTH0"})==="  Continuá\nAhora  ","exact text");
@@ -308,6 +319,9 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({type:'ackNews',entries:[item],explicit:true})).count===1&&(await dispatch({type:'targetNews',alias:newAlias,chat:'G'})).entries[0].read,'ack exact version');
  const itemReport=local['cm046-report-'+item.id];itemReport.status='CAMBIO DE ESTADO SINTÉTICO';
  ok((await dispatch({type:'ackNews',entries:[item],explicit:true})).count===0&&!(await dispatch({type:'targetNews',alias:newAlias,chat:'G'})).entries[0].read,'changed report cannot be acknowledged by stale snapshot');
+ ok((await dispatch({type:'notificationMode'})).mode==='all','default notification mode all');
+ ok(!(await dispatch({type:'saveNotificationMode',mode:'critical'})).mode,'explicit preference required');
+ ok((await dispatch({type:'saveNotificationMode',mode:'critical',explicit:true})).mode==='critical'&&local.cmC3NotificationMode==='critical','persist critical mode');
  const alertJob='ALERTJOB';local['cm046-report-'+alertJob]={active:false,match:true,ambiguous:false,state:'WAITING'};
  local['cmF7Pilot-I']={chat:'I',alias:'I',job:alertJob,token:'TESTTOKEN',active:false,phase:'PILOTO DETENIDO',reason:'RESULTADO GUARDADO'};
  let alerts=(await dispatch({type:'listAlerts'})).entries;const alert=alerts.find(x=>x.chat==='I');
@@ -323,6 +337,8 @@ async function verify(profiles,engine,worker){
 
  ok((await dispatch({type:'ackAlerts',entries:[alert],explicit:true})).count===1&&(await dispatch({type:'listAlerts'})).entries.find(x=>x.chat==='I').read,'alert acknowledgment');
  ok((await dispatch({type:'listInbox'})).entries.find(x=>x.id===registeredRequest.id).current,'acknowledgment does not resolve request');
+ ok((await dispatch({type:'listAlerts'})).entries.some(x=>x.chat==='I')&&(await dispatch({type:'listInbox'})).entries.some(x=>x.id===registeredRequest.id),'filter never removes alert or request');
+ ok((await dispatch({type:'saveNotificationMode',mode:'all',explicit:true})).mode==='all','restore all mode');
  local['cmF7Pilot-I'].reason='LIMIT';alerts=(await dispatch({type:'listAlerts'})).entries;
  ok(alerts.find(x=>x.chat==='I').kind==='LIMIT'&&!alerts.find(x=>x.chat==='I').read,'new stop reason unread');
  ok(!(await dispatch({type:'listInbox'})).entries.find(x=>x.id===registeredRequest.id).current,'changed turn becomes historical, not deleted');

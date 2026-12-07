@@ -245,7 +245,8 @@
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.RECOVERY_REPEATED",
     "H0.12.E13.CONSOLIDATION.C3.LOCAL_INBOX_RECORD",
     "H0.12.E13.CONSOLIDATION.C3.LOCAL_INBOX_REPLY",
-    "H0.12.E13.CONSOLIDATION.C3.LOCAL_INBOX_RESUME"
+    "H0.12.E13.CONSOLIDATION.C3.LOCAL_INBOX_RESUME",
+    "H0.12.E13.CONSOLIDATION.C3.NOTIFICATION_MODE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -363,12 +364,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "C3: verificar UI y fallos antes de seed, filtro gravedad y gestión de solicitudes, selección explícita de presupuesto; C2 coexistencia saldos; C4 simplificación CI y runner MV3 compatible.",
+    "description": "C3: verificar CI/UI, selección explícita de presupuesto y gestión local de solicitudes; pruebas corte antes de seed/NOT_SENT; C2 coexistencia saldos; C4 CI canónica y runner MV3.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "a80800993437d72af6887100df745211536329ad",
-  "last_change": "C3 respuesta y reanudación vinculadas; protección evidencia historial; 358 core positivas; CI anterior 22/23 y MV3 bloqueado.",
+  "last_confirmed_base": "12df9acca5795d78126107bb40efdf3fb77dd4c4",
+  "last_change": "C3 filtro avisos por gravedad explícita; 381 core positivas; CI anterior 22/23, MV3 bloqueado.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {
