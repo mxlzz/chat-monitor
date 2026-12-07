@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
+  "task": "H0.12.E13.CONSOLIDATION.C1",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -229,7 +229,8 @@
     "H0.12.E13.F12.F9.0170.RELEASE",
     "H0.12.E13.F9.CHANNEL_DECISION.RESEARCH",
     "H0.12.E13.F12.0171.CI",
-    "H0.12.E13.F12.0171.RELEASE"
+    "H0.12.E13.F12.0171.RELEASE",
+    "H0.12.E13.CONSOLIDATION.AUDIT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -318,7 +319,8 @@
     "audits/A-E13-CLAUDE-011-comparison.md",
     "audits/A-E13-011-product-ui-marker-review.md",
     "audits/A-E13-0121-approval-and-recovery-proposal.md",
-    "audits/A-E13-ANTIGRAVITY-100-comparison.md"
+    "audits/A-E13-ANTIGRAVITY-100-comparison.md",
+    "audits/A-E13-0171-consolidation.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -345,14 +347,14 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
-    "description": "Integrar bandeja local de solicitudes voluntarias, importación explícita, correlación por destino/turno, dedupe, invalidación y vista de criticidad; contrastar pruebas focalizadas respuesta+saldo y conciliación posterior al seed. Aceptación real 0.17.1 en paralelo. Sin nuevos permisos ni extracción; canal privado requiere decisión.",
-    "expected_evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
-    "acceptance": "Solicitudes manuales se distinguen de estados operativos, no acción por payload obsoleto, duplicado o no verificado; respuesta explícita compatible con saldo y regresiones."
+    "task": "H0.12.E13.CONSOLIDATION.C1",
+    "description": "Preparar contrato único de protocolo y matriz de acciones/estados; contrastar migración y compatibilidad v1/v2 en fixtures, diseñar identidad lógica y transacciones antes de cambios de producto. F9/F12.LOCAL_INBOX sigue pendiente.",
+    "expected_evidence": "audits/A-E13-0171-consolidation.md",
+    "acceptance": "Semántica autosuficiente, nonce exacto, compatibilidad sin regresión WAITING, presupuesto explícito y propuesta de migración comprobable; sin permisos nuevos ni host real."
   },
-  "last_confirmed_base": "ff64308e954fff21bfeefc57ac02ad30d7b239db",
-  "last_change": "0.17.1 publicada: relevo recuperable, CI 22/22, ZIP 17/17; aceptación real pendiente.",
-  "updated_at": "2026-12-06",
+  "last_confirmed_base": "6a352e2315c8be251fa2ad34091fd7e5a31d5794",
+  "last_change": "Auditoría estática 0.17.1 y medición protocolo registradas; consolidación C1 antes de extender F9.",
+  "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {
       "status": "completed",

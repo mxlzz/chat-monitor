@@ -250,3 +250,6 @@ F12/F9: 0.17.0 publicada, CI 21/21 y ZIP 17/17. Recuperación NOT_SENT, saldo su
 F12: candidata 0.17.1 corrige recuperación del flujo de relevo cuando falta binding o sucesor ya registrado; CI y aceptación pendientes.
 
 F12: 0.17.1 publicada, CI 22/22, ZIP 17/17; selector explícito de origen y recuperación de intento parcial. Aceptación real pendiente; retomar bandeja local F9/F12.
+
+## Consolidación 0.18.x (propuesta; auditoría 2026-12-07)
+Ver audits/A-E13-0171-consolidation.md. C1 protocolo/estado y acciones; C2 identidad lógica, reanudación y relevo recuperable; C3 bandeja e historial/cadencia; C4 rendimiento medido y CI canónica. Priorizar contratos y compatibilidad, no reescritura ni microversiones. F9/F12.LOCAL_INBOX continúa en C3. 
