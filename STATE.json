@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
+  "task": "H0.12.E13.F7.0161.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -338,13 +338,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
-    "description": "Completar pruebas saldo 0/1, conciliación de reserva, siguiente relevo y alternativas de canal F9. Aceptación real 0.16.0 en paralelo; no ampliar permisos ni tocar host real.",
-    "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "No reusar saldo/seed, recuperación demostrada o indicación clara de incertidumbre, propuesta canal voluntario con permisos y decisión explícita."
+    "task": "H0.12.E13.F7.0161.CI",
+    "description": "Contrastar CI de acción Reanudar 0.16.1 y publicar si positiva; retomar F12/F9.RECONCILIATION_CHANNEL.",
+    "expected_evidence": "LOG.md",
+    "acceptance": "Abrir y Reanudar diferenciados, cancelación sin envío, destino correcto y regresiones positivas."
   },
-  "last_confirmed_base": "fa097710926af484b0752b55898fc529eb75fa22",
-  "last_change": "0.16.0 publicada: mensaje periódico configurable; CI 19/19, ZIP 17/17. Retomar saldo/canal F9.",
+  "last_confirmed_base": "d218f7681135c0a6f893379c6597e77243dddcfd",
+  "last_change": "0.16.1 candidata Reanudar en fila, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
