@@ -233,3 +233,5 @@ F12: incidencia de misma pestaña priorizada en 0.15.0, corregir binding obsolet
 F12: 0.15.0 publicada con corrección misma pestaña y transferencia asistida de saldo; CI 17/17, ZIP 17/17. Aceptación real focalizada; continuar conciliación y casos límite del saldo y F9 canal voluntario sin ampliar permisos.
 
 F7: coherencia WAITING v2 entre paneles; candidata 0.15.1 y CI exacta pendiente. Retomar F12/F9 tras verificar.
+
+F7: 0.15.1 publicada, CI 18/18 y ZIP 17/17. Semántica WAITING explícita en ambos paneles, aceptación real pendiente. Retomar F12/F9.
