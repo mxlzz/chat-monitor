@@ -405,7 +405,9 @@ jobs:
           node --check popup.js
           node test-consolidation.cjs
           node test-lineage.cjs
+          node --check lineage-contract.js
           node --check lineage-storage.js
+          node test-lineage-registry.cjs
           node test-lineage-storage.cjs
           node test-core.cjs
           node test-audio.cjs

@@ -1,0 +1,17 @@
+const C=require('./lineage-contract.cjs');let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};
+const prefs={A:{chat:'A'},B:{chat:'B'},C:{chat:'C'}},p={links:[]};
+let r=C.syncRegistry(prefs,p);const id=C.membership(r,'A').lineId;
+ok(id&&r.lines.length===3,'initial singleton registry');
+r=C.syncRegistry({Renamed:prefs.A,B:prefs.B,C:prefs.C},p,r);ok(C.membership(r,'A').lineId===id&&r.lines.find(x=>x.id===id).alias==='Renamed','rename stable');
+r=C.syncRegistry({B:prefs.B,C:prefs.C},p,r);ok(C.membership(r,'A').lineId===id,'removal keeps identity');
+r=C.syncRegistry(prefs,p,r);ok(C.membership(r,'A').lineId===id,'reregister stable');
+r=C.replaceRegistry(r,{B:prefs.B,C:prefs.C},'A','B','B');ok(C.membership(r,'B').lineId===id&&!C.membership(r,'A').lineCurrent,'successor keeps line');
+r=C.syncRegistry(prefs,p,r);ok(C.membership(r,'A').lineId===id&&!C.membership(r,'A').lineCurrent,'historical registration does not rewind');
+const detached=C.syncRegistry({C:prefs.C},p,r);ok(detached.lines.length===2,'detached histories retained');
+const backup=C.mergeBackup(C.syncRegistry({},p),r,{B:prefs.B},['B'],p);ok(C.membership(backup.registry,'B').lineId===id&&C.membership(backup.registry,'A').lineId===id,'backup chain restored');
+const conflict=C.mergeBackup(C.syncRegistry({A:prefs.A},p),r,{A:prefs.A,B:prefs.B},['B'],p);ok(conflict.skipped[0]==='B'&&C.membership(conflict.registry,'A').lineId===id&&C.membership(conflict.registry,'B').lineId!==id,'backup overlap skipped without merge');
+const legacy=C.syncRegistry(prefs,{links:[{chat:'A',previous:null},{chat:'B',previous:'A'}]});ok(C.membership(legacy,'A').lineId===C.membership(legacy,'B').lineId&&!C.membership(legacy,'A').lineCurrent,'legacy chain even with historical registered');
+const fork=C.syncRegistry(prefs,{links:[{chat:'B',previous:'A'},{chat:'C',previous:'A'}]});ok(fork.lines.length===3&&C.membership(fork,'B').lineReview,'ambiguous legacy never invents lineage');
+let failed=false;try{C.replaceRegistry(r,{A:prefs.A,C:prefs.C},'A','C','C');}catch{failed=true;}ok(failed,'historical origin cannot implicitly fork');
+failed=false;try{C.replaceRegistry(r,{B:prefs.B},'C','B','B');}catch{failed=true;}ok(failed,'successor with history cannot implicitly merge');
+console.log(n+' registry assertions passed');

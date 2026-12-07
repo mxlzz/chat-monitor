@@ -234,7 +234,9 @@
     "H0.12.E13.CONSOLIDATION.C1.CI",
     "H0.12.E13.CONSOLIDATION.C2.CONTRACT",
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.STORAGE_FIXTURE",
-    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.RUNTIME_JOURNAL"
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.RUNTIME_JOURNAL",
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.JOURNAL_CI",
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.REGISTRY"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -352,12 +354,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "Contrastar CI exacta del journal integrado, añadir prueba de reconexión con documento cambiado y cortes reales MV3; integrar identidad lógica estable en registro/renombre/relevo/backup, borradores y presupuesto independiente. C3 y C4 después.",
+    "description": "Contrastar CI de registry, conectar historial de línea y revisión de borradores (sin perder edición), opción explícita de presupuesto y protección de receipt/seed. Contrastar recuperación con documento cambiado y MV3. C3 y C4 después.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "b22b74b68c07e68b21ee6dd5f7eb2009a5825ee4",
-  "last_change": "C2 journal conectado al worker: 320 core + 66 storage positivas en V8; CI y lineId/borradores/saldo pendientes.",
+  "last_confirmed_base": "14ea720e4ee979165f5c099ce4f86c551ad8e8ad",
+  "last_change": "CI journal 23/23; identidad lógica persistente + respaldo compatible integrada, 322 core y 13 registry positivas; nueva CI pendiente.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {

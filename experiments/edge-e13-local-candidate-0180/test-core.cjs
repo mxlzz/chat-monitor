@@ -135,6 +135,7 @@ async function verify(profiles,engine,worker){
  const oldAlias='Rollback name',newAlias='Recovered name';
  tabs.set(7,{id:7,url:'https://fixture.invalid/c/G',active:true,doc:'D7'});
  ok((await reg(oldAlias,7)).status==='REGISTRADA','register rename failure fixture');
+ const gLine=(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='G').lineId;
  ok((await dispatch({type:'saveTarget',alias:oldAlias,chat:'G',text:'Exact settings',expected:'READY',cfg:{},auto:{delayMs:4567,limit:9},explicit:true})).status==='AJUSTES GUARDADOS','persist automatic settings');
  const rename=()=>dispatch({type:'renameTarget',alias:oldAlias,chat:'G',name:newAlias,explicit:true});
  failSessionRename=true;
@@ -149,6 +150,7 @@ async function verify(profiles,engine,worker){
  ok(starts.length===beforeRepair,'no send during mismatch');
  ok((await reg(newAlias,7)).status==='REGISTRADA','explicit same-chat repair');
  const repaired=(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='G');
+ ok(repaired.lineId===gLine,'rename recovery preserves line identity');
  ok(repaired.alias===newAlias&&repaired.registered&&repaired.message==='Exact settings'&&repaired.auto.delayMs===4567&&repaired.auto.limit===9&&!Object.hasOwn(session.cmF4Targets,oldAlias),'repair retains exact settings and removes orphan');
  ok((await send(newAlias,'Explicit after repair',{chat:'G'})).report.active&&starts.at(-1).tab===7,'only exact reconnected chat admitted');
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
@@ -190,6 +192,7 @@ async function verify(profiles,engine,worker){
  await dispatch({type:'pilotPause',chat:'H',explicit:true});
  ok((await dispatch(replacement)).status.includes('CONCILIÁ'),'pending old report blocked');
  finish(seeded.job,'MARKER_RECEIVED','WAITING');
+ const hLine=(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='H').lineId;
  const hPrefs=local.cmF4Preferences.H;hPrefs.message=recurring;hPrefs.auto={delayMs:3200,limit:8};
  const beforeReplacement=starts.length;const oldReport=local['cm046-report-'+seeded.job.id];
  ok((await dispatch({...replacement,newChat:'wrong'})).status==='DESTINO CAMBIÓ','successor exact identity');
@@ -204,6 +207,7 @@ async function verify(profiles,engine,worker){
  ok(!Object.hasOwn(local.cmF4Preferences,'H')&&!Object.hasOwn(session.cmF4Targets,'H')&&local.cmF4Preferences.I.message===recurring&&local.cmF4Preferences.I.auto.limit===8,'old authority removed and settings copied');
  ok(local.cmF8Projects.links.find(x=>x.chat==='H').archived&&local.cmF8Projects.links.find(x=>x.chat==='I').previous==='H'&&local.cmF8Projects.links.find(x=>x.chat==='G').archived===false,'history and parallel line retained');
  ok(local['cm046-report-'+seeded.job.id]===oldReport&&!session['cmF7Session-I']&&starts.length===beforeReplacement,'no report loss, session transfer or send');
+ ok(local.cmC2Lineage.lines.find(x=>x.id===hLine).chats.join(',')==='H,I'&&(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='I').lineId===hLine,'stable identity through interrupted alias-changing handoff');
  const hist=await dispatch({type:'generalNews'});ok(hist.entries.some(x=>x.chat==='H'&&x.alias==='H'),'historical name preserved');
  ok((await send('H','old',{chat:'H'})).status.includes('DESTINO CAMBIÓ'),'old registration cannot send');
  // Assisted same-name succession is opt-in and keeps the verified native project segment.
@@ -414,4 +418,4 @@ async function verify(profiles,engine,worker){
  }
  return n;
 }
-const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-storage.js')+'\n'+get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
+const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

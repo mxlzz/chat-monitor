@@ -1,5 +1,5 @@
 // Personal explicit-order candidate. No auto-send or network calls.
-importScripts('profiles.js','alert-audio.js','lineage-storage.js');
+importScripts('profiles.js','alert-audio.js','lineage-contract.js','lineage-storage.js');
 // All mutations enter through an explicit popup action. Durable intent precedes injection.
 const db=chrome.storage.local,locks=new Set(),indexKey='cm046Index',tabKey=id=>'cm046-tab-'+id,reportKey=id=>'cm046-report-'+id,jobKey=id=>'cm046-job-'+id;
 const get=async k=>(await db.get(k))[k];let indexQueue=Promise.resolve();const indexTxn=fn=>{const p=indexQueue.catch(()=>{}).then(fn);indexQueue=p;return p;};
@@ -38,7 +38,12 @@ async function readDefaults(){const d=await get(defaultsKey);return typeof d?.me
 async function saveDefaults(m){if(m.explicit!==true||typeof m.message!=='string'||!CMF4.validAuto(m.auto))return err('VALORES INICIALES INVÁLIDOS');try{const message=CMF4.cleanMessage(m.message);CMF4.withProtocolV2(message);await db.set({[defaultsKey]:{message,auto:CMF4.copyAuto(m.auto)}});return err('VALORES INICIALES GUARDADOS');}catch{return err('VALORES INICIALES INVÁLIDOS');}}
 const prefsKey='cmF4Preferences',projectsKey='cmF8Projects',newsReadKey='cmF8NewsRead',alertsReadKey='cmF8AlertsRead';
 const handoffKey='cmC2Handoff';
-const handoffStore=()=>CMLineageStorage.adapter(null,db,chrome.storage.session);
+const lineageKey='cmC2Lineage';
+const handoffStore=()=>CMLineageStorage.adapter(CMLineage,db,chrome.storage.session);
+const registry=(prefs,projects,existing)=>CMLineage.syncRegistry(prefs,projects,existing);
+async function registryFor(prefs,projects){return registry(prefs,projects,await get(lineageKey));}
+async function registryWrite(prefs,nextPrefs,projects){const state=projects??await projectsState();return registry(nextPrefs,state,await registryFor(prefs,state));}
+function rowIdentity(data,prefs,chat){try{return CMLineage.membership(registry(prefs,data[projectsKey]||CMF4.projects.empty(),data[lineageKey]),chat);}catch{return {lineReview:true};}}
 const affected=(j,alias,chat)=>!!j&&([j.oldAlias,j.newAlias].includes(alias)||[j.oldChat,j.newChat].includes(chat));
 const pendingHandoff=async(alias,chat)=>affected(await get(handoffKey),alias,chat);
 const handoffPending=()=>err('RELEVO GUARDADO; RECONECTÁ LA CONVERSACIÓN SUCESORA PARA FINALIZAR');
@@ -120,6 +125,8 @@ async function replaceProjectChat(m){
    if(m.keepAlias===true){Object.defineProperty(nextTs,m.alias,{value:next,enumerable:true,configurable:true,writable:true});Object.defineProperty(nextPrefs,m.alias,{value:nextPrefs[m.newAlias],enumerable:true,configurable:true,writable:true});delete nextTs[m.newAlias];delete nextPrefs[m.newAlias];}
    if(handoffBalance)nextPrefs[m.alias]={...nextPrefs[m.alias],handoffBalance};
    try{
+     const oldRegistry=await registryFor(prefs,state);
+     try{CMLineage.replaceRegistry(oldRegistry,nextPrefs,m.chat,m.newChat,m.keepAlias===true?m.alias:m.newAlias);}catch(e){return err(e.message);}
      const result=await handoffStore().stageReplacement({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,bindings:nextTs,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.newAlias,finalAlias:m.keepAlias===true?m.alias:m.newAlias,oldChat:m.chat,newChat:m.newChat,binding:next}},verifyTarget);
      if(result.status!=='complete')return handoffPending();
     }catch{
@@ -148,7 +155,7 @@ async function projectAction(m){
     next=CMF4.projects.attach(state,m.projectId,m.chat,Object.values(prefs).map(x=>x.chat));status='CONVERSACIÓN VINCULADA';
    }else if(m.type==='moveProjectChat'){if(!validAlias(m.alias)||!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');next=CMF4.projects.move(state,m.chat,m.projectId??null,Object.values(prefs).map(x=>x.chat));status=m.projectId?'CONVERSACIÓN MOVIDA':'CONVERSACIÓN DESVINCULADA';}else return err('ACCIÓN NO ADMITIDA');
   }catch(ex){return err(ex.message);}
-  await db.set({[projectsKey]:next});return err(status);
+  await db.set({[projectsKey]:next,[lineageKey]:await registryFor(prefs,state)});return err(status);
  });
 }
 // Read-only projection from the already stored operation reports. No document injection.
@@ -307,7 +314,7 @@ async function openTarget(m){
  if(m.type==='openNewTarget'&&m.confirmNew===true){await chrome.tabs.create({url:pref.url});return err('CHAT ABIERTO EN PESTAÑA NUEVA');}
  return err('NO SE PUDO LOCALIZAR EL CHAT EXISTENTE; ABRILO Y RECONECTÁ');
 }
-async function listTargets(){const targets=await aliases(),data=await db.get(null),prefs=data[prefsKey]||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},handoffBalance:balanceView(p,data),registered:!affected(data[handoffKey],alias,p.chat)&&!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
+async function listTargets(){const targets=await aliases(),data=await db.get(null),prefs=data[prefsKey]||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,...rowIdentity(data,prefs,p.chat),url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},handoffBalance:balanceView(p,data),registered:!affected(data[handoffKey],alias,p.chat)&&!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 // Dashboard projection from existing local metadata, one index traversal.
 // One serialized navigation path for popup, side panel and keyboard command.
 // No host or tabs permission; only exact extension-owned panel URL is eligible.
@@ -326,7 +333,7 @@ chrome.commands?.onCommand?.addListener(command=>{if(command==='focus-monitor-pa
 async function monitorSnapshot(){
  const data=await db.get(null),ts=await aliases(),prefs=data[prefsKey]||{},project=data[projectsKey]||CMF4.projects.empty(),idx=data[indexKey]||[],byChat=new Map(),pending=new Map();
  for(const item of idx){const j=data[jobKey(item.id)];if(!j?.chat)continue;const r=data[reportKey(item.id)];if(item.mode==='send'&&(!r||r.active||uncertain.includes(r.delivery)))pending.set(j.chat,(pending.get(j.chat)||0)+1);if(r)byChat.set(j.chat,{date:j.date,state:r.state,match:r.match===true,ambiguous:r.ambiguous===true,storedActive:r.active===true,observedGeneration:r.observedGeneration===true,delivery:r.delivery,status:r.status,correlated:r.captured?.correlationCandidate===true,protocolVersion:r.protocolVersion??1});}
- const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:!affected(data[handoffKey],alias,v.chat)&&Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',bindingTabId:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat?ts[alias].tabId:null,handoffBalance:balanceView(v,data),session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
+ const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,...rowIdentity(data,prefs,v.chat),url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:!affected(data[handoffKey],alias,v.chat)&&Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',bindingTabId:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat?ts[alias].tabId:null,handoffBalance:balanceView(v,data),session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
  return {rows,projects:project.projects,checkedAt:new Date().toISOString()};
 }
 async function reviewState(m){
@@ -358,7 +365,8 @@ async function renameTarget(m){
  if(t&&locks.has(t.tabId))return err('OPERACIÓN EN CURSO');
  const nextPrefs={...prefs,[m.name]:prefs[m.alias]},nextTs={...ts};delete nextPrefs[m.alias];
  if(t){Object.defineProperty(nextTs,m.name,{value:t,enumerable:true,configurable:true,writable:true});delete nextTs[m.alias];}
- await db.set({[prefsKey]:nextPrefs});try{await chrome.storage.session.set({[targetKey]:nextTs});}catch{try{await db.set({[prefsKey]:prefs});}catch{}return err('NO SE PUDO CONFIRMAR EL RENOMBRADO; RECONECTÁ EL CHAT');}
+ const oldRegistry=await registryFor(prefs,await projectsState()),nextRegistry=registry(nextPrefs,await projectsState(),oldRegistry);
+ await db.set({[prefsKey]:nextPrefs,[lineageKey]:nextRegistry});try{await chrome.storage.session.set({[targetKey]:nextTs});}catch{try{await db.set({[prefsKey]:prefs,[lineageKey]:oldRegistry});}catch{}return err('NO SE PUDO CONFIRMAR EL RENOMBRADO; RECONECTÁ EL CHAT');}
  return err('NOMBRE ACTUALIZADO');});
 }
 async function forgetTarget(m){
@@ -373,7 +381,7 @@ async function forgetTarget(m){
  if(!t||t.tabId!==j.tabId||t.documentId!==j.documentId)return err('OBSERVACIÓN ANTERIOR SIN CONFIRMAR; RECONECTÁ Y DETENELA');
  const tab=await verifyTarget(t);if(!tab)return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');
  const out=await inject(tab,j,'stop');if(out.active||out.status==='SIN OBSERVACIÓN VIVA')return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}
- delete targets[m.alias];delete prefs[m.alias];await chrome.storage.session.set({[targetKey]:targets});await db.set({[prefsKey]:prefs});return err('ACCESO RETIRADO');
+ const nextPrefs={...prefs};delete targets[m.alias];delete nextPrefs[m.alias];const lineage=await registryWrite(prefs,nextPrefs);await chrome.storage.session.set({[targetKey]:targets});await db.set({[prefsKey]:nextPrefs,[lineageKey]:lineage});return err('ACCESO RETIRADO');
  }finally{if(t)locks.delete(t.tabId);}});
 }
 async function registerTarget(m){
@@ -409,7 +417,8 @@ async function registerTarget(m){
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
  const initial=await readDefaults();
- await db.set({[prefsKey]:{...prefs,[m.alias]:{...existing,chat:entry.chat,url:entry.url,message:existing?.message||initial.message,expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||initial.auto}}});
+ const nextPrefs={...prefs,[m.alias]:{...existing,chat:entry.chat,url:entry.url,message:existing?.message||initial.message,expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||initial.auto}};
+ await db.set({[prefsKey]:nextPrefs,[lineageKey]:await registryWrite(prefs,nextPrefs)});
  const next={...targets,[m.alias]:entry};for(const [a] of stale)delete next[a];for(const [a,t] of Object.entries(targets))if(a!==m.alias&&t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat)delete next[a];await chrome.storage.session.set({[targetKey]:next});return {status:'REGISTRADA',alias:m.alias};});
  }catch(e){return err(e?.message==='DOCUMENT_TIMEOUT'?'EL DOCUMENTO NO RESPONDE; POSIBLE SUSPENSIÓN REAL DEL NAVEGADOR':'NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
 }
@@ -494,8 +503,17 @@ async function dispatch(m,pilot=null){
  if(m.type==='audioStatus')return audio?audio.status():{available:false,enabled:false};
  if(m.type==='audioEnable'&&m.explicit===true&&typeof m.enabled==='boolean')return audio?audio.enable(m.enabled):err('AUDIO NO DISPONIBLE');
  if(m.type==='audioTest'&&m.explicit===true)return audio?audio.test():err('AUDIO NO DISPONIBLE');
- if(m.type==='configExport'&&m.explicit===true)return {backup:CMF4.backup.exportConfig(await get(prefsKey)||{},await projectsState())};
- if(['configPreview','configImport'].includes(m.type)&&m.explicit===true)return indexTxn(async()=>{try{const plan=CMF4.backup.plan(m.backup,await get(prefsKey)||{},await projectsState());if(m.type==='configPreview')return {summary:plan.summary,signature:plan.signature};if(m.signature!==plan.signature)return err('AJUSTES CAMBIARON; VOLVÉ A PREVISUALIZAR');if(await get(handoffKey))return handoffPending();await db.set({[prefsKey]:plan.prefs,[projectsKey]:plan.projects});return {...err('RESPALDO IMPORTADO; RECONECTÁ LOS NUEVOS CHATS'),summary:plan.summary};}catch(ex){return err(ex.message);}});
+ if(m.type==='configExport'&&m.explicit===true)return indexTxn(async()=>{const prefs=await get(prefsKey)||{},projects=await projectsState();return {backup:{...CMF4.backup.exportConfig(prefs,projects),lineage:await registryFor(prefs,projects)}};});
+ if(['configPreview','configImport'].includes(m.type)&&m.explicit===true)return indexTxn(async()=>{try{
+ const prefs=await get(prefsKey)||{},projects=await projectsState(),lineage=await registryFor(prefs,projects),plan=CMF4.backup.plan(m.backup,prefs,projects);
+ const merged=CMLineage.mergeBackup(lineage,m.backup.lineage,plan.prefs,plan.summary.added,plan.projects);
+ const summary={...plan.summary,skipped:[...plan.summary.skipped,...merged.skipped.map(x=>'Identidad histórica: '+x)]},signature=JSON.stringify([plan.signature,lineage]);
+ if(m.type==='configPreview')return {summary,signature};
+ if(m.signature!==signature)return err('AJUSTES CAMBIARON; VOLVÉ A PREVISUALIZAR');
+ if(await get(handoffKey))return handoffPending();
+ await db.set({[prefsKey]:plan.prefs,[projectsKey]:plan.projects,[lineageKey]:merged.registry});
+ return {...err('RESPALDO IMPORTADO; RECONECTÁ LOS NUEVOS CHATS'),summary};
+ }catch(ex){return err(ex.message);}});
  if(m.type==='getDefaults')return readDefaults();
  if(m.type==='saveDefaults')return saveDefaults(m);
  if(m.type==='ackNews')return acknowledgeNews(m);

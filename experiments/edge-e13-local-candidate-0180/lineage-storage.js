@@ -55,7 +55,9 @@ function adapter(C,local,session){
   const removed=j.finalAlias===j.oldAlias?j.newAlias:j.oldAlias;
   if(Object.hasOwn(prefs,removed)||Object.hasOwn(bindings,removed))throw Error('invalid removed alias');
   if(!await verify(j.binding)||!equal(s,await snapshot()))throw Error('binding or snapshot changed');
-  await local.set({[K.prefs]:prefs,[K.projects]:projects,[K.journal]:j});
+  const lineage=C?C.replaceRegistry(C.syncRegistry(s.prefs,s.projects,s.lineage),prefs,j.oldChat,j.newChat,j.finalAlias):null;
+  if(lineage)j.lineId=C.membership(lineage,j.newChat).lineId;
+  await local.set({[K.prefs]:prefs,[K.projects]:projects,[K.journal]:j,...(lineage?{[K.lineage]:lineage}:{})});
   return finishReplacement(verify);
  }
  async function finishReplacement(verify,explicitBinding){
@@ -63,7 +65,7 @@ function adapter(C,local,session){
   if(!j)return {status:'clean',maySend:false};
   if(j.kind!=='replacement-v1')return {status:'review',maySend:false};
   const removed=j.finalAlias===j.oldAlias?j.newAlias:j.oldAlias;
-  if(s.prefs[j.finalAlias]?.chat!==j.newChat||Object.hasOwn(s.prefs,removed))return {status:'review',maySend:false};
+  if(s.prefs[j.finalAlias]?.chat!==j.newChat||Object.hasOwn(s.prefs,removed)||j.lineId&&(!C||C.membership(s.lineage,j.newChat).lineId!==j.lineId))return {status:'review',maySend:false};
   const b=s.bindings[j.oldAlias],n=s.bindings[j.newAlias],candidate=explicitBinding??j.binding;
   if(candidate.chat!==j.newChat||b&&!bound(b,j.oldBinding)&&!bound(b,j.binding)&&!bound(b,candidate)||n&&!bound(n,j.binding)&&!bound(n,candidate))return {status:'review',maySend:false};
   if(!explicitBinding&&bound(s.bindings[j.finalAlias],j.binding)&&!Object.hasOwn(s.bindings,removed)){await local.remove(K.journal);return {status:'complete',maySend:false};}
