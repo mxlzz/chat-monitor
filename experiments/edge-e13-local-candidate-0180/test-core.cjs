@@ -59,7 +59,7 @@ async function verify(profiles,engine,worker){
  ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
  const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
  let failSessionRename=false,failRollback=false,failProjectWrite=false;
- const area=store=>({get:async k=>k===null?clone(store):({[k]:clone(store[k])}),set:async v=>{
+ const area=store=>({get:async k=>k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])}),set:async v=>{
  if(store===session&&failSessionRename&&Object.hasOwn(v,'cmF4Targets')){failSessionRename=false;throw Error('synthetic session write failure');}
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
  if(store===local&&failProjectWrite&&Object.hasOwn(v,'cmF8Projects')&&Object.hasOwn(v,'cmF4Preferences')){failProjectWrite=false;throw Error('synthetic local write failure');}
@@ -193,12 +193,14 @@ async function verify(profiles,engine,worker){
  const hPrefs=local.cmF4Preferences.H;hPrefs.message=recurring;hPrefs.auto={delayMs:3200,limit:8};
  const beforeReplacement=starts.length;const oldReport=local['cm046-report-'+seeded.job.id];
  ok((await dispatch({...replacement,newChat:'wrong'})).status==='DESTINO CAMBIÓ','successor exact identity');
- failSessionRename=true;let rejected=false;try{await dispatch(replacement);}catch{rejected=true;}
- ok(rejected&&Object.hasOwn(local.cmF4Preferences,'H')&&!local.cmF8Projects.links.find(x=>x.chat==='H').archived,'session write failure no local mutation');
  failProjectWrite=true;
- ok((await dispatch(replacement)).status.includes('RELEVO NO GUARDADO')&&Object.hasOwn(local.cmF4Preferences,'H')&&!local.cmF8Projects.links.find(x=>x.chat==='H').archived&&session.cmF4Targets.H?.chat==='H'&&session.cmF4Targets.I?.chat==='I'&&!session['cmF7Session-H'],'local write failure restores original bindings without restoring pilot');
- ok((await reg('H',8)).status==='REGISTRADA','explicit old chat reconnect after failed replacement');
- ok((await dispatch(replacement)).status==='CONVERSACIÓN REEMPLAZADA','replace explicit registered stopped pair');
+ ok((await dispatch(replacement)).status.includes('RELEVO NO GUARDADO')&&Object.hasOwn(local.cmF4Preferences,'H')&&!local.cmF8Projects.links.find(x=>x.chat==='H').archived&&session.cmF4Targets.H?.chat==='H'&&session.cmF4Targets.I?.chat==='I'&&!local.cmC2Handoff&&!session['cmF7Session-H'],'failed local write leaves original bindings and prefs');
+ failSessionRename=true;
+ ok((await dispatch(replacement)).status.includes('RELEVO GUARDADO')&&!Object.hasOwn(local.cmF4Preferences,'H')&&local.cmF8Projects.links.find(x=>x.chat==='H').archived&&local.cmC2Handoff&&session.cmF4Targets.H?.chat==='H','local-first durable intent after session failure');
+ dispatch=boot();
+ ok((await dispatch({type:'sendTarget',alias:'I',chat:'I',text:'never',explicit:true})).status.includes('RELEVO GUARDADO')&&starts.length===beforeReplacement,'pending journal cannot send after restart');
+ ok((await dispatch({type:'listTargets'})).targets.find(x=>x.alias==='I').registered===false,'pending journal shown disconnected');
+ ok((await dispatch({type:'reconnectTarget',alias:'I',chat:'I',explicit:true})).status==='CONVERSACIÓN REEMPLAZADA'&&!local.cmC2Handoff,'explicit reconnect completes durable handoff');
  ok(!Object.hasOwn(local.cmF4Preferences,'H')&&!Object.hasOwn(session.cmF4Targets,'H')&&local.cmF4Preferences.I.message===recurring&&local.cmF4Preferences.I.auto.limit===8,'old authority removed and settings copied');
  ok(local.cmF8Projects.links.find(x=>x.chat==='H').archived&&local.cmF8Projects.links.find(x=>x.chat==='I').previous==='H'&&local.cmF8Projects.links.find(x=>x.chat==='G').archived===false,'history and parallel line retained');
  ok(local['cm046-report-'+seeded.job.id]===oldReport&&!session['cmF7Session-I']&&starts.length===beforeReplacement,'no report loss, session transfer or send');
@@ -412,4 +414,4 @@ async function verify(profiles,engine,worker){
  }
  return n;
 }
-const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
+const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-storage.js')+'\n'+get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

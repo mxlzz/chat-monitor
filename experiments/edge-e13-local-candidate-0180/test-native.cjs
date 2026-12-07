@@ -5,7 +5,7 @@ async function nativeFixture(src){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};
  const local={},session={},clone=x=>x===undefined?undefined:structuredClone(x);
  const storageListeners=new Set();let onWrite=null;
- const area=store=>({get:async k=>({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local){for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));if(onWrite)await onWrite(v);}},remove:async k=>{delete store[k];}});
+ const area=store=>({get:async k=>Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local){for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));if(onWrite)await onWrite(v);}},remove:async k=>{delete store[k];}});
  const pending=new Set();
  function message(t,m,sender={}){const s={url:t.url,tab:{id:t.id},documentId:t.doc,frameId:0,...sender};const p=new Promise(resolve=>{if(!listener(m,s,resolve))resolve(null);});pending.add(p);p.finally(()=>pending.delete(p));return p;}
  async function drain(){for(let i=0;i<8;i++){await Promise.resolve();if(pending.size)await Promise.all([...pending]);}}
@@ -357,7 +357,7 @@ async function nativeFixture(src){
  return n;
 }
 const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
-const src={profiles:get('profiles.js').replace('chatgpt\\.com','fixture\\.invalid'),engine:get('engine.js'),worker:get('worker.js')};
+const src={profiles:get('profiles.js').replace('chatgpt\\.com','fixture\\.invalid'),engine:get('engine.js'),worker:get('lineage-storage.js')+'\n'+get('worker.js')};
 if(src.profiles.includes('chatgpt\\.com')||!src.profiles.includes('fixture\\.invalid'))throw Error('fixture isolation missing');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cm-e13-native-'));
 try{
