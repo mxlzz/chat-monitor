@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.0171.CI",
+  "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -227,7 +227,9 @@
     "H0.12.E13.F7.0161.RELEASE",
     "H0.12.E13.F12.F9.0170.CI",
     "H0.12.E13.F12.F9.0170.RELEASE",
-    "H0.12.E13.F9.CHANNEL_DECISION.RESEARCH"
+    "H0.12.E13.F9.CHANNEL_DECISION.RESEARCH",
+    "H0.12.E13.F12.0171.CI",
+    "H0.12.E13.F12.0171.RELEASE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -343,13 +345,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.0171.CI",
-    "description": "Contrastar CI exacta 0.17.1, corregir y publicar si positiva; solicitar síntoma específico si persiste. Retomar F9/F12.LOCAL_INBOX.",
-    "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Relevo desde popup con/sin binding, sucesor ya registrado, confirmación explícita de proyecto cuando falta evidencia, preservar ajustes y no enviar; regresiones positivas."
+    "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
+    "description": "Integrar bandeja local de solicitudes voluntarias, importación explícita, correlación por destino/turno, dedupe, invalidación y vista de criticidad; contrastar pruebas focalizadas respuesta+saldo y conciliación posterior al seed. Aceptación real 0.17.1 en paralelo. Sin nuevos permisos ni extracción; canal privado requiere decisión.",
+    "expected_evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
+    "acceptance": "Solicitudes manuales se distinguen de estados operativos, no acción por payload obsoleto, duplicado o no verificado; respuesta explícita compatible con saldo y regresiones."
   },
-  "last_confirmed_base": "f12081da941b6969a95e2f7c7bc788506bb44449",
-  "last_change": "0.17.1 CI inicial falla expectativa anterior de rollback; fixture actualizado; CI pendiente.",
+  "last_confirmed_base": "ff64308e954fff21bfeefc57ac02ad30d7b239db",
+  "last_change": "0.17.1 publicada: relevo recuperable, CI 22/22, ZIP 17/17; aceptación real pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -431,7 +433,7 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.0171.CI",
+      "next": "H0.12.E13.F9.F12.LOCAL_INBOX",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {

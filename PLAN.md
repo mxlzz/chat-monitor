@@ -248,3 +248,5 @@ F12/F9: 0.17.0 candidata recuperación explícita NOT_SENT, sucesiones de saldo 
 F12/F9: 0.17.0 publicada, CI 21/21 y ZIP 17/17. Recuperación NOT_SENT, saldo sucesivo, respuesta+reanudar. F9: bandeja local de solicitudes voluntarias primero; transporte privado y permisos requieren decisión. F12: pruebas focalizadas de respuesta+saldo y conciliación posterior al seed, no automatizar creación nativa sin permiso.
 
 F12: candidata 0.17.1 corrige recuperación del flujo de relevo cuando falta binding o sucesor ya registrado; CI y aceptación pendientes.
+
+F12: 0.17.1 publicada, CI 22/22, ZIP 17/17; selector explícito de origen y recuperación de intento parcial. Aceptación real pendiente; retomar bandeja local F9/F12.
