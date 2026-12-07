@@ -345,8 +345,8 @@
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
     "acceptance": "Sin recuperación incierta ni duplicado, casos 0/1/sucesión y respuesta+reanudar verificados; regresiones positivas."
   },
-  "last_confirmed_base": "c81457122b04625792c7eac68363e560ff218198",
-  "last_change": "0.17.0 candidata conciliación saldo y respuesta+reanudar; CI pendiente.",
+  "last_confirmed_base": "7f6cda1ecbdd9bac28d639961acfc8b6cb035889",
+  "last_change": "0.17.0 CI inicial fallo sintaxis fixture; corregido y nueva CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {

@@ -241,10 +241,10 @@ async function verify(profiles,engine,worker){
  ok((await reg('J101',101)).status==='REGISTRADA','successive handoff registration');
  ok((await dispatch({...bal,chat:'J95',newAlias:'J101',newChat:'J101'})).status==='CONVERSACIÓN REEMPLAZADA','unused receipt transfers to next successor');
  const one=local.cmF4Preferences.J94.handoffBalance;ok(one.remaining===1,'new bootstrap spends one');
- const single=await dispatch({type:'sendTarget',alias:'J94',chat:'J101',text:CMF4.withProtocolV2('Synthetic response'),expected:'READY',explicit:true,handoffId:one.id});
- ok(single.job&&single.report.active&&local.cmF4Preferences.J94.handoffBalance.reservedMessages===1,'one remaining uses a single order');
- finish(single.job,'NOT_SENT','UNKNOWN');
- ok((await dispatch({type:'recoverHandoffBalance',alias:'J94',chat:'J101',handoffId:one.id,explicit:true})).status.includes('SALDO RECUPERADO'),'single not sent recovery');
+ const balanceSingle=await dispatch({type:'sendTarget',alias:'J94',chat:'J101',text:CMF4.withProtocolV2('Synthetic response'),expected:'READY',explicit:true,handoffId:one.id});
+ ok(balanceSingle.job&&balanceSingle.report.active&&local.cmF4Preferences.J94.handoffBalance.reservedMessages===1,'one remaining uses a balanceSingle order');
+ finish(balanceSingle.job,'NOT_SENT','UNKNOWN');
+ ok((await dispatch({type:'recoverHandoffBalance',alias:'J94',chat:'J101',handoffId:one.id,explicit:true})).status.includes('SALDO RECUPERADO'),'balanceSingle not sent recovery');
  tabs.set(102,{id:102,url:'https://fixture.invalid/g/P_NATIVE/c/J102',active:true,doc:'D102'});
  ok((await reg('J102',102)).status==='REGISTRADA'&&(await dispatch({...bal,chat:'J101',newAlias:'J102',newChat:'J102'})).status==='CONVERSACIÓN REEMPLAZADA','second succession');
  const zero=local.cmF4Preferences.J94.handoffBalance;ok(zero.status==='exhausted'&&zero.remaining===0,'zero remaining after manual bootstrap');
