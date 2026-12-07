@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
+  "task": "H0.12.E13.F12.0171.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -343,13 +343,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
-    "description": "Integrar bandeja local de solicitudes voluntarias, importación explícita, correlación por destino/turno, dedupe, invalidación y vista de criticidad; contrastar pruebas focalizadas respuesta+saldo y conciliación posterior al seed. Sin nuevos permisos ni extracción; canal privado requiere decisión del titular.",
-    "expected_evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
-    "acceptance": "Solicitudes manuales se distinguen de estados operativos, no acción por payload obsoleto, duplicado o no verificado; respuesta explícita compatible con saldo y regresiones."
+    "task": "H0.12.E13.F12.0171.CI",
+    "description": "Contrastar CI exacta 0.17.1, corregir y publicar si positiva; solicitar síntoma específico si persiste. Retomar F9/F12.LOCAL_INBOX.",
+    "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
+    "acceptance": "Relevo desde popup con/sin binding, sucesor ya registrado, confirmación explícita de proyecto cuando falta evidencia, preservar ajustes y no enviar; regresiones positivas."
   },
-  "last_confirmed_base": "06c924e8265e5c8cbbb666414d349492531e03f6",
-  "last_change": "0.17.0 publicada: recuperación y respuesta+reanudar; CI 21/21, ZIP 17/17. Siguiente bandeja local y pruebas saldo; canal privado no autorizado.",
+  "last_confirmed_base": "c6c1840de97b21f23b98969eee9626f7ac783e8d",
+  "last_change": "0.17.1 candidata corrección flujo relevo; CI pendiente, síntoma real no precisado.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -431,7 +431,7 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F9.F12.LOCAL_INBOX",
+      "next": "H0.12.E13.F12.0171.CI",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
