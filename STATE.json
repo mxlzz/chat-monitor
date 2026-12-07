@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.CONSOLIDATION.C1",
+  "task": "H0.12.E13.CONSOLIDATION.C1.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -347,13 +347,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.CONSOLIDATION.C1",
-    "description": "Preparar contrato único de protocolo y matriz de acciones/estados; contrastar migración y compatibilidad v1/v2 en fixtures, diseñar identidad lógica y transacciones antes de cambios de producto. F9/F12.LOCAL_INBOX sigue pendiente.",
+    "task": "H0.12.E13.CONSOLIDATION.C1.CI",
+    "description": "Contrastar CI candidata 0180 C1, corregir regresiones y preparar identidad lógica/journal C2 en la misma candidata. No publicar hasta consolidación compatible.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
-    "acceptance": "Semántica autosuficiente, nonce exacto, compatibilidad sin regresión WAITING, presupuesto explícito y propuesta de migración comprobable; sin permisos nuevos ni host real."
+    "acceptance": "Migración v1/v2 exacta, WAITING sin regresión, plan compartido y saldo coherente; contrato C2 y pruebas posteriores."
   },
-  "last_confirmed_base": "6a352e2315c8be251fa2ad34091fd7e5a31d5794",
-  "last_change": "Auditoría estática 0.17.1 y medición protocolo registradas; consolidación C1 antes de extender F9.",
+  "last_confirmed_base": "363177ad4392608aad2b1db79e6c940a730239b1",
+  "last_change": "0.18.0 candidata C1 preparada, CI pendiente.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {
