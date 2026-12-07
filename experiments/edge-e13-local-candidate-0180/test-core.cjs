@@ -151,6 +151,8 @@ async function verify(profiles,engine,worker){
  ok((await reg(newAlias,7)).status==='REGISTRADA','explicit same-chat repair');
  const repaired=(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='G');
  ok(repaired.lineId===gLine,'rename recovery preserves line identity');
+ const revisionTest=await dispatch({type:'saveTarget',alias:newAlias,chat:'G',text:'Exact settings',expected:'READY',cfg:{},explicit:true,expectedRevision:'stale'});ok(revisionTest.status.includes('AJUSTES CAMBIARON')&&local.cmF4Preferences[newAlias].message==='Exact settings','stale revision does not overwrite');
+ ok(typeof repaired.revision==='string'&&CMF4.draftNeedsReview({baseRevision:'stale'},repaired)&&!CMF4.draftNeedsReview({baseRevision:repaired.revision},repaired),'draft revision comparison');
  ok(repaired.alias===newAlias&&repaired.registered&&repaired.message==='Exact settings'&&repaired.auto.delayMs===4567&&repaired.auto.limit===9&&!Object.hasOwn(session.cmF4Targets,oldAlias),'repair retains exact settings and removes orphan');
  ok((await send(newAlias,'Explicit after repair',{chat:'G'})).report.active&&starts.at(-1).tab===7,'only exact reconnected chat admitted');
  const old=starts.length;ok((await dispatch({type:"auto",alias:"C",chat:"C"})).status==="ACCIÓN NO ADMITIDA"&&starts.length===old,"no auto path");
@@ -208,6 +210,7 @@ async function verify(profiles,engine,worker){
  ok(local.cmF8Projects.links.find(x=>x.chat==='H').archived&&local.cmF8Projects.links.find(x=>x.chat==='I').previous==='H'&&local.cmF8Projects.links.find(x=>x.chat==='G').archived===false,'history and parallel line retained');
  ok(local['cm046-report-'+seeded.job.id]===oldReport&&!session['cmF7Session-I']&&starts.length===beforeReplacement,'no report loss, session transfer or send');
  ok(local.cmC2Lineage.lines.find(x=>x.id===hLine).chats.join(',')==='H,I'&&(await dispatch({type:'listTargets'})).targets.find(x=>x.chat==='I').lineId===hLine,'stable identity through interrupted alias-changing handoff');
+ const lineNews=await dispatch({type:'targetNews',alias:'I',chat:'I'});ok(lineNews.entries.some(x=>x.chat==='H'&&x.lineCurrent===false&&x.lineId===hLine),'successor news includes historical predecessor');
  const hist=await dispatch({type:'generalNews'});ok(hist.entries.some(x=>x.chat==='H'&&x.alias==='H'),'historical name preserved');
  ok((await send('H','old',{chat:'H'})).status.includes('DESTINO CAMBIÓ'),'old registration cannot send');
  // Assisted same-name succession is opt-in and keeps the verified native project segment.

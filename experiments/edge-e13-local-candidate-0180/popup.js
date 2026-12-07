@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),db=chrome.storage.local;
-let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;let projectData=CMF4.projects.empty(),newsSnapshot=[],newsRow=null,alertSnapshot=[];const cardNames=new Map(),cardExpanded=new Set();
+let draftBase=null;let rows=[],busy=false,chosen='',overviewRevision=0,overviewTimer=null;let projectData=CMF4.projects.empty(),newsSnapshot=[],newsRow=null,alertSnapshot=[];const cardNames=new Map(),cardExpanded=new Set();
 const draftKey=chat=>'cm071-draft-'+chat, selectionKey='cm071-selected-chat';
 function localRead(key){try{return localStorage.getItem(key);}catch{return null;}}
 function localWrite(key,value){try{localStorage.setItem(key,value);return true;}catch{return false;}}
@@ -8,12 +8,19 @@ const tell=s=>$('notice').textContent=s||'';
 const call=async(type,extra={})=>{const r=await chrome.runtime.sendMessage({type,...(extra.alias&&type!=='registerTarget'?{chat:rows.find(r=>r.alias===extra.alias)?.chat}:{}),...extra});if(!r||typeof r!=='object')throw Error('La extensión no respondió. Cerrá y volvé a abrir el popup.');return r;};
 const selected=()=>rows.find(r=>r.alias===chosen);
 function renderReport(x){const r=x?.report||x;if(!r)return;$('report').value=JSON.stringify(r,null,2);if(x?.job?.challenge)$('challenge').value=x.job.challenge;const c=r.captured||r;const hist=r.archived?'Informe histórico · ':'';$('summary').textContent=hist+(r.status||'SIN RESULTADO')+'\nGeneración: '+(r.active?(r.observedGeneration?'observada':'observando'):'no certificada en vivo')+'\nMarcador: '+(c.state||'UNKNOWN')+'\nEntrega: '+(r.delivery||'—')+((r.trace||[]).findLast(x=>x.event==='NO ENVIADO'&&x.reason)?.reason?'\nMotivo: '+r.trace.findLast(x=>x.event==='NO ENVIADO'&&x.reason).reason:'')+'\nFinalización: no certificada'+(c.closeSignal?'\nControl de cierre nuevo: '+(c.closeSignal.candidate?'CANDIDATO':'no confirmado'):'');tell(r.status);}
-function keep(){const r=selected();if(r&&!localWrite(draftKey(r.chat),JSON.stringify({message:$('message').value,expected:$('expected').value,cfg:$('cfg').value,delay:$('delay').value,limit:$('limit').value,seedMessage:$('seedMessage').value,periodEvery:$('periodEvery').value,periodMessage:$('periodMessage').value})))tell('No se pudo guardar el borrador local.');}
+function keep(){const r=selected();if(r&&!localWrite(draftKey(r.chat),JSON.stringify({baseRevision:draftBase,message:$('message').value,expected:$('expected').value,cfg:$('cfg').value,delay:$('delay').value,limit:$('limit').value,seedMessage:$('seedMessage').value,periodEvery:$('periodEvery').value,periodMessage:$('periodMessage').value})))tell('No se pudo guardar el borrador local.');}
 function draftFor(chat){try{return JSON.parse(localRead(draftKey(chat))||'null');}catch{return null;}}
-function choose(alias){chosen=alias;const r=selected(),d=r?draftFor(r.chat):null;if(r)localWrite(selectionKey,r.chat);$('target').value=alias;$('message').value=d?.message??r?.message??'Continuá';$('expected').value=d?.expected??r?.expected??'READY';$('cfg').value=d?.cfg??JSON.stringify(r?.cfg||CMF4.defaults,null,2);$('delay').value=d?.delay??String((r?.auto?.delayMs??10000)/1000);$('limit').value=d?.limit??String(r?.auto?.limit??2);$('renameName').value='';$('seedMessage').value=d?.seedMessage??'';$('periodEvery').value=d?.periodEvery??String(r?.auto?.periodic?.every??'');$('periodMessage').value=d?.periodMessage??r?.auto?.periodic?.message??'';$('challenge').value='';$('report').value='';$('summary').textContent=r?(r.registered?'Destino registrado en esta sesión; actualizá para verificar.':'Reconectá desde la pestaña original.'):'Sin destino seleccionado.';}
+function choose(alias){chosen=alias;const r=selected(),d=r?draftFor(r.chat):null;draftBase=d?d.baseRevision??null:r?.revision??null;if(r)localWrite(selectionKey,r.chat);$('target').value=alias;$('message').value=d?.message??r?.message??'Continuá';$('expected').value=d?.expected??r?.expected??'READY';$('cfg').value=d?.cfg??JSON.stringify(r?.cfg||CMF4.defaults,null,2);$('delay').value=d?.delay??String((r?.auto?.delayMs??10000)/1000);$('limit').value=d?.limit??String(r?.auto?.limit??2);$('renameName').value='';$('seedMessage').value=d?.seedMessage??'';$('periodEvery').value=d?.periodEvery??String(r?.auto?.periodic?.every??'');$('periodMessage').value=d?.periodMessage??r?.auto?.periodic?.message??'';$('challenge').value='';$('report').value='';$('summary').textContent=r?(r.registered?'Destino registrado en esta sesión; actualizá para verificar.':'Reconectá desde la pestaña original.'):'Sin destino seleccionado.';if(CMF4.draftNeedsReview(d,r))tell('Borrador de ajustes anteriores: revisalo antes de guardar.');}
 async function load(preferred=chosen){const r=await call('listTargets');rows=r.targets||[];$('target').replaceChildren();for(const row of rows){const o=document.createElement('option');o.value=row.alias;o.textContent=row.alias+(row.registered?'':' · reconectar');$('target').append(o);}choose(rows.some(r=>r.alias===preferred)?preferred:rows.find(r=>r.chat===localRead(selectionKey))?.alias||rows[0]?.alias||'');}
 function lock(fn){return async()=>{if(busy)return;busy=true;const changed=[];for(const b of document.querySelectorAll('button'))if(!['pilotPause','pilotPauseAll','ackNews','ackAlerts'].includes(b.id)&&b.className!=='overview-pause'&&!b.disabled){changed.push(b);b.disabled=true;}$('target').disabled=true;try{await fn();}catch(e){tell(e.message||'Operación no disponible');}finally{busy=false;for(const b of changed)b.disabled=false;$('target').disabled=false;}};}
 function settings(){return {alias:chosen,text:$('message').value,expected:$('expected').value,cfg:CMF4.config(JSON.parse($('cfg').value)),explicit:true};}
+async function saveSettings(v){
+ const r=selected();if(!r)return {status:'DESTINO NO REGISTRADO'};
+ if(CMF4.draftNeedsReview({baseRevision:draftBase},r)&&!confirm('El borrador corresponde a ajustes anteriores. ¿Usar los valores visibles en lugar de los ajustes guardados? Si cancelás, se conserva el borrador.'))return {status:'BORRADOR CONSERVADO; NO SE GUARDÓ NI ENVIÓ'};
+ const out=await call('saveTarget',{...v,...(typeof r.revision==='string'?{expectedRevision:r.revision}:{})});
+ if(out.status==='AJUSTES GUARDADOS'&&typeof out.revision==='string'){draftBase=out.revision;r.revision=out.revision;keep();}
+ return out;
+}
 function automaticSettings(){const d=$('delay').value.trim(),l=$('limit').value.trim();const auto={delayMs:Math.round(Number(d)*1000),limit:Number(l),periodic:CMF4.periodicFields($('periodEvery').value,$('periodMessage').value)};if(!d||!l||!CMF4.validAuto(auto)||Number(d)<0)throw Error('Revisá demora, cantidad de continuaciones y mensaje periódico.');return auto;}
 $('seedMessage').oninput=keep;$('delay').oninput=keep;$('limit').oninput=keep;$('periodEvery').oninput=keep;$('periodMessage').oninput=keep;$('message').oninput=keep;$('expected').onchange=keep;$('cfg').oninput=keep;
 function requireTarget(){if(!selected())throw Error('Seleccioná un destino.');return chosen;}
@@ -30,7 +37,7 @@ async function renameRow(row,name){
 async function removeRow(row){
  if(!confirm('¿Quitar «'+row.alias+'» del monitor? No elimina el chat de ChatGPT. Los informes y entregas inciertas se conservan.'))return;
  keep();const r=await call('forgetTarget',{alias:row.alias,chat:row.chat,explicit:true});
- if(r.status==='ACCESO RETIRADO'){cardNames.delete(row.chat);cardExpanded.delete(row.chat);localRemove(draftKey(row.chat));if(localRead(selectionKey)===row.chat)localRemove(selectionKey);await load('');await refreshPilot();}
+ if(r.status==='ACCESO RETIRADO'){cardNames.delete(row.chat);cardExpanded.delete(row.chat);if(localRead(selectionKey)===row.chat)localRemove(selectionKey);await load('');await refreshPilot();}
  tell(r.status);
 }
 function resumeAdvice(state,session){
@@ -135,7 +142,7 @@ async function refreshOverview(){
      replace.onclick=lock(async()=>{const next=candidates.find(x=>x.chat===successor.value);if(!next)throw Error('Elegí la conversación nueva.');
       if(!confirm('¿Reemplazar «'+row.alias+'» por «'+next.alias+'»? Se conservará el historial anterior y se copiarán mensaje, demora y límite guardados. No se iniciará ninguna sesión.'))return;
       keep();const r=await call('replaceProjectChat',{alias:row.alias,chat:row.chat,newAlias:next.alias,newChat:next.chat,inherit:true,explicit:true});
-      if(r.status==='CONVERSACIÓN REEMPLAZADA'){localRemove(draftKey(next.chat));localRemove(draftKey(row.chat));cardNames.delete(row.chat);cardExpanded.delete(row.chat);await load(next.alias);await refreshPilot();}
+      if(r.status==='CONVERSACIÓN REEMPLAZADA'){cardNames.delete(row.chat);cardExpanded.delete(row.chat);await load(next.alias);await refreshPilot();}
       tell(r.status);
      });
      management.append(successor);management.append(replace);
@@ -154,7 +161,7 @@ $('overviewRefresh').onclick=()=>refreshOverview();
 chrome.storage.onChanged?.addListener((changes,area)=>{if(!['local','session'].includes(area)||!Object.keys(changes).some(k=>k==='cmF4Targets'||k==='cmF4Preferences'||k==='cmF8Projects'||k==='cmF8AlertsRead'||k==='cmF8NewsRead'||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))return;if(overviewTimer!==null)return;overviewTimer=setTimeout(()=>{overviewTimer=null;if(!busy&&!document.activeElement?.closest?.('.card-management'))refreshOverview();},750);});
 $('register').onclick=lock(async()=>{tell('Registrando chat…');keep();const [tab]=await chrome.tabs.query({active:true,currentWindow:true});const route=CMF4.route(tab?.url);if(!route)throw Error('Abrí un chat existente de ChatGPT.');const prior=rows.find(r=>r.chat===route.chat);const alias=$('alias').value.trim()||prior?.alias||'';if(!CMF4.validAlias(alias))throw Error('Ingresá un nombre sin saltos de línea ni caracteres de control.');if(prior&&prior.alias!==alias)throw Error('Este chat ya tiene el alias '+prior.alias+'. Usá ese nombre para reconectarlo.');$('alias').value=alias;const r=await call('registerTarget',{alias,tabId:tab.id,url:tab.url,explicit:true});tell(r.status||'No se confirmó el registro.');if(r.status==='REGISTRADA'){await load(alias);tell('Destino registrado: '+alias);await refreshOverview();}});
 $('rename').onclick=lock(async()=>{requireTarget();await renameRow(selected(),$('renameName').value.trim());});
-$('send').onclick=lock(async()=>{requireTarget();keep();const v=settings();const saved=await call('saveTarget',v);if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);renderReport(await call('sendTarget',v));});
+$('send').onclick=lock(async()=>{requireTarget();keep();const v=settings();const saved=await saveSettings(v);if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);renderReport(await call('sendTarget',v));});
 async function refreshPilot(){const r=await call('pilotStatus');const sessions=(r.sessions||[]).filter(p=>p.alias||p.chat);$('pilotStatus').textContent=sessions.length?sessions.map(p=>(p.alias||p.chat)+' · '+p.status+' · '+(p.attempt||0)+'/'+(p.limit||'—')+(p.reason?' · '+p.reason:'')).join('\n'):'Sin sesiones';await refreshOverview();}
 $('seedProtocol').onclick=lock(async()=>{const initial=$('seedMessage').value;$('seedMessage').value=CMF4.withProtocolV2(initial);keep();tell('Protocolo añadido a la respuesta inicial. Revisala antes de iniciar.');});
 $('pilotStart').onclick=lock(async()=>{
@@ -163,7 +170,7 @@ $('pilotStart').onclick=lock(async()=>{
  const summary=plan.budget==='balance'?'Saldo transferido: '+plan.total+' mensajes.':'Nuevo envío inicial + '+plan.fields.auto.limit+' continuaciones.';
  if(!confirm('Confirmá que revisaste el chat y resolviste cualquier intervención pendiente. '+summary+' Primer mensaje: '+CMF4.cleanMessage(plan.first)+(plan.fields.auto?.periodic?' Mensaje alternativo cada '+plan.fields.auto.periodic.every+' continuaciones: '+plan.fields.auto.periodic.message:'')+(plan.version===2?' WAITING: reconsulta tras 1 y 5 min; al tercero pide intervención.':' Protocolo personalizado legado: WAITING detiene la sesión.')))return;
  $('message').value=plan.recurring;keep();
- const saved=await call('saveTarget',{...v,text:plan.recurring});if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);
+ const saved=await saveSettings({...v,text:plan.recurring});if(saved.status!=='AJUSTES GUARDADOS')return renderReport(saved);
  const result=await call(plan.kind,{...v,...plan.fields});renderReport(result);
  if(result.job&&result.report?.active){$('seedMessage').value='';keep();}
  await refreshPilot();
@@ -174,7 +181,7 @@ $('observe').onclick=lock(async()=>{requireTarget();keep();const v=settings();re
 $('refresh').onclick=lock(async()=>{requireTarget();renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
 $('stop').onclick=lock(async()=>{requireTarget();renderReport(await call('stopTarget',{alias:chosen}));});
 $('reconcile').onclick=lock(async()=>{requireTarget();if(confirm('Confirmá que revisaste el chat original y que no hay un envío en curso. Esto no reenvía nada.')){renderReport(await call('reconcileTarget',{alias:chosen,humanVerified:true}));await refreshReview();}});
-$('save').onclick=lock(async()=>{requireTarget();keep();const r=await call('saveTarget',{...settings(),auto:automaticSettings()});tell(r.status);await refreshPilot();});
+$('save').onclick=lock(async()=>{requireTarget();keep();const r=await saveSettings({...settings(),auto:automaticSettings()});tell(r.status);await refreshPilot();});
 $('forget').onclick=lock(async()=>{requireTarget();await removeRow(selected());});
 $('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');tell((await call('openTarget',{alias:r.alias,chat:r.chat,explicit:true})).status);});
 $('latest').onclick=lock(async()=>{requireTarget();renderReport(await call('latestTarget',{alias:chosen}));});
