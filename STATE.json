@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
+  "task": "H0.12.E13.F12.F9.0150.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -331,13 +331,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
-    "description": "Integrar saldo y recepción voluntaria manual con identidad local; adaptar worker con reserva atómica, envío único o piloto con saldo sin repetir bootstrap; diagnóstico acotado del fixture de segunda vista. Sin permisos nuevos, extracción ni creación automática real.",
+    "task": "H0.12.E13.F12.F9.0150.CI",
+    "description": "Contrastar CI 0.15.0 y añadir casos de saldo 1/0, fallo de storage/conciliación y UI; evaluar canal F9 con decisión de infraestructura, no ampliar permisos ni tocar host real.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Proyección y reserva reproducibles, un solo saldo, sin duplicar seed, autoridad explícita, regresiones de 0.14.0 intactas."
+    "acceptance": "Saldo no reseteado, seed siguiente contabilizado, no duplicado, recuperación segura y regresiones positivas."
   },
-  "last_confirmed_base": "dd7509a1a95ad0ed016ba60d88b1841352491bf3",
-  "last_change": "Contrato saldo/transporte 68 aserciones V8. Adapter asistido pendiente; sin permisos nuevos.",
+  "last_confirmed_base": "ec912dd925028e63155d1415e96cf4aed3a0cbc2",
+  "last_change": "0.15.0 candidata saldo asistido preparada; CI pendiente y canal F9 requiere evaluación/decisión.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -419,12 +419,12 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
+      "next": "H0.12.E13.F12.F9.0150.CI",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
+      "next": "H0.12.E13.F9.CHANNEL_DECISION",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
       "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     }

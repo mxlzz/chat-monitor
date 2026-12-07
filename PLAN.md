@@ -225,3 +225,5 @@ F12/F9: CI contrato 199 positivas, UI native fallo arranque; corregido fixture. 
 F12/F9: 0.14.0 asistida publicada, CI de producto 16/16; prototipo separado boot segunda vista pendiente. Continuar contrato saldo/seed y transporte voluntario; aceptación real de versión en paralelo.
 
 F12/F9: contrato de saldo compatible con semántica 0.14.0 y transporte voluntario privado contrastados; siguiente adapter asistido local, canal privado automatizado condicionado a decisión/permisos.
+
+F12: candidata 0.15.0 transfiere saldo explícito por journal y reserva receipt con job; validar casos límite y conciliación antes de publicar. F9 transporte privado condicionado a autorización.
