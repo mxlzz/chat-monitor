@@ -240,3 +240,5 @@ F7: 0.15.1 publicada, CI 18/18 y ZIP 17/17. Semántica WAITING explícita en amb
 0.16.0 publicada, CI 19/19 y ZIP 17/17; sustitución cada N continuaciones con prioridad WAITING, por chat, aplicada a próxima sesión. Aceptación real pendiente. Retomar F12/F9.
 
 F7/F9: sustituir Revisar duplicado por Reanudar; candidata 0.16.1 pendiente CI, retomar F12/F9.
+
+F7/F9: 0.16.1 publicada, Reanudar sustituye Revisar; CI 20/20, ZIP 17/17. Retomar F12/F9.
