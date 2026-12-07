@@ -213,7 +213,12 @@ async function inboxView(){
  for(const item of data[indexKey]||[]){const j=data[jobKey(item.id)];if(j?.chat)latest.set(j.chat,j.id);}
  const candidates=alerts.filter(a=>['INTERVENCION','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','REVIEW'].includes(a.kind)&&a.job&&latest.get(a.chat)===a.job&&data[reportKey(a.job)]?.active===false).map(a=>({...a,...rowIdentity(data,prefs,a.chat)}));
  const records=Array.isArray(data[inboxKey])?data[inboxKey]:[];
- return {candidates,entries:records.map(r=>({...r,current:candidates.some(a=>a.chat===r.chat&&a.job===r.job&&a.signature===r.signature&&a.lineId===r.lineId),alias:Object.entries(prefs).find(([,v])=>v.chat===r.chat)?.[0]??r.alias}))};
+ return {candidates,entries:records.map(r=>{
+  const report=r.responseJob?data[reportKey(r.responseJob)]:null;
+  const responseState=!r.responseJob?'pending':!report?'uncertain':report.active?'sending':report.delivery==='MARKER_RECEIVED'?'delivered':report.delivery==='NOT_SENT'?'not-sent':report.delivery==='RECONCILED'?'reconciled':'uncertain';
+  const current=candidates.some(a=>a.chat===r.chat&&a.job===r.job&&a.signature===r.signature&&a.lineId===r.lineId);
+  return {...r,current,responseState,alias:Object.entries(prefs).find(([,v])=>v.chat===r.chat)?.[0]??r.alias};
+ })};
 }
 async function saveInbox(m){
  if(m.explicit!==true||!validChat(m.chat)||typeof m.signature!=='string'||typeof m.job!=='string'||typeof m.summary!=='string'||!m.summary.trim()||typeof m.reply!=='string'||!m.reply.trim()||!['normal','critical','unknown'].includes(m.severity))return err('SOLICITUD LOCAL INVÁLIDA');
@@ -592,15 +597,21 @@ async function dispatch(m,pilot=null){
   // Manual observation remains available, but must not erase a pending send latch.
   if(m.type==='send'){if(!registered||m.explicit!==true)return err('ORDEN NO AUTORIZADA');const latch=await get('cm046-latch-'+tab.id);if(latch){const lj=await get(jobKey(latch));if(!lj||lj.chat===registered.chat){const lr=await get(reportKey(latch));if(!lr||lr.active||uncertain.includes(lr.delivery))return err('ENTREGA ANTERIOR INCIERTA; REVISÁ Y CONCILIÁ');}}}
   j={tabId:tab.id,id:CMF4.id('OBS'),challenge:CMF4.id('SYNTH'),protocolVersion:CMF4.protocolVersion(m.text),expected:m.expected,cfg:CMF4.config(m.cfg||{}),mode:m.type,chat:CMF4.route(tab.url).chat,date:new Date().toISOString(),documentId:registered?.documentId||null};
-  let balanceFailure=false;
-  const initial={...err('PREPARADA'),active:true,delivery:m.type==='send'?'RESERVED':'MANUAL'};const reserved=await indexTxn(async()=>{const idx=await get(indexKey)||[];if(m.type==='send'&&j.chat){for(const item of idx){if(item.mode!=='send')continue;const prior=await get(jobKey(item.id));if(prior?.chat!==j.chat)continue;const pr=await get(reportKey(item.id));if(!pr||pr.active||uncertain.includes(pr.delivery))return false;}}let balanceWrite={};if(m.handoffId!==undefined){
+  let balanceFailure=false,inboxFailure=false;
+  const initial={...err('PREPARADA'),active:true,delivery:m.type==='send'?'RESERVED':'MANUAL'};const reserved=await indexTxn(async()=>{const idx=await get(indexKey)||[];if(m.type==='send'&&j.chat){for(const item of idx){if(item.mode!=='send')continue;const prior=await get(jobKey(item.id));if(prior?.chat!==j.chat)continue;const pr=await get(reportKey(item.id));if(!pr||pr.active||uncertain.includes(pr.delivery))return false;}}let inboxWrite={};if(m.inboxId!==undefined){
+   const view=await inboxView(),q=view.entries.find(x=>x.id===m.inboxId);
+   if(m.type!=='send'||pilot||m.explicit!==true||!q||!q.current||q.responseJob||q.chat!==j.chat||q.alias!==m.alias||m.text!==CMF4.withProtocolV2(q.reply)||m.inboxSignature!==q.signature){inboxFailure=true;return false;}
+   const records=await get(inboxKey)||[];
+   inboxWrite={[inboxKey]:records.map(x=>x.id===q.id?{...x,responseJob:j.id,responseDate:j.date}:x)};
+  }
+  let balanceWrite={};if(m.handoffId!==undefined){
    const prefs=await get(prefsKey)||{},v=prefs[m.alias],h=v?.handoffBalance;
    if(m.type!=='send'||v?.chat!==j.chat||h?.id!==m.handoffId||h.status!=='available'||!Number.isSafeInteger(h.remaining)||h.remaining<1||(!pilot&&h.remaining!==1)||(pilot&&(pilot.attempt!==0||h.remaining<2))){balanceFailure=true;return false;}
    if(pilot){const p=await currentPilot(j.chat);if(p?.token!==pilot.token||p.limit!==h.remaining-1){balanceFailure=true;return false;}}
    // The receipt and reserved job share a single durable storage transaction.
    balanceWrite={[prefsKey]:{...prefs,[m.alias]:{...v,handoffBalance:{...h,status:'reserved',remaining:0,reservedMessages:h.remaining,job:j.id,...(pilot?{pilotToken:pilot.token}:{})}}}};
   }
-  let pilotWrite={};if(pilot){const rec=await pilotReservation(pilot,j,registered);if(!rec)return false;pilotWrite={[pilotKey(j.chat)]:rec};pilot={...pilot,limit:rec.limit,delayMs:rec.delayMs,protocolVersion:rec.protocolVersion??1,waitStreak:rec.waitStreak??0};}await db.set({...balanceWrite,...pilotWrite,[tabKey(tab.id)]:j.id,[jobKey(j.id)]:j,[reportKey(j.id)]:initial,[indexKey]:[...idx,{id:j.id,date:j.date,expected:j.expected,mode:j.mode}],...(m.type==='send'?{['cm046-latch-'+tab.id]:j.id}:{})});return true;});if(!reserved)return err(balanceFailure?'SALDO CAMBIÓ O YA FUE RESERVADO':'ESTE CHAT YA TIENE UNA PRUEBA ACTIVA O INCIERTA; REVISÁ SU INFORME');
+  let pilotWrite={};if(pilot){const rec=await pilotReservation(pilot,j,registered);if(!rec)return false;pilotWrite={[pilotKey(j.chat)]:rec};pilot={...pilot,limit:rec.limit,delayMs:rec.delayMs,protocolVersion:rec.protocolVersion??1,waitStreak:rec.waitStreak??0};}await db.set({...inboxWrite,...balanceWrite,...pilotWrite,[tabKey(tab.id)]:j.id,[jobKey(j.id)]:j,[reportKey(j.id)]:initial,[indexKey]:[...idx,{id:j.id,date:j.date,expected:j.expected,mode:j.mode}],...(m.type==='send'?{['cm046-latch-'+tab.id]:j.id}:{})});return true;});if(!reserved)return err(inboxFailure?'SOLICITUD CAMBIÓ O YA TIENE UNA RESPUESTA REGISTRADA':balanceFailure?'SALDO CAMBIÓ O YA FUE RESERVADO':'ESTE CHAT YA TIENE UNA PRUEBA ACTIVA O INCIERTA; REVISÁ SU INFORME');
   try{const out=await inject(tab,j,'start',{...j,text:m.type==='send'?m.text:undefined,...(pilot?{pilot:{token:pilot.token,attempt:pilot.attempt,source:pilot.source,limit:pilot.limit,delayMs:pilot.delayMs,protocolVersion:pilot.protocolVersion,waitStreak:pilot.waitStreak}}:{})});if(!out.active){const saved=await get(reportKey(j.id));if(!saved||saved.active)await archive(j,{...out,delivery:out.delivery||'UNCERTAIN'});}return {job:j,report:out};}catch{const saved=await get(reportKey(j.id));return {job:j,report:{...saved,status:'NO SE PUDO CONFIRMAR EL ARRANQUE; CONSULTÁ RESULTADO',active:false}};}
  }finally{locks.delete(tab.id);}
 }

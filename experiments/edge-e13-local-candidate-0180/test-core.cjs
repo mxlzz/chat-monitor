@@ -444,6 +444,26 @@ async function verify(profiles,engine,worker){
  await Promise.all([dispatch(request),commandListener('focus-monitor-panel')]);ok(createdTabs.length===before+1&&createdTabs.at(-1).url===url&&focusedTabs.at(-1).id===1000,'concurrent commands create once');
  await commandListener('unrelated');ok(createdTabs.length===before+1&&starts.length===startsBefore,'navigation does not inject or send');
  }
+ {
+ const chat='INBOXREPLY';tabs.set(901,{id:901,url:'https://fixture.invalid/c/'+chat,doc:'D901',active:true});
+ ok((await reg(chat,901)).status==='REGISTRADA','inbox response target registered');
+ const seed=await send(chat,'Synthetic initial');finish(seed.job,'MARKER_RECEIVED','WAITING');
+ local['cm046-report-'+seed.job.id].match=true;local['cm046-report-'+seed.job.id].ambiguous=false;
+ local['cmF7Pilot-'+chat]={chat,alias:chat,job:seed.job.id,token:'INBOXTEST',active:false,phase:'PILOTO DETENIDO',reason:'RESULTADO GUARDADO'};
+ const a=(await dispatch({type:'listInbox'})).candidates.find(x=>x.chat===chat);
+ ok(!!a,'inbox candidate exact finished job');
+ const req=await dispatch({type:'saveInbox',explicit:true,chat,job:a.job,signature:a.signature,summary:'Synthetic request',reply:'  Synthetic exact reply  ',severity:'critical'});
+ const order={type:'sendTarget',alias:chat,chat,explicit:true,text:CMF4.withProtocolV2('  Synthetic exact reply  '),inboxId:req.id,inboxSignature:a.signature};
+ const before=starts.length;
+ ok(!(await dispatch({...order,text:CMF4.withProtocolV2('different')})).job&&starts.length===before,'changed text rejected');
+ ok(!(await dispatch({...order,inboxSignature:'old'})).job&&starts.length===before,'stale signature rejected');
+ const out=await dispatch(order);ok(out.job&&starts.length===before+1,'explicit exact response sends once in fixture');
+ let view=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id);
+ ok(view.responseJob===out.job.id&&view.responseState==='sending','response job durable and visible');
+ finish(out.job,'MARKER_RECEIVED','READY');view=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id);
+ ok(view.responseState==='delivered'&&!view.current,'correlated response historical');
+ ok(!(await dispatch(order)).job&&starts.length===before+1,'no duplicate request response');
+ }
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

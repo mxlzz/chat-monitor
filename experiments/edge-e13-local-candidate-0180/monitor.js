@@ -126,8 +126,14 @@ function renderInbox(){
  const key=$('activityFilter').value;options($('inboxTarget'),inbox.candidates.filter(a=>activityMatch(a,key)).map(a=>[inboxKeyFor(a),a.alias+' · '+labelMarker(a.kind)]),'Elegir turno…');
  const list=$('inboxRows');list.replaceChildren();
  for(const q of inbox.entries.filter(a=>activityMatch(a,key)).slice().reverse()){
-  const node=el('div',null,'event'),body=el('div');body.append(el('strong',q.alias+' · '+(q.severity==='critical'?'Crítica':q.severity==='normal'?'Normal':'Sin clasificar')),el('small',q.current?'Solicitud registrada · turno vigente en el monitor':'Histórica / turno cambiado'),el('p',q.summary),el('p',q.reply));
-  const open=el('button','Abrir chat');open.disabled=!rows.some(x=>x.chat===q.chat);open.onclick=()=>run(q.chat,()=>openChat(rows.find(r=>r.chat===q.chat)));node.append(body,open);list.append(node);
+  const node=el('div',null,'event'),body=el('div');body.append(el('strong',q.alias+' · '+(q.severity==='critical'?'Crítica':q.severity==='normal'?'Normal':'Sin clasificar')),el('small',q.responseState&&q.responseState!=='pending'?({sending:'Respuesta reservada / en curso',delivered:'Respuesta correlacionada',uncertain:'Entrega incierta; revisar chat','not-sent':'No enviada; revisar antes de una nueva orden',reconciled:'Entrega conciliada manualmente'}[q.responseState]||'Revisar respuesta'):(q.current?'Solicitud registrada · turno vigente en el monitor':'Histórica / turno cambiado')),el('p',q.summary),el('p',q.reply));
+  const open=el('button','Abrir chat');open.disabled=!rows.some(x=>x.chat===q.chat);open.onclick=()=>run(q.chat,()=>openChat(rows.find(r=>r.chat===q.chat)));const answer=el('button','Revisar y responder');const r=rows.find(x=>x.chat===q.chat);
+  answer.disabled=!q.current||!!q.responseJob||!r?.registered||r.pending>0||r.session?.active===true;
+  answer.onclick=()=>run(q.chat,async()=>{
+   if(!await confirmAction('Enviar una sola respuesta a «'+q.alias+'»? Confirmá que sigue correspondiendo a la solicitud actual.\n\n'+q.reply))return;
+   const live=rows.find(x=>x.chat===q.chat);if(!live||live.alias!==q.alias||!live.registered||live.pending>0||live.session?.active)throw Error('Revisá el estado actual');
+   await reply('sendTarget',live,{text:CMF4.withProtocolV2(q.reply),expected:'READY',cfg:CMF4.config(live.cfg||{}),inboxId:q.id,inboxSignature:q.signature});await loadActivity();
+  });node.append(body,open,answer);list.append(node);
  }
  if(!inbox.entries.some(a=>activityMatch(a,key)))list.append(el('p','No hay solicitudes locales registradas.'));
  $('inboxSave').disabled=!$('inboxTarget').value;
