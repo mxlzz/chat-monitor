@@ -244,3 +244,5 @@ F7/F9: sustituir Revisar duplicado por Reanudar; candidata 0.16.1 pendiente CI, 
 F7/F9: 0.16.1 publicada, Reanudar sustituye Revisar; CI 20/20, ZIP 17/17. Retomar F12/F9.
 
 F12/F9: 0.17.0 candidata recuperación explícita NOT_SENT, sucesiones de saldo y respuesta+reanudar en un flujo. CI pendiente, canal privado todavía no autorizado/configurado.
+
+F12/F9: 0.17.0 publicada, CI 21/21 y ZIP 17/17. Recuperación NOT_SENT, saldo sucesivo, respuesta+reanudar. F9: bandeja local de solicitudes voluntarias primero; transporte privado y permisos requieren decisión. F12: pruebas focalizadas de respuesta+saldo y conciliación posterior al seed, no automatizar creación nativa sin permiso.

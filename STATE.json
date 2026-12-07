@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.0170.CI",
+  "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -224,7 +224,10 @@
     "H0.12.E13.F13.0160.CI",
     "H0.12.E13.F13.0160.RELEASE",
     "H0.12.E13.F7.0161.CI",
-    "H0.12.E13.F7.0161.RELEASE"
+    "H0.12.E13.F7.0161.RELEASE",
+    "H0.12.E13.F12.F9.0170.CI",
+    "H0.12.E13.F12.F9.0170.RELEASE",
+    "H0.12.E13.F9.CHANNEL_DECISION.RESEARCH"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -340,13 +343,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.0170.CI",
-    "description": "Contrastar CI 0.17.0, corregir regresiones, evaluar pruebas de recuperación y respuesta con saldo, decidir canal privado antes de publicación.",
-    "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Sin recuperación incierta ni duplicado, casos 0/1/sucesión y respuesta+reanudar verificados; regresiones positivas."
+    "task": "H0.12.E13.F9.F12.LOCAL_INBOX",
+    "description": "Integrar bandeja local de solicitudes voluntarias, importación explícita, correlación por destino/turno, dedupe, invalidación y vista de criticidad; contrastar pruebas focalizadas respuesta+saldo y conciliación posterior al seed. Sin nuevos permisos ni extracción; canal privado requiere decisión del titular.",
+    "expected_evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
+    "acceptance": "Solicitudes manuales se distinguen de estados operativos, no acción por payload obsoleto, duplicado o no verificado; respuesta explícita compatible con saldo y regresiones."
   },
-  "last_confirmed_base": "7f6cda1ecbdd9bac28d639961acfc8b6cb035889",
-  "last_change": "0.17.0 CI inicial fallo sintaxis fixture; corregido y nueva CI pendiente.",
+  "last_confirmed_base": "06c924e8265e5c8cbbb666414d349492531e03f6",
+  "last_change": "0.17.0 publicada: recuperación y respuesta+reanudar; CI 21/21, ZIP 17/17. Siguiente bandeja local y pruebas saldo; canal privado no autorizado.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -428,14 +431,14 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.0170.CI",
+      "next": "H0.12.E13.F9.F12.LOCAL_INBOX",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.0170.CI",
+      "next": "H0.12.E13.F9.F12.LOCAL_INBOX",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
-      "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
+      "scope": "Canal privado voluntario recomendado, configuración y acceso pendientes de decisión; bandeja local ejecutable."
     },
     "F13": {
       "status": "waiting",

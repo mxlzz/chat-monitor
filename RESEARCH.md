@@ -96,3 +96,5 @@ Alternativa F9 adicional: lectura informativa de STATE.json público existente, 
 F12/F9: prototipo asistido HTML/journal aislado preparado; mantener operación manual explícita y proyección de repo separada de autorización. Ver evidencia F12.
 
 F9/F12: modelo interoperable de saldo y sobre voluntario privado, fuentes oficiales de permisos/terms reconsultadas. Ver evidencia F12 y auditoría F9; no autorización de extracción ni creación automática establecida.
+
+F9: nueva comprobación de términos OpenAI y permisos finos GitHub; canal privado voluntario preferido, no configurado. Bandeja local con importación explícita como siguiente unidad verificable sin nuevas credenciales. Ver auditoría F9.
