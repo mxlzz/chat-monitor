@@ -202,9 +202,29 @@ async function alertList(){
   const reason=ended||(p.active?'SESSION_LOST':p.reason||'UNKNOWN');
   const kind=reason==='WAITING_ESCALATED'?'INTERVENCION':reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
   const signature=JSON.stringify([p.job,reason,kind]);
-  entries.push({chat:row.chat,alias,kind,reason,signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});
+  entries.push({chat:row.chat,alias,job:p.job,kind,reason,signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});
  }
  return {entries};
+}
+// Voluntary, local-only request inbox. Operational alerts are not authorization.
+const inboxKey='cmC3LocalInbox';
+async function inboxView(){
+ const alerts=(await alertList()).entries,data=await db.get(null),prefs=data[prefsKey]||{},latest=new Map();
+ for(const item of data[indexKey]||[]){const j=data[jobKey(item.id)];if(j?.chat)latest.set(j.chat,j.id);}
+ const candidates=alerts.filter(a=>['INTERVENCION','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','REVIEW'].includes(a.kind)&&a.job&&latest.get(a.chat)===a.job&&data[reportKey(a.job)]?.active===false).map(a=>({...a,...rowIdentity(data,prefs,a.chat)}));
+ const records=Array.isArray(data[inboxKey])?data[inboxKey]:[];
+ return {candidates,entries:records.map(r=>({...r,current:candidates.some(a=>a.chat===r.chat&&a.job===r.job&&a.signature===r.signature&&a.lineId===r.lineId),alias:Object.entries(prefs).find(([,v])=>v.chat===r.chat)?.[0]??r.alias}))};
+}
+async function saveInbox(m){
+ if(m.explicit!==true||!validChat(m.chat)||typeof m.signature!=='string'||typeof m.job!=='string'||typeof m.summary!=='string'||!m.summary.trim()||typeof m.reply!=='string'||!m.reply.trim()||!['normal','critical','unknown'].includes(m.severity))return err('SOLICITUD LOCAL INVÁLIDA');
+ return indexTxn(async()=>{
+  const view=await inboxView(),a=view.candidates.find(x=>x.chat===m.chat&&x.job===m.job&&x.signature===m.signature);
+  if(!a||!a.lineId)return err('SOLICITUD DESACTUALIZADA; REVISÁ EL TURNO ACTUAL');
+  if(view.entries.some(x=>x.chat===a.chat&&x.job===a.job&&x.signature===a.signature&&x.summary===m.summary&&x.reply===m.reply&&x.severity===m.severity))return err('SOLICITUD YA REGISTRADA');
+  const records=await get(inboxKey)||[];
+  const record={id:CMF4.id('REQUEST'),chat:a.chat,lineId:a.lineId,alias:a.alias,job:a.job,signature:a.signature,summary:m.summary,reply:m.reply,severity:m.severity,source:'manual-local',date:new Date().toISOString()};
+  await db.set({[inboxKey]:[...records,record]});return {...err('SOLICITUD GUARDADA LOCALMENTE; NO SE ENVIÓ NADA'),id:record.id};
+ });
 }
 async function acknowledgeAlerts(m){
  if(m.explicit!==true||!Array.isArray(m.entries))return err('LECTURA NO CONFIRMADA');
@@ -528,6 +548,8 @@ async function dispatch(m,pilot=null){
  if(m.type==='ackNews')return acknowledgeNews(m);
  if(m.type==='listAlerts'){refreshBadge();return alertList();}
  if(m.type==='ackAlerts')return acknowledgeAlerts(m);
+ if(m.type==='listInbox')return inboxView();
+ if(m.type==='saveInbox')return saveInbox(m);
  if(m.type==='reconnectTarget')return reconnectTarget(m);
  if(m.type==='reconnectAll')return reconnectAll(m);
  if(['openTarget','openNewTarget'].includes(m.type))return openTarget(m);

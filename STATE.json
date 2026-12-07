@@ -242,7 +242,8 @@
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.DRAFT_HISTORY_CI",
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.BUDGET",
     "H0.12.E13.CONSOLIDATION.C2.ADAPTER.RECOVERY_DRAFT",
-    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.RECOVERY_REPEATED"
+    "H0.12.E13.CONSOLIDATION.C2.ADAPTER.RECOVERY_REPEATED",
+    "H0.12.E13.CONSOLIDATION.C3.LOCAL_INBOX_RECORD"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -360,12 +361,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "Verificar CI y fixture MV3; resolver coexistencia de saldos durante relevo con elección explícita sin suma o pérdida silenciosa; continuar C3 en paralelo si CI no inicia, C4 consolidar CI.",
+    "description": "C3: validar UI bandeja, enlace de respuesta manual con solicitud vigente y reserva atómica, sin aprobación automática; C2 saldos múltiples; resolver runner MV3 con Chromium compatible; C4 simplificación CI.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "a60fe03fab264508b897d8c9a40b88d4ccded869",
-  "last_change": "CI startup_failure 0 jobs; journal repetido corregido; 80 storage y 332 core positivas; fixture MV3 preparado no ejecutado.",
+  "last_confirmed_base": "3c18b271e6411ea58537d87ea9da6dfa1e93e1d7",
+  "last_change": "CI 22/23, native y layout positivas, MV3 bloqueado antes de pruebas; C3 registro local voluntario integrado; 340 core positivas.",
   "updated_at": "2026-12-07",
   "parallel_tracks": {
     "F1": {

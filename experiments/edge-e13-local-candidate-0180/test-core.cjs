@@ -312,9 +312,21 @@ async function verify(profiles,engine,worker){
  local['cmF7Pilot-I']={chat:'I',alias:'I',job:alertJob,token:'TESTTOKEN',active:false,phase:'PILOTO DETENIDO',reason:'RESULTADO GUARDADO'};
  let alerts=(await dispatch({type:'listAlerts'})).entries;const alert=alerts.find(x=>x.chat==='I');
  ok(alert?.kind==='WAITING'&&!alert.read,'non-ready stopped alert');
+ const inboxIndex=local.cm046Index;local.cm046Index=[...inboxIndex,{id:alertJob,mode:'send',date:'2026-01-01'}];local['cm046-job-'+alertJob]={id:alertJob,chat:'I',mode:'send',date:'2026-01-01'};
+ const req={type:'saveInbox',explicit:true,chat:'I',job:alertJob,signature:alert.signature,summary:'Synthetic choice',reply:'Synthetic response',severity:'normal'};
+ ok((await dispatch({type:'listInbox'})).candidates.some(x=>x.chat==='I'&&x.job===alertJob),'current local inbox candidate');
+ ok((await dispatch({...req,explicit:false})).status.includes('INVÁLIDA'),'no implicit request');
+ ok((await dispatch({...req,signature:'old'})).status.includes('DESACTUALIZADA'),'reject stale alert');
+ const registeredRequest=await dispatch(req);ok(registeredRequest.id&&local.cmC3LocalInbox.length===1,'local voluntary registration');
+ ok((await dispatch(req)).status==='SOLICITUD YA REGISTRADA','identical request deduplicated');
+ ok((await dispatch({type:'listInbox'})).entries.find(x=>x.id===registeredRequest.id).current,'current request correlated');
+
  ok((await dispatch({type:'ackAlerts',entries:[alert],explicit:true})).count===1&&(await dispatch({type:'listAlerts'})).entries.find(x=>x.chat==='I').read,'alert acknowledgment');
+ ok((await dispatch({type:'listInbox'})).entries.find(x=>x.id===registeredRequest.id).current,'acknowledgment does not resolve request');
  local['cmF7Pilot-I'].reason='LIMIT';alerts=(await dispatch({type:'listAlerts'})).entries;
  ok(alerts.find(x=>x.chat==='I').kind==='LIMIT'&&!alerts.find(x=>x.chat==='I').read,'new stop reason unread');
+ ok(!(await dispatch({type:'listInbox'})).entries.find(x=>x.id===registeredRequest.id).current,'changed turn becomes historical, not deleted');
+ local.cm046Index=inboxIndex;delete local['cm046-job-'+alertJob];
  local['cmF7Pilot-I'].reason='PAUSED';ok(!(await dispatch({type:'listAlerts'})).entries.some(x=>x.chat==='I'),'manual pause not noisy');
  local['cmF7Pilot-I'].reason=null;local['cmF7Pilot-I'].active=true;local['cmF7Pilot-I'].phase='WATCHING';
  ok((await dispatch({type:'listAlerts'})).entries.find(x=>x.chat==='I').kind==='DISCONNECTED','lost session capability visible');
