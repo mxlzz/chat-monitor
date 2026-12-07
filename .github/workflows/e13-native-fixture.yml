@@ -18,6 +18,7 @@ on:
       - 'experiments/edge-e13-local-candidate-0140/**'
       - 'experiments/edge-e13-local-candidate-0150/**'
       - 'experiments/edge-e13-local-candidate-0151/**'
+      - 'experiments/edge-e13-local-candidate-0160/**'
       - '.github/workflows/e13-native-fixture.yml'
 permissions: {}
 jobs:
@@ -278,6 +279,31 @@ jobs:
         run: |
           cd experiments/edge-e13-local-candidate-0151
           node --check profiles.js
+          node --check popup.js
+          node test-core.cjs
+          node test-audio.cjs
+          node test-history.cjs
+          node test-popup.cjs
+          CHROME_BIN=google-chrome node test-native.cjs
+          CHROME_BIN=google-chrome node test-monitor.cjs
+
+  candidate-0160:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public commit (no credentials)
+        run: |
+          git init .
+          git remote add origin https://github.com/mxlzz/chat-monitor.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Candidate checks
+        run: |
+          cd experiments/edge-e13-local-candidate-0160
+          node --check profiles.js
+          node --check worker.js
+          node --check monitor.js
           node --check popup.js
           node test-core.cjs
           node test-audio.cjs
