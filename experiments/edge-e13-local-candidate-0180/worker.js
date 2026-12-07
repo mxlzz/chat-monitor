@@ -243,6 +243,17 @@ async function saveInbox(m){
   await db.set({[inboxKey]:[...records,record]});return {...err('SOLICITUD GUARDADA LOCALMENTE; NO SE ENVIÓ NADA'),id:record.id};
  });
 }
+async function archiveInbox(m){
+ if(m.explicit!==true||typeof m.id!=='string'||typeof m.archived!=='boolean')return err('CAMBIO DE SOLICITUD NO CONFIRMADO');
+ return indexTxn(async()=>{
+  const view=await inboxView(),q=view.entries.find(x=>x.id===m.id);
+  if(!q||q.signature!==m.signature)return err('SOLICITUD CAMBIÓ; ACTUALIZÁ');
+  if(m.archived&&(q.responseState==='sending'||q.responseState==='uncertain'))return err('REVISÁ LA ENTREGA ANTES DE ARCHIVAR');
+  const records=await get(inboxKey)||[];
+  await db.set({[inboxKey]:records.map(x=>x.id===q.id?{...x,archived:m.archived}:x)});
+  return {status:m.archived?'SOLICITUD ARCHIVADA; HISTORIAL CONSERVADO':'SOLICITUD RESTAURADA',archived:m.archived};
+ });
+}
 async function acknowledgeAlerts(m){
  if(m.explicit!==true||!Array.isArray(m.entries))return err('LECTURA NO CONFIRMADA');
  return indexTxn(async()=>{const actual=(await alertList()).entries,read={...await get(alertsReadKey)||{}};let count=0;
@@ -569,6 +580,7 @@ async function dispatch(m,pilot=null){
  if(m.type==='notificationMode')return {mode:await notificationMode()};
  if(m.type==='saveNotificationMode'){if(m.explicit!==true||!['all','critical'].includes(m.mode))return err('PREFERENCIA NO CONFIRMADA');await db.set({[notificationModeKey]:m.mode});refreshBadge();return {mode:m.mode,status:'PREFERENCIA DE AVISOS GUARDADA'};}
  if(m.type==='saveInbox')return saveInbox(m);
+ if(m.type==='archiveInbox')return archiveInbox(m);
  if(m.type==='reconnectTarget')return reconnectTarget(m);
  if(m.type==='reconnectAll')return reconnectAll(m);
  if(['openTarget','openNewTarget'].includes(m.type))return openTarget(m);
@@ -614,13 +626,13 @@ async function dispatch(m,pilot=null){
   let balanceFailure=false,inboxFailure=false;
   const initial={...err('PREPARADA'),active:true,delivery:m.type==='send'?'RESERVED':'MANUAL'};const reserved=await indexTxn(async()=>{const idx=await get(indexKey)||[];if(m.type==='send'&&j.chat){for(const item of idx){if(item.mode!=='send')continue;const prior=await get(jobKey(item.id));if(prior?.chat!==j.chat)continue;const pr=await get(reportKey(item.id));if(!pr||pr.active||uncertain.includes(pr.delivery))return false;}}let inboxWrite={};if(m.inboxId!==undefined){
    const view=await inboxView(),q=view.entries.find(x=>x.id===m.inboxId);
-   if(m.type!=='send'||(pilot&&pilot.attempt!==0)||m.explicit!==true||!q||!q.current||q.responseJob||q.chat!==j.chat||q.alias!==m.alias||m.text!==CMF4.withProtocolV2(q.reply)||m.inboxSignature!==q.signature){inboxFailure=true;return false;}
+   if(m.type!=='send'||(pilot&&pilot.attempt!==0)||m.explicit!==true||!q||!q.current||q.archived===true||q.responseJob||q.chat!==j.chat||q.alias!==m.alias||m.text!==CMF4.withProtocolV2(q.reply)||m.inboxSignature!==q.signature){inboxFailure=true;return false;}
    const records=await get(inboxKey)||[];
    inboxWrite={[inboxKey]:records.map(x=>x.id===q.id?{...x,responseJob:j.id,responseDate:j.date}:x)};
   }
   let balanceWrite={};if(m.handoffId!==undefined){
    const prefs=await get(prefsKey)||{},v=prefs[m.alias],h=v?.handoffBalance;
-   if(m.type!=='send'||v?.chat!==j.chat||h?.id!==m.handoffId||h.status!=='available'||!Number.isSafeInteger(h.remaining)||h.remaining<1||(!pilot&&h.remaining!==1)||(pilot&&(pilot.attempt!==0||h.remaining<2))){balanceFailure=true;return false;}
+   if(m.type!=='send'||v?.chat!==j.chat||h?.id!==m.handoffId||h.status!=='available'||!Number.isSafeInteger(h.remaining)||h.remaining<1||(m.expectedRemaining!==undefined&&m.expectedRemaining!==h.remaining)||(!pilot&&h.remaining!==1)||(pilot&&(pilot.attempt!==0||h.remaining<2))){balanceFailure=true;return false;}
    if(pilot){const p=await currentPilot(j.chat);if(p?.token!==pilot.token||p.limit!==h.remaining-1){balanceFailure=true;return false;}}
    // The receipt and reserved job share a single durable storage transaction.
    balanceWrite={[prefsKey]:{...prefs,[m.alias]:{...v,handoffBalance:{...h,status:'reserved',remaining:0,reservedMessages:h.remaining,job:j.id,...(pilot?{pilotToken:pilot.token}:{})}}}};
@@ -673,7 +685,7 @@ async function pauseAll(m){
 }
 function validTemplate(text){return typeof text==='string'&&text.trim()&&(CMF4.fullV2Template(text)||text.includes('[[CM:READY:{{CM_NONCE}}]]'));}
 async function startPilot(m,epoch){
- if(m.handoffId!==undefined){const prefs=await get(prefsKey)||{},v=prefs[m.alias],h=v?.handoffBalance;if(v?.chat!==m.chat||h?.id!==m.handoffId||h.status!=='available'||!Number.isSafeInteger(h.remaining)||h.remaining<2)return err('SALDO NO DISPONIBLE');m={...m,auto:{...m.auto,delayMs:m.auto?.delayMs,limit:h.remaining-1}};}
+ if(m.handoffId!==undefined){const prefs=await get(prefsKey)||{},v=prefs[m.alias],h=v?.handoffBalance;if(v?.chat!==m.chat||h?.id!==m.handoffId||h.status!=='available'||!Number.isSafeInteger(h.remaining)||h.remaining<2||(m.expectedRemaining!==undefined&&m.expectedRemaining!==h.remaining))return err('SALDO NO DISPONIBLE');m={...m,auto:{...m.auto,delayMs:m.auto?.delayMs,limit:h.remaining-1}};}
  if(!unchanged(m.chat,epoch))return err('PILOTO PAUSADO');
  if(m.explicit!==true||m.supervised!==true||!validAlias(m.alias)||!validTemplate(m.text)||(m.seedText!==undefined&&(!validTemplate(m.seedText)||CMF4.protocolVersion(m.seedText)!==CMF4.protocolVersion(m.text)))||!CMF4.validAuto(m.auto))return err('PILOTO NO AUTORIZADO O FALTA MARCADOR');
  const old=await currentPilot(m.chat);if(old&&await enabledPilot(old)){const ended=await endedReport(old);if(!ended)return err('YA HAY UN PILOTO ACTIVO');await stopPilotRecord(m.chat,old.token,ended);}
@@ -687,7 +699,7 @@ async function startPilot(m,epoch){
   if(m.handoffId!==undefined&&(h?.id!==m.handoffId||h.status!=='available'||h.remaining!==p.limit+1))return false;
   if(m.inboxId!==undefined){
    const view=await inboxView(),q=view.entries.find(x=>x.id===m.inboxId),a=view.candidates.find(x=>x.chat===p.chat&&x.job===q?.job&&x.signature===q?.signature);
-   if(!q?.current||q.responseJob||q.chat!==p.chat||q.alias!==m.alias||q.signature!==m.inboxSignature||CMF4.sessionMessage(m.seedText??m.text,0)!==CMF4.withProtocolV2(q.reply)||!a)return false;
+   if(!q?.current||q.archived===true||q.responseJob||q.chat!==p.chat||q.alias!==m.alias||q.signature!==m.inboxSignature||CMF4.sessionMessage(m.seedText??m.text,0)!==CMF4.withProtocolV2(q.reply)||!a)return false;
    p.inboxSource={job:q.job,signature:q.signature,lineId:q.lineId,kind:a.kind,report:JSON.stringify(data[reportKey(q.job)])};
   }
   let preserve={};
@@ -699,7 +711,7 @@ async function startPilot(m,epoch){
  if(!prepared)return err('ESTE CHAT TIENE UNA ORDEN PENDIENTE O CAMBIÓ EL SALDO; REVISÁ EL INFORME');
  await chrome.storage.session.set({[pilotSession(p.chat)]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});
  if(!unchanged(p.chat,epoch)||!await enabledPilot(p)){await stopPilotRecord(p.chat,token,'PAUSE_DURING_START');return err('PILOTO PAUSADO');}
- const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:CMF4.sessionMessage(m.seedText??p.message,0),expected:'READY',cfg:p.cfg,explicit:true,...(m.handoffId!==undefined?{handoffId:m.handoffId}:{}),...(m.inboxId!==undefined?{inboxId:m.inboxId,inboxSignature:m.inboxSignature}:{})},{token,attempt:0,source:''});
+ const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:CMF4.sessionMessage(m.seedText??p.message,0),expected:'READY',cfg:p.cfg,explicit:true,...(m.handoffId!==undefined?{handoffId:m.handoffId,expectedRemaining:m.expectedRemaining}:{}),...(m.inboxId!==undefined?{inboxId:m.inboxId,inboxSignature:m.inboxSignature}:{})},{token,attempt:0,source:''});
  if(!r?.job||!r.report?.active){await stopPilotRecord(p.chat,token,r?.report?.status==='PILOTO INVÁLIDO'?'SEED_INVALID_PROTOCOL':'SEED_NOT_CONFIRMED');return r;}
  return r;
 }

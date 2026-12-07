@@ -213,7 +213,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
   if(notificationMode(mode)==='all')return entries;
   return entries.filter(a=>{
    if(!['INTERVENCION','WAITING'].includes(a.kind)||a.reason==='WAITING_ESCALATED'||!a.job)return true;
-   const requests=records.filter(q=>q.chat===a.chat&&q.job===a.job&&q.signature===a.signature&&q.source==='manual-local');
+   const requests=records.filter(q=>q.chat===a.chat&&q.job===a.job&&q.signature===a.signature&&q.source==='manual-local'&&q.archived!==true);
    // Missing, mixed or unknown severity is not silently treated as normal.
    return !requests.length||requests.some(q=>q.severity!=='normal');
   });

@@ -124,28 +124,36 @@ function inboxKeyFor(a){return JSON.stringify([a.chat,a.job,a.signature]);}
 function renderInbox(){
  const key=$('activityFilter').value;options($('inboxTarget'),inbox.candidates.filter(a=>activityMatch(a,key)).map(a=>[inboxKeyFor(a),a.alias+' · '+labelMarker(a.kind)]),'Elegir turno…');
  const list=$('inboxRows');list.replaceChildren();
- for(const q of inbox.entries.filter(a=>activityMatch(a,key)).slice().reverse()){
-  const node=el('div',null,'event'),body=el('div');body.append(el('strong',q.alias+' · '+(q.severity==='critical'?'Crítica':q.severity==='normal'?'Normal':'Sin clasificar')),el('small',q.responseState&&q.responseState!=='pending'?({sending:'Respuesta reservada / en curso',delivered:'Respuesta correlacionada',uncertain:'Entrega incierta; revisar chat','not-sent':'No enviada; revisar antes de una nueva orden',reconciled:'Entrega conciliada manualmente'}[q.responseState]||'Revisar respuesta'):(q.current?'Solicitud registrada · turno vigente en el monitor':'Histórica / turno cambiado')),el('p',q.summary),el('p',q.reply));
+ const visibility=$('inboxVisibility').value,visible=inbox.entries.filter(a=>activityMatch(a,key)&&(visibility==='all'||(visibility==='archived')===(a.archived===true)));
+ for(const q of visible.slice().reverse()){
+  const node=el('div',null,'event'),body=el('div');body.append(el('strong',q.alias+' · '+(q.severity==='critical'?'Crítica':q.severity==='normal'?'Normal':'Sin clasificar')),el('small',q.responseState&&q.responseState!=='pending'?({sending:'Respuesta reservada / en curso',delivered:'Respuesta correlacionada',uncertain:'Entrega incierta; revisar chat','not-sent':'No enviada; revisar antes de una nueva orden',reconciled:'Entrega conciliada manualmente'}[q.responseState]||'Revisar respuesta'):(q.archived?'Archivada':q.current?'Solicitud registrada · turno vigente en el monitor':'Histórica / turno cambiado')),el('p',q.summary),el('p',q.reply));
   const open=el('button','Abrir chat');open.disabled=!rows.some(x=>x.chat===q.chat);open.onclick=()=>run(q.chat,()=>openChat(rows.find(r=>r.chat===q.chat)));const answer=el('button','Revisar y responder');const r=rows.find(x=>x.chat===q.chat);
-  answer.disabled=!q.current||!!q.responseJob||!r?.registered||r.pending>0||r.session?.active===true;
+  answer.disabled=!q.current||q.archived===true||!!q.responseJob||!r?.registered||r.pending>0||r.session?.active===true;
   answer.onclick=()=>run(q.chat,async()=>{
    if(!await confirmAction('Enviar una sola respuesta a «'+q.alias+'»? Confirmá que sigue correspondiendo a la solicitud actual.\n\n'+q.reply))return;
    const live=rows.find(x=>x.chat===q.chat);if(!live||live.alias!==q.alias||!live.registered||live.pending>0||live.session?.active)throw Error('Revisá el estado actual');
    await reply('sendTarget',live,{text:CMF4.withProtocolV2(q.reply),expected:'READY',cfg:CMF4.config(live.cfg||{}),inboxId:q.id,inboxSignature:q.signature});await loadActivity();
   });
   const resume=el('button','Responder y reanudar');resume.disabled=answer.disabled;
+  const budgetChoice=el('select');budgetChoice.setAttribute('aria-label','Presupuesto para '+q.alias);const hasBalance=r?.handoffBalance?.status==='available'&&r.handoffBalance.remaining>0;
+  if(hasBalance){const o=el('option','Saldo transferido ('+r.handoffBalance.remaining+')');o.value='balance';budgetChoice.append(o);}
+  const fresh=el('option','Nueva sesión');fresh.value='new';budgetChoice.append(fresh);budgetChoice.disabled=resume.disabled;
   resume.onclick=()=>run(q.chat,async()=>{
    const live=rows.find(x=>x.chat===q.chat);if(!live||live.alias!==q.alias||!live.registered||live.pending>0||live.session?.active)throw Error('Revisá el estado actual');
-   const plan=CMF4.planSession({text:live.message,seed:q.reply,auto:live.auto,balance:live.handoffBalance,mode:'auto'});
+   const plan=CMF4.planSession({text:live.message,seed:q.reply,auto:live.auto,balance:live.handoffBalance,mode:budgetChoice.value});
    const budget=plan.budget==='balance'?'Saldo transferido: '+plan.total+' mensajes en total.':'Nueva sesión: 1 respuesta + hasta '+plan.fields.auto.limit+' continuaciones.';
    if(!await confirmAction('Responder y reanudar «'+q.alias+'» con los ajustes guardados? '+budget+'\n\n'+q.reply+'\n\nMensaje habitual: '+live.message+'\n\nConfirmá que la solicitud corresponde al turno actual.'))return;
    const current=rows.find(x=>x.chat===q.chat);if(!current||current.alias!==live.alias||current.revision!==live.revision||JSON.stringify(current.handoffBalance)!==JSON.stringify(live.handoffBalance)||current.pending>0||current.session?.active)throw Error('Los ajustes o el saldo cambiaron');
-   await reply(plan.kind,current,{expected:'READY',cfg:CMF4.config(current.cfg||{}),...plan.fields,inboxId:q.id,inboxSignature:q.signature});await loadActivity();
-  });node.append(body,open,answer,resume);list.append(node);
+   await reply(plan.kind,current,{expected:'READY',cfg:CMF4.config(current.cfg||{}),...plan.fields,...(plan.budget==='balance'?{expectedRemaining:live.handoffBalance.remaining}:{}),inboxId:q.id,inboxSignature:q.signature});await loadActivity();
+  });
+  const archive=el('button',q.archived?'Restaurar solicitud':'Archivar solicitud');archive.disabled=!q.archived&&['sending','uncertain'].includes(q.responseState);
+  archive.onclick=()=>run('inbox',async()=>{const archived=!q.archived;if(!await confirmAction(archived?'¿Archivar esta solicitud? No resuelve la intervención ni elimina sus informes.':'¿Restaurar esta solicitud a la bandeja?'))return;const out=await send('archiveInbox',{explicit:true,id:q.id,signature:q.signature,archived});await loadActivity();notice(out.status);});
+  node.append(body,open,answer,budgetChoice,resume,archive);list.append(node);
  }
- if(!inbox.entries.some(a=>activityMatch(a,key)))list.append(el('p','No hay solicitudes locales registradas.'));
+ if(!visible.length)list.append(el('p','No hay solicitudes en esta vista.'));
  $('inboxSave').disabled=!$('inboxTarget').value;
 }
+$('inboxVisibility').onchange=renderInbox;
 $('inboxTarget').onchange=()=>{$('inboxSave').disabled=!$('inboxTarget').value;};
 $('inboxSave').onclick=()=>run('inbox',async()=>{
  const a=inbox.candidates.find(x=>inboxKeyFor(x)===$('inboxTarget').value);if(!a)throw Error('Elegí una intervención vigente');

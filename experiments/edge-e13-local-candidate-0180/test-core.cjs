@@ -16,6 +16,7 @@ async function verify(profiles,engine,worker){
  const a={chat:'A',job:'J1',signature:'SIG',kind:'INTERVENCION',reason:'RESULTADO GUARDADO'},q={chat:'A',job:'J1',signature:'SIG',source:'manual-local',severity:'normal'};
  const f=(entries,records,mode='critical')=>CMF4.notificationEntries(entries,records,mode);
  ok(f([a],[q]).length===0&&f([a],[q],'all').length===1,'only exact normal intervention muted in critical mode');
+ ok(f([a],[{...q,archived:true}]).length===1,'archived classification does not hide live alert');
  for(const patch of [{chat:'B'},{job:'J2'},{signature:'OLD'},{severity:'critical'},{severity:'unknown'},{source:'other'}])ok(f([a],[{...q,...patch}]).length===1,'unverified normal classification never mutes');
  ok(f([a],[q,{...q,severity:'critical'}]).length===1,'mixed severity remains notified');
  for(const kind of ['ERROR','BLOCKED','AUDIT_REQUIRED','REVIEW','DISCONNECTED','LIMIT','COMPLETED','RECOVERING'])ok(f([{...a,kind}],[q]).length===1,'operational alert retained '+kind);
@@ -476,13 +477,20 @@ async function verify(profiles,engine,worker){
  const req=await dispatch({type:'saveInbox',explicit:true,chat,job:a.job,signature:a.signature,summary:'Synthetic request',reply:'  Synthetic exact reply  ',severity:'critical'});
  const order={type:'sendTarget',alias:chat,chat,explicit:true,text:CMF4.withProtocolV2('  Synthetic exact reply  '),inboxId:req.id,inboxSignature:a.signature};
  const before=starts.length;
+ const ar={type:'archiveInbox',id:req.id,signature:a.signature,archived:true,explicit:true};
+ ok(!(await dispatch({...ar,explicit:false})).archived,'archive explicit');
+ ok((await dispatch(ar)).archived===true,'archive request');
+ ok(!(await dispatch(order)).job&&starts.length===before,'archived request cannot send');
+ ok((await dispatch({...ar,archived:false})).archived===false,'restore request without sending');
  ok(!(await dispatch({...order,text:CMF4.withProtocolV2('different')})).job&&starts.length===before,'changed text rejected');
  ok(!(await dispatch({...order,inboxSignature:'old'})).job&&starts.length===before,'stale signature rejected');
  const out=await dispatch(order);ok(out.job&&starts.length===before+1,'explicit exact response sends once in fixture');
  let view=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id);
  ok(view.responseJob===out.job.id&&view.responseState==='sending','response job durable and visible');
+ ok((await dispatch(ar)).status.includes('REVISÁ LA ENTREGA'),'active response cannot archive');
  finish(out.job,'MARKER_RECEIVED','READY');view=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id);
  ok(view.responseState==='delivered'&&!view.current,'correlated response historical');
+ ok((await dispatch(ar)).archived===true&&(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id).responseState==='delivered','archive completed preserves evidence');
  ok(!(await dispatch(order)).job&&starts.length===before+1,'no duplicate request response');
  }
  {
