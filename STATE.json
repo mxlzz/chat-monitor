@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.0150.SAME_TAB.CI",
+  "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -216,7 +216,9 @@
     "H0.12.E13.F12.F9.0140.CI",
     "H0.12.E13.F12.F9.0140.RELEASE",
     "H0.12.E13.F12.F9.BUDGET_TRANSPORT",
-    "H0.12.E13.F12.F9.0150.FIRST_CI"
+    "H0.12.E13.F12.F9.0150.FIRST_CI",
+    "H0.12.E13.F12.0150.SAME_TAB.CI",
+    "H0.12.E13.F12.0150.RELEASE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -332,13 +334,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.0150.SAME_TAB.CI",
-    "description": "Verificar CI focalizada popup/SPA, publicar 0.15.0 si positiva y conservar pendientes saldo/canal F9.",
+    "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
+    "description": "Completar pruebas saldo 0/1, conciliación de reserva, siguiente relevo y alternativas de canal F9. Aceptación real 0.15.0 en paralelo; no ampliar permisos ni tocar host real.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Registrar chat distinto en misma pestaña, relevar alias conservando datos, no duplicar chat ni enviar al anterior; saldo y regresiones positivas."
+    "acceptance": "No reusar saldo/seed, recuperación demostrada o indicación clara de incertidumbre, propuesta canal voluntario con permisos y decisión explícita."
   },
-  "last_confirmed_base": "c48eca484e0b4cf2529616e981b4224353219f91",
-  "last_change": "CI corrección misma pestaña 17/17; pruebas focalizadas adicionales UI y SPA preparadas.",
+  "last_confirmed_base": "9c5890f73b1e0571cd72b4cd353833df361af587",
+  "last_change": "0.15.0 publicada: corrección misma pestaña y saldo asistido; CI 17/17, ZIP 17/17. Aceptación real y recuperación de saldo/canal F9 pendientes.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -420,7 +422,7 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.0150.SAME_TAB.CI",
+      "next": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {

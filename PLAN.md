@@ -229,3 +229,5 @@ F12/F9: contrato de saldo compatible con semántica 0.14.0 y transporte voluntar
 F12: candidata 0.15.0 transfiere saldo explícito por journal y reserva receipt con job; validar casos límite y conciliación antes de publicar. F9 transporte privado condicionado a autorización.
 
 F12: incidencia de misma pestaña priorizada en 0.15.0, corregir binding obsoleto y relevo explícito popup; contrastar CI y aceptación real, preservar entrega e historial.
+
+F12: 0.15.0 publicada con corrección misma pestaña y transferencia asistida de saldo; CI 17/17, ZIP 17/17. Aceptación real focalizada; continuar conciliación y casos límite del saldo y F9 canal voluntario sin ampliar permisos.
