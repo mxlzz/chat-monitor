@@ -83,6 +83,8 @@ async function replaceProjectChat(m){
    const prefs=await get(prefsKey)||{},ts=await aliases(),state=await projectsState();
   if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat||!Object.hasOwn(prefs,m.newAlias)||prefs[m.newAlias].chat!==m.newChat)return err('DESTINO CAMBIÓ');
   const old=Object.hasOwn(ts,m.alias)?ts[m.alias]:null,next=Object.hasOwn(ts,m.newAlias)?ts[m.newAlias]:null;
+  if(m.numberedAlias===true&&(m.keepAlias!==true||m.newAlias!==CMF4.successorAlias(m.alias,Object.keys(prefs).filter(a=>a!==m.newAlias))))return err('NOMBRE DEL SUCESOR CAMBIÓ; ACTUALIZÁ EL PANEL');
+  const finalAlias=m.keepAlias===true&&m.numberedAlias!==true?m.alias:m.newAlias;
   if(!next||next.chat!==m.newChat||old&&old.chat!==m.chat)return err('RECONECTÁ LOS DESTINOS');
   const ids=[...new Set([old?.tabId,next.tabId].filter(Number.isInteger))];
   if(ids.some(id=>locks.has(id))||[m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
@@ -123,12 +125,12 @@ async function replaceProjectChat(m){
    if([m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
    // Commit durable preferences and intent before switching the session binding.
    const nextTs={...ts},nextPrefs={...prefs,[m.newAlias]:{...prefs[m.newAlias],...settings}};delete nextTs[m.alias];delete nextPrefs[m.alias];
-   if(m.keepAlias===true){Object.defineProperty(nextTs,m.alias,{value:next,enumerable:true,configurable:true,writable:true});Object.defineProperty(nextPrefs,m.alias,{value:nextPrefs[m.newAlias],enumerable:true,configurable:true,writable:true});delete nextTs[m.newAlias];delete nextPrefs[m.newAlias];}
-   if(handoffBalance)nextPrefs[m.alias]={...nextPrefs[m.alias],handoffBalance};
+   if(finalAlias===m.alias){Object.defineProperty(nextTs,m.alias,{value:next,enumerable:true,configurable:true,writable:true});Object.defineProperty(nextPrefs,m.alias,{value:nextPrefs[m.newAlias],enumerable:true,configurable:true,writable:true});delete nextTs[m.newAlias];delete nextPrefs[m.newAlias];}
+   if(handoffBalance)nextPrefs[finalAlias]={...nextPrefs[finalAlias],handoffBalance};
    try{
      const oldRegistry=await registryFor(prefs,state);
-     try{CMLineage.replaceRegistry(oldRegistry,nextPrefs,m.chat,m.newChat,m.keepAlias===true?m.alias:m.newAlias);}catch(e){return err(e.message);}
-     const result=await handoffStore().stageReplacement({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,bindings:nextTs,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.newAlias,finalAlias:m.keepAlias===true?m.alias:m.newAlias,oldChat:m.chat,newChat:m.newChat,binding:next}},verifyTarget);
+     try{CMLineage.replaceRegistry(oldRegistry,nextPrefs,m.chat,m.newChat,finalAlias);}catch(e){return err(e.message);}
+     const result=await handoffStore().stageReplacement({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,bindings:nextTs,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.newAlias,finalAlias,oldChat:m.chat,newChat:m.newChat,binding:next}},verifyTarget);
      if(result.status!=='complete')return handoffPending();
     }catch{
      if(await get(handoffKey))return handoffPending();

@@ -7,6 +7,11 @@ async function verify(profiles,engine,worker){
  new Function("globalThis","crypto",profiles)(fakeGlobal,{getRandomValues:a=>{a.fill(++ctr);return a;}});
  const CMF4=fakeGlobal.CMF4;
  ok(CMF4.route("https://chatgpt.com/c/synthetic")===null,"real host forbidden");
+ ok(CMF4.successorAlias('Investigación de prueba',['Investigación de prueba'])==='Investigación de prueba (2)','first successor human name');
+ ok(CMF4.successorAlias('Investigación de prueba (2)',['Investigación de prueba (3)'])==='Investigación de prueba (4)','increment and skip collision');
+ ok(CMF4.successorAlias('Fase 2026',[])==='Fase 2026 (2)','natural digits preserved');
+ ok(CMF4.successorAlias('Fase (1)',[])==='Fase (1) (2)','ordinary parentheses preserved');
+
  {
  const a={chat:'A',job:'J1',signature:'SIG',kind:'INTERVENCION',reason:'RESULTADO GUARDADO'},q={chat:'A',job:'J1',signature:'SIG',source:'manual-local',severity:'normal'};
  const f=(entries,records,mode='critical')=>CMF4.notificationEntries(entries,records,mode);
@@ -498,6 +503,24 @@ async function verify(profiles,engine,worker){
  ok(CMF4.cleanMessage(pilot.message)==='Habitual','habitual message preserved');
  const protectedRows=CMF4.history.entries(local).filter(x=>[seed.job.id,out.job.id].includes(x.id));
  ok(protectedRows.length===2&&protectedRows.every(x=>!x.eligible),'source and response protected from cleanup');
+ }
+ {
+ const root='Synthetic research',second=root+' (2)',third=root+' (3)',tab=903;
+ tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/NAMEA',doc:'D903a',active:true});
+ ok((await reg(root,tab)).status==='REGISTRADA','numbered origin registered');
+ const line=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='NAMEA').lineId;
+ tabs.get(tab).url='https://fixture.invalid/g/P/c/NAMEB';tabs.get(tab).doc='D903b';
+ ok((await reg(second,tab)).status==='REGISTRADA','numbered successor registered');
+ const hand={type:'replaceProjectChat',alias:root,chat:'NAMEA',newAlias:second,newChat:'NAMEB',inherit:true,keepAlias:true,numberedAlias:true,explicit:true};
+ const before=starts.length;
+ ok((await dispatch(hand)).status==='CONVERSACIÓN REEMPLAZADA','numbered successor handoff');
+ let row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='NAMEB');
+ ok(row.alias===second&&row.lineId===line&&!local.cmF4Preferences[root]&&starts.length===before,'numbered final alias, stable logical identity, no send');
+ tabs.get(tab).url='https://fixture.invalid/g/P/c/NAMEC';tabs.get(tab).doc='D903c';
+ ok((await reg(third,tab)).status==='REGISTRADA','next numbered successor');
+ ok((await dispatch({...hand,alias:second,chat:'NAMEB',newAlias:third,newChat:'NAMEC'})).status==='CONVERSACIÓN REEMPLAZADA','successive numbering');
+ row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='NAMEC');
+ ok(row.alias===third&&row.lineId===line&&starts.length===before,'same line through second handoff');
  }
  return n;
 }

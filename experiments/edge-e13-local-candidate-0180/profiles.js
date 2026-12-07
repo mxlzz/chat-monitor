@@ -218,9 +218,19 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
    return !requests.length||requests.some(q=>q.severity!=='normal');
   });
  }
+ // Human-readable successor names; chat identity stays separate.
+ function successorAlias(alias,occupied=[]){
+  if(!validAlias(alias))throw Error('NOMBRE NO ADMITIDO');
+  const match=alias.match(/^(.+) \(([0-9]+)\)$/),n=match?Number(match[2]):0;
+  const numbered=match&&Number.isSafeInteger(n)&&n>=2&&n<Number.MAX_SAFE_INTEGER-occupied.length-2;
+  const base=numbered?match[1]:alias,used=new Set(occupied);
+  let i=numbered?n+1:2;
+  while(used.has(base+' ('+i+')'))i++;
+  return base+' ('+i+')';
+ }
  function settingsRevision(row){
   return JSON.stringify([row.chat,row.lineId??null,row.message??null,row.expected??null,row.cfg??null,row.auto??null]);
  }
  function draftNeedsReview(draft,row){return !!draft&&typeof row?.revision==='string'&&draft.baseRevision!==row.revision;}
- return {notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
+ return {successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
 })();

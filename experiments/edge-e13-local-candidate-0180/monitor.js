@@ -84,16 +84,15 @@ function nativeProject(u){return typeof u==='string'?u.match(/^https:\/\/[^/]+\/
 function projectCheck(oldURL,newURL){const a=nativeProject(oldURL),b=nativeProject(newURL);if(a&&b&&a!==b)throw Error('Los chats pertenecen a proyectos distintos');return !!(a&&b);}
 $('sameTabHandoff').onclick=()=>run('register',async()=>{const c=lastRegister,old=rows.find(x=>x.chat===$('handoffOrigin').value);if(!c||!old||old.chat===c.route.chat)return;
  const known=projectCheck(old.url,c.tab.url),existing=rows.find(x=>x.chat===c.route.chat);
- if(!await confirmAction('¿Continuar «'+old.alias+'» en el chat actual? '+(known?'El proyecto coincide.':'La URL no acredita el proyecto: confirmá que ambos pertenecen al mismo proyecto de ChatGPT. ')+'Confirmá que el estado de la investigación está guardado. Se conservan nombre y ajustes. No se envía nada.'))return;
+ const suggested=CMF4.successorAlias(old.alias,rows.filter(x=>x.chat!==c.route.chat).map(x=>x.alias)),name=existing?.alias??suggested,numberedAlias=name===suggested;
+ if(!await confirmAction('¿Continuar «'+old.alias+'» en el chat actual como «'+(numberedAlias?name:old.alias)+'»? '+(known?'El proyecto coincide.':'La URL no acredita el proyecto: confirmá que ambos pertenecen al mismo proyecto de ChatGPT. ')+'Confirmá que el estado de la investigación está guardado. Se conservan identidad, historial y ajustes. No se envía nada.'))return;
  // Reuse an already registered successor, including after an interrupted first attempt.
- let name=existing?.alias??'Sucesor '+c.route.chat;
- if(!existing){while(rows.some(x=>x.alias===name))name+=' nuevo';}
  if(!CMF4.validAlias(name))throw Error('Ingresá un alias temporal y usá Administrar');
  if(old.session?.active)await send('pilotPause',{chat:old.chat,explicit:true});
  if(existing?.session?.active){notice('Pausá la sesión del sucesor antes de relevar');return;}
  const reg=await send('registerTarget',{alias:name,tabId:c.tab.id,url:c.tab.url,explicit:true});if(reg.status!=='REGISTRADA'){notice(reg.status);return;}
- const result=await send('replaceProjectChat',{alias:old.alias,chat:old.chat,newAlias:name,newChat:c.route.chat,keepAlias:true,inherit:true,projectConfirmed:true,explicit:true});
- notice(result.status==='CONVERSACIÓN REEMPLAZADA'?result.status+' · '+old.alias:result.status+' · El sucesor quedó registrado; podés repetir el relevo sin crear otro.');
+ const result=await send('replaceProjectChat',{alias:old.alias,chat:old.chat,newAlias:name,newChat:c.route.chat,keepAlias:true,numberedAlias,inherit:true,projectConfirmed:true,explicit:true});
+ notice(result.status==='CONVERSACIÓN REEMPLAZADA'?result.status+' · '+(numberedAlias?name:old.alias):result.status+' · El sucesor quedó registrado; podés repetir el relevo sin crear otro.');
 });
 $('reconnectAll').onclick=()=>run('reconnectAll',async()=>{const out=await send('reconnectAll',{explicit:true});notice((out.results||[]).map(x=>x.alias+': '+x.status).join('\n'));});
 $('closeDetail').onclick=closeDetail;for(const id of ['message','delay','limit','seed','periodEvery','periodMessage'])$(id).oninput=saveDraft;
