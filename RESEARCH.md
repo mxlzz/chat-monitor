@@ -94,3 +94,5 @@ F9/F12 contraste conjunto: entrada asistida primero; posible canal privado de pu
 Alternativa F9 adicional: lectura informativa de STATE.json público existente, sin token ni publicaciones nuevas, permiso de red y cuota por contrastar; no inferir autorización o identidad de chat. Ver auditoría F9.
 
 F12/F9: prototipo asistido HTML/journal aislado preparado; mantener operación manual explícita y proyección de repo separada de autorización. Ver evidencia F12.
+
+F9/F12: modelo interoperable de saldo y sobre voluntario privado, fuentes oficiales de permisos/terms reconsultadas. Ver evidencia F12 y auditoría F9; no autorización de extracción ni creación automática establecida.

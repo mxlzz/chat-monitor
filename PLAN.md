@@ -223,3 +223,5 @@ F12/F9: reserva previa del seed asistido y corrección caché por binding; CI ai
 F12/F9: CI contrato 199 positivas, UI native fallo arranque; corregido fixture. Candidata 0.14.0 asistida preparada con alias estable y respuesta manual explícita, contrastar CI exacta antes de publicar y resolver presupuesto/creación/canal de solicitudes por separado.
 
 F12/F9: 0.14.0 asistida publicada, CI de producto 16/16; prototipo separado boot segunda vista pendiente. Continuar contrato saldo/seed y transporte voluntario; aceptación real de versión en paralelo.
+
+F12/F9: contrato de saldo compatible con semántica 0.14.0 y transporte voluntario privado contrastados; siguiente adapter asistido local, canal privado automatizado condicionado a decisión/permisos.

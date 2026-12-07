@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.BUDGET_TRANSPORT",
+  "task": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -214,7 +214,8 @@
     "H0.12.E13.F12.F9.ASSISTED.CONTRACT.CI",
     "H0.12.E13.F12.F9.0140.ASSISTED.STAGE",
     "H0.12.E13.F12.F9.0140.CI",
-    "H0.12.E13.F12.F9.0140.RELEASE"
+    "H0.12.E13.F12.F9.0140.RELEASE",
+    "H0.12.E13.F12.F9.BUDGET_TRANSPORT"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -330,13 +331,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.BUDGET_TRANSPORT",
-    "description": "Contrastar transferencia de saldo del piloto y continuación desde sucesor sin segundo seed; evaluar transporte voluntario de solicitudes y delegación durable, diagnosticar boot segunda vista del fixture independiente sin bloquear release. No ampliar permisos ni automatizar host real sin permiso aplicable.",
+    "task": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
+    "description": "Integrar saldo y recepción voluntaria manual con identidad local; adaptar worker con reserva atómica, envío único o piloto con saldo sin repetir bootstrap; diagnóstico acotado del fixture de segunda vista. Sin permisos nuevos, extracción ni creación automática real.",
     "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "Contrato que respeta presupuesto anterior y distingue nuevo seed/continuación, alternativa de decisión con fuente y autoridad explícitas, pruebas aisladas reproducibles."
+    "acceptance": "Proyección y reserva reproducibles, un solo saldo, sin duplicar seed, autoridad explícita, regresiones de 0.14.0 intactas."
   },
-  "last_confirmed_base": "a6769529b4fcd8237d91f0066abc75ff28912793",
-  "last_change": "0.14.0 asistida publicada tras CI producto 16/16, ZIP 17/17 verificado; prototipo separado boot segunda vista pendiente. Siguiente saldo/seed y transporte voluntario.",
+  "last_confirmed_base": "dd7509a1a95ad0ed016ba60d88b1841352491bf3",
+  "last_change": "Contrato saldo/transporte 68 aserciones V8. Adapter asistido pendiente; sin permisos nuevos.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
@@ -418,12 +419,12 @@
     },
     "F12": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.BUDGET_TRANSPORT",
+      "next": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
       "evidence": "evidence/H0.12-e13-f12-project-handoff.md"
     },
     "F9": {
       "status": "ready",
-      "next": "H0.12.E13.F12.F9.BUDGET_TRANSPORT",
+      "next": "H0.12.E13.F12.F9.ADAPTER_ASSISTED",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
       "scope": "Transporte autorizado y fixture sintético; no aprobación nativa automática."
     }
