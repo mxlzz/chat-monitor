@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
+  "task": "H0.12.E13.F7.0151.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -334,13 +334,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F12.F9.RECONCILIATION_CHANNEL",
-    "description": "Completar pruebas saldo 0/1, conciliación de reserva, siguiente relevo y alternativas de canal F9. Aceptación real 0.15.0 en paralelo; no ampliar permisos ni tocar host real.",
-    "expected_evidence": "evidence/H0.12-e13-f12-project-handoff.md",
-    "acceptance": "No reusar saldo/seed, recuperación demostrada o indicación clara de incertidumbre, propuesta canal voluntario con permisos y decisión explícita."
+    "task": "H0.12.E13.F7.0151.CI",
+    "description": "Contrastar CI de coherencia WAITING v2 en 0.15.1, corregir y publicar si positiva; luego retomar F12/F9.RECONCILIATION_CHANNEL.",
+    "expected_evidence": "LOG.md",
+    "acceptance": "Dos envíos con demoras 60/300 s, tercero intervención, migración y panel avanzado v2 sin regresiones."
   },
-  "last_confirmed_base": "9c5890f73b1e0571cd72b4cd353833df361af587",
-  "last_change": "0.15.0 publicada: corrección misma pestaña y saldo asistido; CI 17/17, ZIP 17/17. Aceptación real y recuperación de saldo/canal F9 pendientes.",
+  "last_confirmed_base": "d33b34cd08aa2bdb4d4eac9a57b92c815471e178",
+  "last_change": "WAITING motor ya probado; panel avanzado v1 corregido en candidata 0.15.1, CI pendiente.",
   "updated_at": "2026-12-06",
   "parallel_tracks": {
     "F1": {
