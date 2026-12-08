@@ -136,7 +136,7 @@ async function loadActivity(){try{const [a,b,c]=await Promise.all([send('activit
 function activityMatch(x,key){return !key||(x.lineId??rows.find(r=>r.chat===x.chat)?.lineId??x.chat)===key;}
 function inboxKeyFor(a){return JSON.stringify([a.chat,a.job,a.signature]);}
 function renderInbox(){
- const key=$('activityFilter').value;options($('inboxTarget'),inbox.candidates.filter(a=>activityMatch(a,key)).map(a=>[inboxKeyFor(a),a.alias+' · '+labelMarker(a.kind)]),'Elegir turno…');
+ const key=$('activityFilter').value;options($('inboxTarget'),inbox.candidates.filter(a=>!a.retryId&&activityMatch(a,key)).map(a=>[inboxKeyFor(a),a.alias+' · '+labelMarker(a.kind)]),'Elegir turno…');
  const list=$('inboxRows');list.replaceChildren();
  const visibility=$('inboxVisibility').value,visible=inbox.entries.filter(a=>activityMatch(a,key)&&(visibility==='all'||(visibility==='archived')===(a.archived===true)));
  for(const q of visible.slice().reverse()){
@@ -171,7 +171,7 @@ function renderInbox(){
 $('inboxVisibility').onchange=renderInbox;
 $('inboxTarget').onchange=()=>{$('inboxSave').disabled=!$('inboxTarget').value;};
 $('inboxSave').onclick=()=>run('inbox',async()=>{
- const a=inbox.candidates.find(x=>inboxKeyFor(x)===$('inboxTarget').value);if(!a)throw Error('Elegí una intervención vigente');
+ const a=inbox.candidates.find(x=>!x.retryId&&inboxKeyFor(x)===$('inboxTarget').value);if(!a)throw Error('Elegí una intervención vigente');
  const summary=$('inboxSummary').value,replyText=$('inboxReply').value,severity=$('inboxSeverity').value;
  const out=await send('saveInbox',{explicit:true,chat:a.chat,job:a.job,signature:a.signature,summary,reply:replyText,severity});
  if(out.id){if($('inboxSummary').value===summary)$('inboxSummary').value='';if($('inboxReply').value===replyText)$('inboxReply').value='';}

@@ -1,23 +1,32 @@
-Chat Monitor 0.10.1 — uso personal local supervisado
-ACTUALIZAR
-Pausá todos los chats; guardá una copia de la carpeta actual. Extraé el ZIP y reemplazá los archivos en la MISMA carpeta instalada. En edge://extensions o chrome://extensions pulsá Recargar. No desinstales: conservar identidad conserva preferencias, borradores e informes. La recarga puede perder acceso temporal; abrí cada chat y pulsá Registrar / reconectar con alias existente o vacío. No se reanuda ninguna sesión automáticamente.
-CAMBIOS DE ESTABILIDAD
-Los retrasos del temporizador, por sí solos, ya no invalidan una observación ni una continuación. Se mantienen comprobaciones de identidad, autorización, entrega, cierre observable y eventos de suspensión real. Si falta el control de cierre correspondiente a un READY fresco, el estado indica espera de evidencia: no expira por reloj ni envía sin esa evidencia. Si no aparece el marcador o el cierre, revisá el chat; podés pausar la sesión. Leer o copiar una respuesta no cancela por sí solo una continuación; editar o enviar, cambiar el turno, detener, bloquear o perder evidencia sí puede detenerla. No se impide Memory Saver/Sleeping Tabs ni se mantiene el navegador artificialmente despierto.
-PANEL
-Abrir panel abre una pestaña propia. Abrir chat y clic en aviso enfocan la pestaña existente identificable; solo si no hay coincidencia visible se abre otra. Si el permiso temporal no permite identificarla, podría abrirse un duplicado. Las tarjetas muestran observación, espera de evidencia, cuenta regresiva o motivo de detención. Conciliar aparece cuando hay una entrega pendiente y no hay sesión habilitada. Renombrar conserva identidad; quitar del monitor no borra ChatGPT ni informes.
-RECONEXIÓN
-Comprobar / reconectar todos verifica los destinos registrados; si cambió el documento y el permiso sigue vigente, recupera el binding de la misma pestaña. Una comprobación lenta o inconclusa no pausa por sí sola. Cambios de parámetros/fragmento del mismo chat no invalidan su identidad. Si el navegador descargó una pestaña, abrila y esperá que cargue; si está cerrada o se perdió el permiso, abrí el chat original y registrá/reconectá desde su popup. La comprobación es puntual, no señal viva permanente. Nunca reenvía ni reinicia una sesión; ante entrega incierta revisá el chat y conciliá explícitamente.
-CONTINUAR
-Elegí destino, escribí mensaje recurrente y pulsá Añadir protocolo de continuación. Configurá demora y límite finito de continuaciones. Iniciar sesión seleccionada requiere confirmación y envía una vez + hasta el límite elegido. Para reanudar tras WAITING u otro estado, revisá primero el chat, pulsá Reanudar, escribí respuesta inicial opcional (solo una vez), añadí protocolo a esa respuesta y confirmá nueva sesión. No cambia mensaje recurrente. Pausar individual o global cancela futuras continuaciones, no revierte un envío realizado. Guardar ajustes no pausa ni modifica una sesión ya autorizada: se aplican a la próxima. La escritura conserva texto exacto; si el editor no lo acepta o no ofrece un control válido no se hace clic ni se reintenta. El estado pendiente de cierre no certifica éxito.
-PROYECTOS
-Creá proyecto y vinculá chats desde Administrar. Para cambiar de chat, registrá primero sucesor con otro alias, detené ambos y conciliá si corresponde. Seleccioná sucesor en Administrar del anterior. Confirmá reemplazo: copia mensaje, demora y límite guardados; preserva historial y proyecto; no transfiere sesión o permisos. Guardá primero los ajustes que querés heredar. El chat anterior sigue existiendo en ChatGPT.
-ALMACENAMIENTO Y NOVEDADES
-Los nuevos informes persistentes compactan diagnósticos repetitivos, preservan la evidencia de entrega y guardan cambios semánticos. Las trazas detalladas se mantienen en el informe vivo cuando esté disponible. No se borra ni migra el historial previo; el índice y los registros indispensables siguen creciendo. El panel muestra el uso local comunicado por el navegador. Si se acerca a la cuota, pausá y revisá; no existe retención destructiva automática. Novedades individuales muestra operaciones guardadas; general agrupa por proyecto. Marcar revisadas afecta únicamente registros mostrados. No es un resumen intelectual de investigaciones.
-AVISOS WINDOWS
-Activar avisos Windows solicita solo el permiso opcional notifications; podés rechazarlo o desactivarlo. El panel y contador funcionan sin permiso. Se intenta notificar una vez por evento de sesión detenida, salvo pausa ordinaria; no READY rutinario. El sistema operativo puede bloquear avisos. Clic en aviso abre/enfoca chat, no envía.
-ALCANCE Y VALIDACIÓN
-Sin permisos de host nuevos, extracción de cuerpos, endpoints privados, keepalive artificial, reintentos automáticos, servicio remoto o coste. Uso local supervisado. Cierre observable no certifica éxito interno de ChatGPT frente a fallos silenciosos. Pruebas aisladas y DOM sintético de retardos, fases, cierre tardío, editor, identidad y almacenamiento; el navegador real de ChatGPT, incluidos ProseMirror y Deep Research, requiere contraste de uso. iPhone pausado.
+Chat Monitor 0.18.0 — uso personal local supervisado
 
-CANDIDATA EN DESARROLLO (no instalar): gestión de historial explícita, pendiente de pruebas nativas e integración final. Exportación privada local; registros activos, inciertos y referenciados protegidos. No retención automática.
+ACTUALIZAR SIN PERDER TUS DATOS
+1. Pausá todos los chats y guardá una copia de la carpeta instalada.
+2. Extraé el ZIP y reemplazá los archivos en la MISMA carpeta que ya cargaste en Edge o Chrome. No desinstales la extensión.
+3. Abrí edge://extensions o chrome://extensions y pulsá Recargar en Chat Monitor.
+4. Si se pierde el acceso temporal, abrí cada conversación y pulsá Registrar / Reconectar con el alias existente. No se reanuda ninguna sesión automáticamente al recargar.
+Instalación nueva: activá Modo desarrollador y elegí Cargar desempaquetada; seleccioná la carpeta que contiene manifest.json.
 
-Retención automática opcional: cantidad elegida, confirmación y revocación. Editor rico: alternativa sintética local ante rechazo completo; conserva exactitud y no cambia foco.
+CAMBIAR DE CHAT SIN PERDER LA INVESTIGACIÓN
+Abrí el chat sucesor existente, pulsá el icono de Chat Monitor y elegí la conversación anterior. El nombre se mantiene por defecto y puede editarse.
+• Actualizar chat cambia la dirección de la misma investigación sin enviar nada. Conserva configuración, historial y crédito de sesión cuando existe.
+• Actualizar y continuar cambia la dirección e inicia explícitamente la continuación con el crédito anterior si había sesión activa comprobada. NO envíes también el mensaje inicial a mano.
+• Si ya enviaste un mensaje manual, utilizá Actualizar chat. No se adopta automáticamente ese turno como entrega del monitor. Revisá el estado del chat antes de decidir otro envío.
+Si no consta el mismo proyecto nativo, confirmá que el sucesor corresponde a la investigación. El anterior conserva su historial; no se modifica ni borra en ChatGPT.
+Si se interrumpe la actualización, reconectá el sucesor exacto. Una actualización no crea una segunda fila activa. El flujo anterior para sucesores ya registrados sigue disponible en Administrar.
+
+SESIONES Y RECUPERACIÓN
+Una sesión nueva tiene un envío inicial y la cantidad finita de continuaciones elegida. Configurá mensaje, demora y mensaje periódico por chat; este último reemplaza una continuación, no agrega envíos. Guardar ajustes afecta la próxima sesión.
+Continuar sesión anterior usa el crédito conservado. Otros créditos, cuando existen, se seleccionan explícitamente sin sumar presupuestos. Recuperar arranque sin envío restaura únicamente evidencia de no envío o revoca un arranque interrumpido antes de reservar; no reenvía nada. Una entrega incierta exige revisión, nunca reintento ciego.
+WAITING: primera espera 1 minuto, segunda consecutiva 5 minutos y tercera detiene y solicita intervención. CONTINUAR reinicia la racha. Pausa individual o global detiene futuras continuaciones; no revierte un envío.
+La cuenta regresiva no depende del foco de pestaña. Una pestaña realmente descargada o cambio de documento requieren comprobar identidad. No se mantiene artificialmente despierto el navegador.
+
+INTERVENCIONES Y AVISOS
+Actividad incluye novedades operativas e historial. La bandeja permite registrar voluntariamente una solicitud y respuesta, elegir gravedad, archivar/restaurar, revisar y responder una vez o responder y reanudar. Recuperar solicitud solo está disponible con evidencia local NOT_SENT exacta; recuperarla no envía nada. La revisión humana del turno sigue siendo necesaria. No se extrae el cuerpo de las respuestas ni se autoaprueba.
+Avisos Windows y sonido son opcionales. Prioridad críticas/sin clasificar filtra únicamente intervenciones normales clasificadas localmente; errores y bloqueos permanecen visibles. No confundir filtro con aprobación. El atajo Ctrl+Shift+Y vuelve al panel (configurable en atajos de extensiones). Abrir chat enfoca una pestaña existente identificable.
+
+HISTORIAL Y PRIVACIDAD
+Los informes son metadatos operativos locales, no resúmenes de conversaciones. El historial, configuración y borradores permanecen en el mismo navegador. Los registros referenciados, activos o inciertos están protegidos. Retención automática opt-in; exportaciones pueden contener metadatos privados. No hay servidor remoto, permisos de host nuevos, captura de cookies, extracción de cuerpos, endpoints privados, costes ni keepalive artificial. iPhone sigue diferido.
+
+ALCANCE
+Versión local supervisada; no certifica todas las variantes de ChatGPT. Las pruebas de entrega y almacenamiento son sintéticas y aisladas, incluidas pruebas MV3 en Chromium; aceptación en el navegador del titular pendiente. Si hay una incidencia, pausá y revisá el chat e informe antes de repetir una orden. No compartas URL, título ni conversaciones privadas en el repositorio público.

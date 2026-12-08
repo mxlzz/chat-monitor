@@ -76,8 +76,8 @@ async function verify(profiles,engine,worker){
  ok(engine.includes("const calm=endCandidate(c,m,seen,disappeared);")&&engine.includes("FIN APARENTE SIN MARCADOR"),"actual engine uses classification");
  ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
  const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
- let failSessionRename=false,failRollback=false,failProjectWrite=false;
- const area=store=>({get:async k=>k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])}),set:async v=>{
+ let failSessionRename=false,failRollback=false,failProjectWrite=false,localReads=0,sessionReads=0;
+ const area=store=>({get:async k=>{if(store===local)localReads++;else sessionReads++;return k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])});},set:async v=>{
  if(store===session&&failSessionRename&&Object.hasOwn(v,'cmF4Targets')){failSessionRename=false;throw Error('synthetic session write failure');}
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
  if(store===local&&failProjectWrite&&Object.hasOwn(v,'cmF8Projects')&&Object.hasOwn(v,'cmF4Preferences')){failProjectWrite=false;throw Error('synthetic local write failure');}
@@ -507,6 +507,9 @@ async function verify(profiles,engine,worker){
  const order={type:plan.kind,alias:chat,chat,explicit:true,...plan.fields,inboxId:req.id,inboxSignature:a.signature};
  const before=starts.length;
  ok(!(await dispatch({...order,inboxSignature:'wrong'})).job&&local['cmF7Pilot-'+chat].job===seed.job.id,'invalid linked resume preserves old pilot');
+ const cutToken='PRESEED_TEST';local['cmF7Pilot-'+chat]={chat,alias:chat,token:cutToken,tabId:902,documentId:'D902',url:tabs.get(902).url,job:'',attempt:0,phase:'STARTING',active:true,inboxSource:{job:a.job,signature:a.signature,lineId:a.lineId,kind:a.kind,report:JSON.stringify(local['cm046-report-'+seed.job.id])}};
+ session['cmF7Session-'+chat]={chat,tabId:902,documentId:'D902',token:cutToken};await dispatch({type:'pilotPause',chat,explicit:true});
+ ok((await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id).current&&starts.length===before,'pre-seed interruption preserves request; explicit pause no send');
  const out=await dispatch(order);ok(out.job&&starts.length===before+1,'linked resume sends one seed');
  const view=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id),pilot=local['cmF7Pilot-'+chat];
  ok(view.responseJob===out.job.id&&view.responseState==='sending'&&pilot.job===out.job.id&&pilot.attempt===0&&pilot.limit===3&&!pilot.inboxSource,'request and pilot share reservation');
@@ -522,6 +525,7 @@ async function verify(profiles,engine,worker){
  const retry=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id);
  ok(retry.current&&!retry.responseJob&&retry.responseHistory[0]===out.job.id,'original request recovered with failure history');
  ok(!(await dispatch(recover)).status.includes('RECUPERADA'),'recovery cannot be repeated');
+ const originalSource=clone(local['cm046-report-'+seed.job.id]);local['cm046-report-'+seed.job.id].status='CHANGED';ok(!(await dispatch(order)).job&&starts.length===before+1,'source report mutation invalidates recovery');local['cm046-report-'+seed.job.id]=originalSource;
  const retried=await dispatch(order);ok(retried.job&&starts.length===before+2,'fresh explicit order can use recovered request');
  ok(!CMF4.history.entries(local).find(x=>x.id===out.job.id).eligible,'failed response protected after retry');
  }
@@ -652,6 +656,17 @@ async function verify(profiles,engine,worker){
  const order={type:'updateDestination',alias,chat:'ONEA',name:alias,newChat:'ONEB',tabId:tab,url:tabs.get(tab).url,explicit:true,resume:true};
  const out=await dispatch(order);ok(out.resume?.job&&starts.length===before+1&&local['cmF7Pilot-ONEB'].limit===1,'one click replacement and supervised seed uses remaining budget');
  ok(!(await dispatch(order)).resume&&starts.length===before+1,'repeat old address cannot duplicate seed');
+ }
+ {
+ const saved=clone(local.cmF4Preferences),entries=Object.entries(saved);const before=starts.length;
+ while(entries.length<30){const id='PERF'+entries.length;entries.push(['Synthetic '+id,{...entries[0][1],chat:id,url:'https://fixture.invalid/c/'+id,handoffBalance:undefined,handoffResume:undefined,handoffResumeParked:undefined}]);}
+ for(const count of [1,10,30]){
+  local.cmF4Preferences=Object.fromEntries(entries.slice(0,count));ok(Object.keys(local.cmF4Preferences).length===count,'projection fixture cardinality '+count);
+  const lc=localReads,sc=sessionReads,snap=await dispatch({type:'monitorSnapshot'});
+  ok(snap.rows.length===count&&localReads-lc===1&&sessionReads-sc===1,'snapshot reads constant at '+count+' chats');
+  for(const row of snap.rows){const dynamic=await dispatch({type:'pilotStatus',chat:row.chat});ok(['status','active','attempt','limit','waitStreak','reason'].every(k=>dynamic[k]===row.session[k]),'snapshot and dynamic pilot projection agree '+row.chat);}
+ }
+ local.cmF4Preferences=saved;ok(starts.length===before,'projection does not send');
  }
  return n;
 }
