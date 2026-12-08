@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
+  "task": "H0.12.E13.CONSOLIDATION.0180.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -253,7 +253,13 @@
     "H0.12.E13.CONSOLIDATION.C2.MANUAL_ADOPTION_CONTRACT",
     "H0.12.E13.CONSOLIDATION.C2.ACTIVE_HANDOFF_FIXTURE",
     "H0.12.E13.CONSOLIDATION.C2.ONE_CLICK_RESUME",
-    "H0.12.E13.CONSOLIDATION.C2.ONE_CLICK_RESUME_CI"
+    "H0.12.E13.CONSOLIDATION.C2.ONE_CLICK_RESUME_CI",
+    "H0.12.E13.CONSOLIDATION.C2.RESUME_RECOVERY",
+    "H0.12.E13.CONSOLIDATION.C3.INBOX_RECOVERY",
+    "H0.12.E13.CONSOLIDATION.C2.INDEPENDENT_CREDITS",
+    "H0.12.E13.CONSOLIDATION.C4.SNAPSHOT_FIXTURE",
+    "H0.12.E13.CONSOLIDATION.0180.CI",
+    "H0.12.E13.CONSOLIDATION.0180.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -370,13 +376,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "Implementar y probar recuperación explícita de handoffResume pre-seed/NOT_SENT y acceso desde fila actualizada, sin duplicar saldo ni enviar al recuperar; C3 recuperación y C4 rendimiento. CI/MV3 previa positiva. Adopción de mensaje manual sin prueba no implementada.",
+    "task": "H0.12.E13.CONSOLIDATION.0180.ACCEPTANCE",
+    "description": "Aceptación local focalizada por titular: instalar 0.18.0 sobre carpeta existente con pausa y respaldo previos; comprobar actualización directa de chat, continuidad explícita sin doble envío, historial y ajustes intactos. Sin reanudación desatendida tras recarga.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
-    "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
+    "acceptance": "Una fila y misma investigación, destino correcto, configuración intacta, recepción sin duplicados dentro del alcance autorizado; reportar incidencias sin datos privados."
   },
-  "last_confirmed_base": "88becbf4e11705b2ac40e1891f3de1d2ce5aaa82",
-  "last_change": "CI 23/23 positiva, 455 core y 10 lineage storage MV3; revisión de recuperación handoffResume pendiente de implementación.",
+  "last_confirmed_base": "7ead091fc010bda5c6138fb46e02e66fbf37ca82",
+  "last_change": "0.18.0 local consolidada: CI 23/23 y ZIP 19 archivos, aceptación en navegador del titular pendiente.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {
@@ -472,6 +478,12 @@
       "next": "H0.12.E13.F13.0160.ACCEPTANCE",
       "scope": "0.16.0 publicada, aceptación real pendiente",
       "evidence": "LOG.md"
+    },
+    "CONSOLIDATION": {
+      "status": "waiting",
+      "scope": "0.18.0 instalable local, CI 23/23; aceptación física del titular pendiente. Autoaprobación, adopción manual y remoto no incluidos.",
+      "next": "H0.12.E13.CONSOLIDATION.0180.ACCEPTANCE",
+      "evidence": "audits/A-E13-0171-consolidation.md"
     }
   }
 }
