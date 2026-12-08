@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.STABILIZATION.RESUME",
+  "task": "H0.12.E13.STABILIZATION.0181.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -259,7 +259,11 @@
     "H0.12.E13.CONSOLIDATION.C2.INDEPENDENT_CREDITS",
     "H0.12.E13.CONSOLIDATION.C4.SNAPSHOT_FIXTURE",
     "H0.12.E13.CONSOLIDATION.0180.CI",
-    "H0.12.E13.CONSOLIDATION.0180.PACKAGE"
+    "H0.12.E13.CONSOLIDATION.0180.PACKAGE",
+    "H0.12.E13.STABILIZATION.RESUME",
+    "H0.12.E13.STABILIZATION.SIDE_REGISTER",
+    "H0.12.E13.STABILIZATION.0181.CI",
+    "H0.12.E13.STABILIZATION.0181.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -376,13 +380,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.STABILIZATION.RESUME",
-    "description": "Reproducir reanudación después de tercer WAITING en panel/popup/detalle, con y sin crédito anterior; corregir retorno silencioso y unificar flujo explícito sin duplicados; agrupar regresiones y entrega de estabilización. No implementar configuración nueva aún no aprobada.",
+    "task": "H0.12.E13.STABILIZATION.0181.ACCEPTANCE",
+    "description": "Aceptación operativa por titular: actualizar extensión existente a 0.18.1 y comprobar reanudación tras tercer WAITING y registro de pestaña activa desde panel lateral. Si falta activeTab, probar Ctrl+Mayús+U o icono. Agrupar futuras incidencias; 0.19.0 en discusión.",
     "expected_evidence": "LOG.md",
-    "acceptance": "Reanudación explícita reinicia racha WAITING, conserva ajustes, inicia como máximo una orden válida o informa impedimento concreto; no reenvía entrega incierta; fixtures y CI positivos."
+    "acceptance": "Una orden explícita válida como máximo al reanudar, sin retorno silencioso, ajustes conservados; registro exacto sin nueva autorización de host; informar si falla el atajo/gesto. Sin datos privados."
   },
-  "last_confirmed_base": "7ead091fc010bda5c6138fb46e02e66fbf37ca82",
-  "last_change": "Uso de 0.18.0 confirmado por titular; incidencia reanudación tras 3 WAITING, causa exacta no confirmada; propuestas de protocolo y reglas en discusión.",
+  "last_confirmed_base": "c530313423a3e2e8ad89195693761792127580bf",
+  "last_change": "0.18.1: reanudación WAITING y registro lateral implementados, CI 24/24, paquete verificado; aceptación del titular pendiente.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {
@@ -480,9 +484,9 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "0.18.0 en uso, fallo de reanudación reportado; aceptación focalizada de relevo pendiente. Simplificación acordada; nuevas funciones en discusión.",
-      "next": "H0.12.E13.STABILIZATION.RESUME",
+      "status": "waiting",
+      "scope": "0.18.1 local instalable, CI 24/24. Aceptación real pendiente; ampliaciones configurables no aprobadas.",
+      "next": "H0.12.E13.STABILIZATION.0181.ACCEPTANCE",
       "evidence": "LOG.md"
     }
   }
