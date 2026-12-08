@@ -252,7 +252,8 @@
     "H0.12.E13.CONSOLIDATION.C2.DIRECT_UPDATE",
     "H0.12.E13.CONSOLIDATION.C2.MANUAL_ADOPTION_CONTRACT",
     "H0.12.E13.CONSOLIDATION.C2.ACTIVE_HANDOFF_FIXTURE",
-    "H0.12.E13.CONSOLIDATION.C2.ONE_CLICK_RESUME"
+    "H0.12.E13.CONSOLIDATION.C2.ONE_CLICK_RESUME",
+    "H0.12.E13.CONSOLIDATION.C2.ONE_CLICK_RESUME_CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -370,12 +371,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "Verificar CI/MV3, recuperación explícita de crédito de reanudación antes del seed/NOT_SENT y acceso desde fila actualizada; C3 recuperación; C4 rendimiento. Adopción del mensaje manual sin prueba sigue no implementada.",
+    "description": "Implementar y probar recuperación explícita de handoffResume pre-seed/NOT_SENT y acceso desde fila actualizada, sin duplicar saldo ni enviar al recuperar; C3 recuperación y C4 rendimiento. CI/MV3 previa positiva. Adopción de mensaje manual sin prueba no implementada.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "cb5e31a6b1e40b1a976394ce2408c01359d389ef",
-  "last_change": "C2 actualizar y continuar explícito con crédito separado, 455 core positivas; MV3 inicia y requiere corrección de almacenamiento.",
+  "last_confirmed_base": "88becbf4e11705b2ac40e1891f3de1d2ce5aaa82",
+  "last_change": "CI 23/23 positiva, 455 core y 10 lineage storage MV3; revisión de recuperación handoffResume pendiente de implementación.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {
