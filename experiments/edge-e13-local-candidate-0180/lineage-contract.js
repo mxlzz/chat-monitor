@@ -88,6 +88,13 @@ function replaceRegistry(registry,prefs,oldChat,newChat,finalAlias){
  result.lines=result.lines.filter(l=>l.id!==next.id);
  return validate(result,{});
 }
+function rebindRegistry(registry,prefs,oldChat,newChat,finalAlias){
+ const result=clone(validate(registry,{})),origin=result.lines.find(x=>x.current===oldChat);
+ assert(origin&&!result.lines.some(x=>x.chats.includes(newChat))&&id(newChat),'EL CHAT YA TIENE IDENTIDAD O HISTORIA PROPIA');
+ assert(prefs[finalAlias]?.chat===newChat,'invalid final alias');
+ origin.chats.push(newChat);origin.current=newChat;origin.alias=finalAlias;
+ return validate(result,{});
+}
 function membership(registry,chat){const l=registry?.lines?.find(x=>x.chats.includes(chat));return l?{lineId:l.id,lineCurrent:l.current===chat,lineReview:l.review===true}:{};}
 function mergeBackup(registry,incoming,prefs,added,projects){
  const result=clone(validate(registry,{})),skipped=[];
@@ -102,7 +109,7 @@ function mergeBackup(registry,incoming,prefs,added,projects){
  }
  return {registry:syncRegistry(prefs,projects,result),skipped};
 }
-const api={migrate,prepare,recover,draftDisposition,syncRegistry,replaceRegistry,membership,mergeBackup};
+const api={migrate,prepare,recover,draftDisposition,syncRegistry,replaceRegistry,rebindRegistry,membership,mergeBackup};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else globalThis.CMLineage=api;
 

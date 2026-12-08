@@ -56,6 +56,7 @@ globalThis.CMF4=(()=>{
  if(['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR'].includes(state))return out('attention','Necesita intervención','El agente solicitó atención');
  if(!row.registered)return out('attention','Reconectar','Acceso de sesión no registrado');
  if(['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SESSION_LOST','PREFLIGHT','JOB_CHANGED','STORAGE_ERROR','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)||s.status?.includes('SESIÓN PERDIDA'))return out('attention','Revisar conexión','Sesión detenida o sin confirmar');
+ if(row.handoffResume?.wasEnabled&&!row.report)return out('attention','Chat actualizado','Continuación anterior conservada; falta verificar el turno manual');
  if(r.storedActive)return out('running','Observación registrada','Último dato guardado; no confirmado en vivo');
  if(['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','HUMAN','STOP','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN'].includes(reason)||s.status?.includes('PAUSADO'))return out('paused','Pausado','Sin continuación automática');
  if(reason&&reason!=='RESULTADO GUARDADO')return out('attention','Revisar sesión','El monitor detuvo la sesión');

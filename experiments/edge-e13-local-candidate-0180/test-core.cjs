@@ -530,6 +530,28 @@ async function verify(profiles,engine,worker){
  row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='NAMEC');
  ok(row.alias===third&&row.lineId===line&&starts.length===before,'same line through second handoff');
  }
+ {
+ const root='Direct synthetic',name='Direct synthetic renamed',tab=904;
+ tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/DIRECTA',doc:'D904a',active:true});
+ ok((await reg(root,tab)).status==='REGISTRADA','direct origin registered');
+ const old=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='DIRECTA'),before=starts.length;
+ tabs.get(tab).url='https://fixture.invalid/g/P/c/DIRECTB';tabs.get(tab).doc='D904b';
+ const update={type:'updateDestination',alias:root,chat:'DIRECTA',name,newChat:'DIRECTB',tabId:tab,url:tabs.get(tab).url,explicit:true};
+ ok(!(await dispatch({...update,explicit:false})).status.includes('CHAT ACTUALIZADO'),'direct requires explicit user action');
+ ok(!(await dispatch({...update,name:'J96'})).status.includes('CHAT ACTUALIZADO'),'existing name rejected');
+ ok((await dispatch(update)).status.startsWith('CHAT ACTUALIZADO'),'direct update one operation');
+ let rows=(await dispatch({type:'monitorSnapshot'})).rows,row=rows.find(x=>x.chat==='DIRECTB');
+ ok(row.alias===name&&row.lineId===old.lineId&&row.registered&&!rows.some(x=>x.chat==='DIRECTA'),'one row same lineage and new alias');
+ ok(row.message===old.message&&JSON.stringify(row.auto)===JSON.stringify(old.auto)&&starts.length===before,'settings unchanged no send');
+ tabs.get(tab).url='https://fixture.invalid/g/P/c/DIRECTC';tabs.get(tab).doc='D904c';
+ failSessionRename=true;
+ const again={...update,alias:name,chat:'DIRECTB',newChat:'DIRECTC',url:tabs.get(tab).url};
+ ok((await dispatch(again)).status.includes('RELEVO GUARDADO'),'direct same alias interrupted session write');
+ rows=(await dispatch({type:'monitorSnapshot'})).rows;row=rows.find(x=>x.chat==='DIRECTC');
+ ok(row.alias===name&&row.lineId===old.lineId&&!row.registered&&!rows.some(x=>x.chat==='DIRECTB'),'direct local commit remains one row');
+ ok((await dispatch({type:'reconnectTarget',alias:name,chat:'DIRECTC',explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','direct recovery journal');
+ ok(session.cmF4Targets[name].chat==='DIRECTC'&&!local.cmC2Handoff&&starts.length===before,'direct recovered without send');
+ }
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

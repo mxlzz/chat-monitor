@@ -56,7 +56,7 @@ function balanceRecovery(v,data){
  const h=v?.handoffBalance;if(h?.status!=='reserved'||!h.job)return null;
  const j=data[jobKey(h.job)],r=data[reportKey(h.job)],current=data[pilotKey(v.chat)],p=current?.token===h.pilotToken?current:h.seedProof;
  // Old receipts lack reservedMessages; recover their size only from the exact seed journal.
- if(j?.chat!==v.chat||j.mode!=='send'||r?.active!==false||r.delivery!=='NOT_SENT'||r.archived===true||r.storageError===true||r.observedGeneration===true)return null;
+ if(j?.chat!==(h.receiptChat??v.chat)||j.mode!=='send'||r?.active!==false||r.delivery!=='NOT_SENT'||r.archived===true||r.storageError===true||r.observedGeneration===true)return null;
  const amount=h.pilotToken?(p?.token===h.pilotToken&&p.job===h.job&&p.attempt===0&&Number.isSafeInteger(p.limit)&&p.limit>0?p.limit+1:null):1;
  if(!Number.isSafeInteger(amount)||h.reservedMessages!==undefined&&h.reservedMessages!==amount)return null;
  return amount;
@@ -71,9 +71,61 @@ async function recoverHandoffBalance(m){
   if(v?.chat!==m.chat||h?.id!==m.handoffId||pilotQueues.has(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
   const t=(await aliases())[m.alias];if(t&&locks.has(t.tabId))return err('OPERACIÓN EN CURSO');
   const amount=balanceRecovery(v,data);if(amount===null)return err('NO SE CONFIRMÓ QUE EL ENVÍO NO OCURRIÓ');
-  const {job,pilotToken,reservedMessages,seedProof,...rest}=h;
+  const {job,pilotToken,reservedMessages,seedProof,receiptChat,...rest}=h;
   await db.set({[prefsKey]:{...prefs,[m.alias]:{...v,handoffBalance:{...rest,status:'available',remaining:amount}}}});
   return err('SALDO RECUPERADO; NO SE ENVIÓ NADA');
+ });
+}
+// Explicit destination update, without registering a second monitored row.
+async function updateDestination(m){
+ if(m.explicit!==true||!validAlias(m.alias)||!validAlias(m.name)||!validChat(m.chat)||!validChat(m.newChat)||m.chat===m.newChat||!Number.isInteger(m.tabId))return err('ACTUALIZACIÓN NO CONFIRMADA');
+ return indexTxn(async()=>{
+  if(await get(handoffKey))return handoffPending();
+  const data=await db.get(null),prefs=data[prefsKey]||{},ts=await aliases(),state=await projectsState(),v=prefs[m.alias],old=ts[m.alias];
+  if(!Object.hasOwn(prefs,m.alias)||v.chat!==m.chat||old&&old.chat!==m.chat)return err('DESTINO CAMBIÓ');
+  if(m.name!==m.alias&&(Object.hasOwn(prefs,m.name)||Object.hasOwn(ts,m.name))||Object.values(prefs).some(x=>x.chat===m.newChat)||Object.values(ts).some(x=>x.chat===m.newChat))return err('EL NUEVO CHAT O NOMBRE YA ESTÁ REGISTRADO');
+  const lines=registry(prefs,state,data[lineageKey]);
+  if(lines.lines.some(x=>x.chats.includes(m.newChat)))return err('EL CHAT YA TIENE HISTORIA PROPIA');
+  if(Object.entries(ts).some(([alias,t])=>alias!==m.alias&&t.tabId===m.tabId))return err('LA PESTAÑA ESTÁ ASIGNADA A OTRA INVESTIGACIÓN');
+  const ids=[...new Set([old?.tabId,m.tabId].filter(Number.isInteger))];
+  if(ids.some(id=>locks.has(id))||[m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
+  ids.forEach(id=>locks.add(id));
+  try{
+   const tab=await chrome.tabs.get(m.tabId);
+   if(CMF4.route(tab.url)?.chat!==m.newChat||!CMF4.sameChat(tab.url,m.url))return err('LA DIRECCIÓN DEL CHAT CAMBIÓ');
+   const priorProject=nativeProjectRoute(v.url),nextProject=nativeProjectRoute(tab.url);
+   if(priorProject&&nextProject&&priorProject.project!==nextProject.project)return err('LOS CHATS NO CORRESPONDEN AL MISMO PROYECTO NATIVO');
+   if((!priorProject||!nextProject)&&m.projectConfirmed!==true)return err('CONFIRMÁ QUE ES LA MISMA INVESTIGACIÓN');
+   for(const item of data[indexKey]||[]){const j=data[jobKey(item.id)];if(![m.chat,m.newChat].includes(j?.chat))continue;const r=data[reportKey(item.id)];if(r?.active||j.mode==='send'&&(!r||uncertain.includes(r.delivery)))return err('REVISÁ LA ENTREGA ANTERIOR ANTES DE ACTUALIZAR');}
+   if(await enabledPilot(await currentPilot(m.newChat)))return err('EL NUEVO CHAT TIENE UNA SESIÓN ACTIVA');
+   const doc=await probeDocument(tab);if(!doc)return err('DOCUMENTO NO DISPONIBLE');
+   const [res]=await boundedProbe(chrome.scripting.executeScript({target:{tabId:tab.id,documentIds:[doc]},files:['profiles.js','engine.js'],world:'ISOLATED'}));
+   const binding={tabId:tab.id,documentId:doc,url:tab.url,chat:m.newChat};
+   if(res?.frameId!==0||res.documentId!==doc||!await verifyTarget(binding))return err('DESTINO CAMBIÓ');
+   let projectNext=state;
+   if(state.links.some(x=>x.chat===m.chat)){
+    projectNext=CMF4.projects.replace(state,m.chat,m.newChat,[m.newChat],true,true);
+    projectNext.links.find(x=>x.chat===m.chat).label=m.alias;
+   }else if(state.links.some(x=>x.chat===m.newChat))return err('EL NUEVO CHAT YA TIENE PROYECTO LOCAL');
+   const pilot=await currentPilot(m.chat),enabled=await enabledPilot(pilot),remaining=transferableBalance(pilot);
+   // Preserve an existing receipt and the prior session separately. Neither
+   // becomes a new send or a second spendable budget by rebinding.
+   let receipt=v.handoffBalance;
+   if(receipt?.status==='reserved'&&!receipt.receiptChat){
+    receipt={...receipt,receiptChat:m.chat};
+    if(balanceRecovery(v,data)!==null&&pilot?.token===receipt.pilotToken)receipt.seedProof={token:pilot.token,job:pilot.job,attempt:pilot.attempt,limit:pilot.limit};
+   }
+   const resume=pilot?{sourceChat:m.chat,token:pilot.token,remaining,wasEnabled:enabled,reason:pilot.reason??null,message:pilot.message,delayMs:pilot.delayMs,periodic:pilot.periodic??null,lastPeriodicAttempt:pilot.lastPeriodicAttempt??0,attempt:pilot.attempt,waitStreak:pilot.waitStreak??0}:v.handoffResume;
+   if(enabled)await pausePilot({explicit:true,chat:m.chat,token:pilot.token});
+   // Recheck after document and cancellation awaits; no active or uncertain order may be transferred.
+   if([m.chat,m.newChat].some(c=>pilotQueues.has(c))||await enabledPilot(await currentPilot(m.chat)))return err('OPERACIÓN EN CURSO');
+   const latest=await db.get(null);
+   for(const item of latest[indexKey]||[]){const j=latest[jobKey(item.id)];if(![m.chat,m.newChat].includes(j?.chat))continue;const r=latest[reportKey(item.id)];if(r?.active||j.mode==='send'&&(!r||uncertain.includes(r.delivery)))return err('REVISÁ LA ENTREGA ANTERIOR ANTES DE ACTUALIZAR');}
+   const nextPrefs={...prefs};delete nextPrefs[m.alias];Object.defineProperty(nextPrefs,m.name,{value:{...v,chat:m.newChat,url:tab.url,...(receipt?{handoffBalance:receipt}:{}),...(resume?{handoffResume:resume}:{})},enumerable:true,writable:true,configurable:true});
+   const result=await handoffStore().stageDirect({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.name,finalAlias:m.name,oldChat:m.chat,newChat:m.newChat,binding}},verifyTarget);
+   return result.status==='complete'?err('CHAT ACTUALIZADO; SIN ENVÍO DUPLICADO'):handoffPending();
+  }catch(e){return await get(handoffKey)?handoffPending():err(e?.message||'NO SE PUDO ACTUALIZAR EL CHAT');}
+  finally{ids.forEach(id=>locks.delete(id));}
  });
 }
 async function replaceProjectChat(m){
@@ -384,7 +436,7 @@ chrome.commands?.onCommand?.addListener(command=>{if(command==='focus-monitor-pa
 async function monitorSnapshot(){
  const data=await db.get(null),ts=await aliases(),prefs=data[prefsKey]||{},project=data[projectsKey]||CMF4.projects.empty(),idx=data[indexKey]||[],byChat=new Map(),pending=new Map();
  for(const item of idx){const j=data[jobKey(item.id)];if(!j?.chat)continue;const r=data[reportKey(item.id)];if(item.mode==='send'&&(!r||r.active||uncertain.includes(r.delivery)))pending.set(j.chat,(pending.get(j.chat)||0)+1);if(r)byChat.set(j.chat,{date:j.date,state:r.state,match:r.match===true,ambiguous:r.ambiguous===true,storedActive:r.active===true,observedGeneration:r.observedGeneration===true,delivery:r.delivery,status:r.status,correlated:r.captured?.correlationCandidate===true,protocolVersion:r.protocolVersion??1});}
- const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,...rowIdentity(data,prefs,v.chat),revision:rowRevision(data,prefs,v),url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:!affected(data[handoffKey],alias,v.chat)&&Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',bindingTabId:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat?ts[alias].tabId:null,handoffBalance:balanceView(v,data),session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
+ const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,...rowIdentity(data,prefs,v.chat),revision:rowRevision(data,prefs,v),url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:!affected(data[handoffKey],alias,v.chat)&&Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',bindingTabId:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat?ts[alias].tabId:null,handoffBalance:balanceView(v,data),handoffResume:v.handoffResume?{remaining:v.handoffResume.remaining,wasEnabled:v.handoffResume.wasEnabled}:null,session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
  return {rows,projects:project.projects,checkedAt:new Date().toISOString()};
 }
 async function reviewState(m){
@@ -541,6 +593,7 @@ async function dispatch(m,pilot=null){
   if(m.type==='pilotPause')return pausePilot(m);
   if(m.type==='pilotPauseAll')return pauseAll(m);
   if(m.type==='renameTarget')return renameTarget(m);
+  if(m.type==='updateDestination')return updateDestination(m);
   if(m.type==='recoverHandoffBalance')return recoverHandoffBalance(m);
   if(['sendTarget','observeTarget','stopTarget','forgetTarget','registerTarget','reconcileTarget'].includes(m.type)){
    const chat=m.type==='registerTarget'?CMF4.route(m.url)?.chat:m.chat;

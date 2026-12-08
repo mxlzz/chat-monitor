@@ -50,7 +50,7 @@ lastRegister={tab,route,predecessor};$('handoffPicker').hidden=!originChoices.le
 options($('handoffOrigin'),originChoices.map(x=>[x.chat,x.alias+(x.registered?'':' · desconectado')]),'Elegí el chat anterior');
 $('handoffOrigin').value=originChoices.some(x=>x.chat===previous)?previous:predecessor?.chat??'';
 renderHandoffChoice();$('registerBox').hidden=false;set('currentChat',r?r.alias:'Registrar este chat');set('registerHint',r?(r.registered?'Registro de sesión existente':'Recuperar acceso a este chat'):predecessor?'Nuevo chat en la misma pestaña. Registralo por separado o relevá el anterior.':'Registrar la pestaña actual.');$('register').textContent=r?'Reconectar':'Registrar';if(r&&document.activeElement!==$('alias'))$('alias').value=r.alias;else if(!r&&$('alias').dataset.chat!==route.chat)$('alias').value=typeof tab.title==='string'?tab.title.replace(/\s*[|–—-]\s*ChatGPT\s*$/i,'').trim():'';$('alias').dataset.chat=route.chat;}catch{$('registerBox').hidden=true;lastRegister=null;}}
-function renderHandoffChoice(){const old=rows.find(x=>x.chat===$('handoffOrigin').value);$('sameTabHandoff').textContent=old?'Relevar «'+old.alias+'»':'Relevar chat anterior';$('sameTabHandoff').disabled=!old;}
+function renderHandoffChoice(){const old=rows.find(x=>x.chat===$('handoffOrigin').value),name=$('handoffName'),key=(lastRegister?.route.chat??'')+'|'+(old?.chat??'');if(name.dataset.key!==key){name.dataset.key=key;name.value=old?.alias??'';}name.disabled=!old;$('sameTabHandoff').textContent=old?'Actualizar «'+old.alias+'»':'Actualizar chat';$('sameTabHandoff').disabled=!old;}
 $('handoffOrigin').onchange=renderHandoffChoice;
 async function pauseChat(r){const result=await send('pilotPause',{chat:r.chat,explicit:true});notice(result.status,selected===r.chat?'detailNotice':'globalNotice');}
 function values(r,requireAuto=true){saveDraft();const text=$('message').value,delay=$('delay').value.trim(),limit=$('limit').value.trim(),auto={delayMs:Math.round(Number(delay)*1000),limit:Number(limit),periodic:CMF4.periodicFields($('periodEvery').value,$('periodMessage').value)};const autoValid=!!delay&&!!limit&&CMF4.validAuto(auto);if(!text.trim()||requireAuto&&!autoValid)throw Error('Revisá mensaje, demora, cantidad de continuaciones y mensaje periódico.');return {...scope(r),text,expected:'READY',cfg:CMF4.config(JSON.parse(detailDraft.cfg||'{}')),...(autoValid?{auto}:{})};}
@@ -84,7 +84,16 @@ function nativeProject(u){return typeof u==='string'?u.match(/^https:\/\/[^/]+\/
 function projectCheck(oldURL,newURL){const a=nativeProject(oldURL),b=nativeProject(newURL);if(a&&b&&a!==b)throw Error('Los chats pertenecen a proyectos distintos');return !!(a&&b);}
 $('sameTabHandoff').onclick=()=>run('register',async()=>{const c=lastRegister,old=rows.find(x=>x.chat===$('handoffOrigin').value);if(!c||!old||old.chat===c.route.chat)return;
  const known=projectCheck(old.url,c.tab.url),existing=rows.find(x=>x.chat===c.route.chat);
- const suggested=CMF4.successorAlias(old.alias,rows.filter(x=>x.chat!==c.route.chat).map(x=>x.alias)),name=existing?.alias??suggested,numberedAlias=name===suggested;
+ if(!existing){
+  const name=$('handoffName').value.trim();if(!CMF4.validAlias(name))throw Error('Ingresá un nombre válido');
+  if(!known&&!await confirmAction('¿Actualizar «'+old.alias+'» al chat abierto? Confirmá que corresponde a la misma investigación.'))return;
+  const result=await send('updateDestination',{alias:old.alias,chat:old.chat,name,newChat:c.route.chat,tabId:c.tab.id,url:c.tab.url,projectConfirmed:true,explicit:true});
+  if(result.status==='CHAT ACTUALIZADO; SIN ENVÍO DUPLICADO'){
+   const draft=read(draftKey(old.chat));if(draft&&!read(draftKey(c.route.chat)))write(draftKey(c.route.chat),draft);
+  }
+  notice(result.status);return;
+ }
+ const suggested=CMF4.successorAlias(old.alias,rows.filter(x=>x.chat!==c.route.chat).map(x=>x.alias)),name=existing.alias,numberedAlias=name===suggested;
  if(!await confirmAction('¿Continuar «'+old.alias+'» en el chat actual como «'+(numberedAlias?name:old.alias)+'»? '+(known?'El proyecto coincide.':'La URL no acredita el proyecto: confirmá que ambos pertenecen al mismo proyecto de ChatGPT. ')+'Confirmá que el estado de la investigación está guardado. Se conservan identidad, historial y ajustes. No se envía nada.'))return;
  // Reuse an already registered successor, including after an interrupted first attempt.
  if(!CMF4.validAlias(name))throw Error('Ingresá un alias temporal y usá Administrar');

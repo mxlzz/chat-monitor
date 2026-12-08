@@ -248,7 +248,8 @@
     "H0.12.E13.CONSOLIDATION.C3.LOCAL_INBOX_RESUME",
     "H0.12.E13.CONSOLIDATION.C3.NOTIFICATION_MODE",
     "H0.12.E13.CONSOLIDATION.C2.NUMBERED_SUCCESSOR",
-    "H0.12.E13.CONSOLIDATION.C3.INBOX_MANAGEMENT_BUDGET"
+    "H0.12.E13.CONSOLIDATION.C3.INBOX_MANAGEMENT_BUDGET",
+    "H0.12.E13.CONSOLIDATION.C2.DIRECT_UPDATE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -366,12 +367,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "C2 prioridad: actualizar destino de investigación desde chat actual en una acción, alias editable y sin fila provisional; evaluar adopción segura del turno manual ya enviado y reanudación sin duplicar ni reiniciar saldo; validar en fixture, mantener journal. Después C3 recuperación y C4 runner/CI/rendimiento.",
+    "description": "C2: verificar CI/UI y casos de saldo/pausa, adopción de turno manual y reanudación sin duplicar (fixture); C3 recuperación; C4 runner MV3/CI/rendimiento.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "b957f833f1eb861be6b4ee98d1e760053fb19e66",
-  "last_change": "Decisión titular: simplificar relevo a Actualizar chat de la misma investigación; auditoría del flujo y CI anterior; sin código nuevo.",
+  "last_confirmed_base": "2feed75f32cb0ab997c2f5ab0561d9154de6f3cc",
+  "last_change": "C2 actualización directa una fila y journal compartido; 409 core positivas; adopción manual pendiente.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {

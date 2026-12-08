@@ -60,18 +60,29 @@ function adapter(C,local,session){
   await local.set({[K.prefs]:prefs,[K.projects]:projects,[K.journal]:j,...(lineage?{[K.lineage]:lineage}:{})});
   return finishReplacement(verify);
  }
+ // Direct update shares the existing local-first journal and recovery path.
+ async function stageDirect({before,prefs,projects,journal},verify){
+  const s=await snapshot();if(s.journal)throw Error('pending handoff');
+  const j={...journal,kind:'replacement-v1',direct:true,oldBinding:s.bindings[journal.oldAlias]??null};
+  if(!equal(s.prefs,before.prefs)||!equal(s.projects,before.projects)||!equal(s.bindings,before.bindings)||s.prefs[j.oldAlias]?.chat!==j.oldChat||j.newAlias!==j.finalAlias||j.binding?.chat!==j.newChat||prefs[j.finalAlias]?.chat!==j.newChat||j.oldAlias!==j.finalAlias&&(Object.hasOwn(s.prefs,j.finalAlias)||Object.hasOwn(s.bindings,j.finalAlias)||Object.hasOwn(prefs,j.oldAlias))||Object.values(s.prefs).some(v=>v.chat===j.newChat)||Object.values(s.bindings).some(v=>v.chat===j.newChat))throw Error('invalid direct replacement');
+  const lineage=C.rebindRegistry(C.syncRegistry(s.prefs,s.projects,s.lineage),prefs,j.oldChat,j.newChat,j.finalAlias);
+  j.lineId=C.membership(lineage,j.newChat).lineId;
+  if(!await verify(j.binding)||!equal(s,await snapshot()))throw Error('binding or snapshot changed');
+  await local.set({[K.prefs]:prefs,[K.projects]:projects,[K.lineage]:lineage,[K.journal]:j});
+  return finishReplacement(verify);
+ }
  async function finishReplacement(verify,explicitBinding){
   const s=await snapshot(),j=s.journal;
   if(!j)return {status:'clean',maySend:false};
   if(j.kind!=='replacement-v1')return {status:'review',maySend:false};
-  const removed=j.finalAlias===j.oldAlias?j.newAlias:j.oldAlias;
-  if(s.prefs[j.finalAlias]?.chat!==j.newChat||Object.hasOwn(s.prefs,removed)||j.lineId&&(!C||C.membership(s.lineage,j.newChat).lineId!==j.lineId))return {status:'review',maySend:false};
+  const removed=j.direct&&j.oldAlias===j.finalAlias?null:j.finalAlias===j.oldAlias?j.newAlias:j.oldAlias;
+  if(s.prefs[j.finalAlias]?.chat!==j.newChat||(removed!==null&&Object.hasOwn(s.prefs,removed))||j.lineId&&(!C||C.membership(s.lineage,j.newChat).lineId!==j.lineId))return {status:'review',maySend:false};
   const b=s.bindings[j.oldAlias],n=s.bindings[j.newAlias],candidate=explicitBinding??j.repairBinding??j.binding;
   const allowed=(x,alias)=>!x||bound(x,j.binding)||bound(x,j.repairBinding)||bound(x,j.repairFrom?.[alias])||alias===j.oldAlias&&bound(x,j.oldBinding);
   if(candidate.chat!==j.newChat||!allowed(b,j.oldAlias)||!allowed(n,j.newAlias))return {status:'review',maySend:false};
   if(!verify||!await verify(candidate))return {status:'reconnect',maySend:false};
   if(!equal(s,await snapshot()))return {status:'review',maySend:false};
-  if(bound(s.bindings[j.finalAlias],candidate)&&!Object.hasOwn(s.bindings,removed)){await local.remove(K.journal);return {status:'complete',maySend:false};}
+  if(bound(s.bindings[j.finalAlias],candidate)&&(removed===null||!Object.hasOwn(s.bindings,removed))){await local.remove(K.journal);return {status:'complete',maySend:false};}
   const next={...s.bindings};delete next[j.oldAlias];delete next[j.newAlias];
   if(Object.values(next).some(x=>x.chat===j.newChat))return {status:'review',maySend:false};
   Object.defineProperty(next,j.finalAlias,{value:candidate,enumerable:true,writable:true,configurable:true});
@@ -81,10 +92,10 @@ function adapter(C,local,session){
   await local.set({[K.journal]:intent});
   await session.set({[K.bindings]:next});
   const after=await snapshot();
-  if(!equal(after.journal,intent)||after.prefs[j.finalAlias]?.chat!==j.newChat||Object.hasOwn(after.prefs,removed)||!bound(after.bindings[j.finalAlias],candidate)||Object.hasOwn(after.bindings,removed))return {status:'review',maySend:false};
+  if(!equal(after.journal,intent)||after.prefs[j.finalAlias]?.chat!==j.newChat||(removed!==null&&Object.hasOwn(after.prefs,removed))||!bound(after.bindings[j.finalAlias],candidate)||(removed!==null&&Object.hasOwn(after.bindings,removed)))return {status:'review',maySend:false};
   await local.remove(K.journal);return {status:'complete',maySend:false};
  }
- return {snapshot,stage,finish,stageReplacement,finishReplacement};
+ return {snapshot,stage,finish,stageReplacement,stageDirect,finishReplacement};
 }
 const api={adapter,K};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
