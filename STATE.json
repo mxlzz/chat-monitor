@@ -251,7 +251,8 @@
     "H0.12.E13.CONSOLIDATION.C3.INBOX_MANAGEMENT_BUDGET",
     "H0.12.E13.CONSOLIDATION.C2.DIRECT_UPDATE",
     "H0.12.E13.CONSOLIDATION.C2.MANUAL_ADOPTION_CONTRACT",
-    "H0.12.E13.CONSOLIDATION.C2.ACTIVE_HANDOFF_FIXTURE"
+    "H0.12.E13.CONSOLIDATION.C2.ACTIVE_HANDOFF_FIXTURE",
+    "H0.12.E13.CONSOLIDATION.C2.ONE_CLICK_RESUME"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -369,12 +370,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "Verificar nueva CI MV3; C2 alternativa de arranque explícito con saldo previo y adopción manual solo si prueba autorizada; C3 recuperación antes del seed/NOT_SENT; C4 rendimiento.",
+    "description": "Verificar CI/MV3, recuperación explícita de crédito de reanudación antes del seed/NOT_SENT y acceso desde fila actualizada; C3 recuperación; C4 rendimiento. Adopción del mensaje manual sin prueba sigue no implementada.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "c6311a2ea4dcc56cbfd71872c2eaa8110a57ef5f",
-  "last_change": "C2 pruebas relevo activo/pausado y fallo local/session; 445 core positivas; C4 cambia runner MV3 a Chromium.",
+  "last_confirmed_base": "cb5e31a6b1e40b1a976394ce2408c01359d389ef",
+  "last_change": "C2 actualizar y continuar explícito con crédito separado, 455 core positivas; MV3 inicia y requiere corrección de almacenamiento.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {

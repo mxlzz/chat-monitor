@@ -89,7 +89,7 @@ globalThis.CMF4=(()=>{
  function validAuto(a){return !!a&&Number.isSafeInteger(a.delayMs)&&a.delayMs>=0&&a.delayMs<=2147483647&&Number.isSafeInteger(a.limit)&&a.limit>0&&validPeriodic(a.periodic);}
  function copyAuto(a){if(!validAuto(a))throw Error('Ajustes automáticos inválidos');return {delayMs:a.delayMs,limit:a.limit,...(a.periodic?{periodic:{every:a.periodic.every,message:a.periodic.message}}:{})};}
  function continuation(p,state,attempt){
-  const rule=p.periodic,last=p.lastPeriodicAttempt??0,periodic=state==='READY'&&!!rule&&validPeriodic(rule)&&Number.isSafeInteger(last)&&last>=0&&Number.isSafeInteger(attempt)&&attempt>0&&attempt-last>=rule.every;
+  const rule=p.periodic,last=p.lastPeriodicAttempt??0,periodic=state==='READY'&&!!rule&&validPeriodic(rule)&&Number.isSafeInteger(last)&&last>=0&&Number.isSafeInteger(attempt)&&attempt>0&&attempt+(p.periodicOffset??0)-last>=rule.every;
   const template=periodic?(p.protocolVersion===2?withProtocolV2(rule.message):withContinuationProtocol(rule.message)):p.message;
   return {text:sessionMessage(template,attempt),periodic};
  }

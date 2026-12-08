@@ -2,7 +2,9 @@
 // C2 storage transactions shared by runtime and fixtures.
 // Caller must serialize mutations and verify the real binding independently.
 const K={prefs:'cmF4Preferences',projects:'cmF8Projects',lineage:'cmC2Lineage',journal:'cmC2Handoff',bindings:'cmF4Targets'};
-const equal=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+// Chrome storage can return object keys in a different order.
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>[k,canonical(v[k])])):v;
+const equal=(a,b)=>JSON.stringify(canonical(a??null))===JSON.stringify(canonical(b??null));
 const bound=(a,b)=>!!a&&!!b&&a.chat===b.chat&&a.tabId===b.tabId&&a.documentId===b.documentId&&a.url===b.url;
 function adapter(C,local,session){
  async function snapshot(){

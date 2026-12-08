@@ -587,6 +587,11 @@ async function verify(profiles,engine,worker){
  ok(!(await dispatch({type:'pilotStatus',chat:'ACTIVEA'})).active,'old session cannot continue');
  ok((await dispatch({type:'reconnectTarget',alias,chat:'ACTIVEB',explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','active handoff recovers');
  ok(session.cmF4Targets[alias].chat==='ACTIVEB'&&!(await dispatch({type:'pilotStatus',chat:'ACTIVEB'})).active&&starts.length===before,'no new lease or send fabricated');
+ const resume={type:'resumeDestination',alias,chat:'ACTIVEB',resumeId:snapshot.id,expectedRemaining:5,explicit:true};
+ ok(!(await dispatch({...resume,expectedRemaining:6})).job,'resume cannot increase budget');
+ const out=await dispatch(resume);ok(out.job&&out.report.active&&starts.length===before+1,'explicit resume sends one seed');
+ const active=local['cmF7Pilot-ACTIVEB'];ok(active.limit===4&&active.periodicOffset===1&&active.periodic.every===3&&local.cmF4Preferences[alias].handoffResume.status==='reserved','old balance consumed once and cadence preserved');
+ ok(!(await dispatch(resume)).job&&starts.length===before+1,'same resume credit cannot be reused');
  }
  {
  const alias='Paused synthetic',tab=907;
@@ -598,6 +603,19 @@ async function verify(profiles,engine,worker){
  const before=starts.length;
  ok((await dispatch({type:'updateDestination',alias,chat:'PAUSEA',name:alias,newChat:'PAUSEB',tabId:tab,url:tabs.get(tab).url,explicit:true})).status.startsWith('CHAT ACTUALIZADO'),'paused update');
  ok(local.cmF4Preferences[alias].handoffResume.wasEnabled===false&&local.cmF4Preferences[alias].handoffResume.remaining===3&&starts.length===before,'paused stays paused and retains count');
+ }
+ {
+ const alias='One click synthetic',tab=908;
+ tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/ONEA',doc:'D908a',active:true});
+ ok((await reg(alias,tab)).status==='REGISTRADA','one click source');
+ const seeded=await dispatch({type:'pilotStart',alias,chat:'ONEA',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:2}});
+ const captured={state:'READY',expectedMatch:true,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}};
+ const report={status:'RESULTADO GUARDADO',active:false,expectedMatch:true,state:'READY',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,captured};
+ local['cm046-report-'+seeded.job.id]=clone(report);running.set(seeded.job.id,clone(report));
+ tabs.get(tab).url='https://fixture.invalid/g/P/c/ONEB';tabs.get(tab).doc='D908b';const before=starts.length;
+ const order={type:'updateDestination',alias,chat:'ONEA',name:alias,newChat:'ONEB',tabId:tab,url:tabs.get(tab).url,explicit:true,resume:true};
+ const out=await dispatch(order);ok(out.resume?.job&&starts.length===before+1&&local['cmF7Pilot-ONEB'].limit===1,'one click replacement and supervised seed uses remaining budget');
+ ok(!(await dispatch(order)).resume&&starts.length===before+1,'repeat old address cannot duplicate seed');
  }
  return n;
 }

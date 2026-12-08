@@ -50,7 +50,7 @@ lastRegister={tab,route,predecessor};$('handoffPicker').hidden=!originChoices.le
 options($('handoffOrigin'),originChoices.map(x=>[x.chat,x.alias+(x.registered?'':' · desconectado')]),'Elegí el chat anterior');
 $('handoffOrigin').value=originChoices.some(x=>x.chat===previous)?previous:predecessor?.chat??'';
 renderHandoffChoice();$('registerBox').hidden=false;set('currentChat',r?r.alias:'Registrar este chat');set('registerHint',r?(r.registered?'Registro de sesión existente':'Recuperar acceso a este chat'):predecessor?'Nuevo chat en la misma pestaña. Registralo por separado o relevá el anterior.':'Registrar la pestaña actual.');$('register').textContent=r?'Reconectar':'Registrar';if(r&&document.activeElement!==$('alias'))$('alias').value=r.alias;else if(!r&&$('alias').dataset.chat!==route.chat)$('alias').value=typeof tab.title==='string'?tab.title.replace(/\s*[|–—-]\s*ChatGPT\s*$/i,'').trim():'';$('alias').dataset.chat=route.chat;}catch{$('registerBox').hidden=true;lastRegister=null;}}
-function renderHandoffChoice(){const old=rows.find(x=>x.chat===$('handoffOrigin').value),name=$('handoffName'),key=(lastRegister?.route.chat??'')+'|'+(old?.chat??'');if(name.dataset.key!==key){name.dataset.key=key;name.value=old?.alias??'';}name.disabled=!old;$('sameTabHandoff').textContent=old?'Actualizar «'+old.alias+'»':'Actualizar chat';$('sameTabHandoff').disabled=!old;}
+function renderHandoffChoice(){const old=rows.find(x=>x.chat===$('handoffOrigin').value),name=$('handoffName'),key=(lastRegister?.route.chat??'')+'|'+(old?.chat??'');if(name.dataset.key!==key){name.dataset.key=key;name.value=old?.alias??'';}name.disabled=!old;$('sameTabHandoff').textContent=old?'Actualizar «'+old.alias+'»':'Actualizar chat';$('sameTabHandoff').disabled=!old;$('updateAndResume').hidden=!old?.session?.active||rows.some(r=>r.chat===lastRegister?.route.chat);$('updateAndResume').disabled=!old;}
 $('handoffOrigin').onchange=renderHandoffChoice;
 async function pauseChat(r){const result=await send('pilotPause',{chat:r.chat,explicit:true});notice(result.status,selected===r.chat?'detailNotice':'globalNotice');}
 function values(r,requireAuto=true){saveDraft();const text=$('message').value,delay=$('delay').value.trim(),limit=$('limit').value.trim(),auto={delayMs:Math.round(Number(delay)*1000),limit:Number(limit),periodic:CMF4.periodicFields($('periodEvery').value,$('periodMessage').value)};const autoValid=!!delay&&!!limit&&CMF4.validAuto(auto);if(!text.trim()||requireAuto&&!autoValid)throw Error('Revisá mensaje, demora, cantidad de continuaciones y mensaje periódico.');return {...scope(r),text,expected:'READY',cfg:CMF4.config(JSON.parse(detailDraft.cfg||'{}')),...(autoValid?{auto}:{})};}
@@ -82,13 +82,13 @@ $('openSide').onclick=()=>{if(windowId===null||!chrome.sidePanel?.open){notice('
 $('register').onclick=()=>run('register',async()=>{if(!lastRegister)return;const {tab,route}=lastRegister;const name=$('alias').value.trim()||rows.find(r=>r.chat===route.chat)?.alias;if(!CMF4.validAlias(name))throw Error('Ingresá un nombre válido');const out=await send('registerTarget',{alias:name,tabId:tab.id,url:tab.url,explicit:true});notice(out.status);});
 function nativeProject(u){return typeof u==='string'?u.match(/^https:\/\/[^/]+\/g\/([A-Za-z0-9_-]+)\/c\//)?.[1]:null;}
 function projectCheck(oldURL,newURL){const a=nativeProject(oldURL),b=nativeProject(newURL);if(a&&b&&a!==b)throw Error('Los chats pertenecen a proyectos distintos');return !!(a&&b);}
-$('sameTabHandoff').onclick=()=>run('register',async()=>{const c=lastRegister,old=rows.find(x=>x.chat===$('handoffOrigin').value);if(!c||!old||old.chat===c.route.chat)return;
+const updateCurrent=(resume=false)=>run('register',async()=>{const c=lastRegister,old=rows.find(x=>x.chat===$('handoffOrigin').value);if(!c||!old||old.chat===c.route.chat)return;
  const known=projectCheck(old.url,c.tab.url),existing=rows.find(x=>x.chat===c.route.chat);
  if(!existing){
   const name=$('handoffName').value.trim();if(!CMF4.validAlias(name))throw Error('Ingresá un nombre válido');
   if(!known&&!await confirmAction('¿Actualizar «'+old.alias+'» al chat abierto? Confirmá que corresponde a la misma investigación.'))return;
-  const result=await send('updateDestination',{alias:old.alias,chat:old.chat,name,newChat:c.route.chat,tabId:c.tab.id,url:c.tab.url,projectConfirmed:true,explicit:true});
-  if(result.status==='CHAT ACTUALIZADO; SIN ENVÍO DUPLICADO'){
+  const result=await send('updateDestination',{alias:old.alias,chat:old.chat,name,newChat:c.route.chat,tabId:c.tab.id,url:c.tab.url,projectConfirmed:true,explicit:true,resume});
+  if(result.status?.startsWith('CHAT ACTUALIZADO;')){
    const draft=read(draftKey(old.chat));if(draft&&!read(draftKey(c.route.chat)))write(draftKey(c.route.chat),draft);
   }
   notice(result.status);return;
@@ -103,6 +103,8 @@ $('sameTabHandoff').onclick=()=>run('register',async()=>{const c=lastRegister,ol
  const result=await send('replaceProjectChat',{alias:old.alias,chat:old.chat,newAlias:name,newChat:c.route.chat,keepAlias:true,numberedAlias,inherit:true,projectConfirmed:true,explicit:true});
  notice(result.status==='CONVERSACIÓN REEMPLAZADA'?result.status+' · '+(numberedAlias?name:old.alias):result.status+' · El sucesor quedó registrado; podés repetir el relevo sin crear otro.');
 });
+$('sameTabHandoff').onclick=()=>updateCurrent(false);
+$('updateAndResume').onclick=()=>updateCurrent(true);
 $('reconnectAll').onclick=()=>run('reconnectAll',async()=>{const out=await send('reconnectAll',{explicit:true});notice((out.results||[]).map(x=>x.alias+': '+x.status).join('\n'));});
 $('closeDetail').onclick=closeDetail;for(const id of ['message','delay','limit','seed','periodEvery','periodMessage'])$(id).oninput=saveDraft;
 $('detailOpen').onclick=()=>selectedRun(openChat);$('detailReconnect').onclick=()=>selectedRun(r=>reply('reconnectTarget',r));$('detailNew').onclick=()=>selectedRun(async r=>{if(await confirmAction('¿Abrir una nueva pestaña? Si ya existe y no podemos identificarla, podría duplicarse.'))await reply('openNewTarget',r,{confirmNew:true});});

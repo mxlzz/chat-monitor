@@ -21,10 +21,10 @@
   ok(C.membership(end.lineage,'A').lineId===C.membership(end.lineage,'B').lineId,'stable identity');
  }else{
   await local.clear();await session.clear();await local.set({[K.prefs]:p,[K.projects]:projects});await session.set({[K.bindings]:bindings});
-  try{await store.stageReplacement({before:{prefs:p,projects,bindings},prefs:nextPrefs,projects,bindings:nextBindings,journal},async()=>true);throw Error('expected cut');}catch(e){ok(e.message==='cut session','cut after durable local commit');}
+  try{await store.stageReplacement({before:{prefs:p,projects,bindings},prefs:nextPrefs,projects,bindings:nextBindings,journal},async()=>true);throw Error('expected cut');}catch(e){ok(e.message==='cut session','cut after durable local commit: '+e.message);}
   const mid=await store.snapshot();ok(mid.prefs.Research.chat==='B'&&mid.bindings.Next.chat==='B','local-first ordering');
   failSession=false;failClear=true;
-  try{await store.finishReplacement(async()=>true,bind('B','B2',2));throw Error('expected cut');}catch(e){ok(e.message==='cut clear','cut after new session binding');}
+  try{await store.finishReplacement(async()=>true,bind('B','B2',2));throw Error('expected cut');}catch(e){ok(e.message==='cut clear','cut after new session binding: '+e.message);}
   const after=await store.snapshot();ok(after.journal.repairBinding.documentId==='B2'&&after.bindings.Research.documentId==='B2'&&after.bindings.Other.chat==='C','repair durable before session change');
  }
  window.result={n};
