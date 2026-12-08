@@ -43,7 +43,8 @@ const handoffStore=()=>CMLineageStorage.adapter(CMLineage,db,chrome.storage.sess
 const registry=(prefs,projects,existing)=>CMLineage.syncRegistry(prefs,projects,existing);
 async function registryFor(prefs,projects){return registry(prefs,projects,await get(lineageKey));}
 async function registryWrite(prefs,nextPrefs,projects){const state=projects??await projectsState();return registry(nextPrefs,state,await registryFor(prefs,state));}
-function rowIdentity(data,prefs,chat){try{return CMLineage.membership(registry(prefs,data[projectsKey]||CMF4.projects.empty(),data[lineageKey]),chat);}catch{return {lineReview:true};}}
+const snapshotRegistries=new WeakMap();
+function rowIdentity(data,prefs,chat){try{let lines=snapshotRegistries.get(data);if(!lines){lines=registry(prefs,data[projectsKey]||CMF4.projects.empty(),data[lineageKey]);snapshotRegistries.set(data,lines);}return CMLineage.membership(lines,chat);}catch{return {lineReview:true};}}
 function rowRevision(data,prefs,v){return CMF4.settingsRevision({...v,...rowIdentity(data,prefs,v.chat)});}
 const affected=(j,alias,chat)=>!!j&&([j.oldAlias,j.newAlias].includes(alias)||[j.oldChat,j.newChat].includes(chat));
 const pendingHandoff=async(alias,chat)=>affected(await get(handoffKey),alias,chat);
@@ -52,8 +53,8 @@ async function projectsState(){const v=await get(projectsKey);if(v===undefined||
 // The successor is independently registered. Only preferences and project metadata move.
 function nativeProjectRoute(raw){if(typeof raw!=='string')return null;const r=CMF4.route(raw),m=raw.match(/^https:\/\/[^/]+\/g\/([A-Za-z0-9_-]+)\/c\/([A-Za-z0-9_-]+)\/?(?:[?#][^\s]*)?$/);return r&&m&&r.chat===m[2]?{project:m[1],chat:m[2]}:null;}
 function transferableBalance(p){return p&&typeof p.token==='string'&&p.token&&Number.isSafeInteger(p.limit)&&Number.isSafeInteger(p.attempt)&&p.limit>=p.attempt&&p.attempt>=0?p.limit-p.attempt:null;}
-function balanceRecovery(v,data){
- const h=v?.handoffBalance;if(h?.status!=='reserved'||!h.job)return null;
+function balanceRecovery(v,data,key='handoffBalance'){
+ const h=v?.[key];if(h?.status!=='reserved'||!h.job)return null;
  const j=data[jobKey(h.job)],r=data[reportKey(h.job)],current=data[pilotKey(v.chat)],p=current?.token===h.pilotToken?current:h.seedProof;
  // Old receipts lack reservedMessages; recover their size only from the exact seed journal.
  if(j?.chat!==(h.receiptChat??v.chat)||j.mode!=='send'||r?.active!==false||r.delivery!=='NOT_SENT'||r.archived===true||r.storageError===true||r.observedGeneration===true)return null;
@@ -61,18 +62,28 @@ function balanceRecovery(v,data){
  if(!Number.isSafeInteger(amount)||h.reservedMessages!==undefined&&h.reservedMessages!==amount)return null;
  return amount;
 }
-function balanceView(v,data){const h=v?.handoffBalance;if(!h||typeof h.id!=='string'||!Number.isSafeInteger(h.remaining)||h.remaining<0)return null;
- const r=h.job?data[reportKey(h.job)]:null,restore=balanceRecovery(v,data);
+function balanceView(v,data,key='handoffBalance'){const h=v?.[key];if(!h||typeof h.id!=='string'||!Number.isSafeInteger(h.remaining)||h.remaining<0)return null;
+ const r=h.job?data[reportKey(h.job)]:null,restore=balanceRecovery(v,data,key);
  return {id:h.id,remaining:h.remaining,status:h.status==='reserved'&&r?.active===false&&r.delivery==='MARKER_RECEIVED'?'used':h.status,sourceChat:h.sourceChat,recoverable:restore!==null,recoverAmount:restore};
 }
-async function recoverHandoffBalance(m){
+function resumeView(v,data){const h=v?.handoffResume,b=balanceView(v,data,'handoffResume'),p=data[pilotKey(v.chat)];if(!b)return null;return {...b,wasEnabled:h.wasEnabled===true,preSeed:h.status==='available'&&h.wasEnabled===true&&p?.resumeId===h.id&&p.phase==='STARTING'&&p.attempt===0&&p.job===''&&p.active===true};}
+async function recoverHandoffBalance(m,key='handoffBalance'){
  if(m.explicit!==true||!validAlias(m.alias)||!validChat(m.chat))return err('RECUPERACIÓN NO CONFIRMADA');
- return indexTxn(async()=>{const data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias],h=v?.handoffBalance;
-  if(v?.chat!==m.chat||h?.id!==m.handoffId||pilotQueues.has(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
+ return indexTxn(async()=>{const data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias],h=v?.[key],p=data[pilotKey(m.chat)];
+  if(v?.chat!==m.chat||h?.id!==m.handoffId||affected(data[handoffKey],m.alias,m.chat)||pilotQueues.has(m.chat))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
+  const preSeed=key==='handoffResume'&&h?.status==='available'&&h.wasEnabled===true&&p?.resumeId===h.id&&p.phase==='STARTING'&&p.attempt===0&&p.job===''&&p.active===true;
+  if(!preSeed&&await enabledPilot(p))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
   const t=(await aliases())[m.alias];if(t&&locks.has(t.tabId))return err('OPERACIÓN EN CURSO');
-  const amount=balanceRecovery(v,data);if(amount===null)return err('NO SE CONFIRMÓ QUE EL ENVÍO NO OCURRIÓ');
+  if(pilotQueues.has(m.chat))return err('OPERACIÓN EN CURSO');
+  if(preSeed){
+   if((data[indexKey]||[]).some(i=>{const j=data[jobKey(i.id)],r=data[reportKey(i.id)];return j?.chat===m.chat&&i.mode==='send'&&(!r||r.active||uncertain.includes(r.delivery));}))return err('REVISÁ LA ENTREGA ANTERIOR');
+   await db.set({[cancelKey(p.token)]:true,[pilotKey(m.chat)]:{...p,active:false,phase:'PILOTO DETENIDO',reason:'PRE_SEED_RECOVERED'}});
+   try{await chrome.storage.session.remove(pilotSession(m.chat));}catch{}
+   return err('ARRANQUE RECUPERADO; NO SE ENVIÓ NADA');
+  }
+  const amount=balanceRecovery(v,data,key);if(amount===null)return err('NO SE CONFIRMÓ QUE EL ENVÍO NO OCURRIÓ');
   const {job,pilotToken,reservedMessages,seedProof,receiptChat,...rest}=h;
-  await db.set({[prefsKey]:{...prefs,[m.alias]:{...v,handoffBalance:{...rest,status:'available',remaining:amount}}}});
+  await db.set({[prefsKey]:{...prefs,[m.alias]:{...v,[key]:{...rest,status:'available',remaining:amount}}}});
   return err('SALDO RECUPERADO; NO SE ENVIÓ NADA');
  });
 }
@@ -419,7 +430,7 @@ async function openTarget(m){
  if(m.type==='openNewTarget'&&m.confirmNew===true){await chrome.tabs.create({url:pref.url});return err('CHAT ABIERTO EN PESTAÑA NUEVA');}
  return err('NO SE PUDO LOCALIZAR EL CHAT EXISTENTE; ABRILO Y RECONECTÁ');
 }
-async function listTargets(){const targets=await aliases(),data=await db.get(null),prefs=data[prefsKey]||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,...rowIdentity(data,prefs,p.chat),revision:rowRevision(data,prefs,p),url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},handoffBalance:balanceView(p,data),registered:!affected(data[handoffKey],alias,p.chat)&&!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
+async function listTargets(){const targets=await aliases(),data=await db.get(null),prefs=data[prefsKey]||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,...rowIdentity(data,prefs,p.chat),revision:rowRevision(data,prefs,p),url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},handoffBalance:balanceView(p,data),handoffResume:resumeView(p,data),registered:!affected(data[handoffKey],alias,p.chat)&&!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 // Dashboard projection from existing local metadata, one index traversal.
 // One serialized navigation path for popup, side panel and keyboard command.
 // No host or tabs permission; only exact extension-owned panel URL is eligible.
@@ -438,7 +449,7 @@ chrome.commands?.onCommand?.addListener(command=>{if(command==='focus-monitor-pa
 async function monitorSnapshot(){
  const data=await db.get(null),ts=await aliases(),prefs=data[prefsKey]||{},project=data[projectsKey]||CMF4.projects.empty(),idx=data[indexKey]||[],byChat=new Map(),pending=new Map();
  for(const item of idx){const j=data[jobKey(item.id)];if(!j?.chat)continue;const r=data[reportKey(item.id)];if(item.mode==='send'&&(!r||r.active||uncertain.includes(r.delivery)))pending.set(j.chat,(pending.get(j.chat)||0)+1);if(r)byChat.set(j.chat,{date:j.date,state:r.state,match:r.match===true,ambiguous:r.ambiguous===true,storedActive:r.active===true,observedGeneration:r.observedGeneration===true,delivery:r.delivery,status:r.status,correlated:r.captured?.correlationCandidate===true,protocolVersion:r.protocolVersion??1});}
- const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,...rowIdentity(data,prefs,v.chat),revision:rowRevision(data,prefs,v),url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:!affected(data[handoffKey],alias,v.chat)&&Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',bindingTabId:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat?ts[alias].tabId:null,handoffBalance:balanceView(v,data),handoffResume:v.handoffResume?{id:v.handoffResume.id,status:v.handoffResume.status,remaining:v.handoffResume.remaining,wasEnabled:v.handoffResume.wasEnabled}:null,session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
+ const rows=await Promise.all(Object.entries(prefs).map(async ([alias,v])=>{const link=project.links.find(x=>x.chat===v.chat&&!x.archived),group=project.projects.find(x=>x.id===link?.projectId);return {alias,chat:v.chat,...rowIdentity(data,prefs,v.chat),revision:rowRevision(data,prefs,v),url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto||{delayMs:10000,limit:2},registered:!affected(data[handoffKey],alias,v.chat)&&Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat,projectId:group?.id||null,projectArchived:group?.archived===true,projectName:group?group.name+(group.archived?' (archivado)':''):'Sin proyecto',bindingTabId:Object.hasOwn(ts,alias)&&ts[alias]?.chat===v.chat?ts[alias].tabId:null,handoffBalance:balanceView(v,data),handoffResume:resumeView(v,data),session:await pilotView(v.chat),report:byChat.get(v.chat)||null,pending:pending.get(v.chat)||0};}));
  return {rows,projects:project.projects,checkedAt:new Date().toISOString()};
 }
 async function reviewState(m){
@@ -605,6 +616,7 @@ async function dispatch(m,pilot=null){
   }
   if(m.type==='resumeDestination')return resumeDestination(m);
   if(m.type==='recoverHandoffBalance')return recoverHandoffBalance(m);
+  if(m.type==='recoverResumeCredit')return recoverHandoffBalance(m,'handoffResume');
   if(['sendTarget','observeTarget','stopTarget','forgetTarget','registerTarget','reconcileTarget'].includes(m.type)){
    const chat=m.type==='registerTarget'?CMF4.route(m.url)?.chat:m.chat;
    const running=await currentPilot(chat);
@@ -766,7 +778,7 @@ async function startPilot(m,epoch){
  const old=await currentPilot(m.chat);if(old&&await enabledPilot(old)){const ended=await endedReport(old);if(!ended)return err('YA HAY UN PILOTO ACTIVO');await stopPilotRecord(m.chat,old.token,ended);}
  const ts=await aliases(),t=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!t||t.chat!==m.chat||!await verifyTarget(t)||!unchanged(m.chat,epoch))return err('DESTINO CAMBIÓ O NO REGISTRADO');
  if(await pendingHandoff(m.alias,m.chat)||locks.has(t.tabId))return err('OPERACIÓN EN CURSO; REVISÁ EL DESTINO');
- const token=CMF4.id('PILOT'),p={...t,alias:m.alias,token,active:true,phase:'STARTING',attempt:0,source:'',job:'',cfg:CMF4.config(m.cfg||{}),message:m.text,limit:m.auto.limit,delayMs:m.auto.delayMs,protocolVersion:CMF4.protocolVersion(m.text),waitStreak:0,periodic:m.auto.periodic?{...m.auto.periodic}:null,lastPeriodicAttempt:0,...(m.resumeCredit===true?{periodicOffset:m.resumeOffset,lastPeriodicAttempt:m.resumeLastPeriodic}: {})};
+ const token=CMF4.id('PILOT'),p={...t,alias:m.alias,token,active:true,phase:'STARTING',attempt:0,source:'',job:'',cfg:CMF4.config(m.cfg||{}),message:m.text,limit:m.auto.limit,delayMs:m.auto.delayMs,protocolVersion:CMF4.protocolVersion(m.text),waitStreak:0,periodic:m.auto.periodic?{...m.auto.periodic}:null,lastPeriodicAttempt:0,...(m.resumeCredit===true?{periodicOffset:m.resumeOffset,lastPeriodicAttempt:m.resumeLastPeriodic,resumeId:m.handoffId}: {})};
  const prepared=await indexTxn(async()=>{
   const data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias],h=v?.[m.resumeCredit===true?'handoffResume':'handoffBalance'],previous=data[pilotKey(p.chat)];
   if(v?.chat!==p.chat||affected(data[handoffKey],m.alias,p.chat)||!unchanged(p.chat,epoch))return false;
@@ -779,8 +791,11 @@ async function startPilot(m,epoch){
    p.inboxSource={job:q.job,signature:q.signature,lineId:q.lineId,kind:a.kind,report:JSON.stringify(data[reportKey(q.job)])};
   }
   let preserve={};
-  if(m.resumeCredit!==true&&h?.status==='reserved'&&h.pilotToken&&previous?.token===h.pilotToken&&previous.job===h.job&&previous.attempt===0&&balanceRecovery(v,data)!==null){
-   preserve={[prefsKey]:{...prefs,[m.alias]:{...v,handoffBalance:{...h,seedProof:{token:previous.token,job:previous.job,attempt:0,limit:previous.limit}}}}};
+  for(const key of ['handoffBalance','handoffResume']){
+   const receipt=v?.[key];
+   if(receipt?.status==='reserved'&&receipt.pilotToken&&previous?.token===receipt.pilotToken&&previous.job===receipt.job&&previous.attempt===0&&balanceRecovery(v,data,key)!==null){
+    const next=preserve[prefsKey]||prefs;preserve={[prefsKey]:{...next,[m.alias]:{...next[m.alias],[key]:{...receipt,seedProof:{token:previous.token,job:previous.job,attempt:0,limit:previous.limit}}}}};
+   }
   }
   await db.set({...preserve,[pilotKey(p.chat)]:p});return true;
  });

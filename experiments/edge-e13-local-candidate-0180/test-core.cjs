@@ -592,6 +592,19 @@ async function verify(profiles,engine,worker){
  const out=await dispatch(resume);ok(out.job&&out.report.active&&starts.length===before+1,'explicit resume sends one seed');
  const active=local['cmF7Pilot-ACTIVEB'];ok(active.limit===4&&active.periodicOffset===1&&active.periodic.every===3&&local.cmF4Preferences[alias].handoffResume.status==='reserved','old balance consumed once and cadence preserved');
  ok(!(await dispatch(resume)).job&&starts.length===before+1,'same resume credit cannot be reused');
+ const recovery={type:'recoverResumeCredit',alias,chat:'ACTIVEB',handoffId:snapshot.id,explicit:true};
+ ok(!(await dispatch(recovery)).status.includes('RECUPERADO'),'active delivery cannot restore credit');
+ await dispatch({type:'pilotPause',chat:'ACTIVEB',explicit:true});finish(out.job,'UNCERTAIN','UNKNOWN');
+ ok(!(await dispatch(recovery)).status.includes('RECUPERADO'),'uncertain delivery cannot restore credit');
+ finish(out.job,'NOT_SENT','UNKNOWN');
+ const history=CMF4.history.entries(local,{});ok(history.find(x=>x.id===out.job.id)?.eligible===false,'resume receipt protects its report');
+ ok((await dispatch(recovery)).status.includes('SALDO RECUPERADO')&&local.cmF4Preferences[alias].handoffResume.remaining===5&&starts.length===before+1,'exact NOT_SENT recovery without send');
+ ok(!(await dispatch(recovery)).status.includes('RECUPERADO'),'resume credit recovered once');
+ const p=local['cmF7Pilot-ACTIVEB'];local['cmF7Pilot-ACTIVEB']={...p,active:true,phase:'STARTING',job:'',attempt:0,resumeId:snapshot.id};
+ session['cmF7Session-ACTIVEB']={token:p.token,documentId:p.documentId,tabId:p.tabId,chat:p.chat};delete local['cmF6PilotCancel-'+p.token];
+ ok((await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='ACTIVEB').handoffResume.preSeed,'pre-seed interruption projected');
+ ok((await dispatch(recovery)).status.includes('ARRANQUE RECUPERADO')&&starts.length===before+1&&!local['cmF7Pilot-ACTIVEB'].active,'pre-seed recovery revokes old lease without sending');
+ ok(local.cmF4Preferences[alias].handoffResume.remaining===5,'pre-seed recovery preserves exact credit');
  }
  {
  const alias='Paused synthetic',tab=907;

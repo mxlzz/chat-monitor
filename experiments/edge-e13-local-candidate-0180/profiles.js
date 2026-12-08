@@ -159,7 +159,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
  function references(data){
   const refs=new Set();
   for(const q of Array.isArray(data.cmC3LocalInbox)?data.cmC3LocalInbox:[]){if(q?.job)refs.add(q.job);if(q?.responseJob)refs.add(q.responseJob);}
-  for(const v of Object.values(data.cmF4Preferences||{})){if(v?.handoffBalance?.status==='reserved'&&v.handoffBalance.job)refs.add(v.handoffBalance.job);}
+  for(const v of Object.values(data.cmF4Preferences||{})){for(const h of [v?.handoffBalance,v?.handoffResume])if(h?.status==='reserved'&&h.job)refs.add(h.job);}
   for(const [k,v] of Object.entries(data)){
    if(k.startsWith('cm046-tab-')||k.startsWith('cm046-latch-')){if(typeof v==='string')refs.add(v);}
    if(k.startsWith('cmF7Pilot-')&&v&&typeof v==='object'){if(v.job)refs.add(v.job);if(v.source)refs.add(v.source);}
