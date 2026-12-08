@@ -564,6 +564,41 @@ async function verify(profiles,engine,worker){
  ok(evaluate(proof,{...resume,remaining:4}).reason==='BUDGET','no implicit budget reset');
  ok(evaluate({...proof,state:'WAITING'}).notBefore===61000&&evaluate({...proof,state:'WAITING'},{...resume,waitStreak:2}).reason==='WAITING_ESCALATED','waiting policy unchanged');
  }
+ {
+ const alias='Active synthetic',tab=905,successor=906;
+ tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/ACTIVEA',doc:'D905a',active:true});
+ tabs.set(successor,{id:successor,url:'https://fixture.invalid/g/P/c/ACTIVEB',doc:'D906b',active:true});
+ ok((await reg(alias,tab)).status==='REGISTRADA','active direct origin registered');
+ const seeded=await dispatch({type:'pilotStart',alias,chat:'ACTIVEA',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:5,periodic:{every:3,message:'Audit'}}});
+ ok(seeded.job&&seeded.report.active,'active origin seed reserved');
+ const oldPilot=local['cmF7Pilot-ACTIVEA'],token=oldPilot.token,cancel='cmF6PilotCancel-'+token,before=starts.length;
+ // A live, completed correlated response may retain a countdown lease.
+ const captured={state:'READY',expectedMatch:true,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}};
+ const report={status:'RESULTADO GUARDADO',active:false,expectedMatch:true,state:'READY',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,captured};
+ local['cm046-report-'+seeded.job.id]=clone(report);running.set(seeded.job.id,clone(report));
+ ok((await dispatch({type:'pilotStatus',chat:'ACTIVEA'})).active,'completed response retains lease');
+ const update={type:'updateDestination',alias,chat:'ACTIVEA',name:alias,newChat:'ACTIVEB',tabId:successor,url:tabs.get(successor).url,explicit:true};
+ failProjectWrite=true;
+ ok(!(await dispatch(update)).status.startsWith('CHAT ACTUALIZADO')&&local.cmF4Preferences[alias].chat==='ACTIVEA'&&!local[cancel]&&session['cmF7Session-ACTIVEA']?.token===token,'failed durable commit preserves original lease and address');
+ failSessionRename=true;
+ ok((await dispatch(update)).status.includes('RELEVO GUARDADO')&&local[cancel]===true&&local.cmF4Preferences[alias].chat==='ACTIVEB','durable update revokes old lease even if binding fails');
+ const snapshot=local.cmF4Preferences[alias].handoffResume;
+ ok(snapshot.wasEnabled&&snapshot.remaining===5&&snapshot.limit===5&&snapshot.attempt===0&&snapshot.periodic.every===3&&snapshot.token===token,'active session snapshot exact');
+ ok(!(await dispatch({type:'pilotStatus',chat:'ACTIVEA'})).active,'old session cannot continue');
+ ok((await dispatch({type:'reconnectTarget',alias,chat:'ACTIVEB',explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','active handoff recovers');
+ ok(session.cmF4Targets[alias].chat==='ACTIVEB'&&!(await dispatch({type:'pilotStatus',chat:'ACTIVEB'})).active&&starts.length===before,'no new lease or send fabricated');
+ }
+ {
+ const alias='Paused synthetic',tab=907;
+ tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/PAUSEA',doc:'D907a',active:true});
+ ok((await reg(alias,tab)).status==='REGISTRADA','paused origin registered');
+ const seeded=await dispatch({type:'pilotStart',alias,chat:'PAUSEA',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:3}});
+ await dispatch({type:'pilotPause',chat:'PAUSEA',explicit:true});finish(seeded.job,'MARKER_RECEIVED','READY');
+ tabs.get(tab).url='https://fixture.invalid/g/P/c/PAUSEB';tabs.get(tab).doc='D907b';
+ const before=starts.length;
+ ok((await dispatch({type:'updateDestination',alias,chat:'PAUSEA',name:alias,newChat:'PAUSEB',tabId:tab,url:tabs.get(tab).url,explicit:true})).status.startsWith('CHAT ACTUALIZADO'),'paused update');
+ ok(local.cmF4Preferences[alias].handoffResume.wasEnabled===false&&local.cmF4Preferences[alias].handoffResume.remaining===3&&starts.length===before,'paused stays paused and retains count');
+ }
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

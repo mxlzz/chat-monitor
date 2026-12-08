@@ -250,7 +250,8 @@
     "H0.12.E13.CONSOLIDATION.C2.NUMBERED_SUCCESSOR",
     "H0.12.E13.CONSOLIDATION.C3.INBOX_MANAGEMENT_BUDGET",
     "H0.12.E13.CONSOLIDATION.C2.DIRECT_UPDATE",
-    "H0.12.E13.CONSOLIDATION.C2.MANUAL_ADOPTION_CONTRACT"
+    "H0.12.E13.CONSOLIDATION.C2.MANUAL_ADOPTION_CONTRACT",
+    "H0.12.E13.CONSOLIDATION.C2.ACTIVE_HANDOFF_FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -368,12 +369,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.CONSOLIDATION.C2.ADAPTER",
-    "description": "C2: validar revocación atómica con piloto activo, probar adopción manual en fixture de turno/lease y alternativa explícita sin marcador; C4 resolver runner MV3, C3 recuperación.",
+    "description": "Verificar nueva CI MV3; C2 alternativa de arranque explícito con saldo previo y adopción manual solo si prueba autorizada; C3 recuperación antes del seed/NOT_SENT; C4 rendimiento.",
     "expected_evidence": "audits/A-E13-0171-consolidation.md",
     "acceptance": "Identidad estable, relevo asistido recuperable tras fallo local/session sin envío, historial y ajustes intactos, nueva sesión independiente explícita y saldo no duplicado, regresiones aisladas positivas."
   },
-  "last_confirmed_base": "469998f72c167688f30f4363ee99ac9162ec9c27",
-  "last_change": "C2 snapshot sesión y revocación atómica; contrato sintético adopción manual; 431 core positivas; sin autoenvío manual.",
+  "last_confirmed_base": "c6311a2ea4dcc56cbfd71872c2eaa8110a57ef5f",
+  "last_change": "C2 pruebas relevo activo/pausado y fallo local/session; 445 core positivas; C4 cambia runner MV3 a Chromium.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {

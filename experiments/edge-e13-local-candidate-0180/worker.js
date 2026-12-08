@@ -79,6 +79,7 @@ async function recoverHandoffBalance(m){
 // Explicit destination update, without registering a second monitored row.
 async function updateDestination(m){
  if(m.explicit!==true||!validAlias(m.alias)||!validAlias(m.name)||!validChat(m.chat)||!validChat(m.newChat)||m.chat===m.newChat||!Number.isInteger(m.tabId))return err('ACTUALIZACIÓN NO CONFIRMADA');
+ const sourceEpoch=epoch(m.chat),targetEpoch=epoch(m.newChat);
  return indexTxn(async()=>{
   if(await get(handoffKey))return handoffPending();
   const data=await db.get(null),prefs=data[prefsKey]||{},ts=await aliases(),state=await projectsState(),v=prefs[m.alias],old=ts[m.alias];
@@ -108,7 +109,6 @@ async function updateDestination(m){
     projectNext.links.find(x=>x.chat===m.chat).label=m.alias;
    }else if(state.links.some(x=>x.chat===m.newChat))return err('EL NUEVO CHAT YA TIENE PROYECTO LOCAL');
    const pilot=await currentPilot(m.chat),leaseEnabled=await enabledPilot(pilot),ended=leaseEnabled?await endedReport(pilot):null,remaining=transferableBalance(pilot),enabled=leaseEnabled&&!ended&&remaining>0;
-   const sourceEpoch=epoch(m.chat),targetEpoch=epoch(m.newChat);
    // Preserve an existing receipt and the prior session separately. Neither
    // becomes a new send or a second spendable budget by rebinding.
    let receipt=v.handoffBalance;
