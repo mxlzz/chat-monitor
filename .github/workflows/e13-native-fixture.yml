@@ -418,3 +418,37 @@ jobs:
           # Branded Chrome >=137 no longer accepts --load-extension.
           chromium --version
           CHROME_BIN=chromium node test-mv3-lineage.cjs
+
+  candidate-0181:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public commit (no credentials)
+        run: |
+          git init .
+          git remote add origin https://github.com/mxlzz/chat-monitor.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Candidate checks
+        run: |
+          cd experiments/edge-e13-local-candidate-0181
+          node --check profiles.js
+          node --check worker.js
+          node --check monitor.js
+          node --check popup.js
+          node test-consolidation.cjs
+          node test-lineage.cjs
+          node --check lineage-contract.js
+          node --check lineage-storage.js
+          node test-lineage-registry.cjs
+          node test-lineage-storage.cjs
+          node test-core.cjs
+          node test-audio.cjs
+          node test-history.cjs
+          node test-popup.cjs
+          CHROME_BIN=google-chrome node test-native.cjs
+          CHROME_BIN=google-chrome node test-monitor.cjs
+          # Branded Chrome >=137 no longer accepts --load-extension.
+          chromium --version
+          CHROME_BIN=chromium node test-mv3-lineage.cjs
