@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0",
-  "task": "H0.12.E13.CONSOLIDATION.0180.ACCEPTANCE",
+  "task": "H0.12.E13.STABILIZATION.RESUME",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -376,13 +376,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.CONSOLIDATION.0180.ACCEPTANCE",
-    "description": "Aceptación local focalizada por titular: instalar 0.18.0 sobre carpeta existente con pausa y respaldo previos; comprobar actualización directa de chat, continuidad explícita sin doble envío, historial y ajustes intactos. Sin reanudación desatendida tras recarga.",
-    "expected_evidence": "audits/A-E13-0171-consolidation.md",
-    "acceptance": "Una fila y misma investigación, destino correcto, configuración intacta, recepción sin duplicados dentro del alcance autorizado; reportar incidencias sin datos privados."
+    "task": "H0.12.E13.STABILIZATION.RESUME",
+    "description": "Reproducir reanudación después de tercer WAITING en panel/popup/detalle, con y sin crédito anterior; corregir retorno silencioso y unificar flujo explícito sin duplicados; agrupar regresiones y entrega de estabilización. No implementar configuración nueva aún no aprobada.",
+    "expected_evidence": "LOG.md",
+    "acceptance": "Reanudación explícita reinicia racha WAITING, conserva ajustes, inicia como máximo una orden válida o informa impedimento concreto; no reenvía entrega incierta; fixtures y CI positivos."
   },
   "last_confirmed_base": "7ead091fc010bda5c6138fb46e02e66fbf37ca82",
-  "last_change": "0.18.0 local consolidada: CI 23/23 y ZIP 19 archivos, aceptación en navegador del titular pendiente.",
+  "last_change": "Uso de 0.18.0 confirmado por titular; incidencia reanudación tras 3 WAITING, causa exacta no confirmada; propuestas de protocolo y reglas en discusión.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {
@@ -480,10 +480,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "0.18.0 instalable local, CI 23/23; aceptación física del titular pendiente. Autoaprobación, adopción manual y remoto no incluidos.",
-      "next": "H0.12.E13.CONSOLIDATION.0180.ACCEPTANCE",
-      "evidence": "audits/A-E13-0171-consolidation.md"
+      "status": "ready",
+      "scope": "0.18.0 en uso, fallo de reanudación reportado; aceptación focalizada de relevo pendiente. Simplificación acordada; nuevas funciones en discusión.",
+      "next": "H0.12.E13.STABILIZATION.RESUME",
+      "evidence": "LOG.md"
     }
   }
 }
