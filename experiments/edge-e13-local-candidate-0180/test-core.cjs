@@ -493,6 +493,7 @@ async function verify(profiles,engine,worker){
  ok(view.responseState==='delivered'&&!view.current,'correlated response historical');
  ok((await dispatch(ar)).archived===true&&(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id).responseState==='delivered','archive completed preserves evidence');
  ok(!(await dispatch(order)).job&&starts.length===before+1,'no duplicate request response');
+ ok(!(await dispatch({type:'recoverInbox',explicit:true,id:req.id,signature:a.signature,responseJob:out.job.id})).status.includes('RECUPERADA'),'delivered response never recoverable');
  }
  {
  const chat='INBOXRESUME';tabs.set(902,{id:902,url:'https://fixture.invalid/c/'+chat,doc:'D902',active:true});
@@ -512,6 +513,17 @@ async function verify(profiles,engine,worker){
  ok(CMF4.cleanMessage(pilot.message)==='Habitual','habitual message preserved');
  const protectedRows=CMF4.history.entries(local).filter(x=>[seed.job.id,out.job.id].includes(x.id));
  ok(protectedRows.length===2&&protectedRows.every(x=>!x.eligible),'source and response protected from cleanup');
+ await dispatch({type:'pilotPause',chat,explicit:true});finish(out.job,'UNCERTAIN','UNKNOWN');
+ const recover={type:'recoverInbox',explicit:true,id:req.id,signature:a.signature,responseJob:out.job.id};
+ ok(!(await dispatch(recover)).status.includes('RECUPERADA'),'uncertain request not recoverable');
+ finish(out.job,'NOT_SENT','UNKNOWN');
+ ok((await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id).recoverable,'exact failed request recoverable');
+ ok((await dispatch(recover)).status.includes('RECUPERADA')&&starts.length===before+1,'recover request without send');
+ const retry=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id);
+ ok(retry.current&&!retry.responseJob&&retry.responseHistory[0]===out.job.id,'original request recovered with failure history');
+ ok(!(await dispatch(recover)).status.includes('RECUPERADA'),'recovery cannot be repeated');
+ const retried=await dispatch(order);ok(retried.job&&starts.length===before+2,'fresh explicit order can use recovered request');
+ ok(!CMF4.history.entries(local).find(x=>x.id===out.job.id).eligible,'failed response protected after retry');
  }
  {
  const root='Synthetic research',second=root+' (2)',third=root+' (3)',tab=903;
@@ -605,6 +617,17 @@ async function verify(profiles,engine,worker){
  ok((await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='ACTIVEB').handoffResume.preSeed,'pre-seed interruption projected');
  ok((await dispatch(recovery)).status.includes('ARRANQUE RECUPERADO')&&starts.length===before+1&&!local['cmF7Pilot-ACTIVEB'].active,'pre-seed recovery revokes old lease without sending');
  ok(local.cmF4Preferences[alias].handoffResume.remaining===5,'pre-seed recovery preserves exact credit');
+ const independent=await dispatch({type:'pilotStart',alias,chat:'ACTIVEB',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:3}});
+ ok(independent.job,'independent session starts without using old credit');
+ local['cm046-report-'+independent.job.id]=clone(report);running.set(independent.job.id,clone(report));
+ tabs.get(successor).url='https://fixture.invalid/g/P/c/ACTIVEC';tabs.get(successor).doc='D906c';
+ const next={type:'updateDestination',alias,chat:'ACTIVEB',name:alias,newChat:'ACTIVEC',tabId:successor,url:tabs.get(successor).url,explicit:true};
+ ok((await dispatch(next)).status.startsWith('CHAT ACTUALIZADO'),'independent session handoff with older credit');
+ const pv=local.cmF4Preferences[alias];ok(pv.handoffResume.remaining===3&&pv.handoffResumeParked?.[0]?.remaining===5,'two distinct credits retained without summing');
+ const select={type:'selectResumeCredit',alias,chat:'ACTIVEC',resumeId:snapshot.id,currentId:pv.handoffResume.id,explicit:true};
+ const noSend=starts.length;ok((await dispatch(select)).status.includes('SELECCIONADO')&&starts.length===noSend,'explicit selection does not send');
+ ok(local.cmF4Preferences[alias].handoffResume.remaining===5&&local.cmF4Preferences[alias].handoffResumeParked[0].remaining===3,'credits swapped rather than added');
+ ok(!(await dispatch(select)).status.includes('SELECCIONADO'),'stale selection rejected');
  }
  {
  const alias='Paused synthetic',tab=907;
