@@ -95,6 +95,22 @@ function rebindRegistry(registry,prefs,oldChat,newChat,finalAlias){
  origin.chats.push(newChat);origin.current=newChat;origin.alias=finalAlias;
  return validate(result,{});
 }
+// Synthetic decision contract only. A manual-turn proof is not a delivery
+// receipt, and no producer for this proof on the real host is established.
+function manualAdoption({resume,proof,chat,lineId,documentId,now,policy}){
+ const hold=reason=>({status:'hold',reason,maySend:false});
+ if(!resume?.wasEnabled)return hold('PAUSED');
+ if(!Number.isSafeInteger(resume.remaining)||resume.remaining<=0)return hold('LIMIT');
+ if(!Number.isSafeInteger(resume.limit)||!Number.isSafeInteger(resume.attempt)||resume.attempt<0||resume.limit-resume.attempt!==resume.remaining)return hold('BUDGET');
+ if(!proof||proof.chat!==chat||proof.lineId!==lineId||proof.documentId!==documentId||proof.source!=='manual-verified')return hold('UNBOUND_TURN');
+ if(proof.generating===true)return hold('GENERATING');
+ if(proof.final!==true||proof.latest!==true||proof.assistant!==true||proof.unambiguous!==true||proof.humanChanged!==false||proof.blocked!==false||proof.draftEmpty!==true||proof.explicitState!==true||typeof proof.turn!=='string'||!proof.turn||!Number.isFinite(proof.finishedAt)||!Number.isFinite(now)||proof.finishedAt>now)return hold('UNVERIFIED_COMPLETION');
+ if(!['READY','WAITING'].includes(proof.state))return hold('TERMINAL_OR_INTERVENTION');
+ const decision=policy(resume,proof.state);
+ if(!decision.allow)return hold(decision.reason||'INTERVENTION');
+ if(!Number.isSafeInteger(decision.delayMs)||decision.delayMs<0)return hold('INVALID_DELAY');
+ return {status:'candidate',source:'manual-verified',turn:proof.turn,state:proof.state,remaining:resume.remaining,nextAttempt:resume.attempt+1,waitStreak:decision.streak,notBefore:Math.max(now,proof.finishedAt+decision.delayMs),maySend:false};
+}
 function membership(registry,chat){const l=registry?.lines?.find(x=>x.chats.includes(chat));return l?{lineId:l.id,lineCurrent:l.current===chat,lineReview:l.review===true}:{};}
 function mergeBackup(registry,incoming,prefs,added,projects){
  const result=clone(validate(registry,{})),skipped=[];
@@ -109,7 +125,7 @@ function mergeBackup(registry,incoming,prefs,added,projects){
  }
  return {registry:syncRegistry(prefs,projects,result),skipped};
 }
-const api={migrate,prepare,recover,draftDisposition,syncRegistry,replaceRegistry,rebindRegistry,membership,mergeBackup};
+const api={migrate,prepare,recover,draftDisposition,syncRegistry,replaceRegistry,rebindRegistry,manualAdoption,membership,mergeBackup};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else globalThis.CMLineage=api;
 

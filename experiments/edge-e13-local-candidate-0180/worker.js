@@ -107,7 +107,8 @@ async function updateDestination(m){
     projectNext=CMF4.projects.replace(state,m.chat,m.newChat,[m.newChat],true,true);
     projectNext.links.find(x=>x.chat===m.chat).label=m.alias;
    }else if(state.links.some(x=>x.chat===m.newChat))return err('EL NUEVO CHAT YA TIENE PROYECTO LOCAL');
-   const pilot=await currentPilot(m.chat),enabled=await enabledPilot(pilot),remaining=transferableBalance(pilot);
+   const pilot=await currentPilot(m.chat),leaseEnabled=await enabledPilot(pilot),ended=leaseEnabled?await endedReport(pilot):null,remaining=transferableBalance(pilot),enabled=leaseEnabled&&!ended&&remaining>0;
+   const sourceEpoch=epoch(m.chat),targetEpoch=epoch(m.newChat);
    // Preserve an existing receipt and the prior session separately. Neither
    // becomes a new send or a second spendable budget by rebinding.
    let receipt=v.handoffBalance;
@@ -115,14 +116,15 @@ async function updateDestination(m){
     receipt={...receipt,receiptChat:m.chat};
     if(balanceRecovery(v,data)!==null&&pilot?.token===receipt.pilotToken)receipt.seedProof={token:pilot.token,job:pilot.job,attempt:pilot.attempt,limit:pilot.limit};
    }
-   const resume=pilot?{sourceChat:m.chat,token:pilot.token,remaining,wasEnabled:enabled,reason:pilot.reason??null,message:pilot.message,delayMs:pilot.delayMs,periodic:pilot.periodic??null,lastPeriodicAttempt:pilot.lastPeriodicAttempt??0,attempt:pilot.attempt,waitStreak:pilot.waitStreak??0}:v.handoffResume;
-   if(enabled)await pausePilot({explicit:true,chat:m.chat,token:pilot.token});
-   // Recheck after document and cancellation awaits; no active or uncertain order may be transferred.
-   if([m.chat,m.newChat].some(c=>pilotQueues.has(c))||await enabledPilot(await currentPilot(m.chat)))return err('OPERACIÓN EN CURSO');
+   const resume=pilot?{sourceChat:m.chat,token:pilot.token,remaining,wasEnabled:enabled,reason:ended??pilot.reason??null,message:pilot.message,delayMs:pilot.delayMs,periodic:pilot.periodic??null,lastPeriodicAttempt:pilot.lastPeriodicAttempt??0,attempt:pilot.attempt,limit:pilot.limit,protocolVersion:pilot.protocolVersion??1,cfg:pilot.cfg??{},waitStreak:pilot.waitStreak??0}:v.handoffResume;
+   // Revoke the old lease in the SAME durable write as the new destination.
+   // Failed local commits must leave the old authorization intact.
+   if([m.chat,m.newChat].some(c=>pilotQueues.has(c))||!unchanged(m.chat,sourceEpoch)||!unchanged(m.newChat,targetEpoch))return err('OPERACIÓN EN CURSO');
    const latest=await db.get(null);
    for(const item of latest[indexKey]||[]){const j=latest[jobKey(item.id)];if(![m.chat,m.newChat].includes(j?.chat))continue;const r=latest[reportKey(item.id)];if(r?.active||j.mode==='send'&&(!r||uncertain.includes(r.delivery)))return err('REVISÁ LA ENTREGA ANTERIOR ANTES DE ACTUALIZAR');}
    const nextPrefs={...prefs};delete nextPrefs[m.alias];Object.defineProperty(nextPrefs,m.name,{value:{...v,chat:m.newChat,url:tab.url,...(receipt?{handoffBalance:receipt}:{}),...(resume?{handoffResume:resume}:{})},enumerable:true,writable:true,configurable:true});
-   const result=await handoffStore().stageDirect({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.name,finalAlias:m.name,oldChat:m.chat,newChat:m.newChat,binding}},verifyTarget);
+   const result=await handoffStore().stageDirect({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.name,finalAlias:m.name,oldChat:m.chat,newChat:m.newChat,binding,...(pilot?.active?{cancelToken:pilot.token}:{})}},async t=>!!await verifyTarget(t)&&unchanged(m.chat,sourceEpoch)&&unchanged(m.newChat,targetEpoch)&&JSON.stringify(await currentPilot(m.chat))===JSON.stringify(pilot)&&!pilotQueues.has(m.chat)&&!pilotQueues.has(m.newChat));
+   if(result.status==='complete'&&pilot?.active)try{await cancelCurrent(m.chat,pilot.token);}catch{}
    return result.status==='complete'?err('CHAT ACTUALIZADO; SIN ENVÍO DUPLICADO'):handoffPending();
   }catch(e){return await get(handoffKey)?handoffPending():err(e?.message||'NO SE PUDO ACTUALIZAR EL CHAT');}
   finally{ids.forEach(id=>locks.delete(id));}

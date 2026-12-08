@@ -6,6 +6,7 @@ async function verify(profiles,engine,worker){
  const fakeGlobal={};
  new Function("globalThis","crypto",profiles)(fakeGlobal,{getRandomValues:a=>{a.fill(++ctr);return a;}});
  const CMF4=fakeGlobal.CMF4;
+ const lineageGlobal={};new Function('globalThis',worker.slice(0,worker.indexOf('})();')+5))(lineageGlobal);const CMLineageTest=lineageGlobal.CMLineage;
  ok(CMF4.route("https://chatgpt.com/c/synthetic")===null,"real host forbidden");
  ok(CMF4.successorAlias('Investigación de prueba',['Investigación de prueba'])==='Investigación de prueba (2)','first successor human name');
  ok(CMF4.successorAlias('Investigación de prueba (2)',['Investigación de prueba (3)'])==='Investigación de prueba (4)','increment and skip collision');
@@ -551,6 +552,17 @@ async function verify(profiles,engine,worker){
  ok(row.alias===name&&row.lineId===old.lineId&&!row.registered&&!rows.some(x=>x.chat==='DIRECTB'),'direct local commit remains one row');
  ok((await dispatch({type:'reconnectTarget',alias:name,chat:'DIRECTC',explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','direct recovery journal');
  ok(session.cmF4Targets[name].chat==='DIRECTC'&&!local.cmC2Handoff&&starts.length===before,'direct recovered without send');
+ }
+ {
+ const resume={wasEnabled:true,remaining:3,limit:5,attempt:2,protocolVersion:2,delayMs:10000,waitStreak:0};
+ const proof={chat:'NEW',lineId:'LINE',documentId:'DOC',source:'manual-verified',turn:'TURN',final:true,latest:true,assistant:true,unambiguous:true,humanChanged:false,blocked:false,draftEmpty:true,explicitState:true,state:'READY',finishedAt:1000};
+ const evaluate=(p=proof,r=resume)=>CMLineageTest.manualAdoption({resume:r,proof:p,chat:'NEW',lineId:'LINE',documentId:'DOC',now:2000,policy:CMF4.nextPolicy});
+ const pass=evaluate();ok(pass.status==='candidate'&&pass.nextAttempt===3&&pass.remaining===3&&pass.notBefore===11000&&!pass.maySend,'manual proof candidate preserves budget no delivery authority');
+ for(const delta of [{chat:'OLD'},{lineId:'OTHER'},{documentId:'OTHER'},{source:'unverified'},{generating:true},{final:false},{latest:false},{assistant:false},{unambiguous:false},{humanChanged:true},{blocked:true},{draftEmpty:false},{explicitState:false},{state:'UNKNOWN'},{state:'COMPLETED'},{state:'INTERVENCION'},{finishedAt:3000}])ok(evaluate({...proof,...delta}).status==='hold','manual adoption rejects '+JSON.stringify(delta));
+ ok(evaluate(proof,{...resume,wasEnabled:false}).reason==='PAUSED','paused stays paused');
+ ok(evaluate(proof,{...resume,remaining:0,attempt:5}).reason==='LIMIT','exhausted stays stopped');
+ ok(evaluate(proof,{...resume,remaining:4}).reason==='BUDGET','no implicit budget reset');
+ ok(evaluate({...proof,state:'WAITING'}).notBefore===61000&&evaluate({...proof,state:'WAITING'},{...resume,waitStreak:2}).reason==='WAITING_ESCALATED','waiting policy unchanged');
  }
  return n;
 }

@@ -68,7 +68,7 @@ function adapter(C,local,session){
   const lineage=C.rebindRegistry(C.syncRegistry(s.prefs,s.projects,s.lineage),prefs,j.oldChat,j.newChat,j.finalAlias);
   j.lineId=C.membership(lineage,j.newChat).lineId;
   if(!await verify(j.binding)||!equal(s,await snapshot()))throw Error('binding or snapshot changed');
-  await local.set({[K.prefs]:prefs,[K.projects]:projects,[K.lineage]:lineage,[K.journal]:j});
+  await local.set({[K.prefs]:prefs,[K.projects]:projects,[K.lineage]:lineage,[K.journal]:j,...(j.cancelToken?{['cmF6PilotCancel-'+j.cancelToken]:true}:{})});
   return finishReplacement(verify);
  }
  async function finishReplacement(verify,explicitBinding){
