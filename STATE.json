@@ -370,7 +370,8 @@
     "audits/A-E13-100-floating-diagnostic-proposal.md",
     "audits/A-E13-100-rc2-start-presets-stage.md",
     "audits/A-E13-100-rc2-diagnostic-stage.md",
-    "audits/A-E13-100-rc2-review-passive.md"
+    "audits/A-E13-100-rc2-review-passive.md",
+    "audits/A-E13-100-quick-reply-audio-proposal.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -403,8 +404,8 @@
     "expected_evidence": "audits/A-E13-100-rc2-review-passive.md",
     "acceptance": "Regresiones integradas positivas; privacidad y retención medidas; sin pérdida de datos ni nueva interacción real; conservar RC1 y 0.18.2."
   },
-  "last_confirmed_base": "5416151c5681cc6001e6e6fb7adcc24738749ee1",
-  "last_change": "CI RC2 corregida positiva; faltan fixtures dedicadas de nuevos defaults y log y empaquetado.",
+  "last_confirmed_base": "c4e953cb33888fbeb53c90a54b5e57e131bbe236",
+  "last_change": "Solicitud de respuesta rápida y lectura en voz alta registrada; RC2.REGRESSION permanece próxima.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
