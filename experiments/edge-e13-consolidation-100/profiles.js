@@ -235,5 +235,45 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
   return JSON.stringify([row.chat,row.lineId??null,row.message??null,row.expected??null,row.cfg??null,row.auto??null]);
  }
  function draftNeedsReview(draft,row){return !!draft&&typeof row?.revision==='string'&&draft.baseRevision!==row.revision;}
- return {reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
+
+ // Local technical log; never serialize arbitrary input, text, URLs, or errors.
+ const diagnostic=(()=>{
+  const actions=['uiStart','uiBlocked','uiCancel','uiError','pilotStart','resumeDestination','sendTarget','saveTarget','reconnectTarget','reconnectAll','registerTarget','pilotPause','pilotPauseAll','pilotDue','pilotCaptured','pilotEnded','reconcileTarget','updateDestination'];
+  const codes=['REQUEST','BLOCKED_CONNECTION','BLOCKED_PENDING','CANCELED','EXCEPTION','ACTIVE','NOT_SENT','UNCERTAIN','MARKER_RECEIVED','WAIT_GENERATION','WAIT_SEND','WAITING_ESCALATED','CONNECTION','PENDING','INVALID','BUSY','REJECTED','ACCEPTED','PAUSED','SAVED','UNKNOWN'];
+  const stateSet=['READY','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED','INTERVENCION','CONTINUAR','FINALIZADO'];
+  const deliverySet=['RESERVED','ATTEMPTED','UNCERTAIN','GENERATION_OBSERVED','MARKER_RECEIVED','NOT_SENT','RECONCILED','MANUAL'];
+  const max=1000;
+  const tracked=a=>actions.includes(a);
+  function result(o){
+   const r=o?.report||o||{},s=typeof r.status==='string'?r.status:'';
+   if(r.delivery==='UNCERTAIN'||/NO SE PUDO CONFIRMAR|ENTREGA INCIERTA/.test(s))return 'UNCERTAIN';
+   if(r.delivery==='NOT_SENT'||s==='NO ENVIADO')return 'NOT_SENT';
+   if(r.delivery==='MARKER_RECEIVED')return 'MARKER_RECEIVED';
+   if(s==='ESPERANDO FIN DE GENERACIÓN')return 'WAIT_GENERATION';
+   if(s==='ESPERANDO BOTÓN ENVIAR')return 'WAIT_SEND';
+   if(r.active===true)return 'ACTIVE';
+   if(/NO REGISTRAD|ACCESO REVOCADO|DESTINO CAMBIÓ|SIN CONEXIÓN|SUSPENSIÓN|NO SE PUDO REGISTRAR|DOCUMENTO NO RESPONDE/.test(s))return 'CONNECTION';
+   if(/PENDIENTE|INCIERTA|CONCILI/.test(s))return 'PENDING';
+   if(/INVÁLID|NO AUTORIZADO|FALTA MARCADOR|NO ADMITID/.test(s))return 'INVALID';
+   if(/OPERACIÓN EN CURSO|YA HAY UN PILOTO/.test(s))return 'BUSY';
+   if(/PAUSAD/.test(s))return 'PAUSED';
+   if(/ERROR DE OPERACIÓN/.test(s))return 'EXCEPTION';
+   if(/GUARDAD|REGISTRADA|RECONECTAD/.test(s))return 'SAVED';
+   return o?.accepted===true?'ACCEPTED':o?.accepted===false?'REJECTED':s?'REJECTED':'UNKNOWN';
+  }
+  function event(a,code,chat,now,elapsed,report){
+   if(!tracked(a)||!codes.includes(code)||!Number.isSafeInteger(now)||now<0)return null;
+   return {at:now,action:a,code,...(typeof chat==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(chat)?{chat}:{}),...(Number.isSafeInteger(elapsed)&&elapsed>=0?{elapsedMs:elapsed}:{}),...(stateSet.includes(report?.state)?{state:report.state}:{}),...(deliverySet.includes(report?.delivery)?{delivery:report.delivery}:{})};
+  }
+  function append(old,e){const raw=Array.isArray(old?.events)?old.events:[],events=raw.slice(-(max-1));if(e)events.push(e);return {version:1,dropped:(Number.isSafeInteger(old?.dropped)&&old.dropped>=0?old.dropped:0)+Math.max(0,raw.length-events.length+(e?1:0)),events};}
+  function exportLog(old,{now,hours=24,failures=false,version='',browser='',writeFailures=0}){
+   const events=Array.isArray(old?.events)?old.events:[],safe=[],map=new Map(),bad=new Set(['BLOCKED_CONNECTION','BLOCKED_PENDING','EXCEPTION','NOT_SENT','UNCERTAIN','WAITING_ESCALATED','CONNECTION','PENDING','INVALID','BUSY','REJECTED','UNKNOWN']);
+   const lower=now-(hours===0?Infinity:hours*3600000);
+   for(const e of events){const v=event(e?.action,e?.code,e?.chat,e?.at,e?.elapsedMs,e);if(!v||v.at<lower||v.at>now||failures&&!bad.has(v.code))continue;const {chat,at,...rest}=v;if(chat&&!map.has(chat))map.set(chat,'Chat '+(map.size+1));safe.push({msBeforeExport:now-at,...rest,...(chat?{chat:map.get(chat)}:{})});}
+   const counts={};for(const e of safe)counts[e.code]=(counts[e.code]||0)+1;
+   return {format:'chat-monitor-diagnostic',version:1,extensionVersion:typeof version==='string'&&/^\d+(?:\.\d+){1,3}$/.test(version)?version:'unknown',browser:typeof browser==='string'&&/^(Edge|Chrome) \d{1,4}$/.test(browser)?browser:'unknown',hours,failures,capacity:max,dropped:Number.isSafeInteger(old?.dropped)&&old.dropped>=0?old.dropped:0,writeFailures:Number.isSafeInteger(writeFailures)&&writeFailures>=0?writeFailures:0,counts,events:safe};
+  }
+  return {tracked,result,event,append,exportLog};
+ })();
+ return {diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
 })();

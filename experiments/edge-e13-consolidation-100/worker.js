@@ -5,6 +5,13 @@ const tabCatalog=CMTabCatalog.create(chrome,CMF4.route);
 const db=chrome.storage.local,locks=new Set(),indexKey='cm046Index',tabKey=id=>'cm046-tab-'+id,reportKey=id=>'cm046-report-'+id,jobKey=id=>'cm046-job-'+id;
 const get=async k=>(await db.get(k))[k];let indexQueue=Promise.resolve();const indexTxn=fn=>{const p=indexQueue.catch(()=>{}).then(fn);indexQueue=p;return p;};
 const err=status=>({status,active:false,author:'UNKNOWN',terminal:'UNKNOWN',maySend:false});
+const diagnosticKey='cmTechnicalLogV1';let diagnosticQueue=Promise.resolve(),diagnosticWriteFailures=0;
+function recordDiagnostic(action,code,chat,elapsed,report){
+ const e=CMF4.diagnostic.event(action,code,chat,Date.now(),elapsed,report);if(!e)return;
+ diagnosticQueue=diagnosticQueue.catch(()=>{}).then(async()=>{try{const old=await get(diagnosticKey);await db.set({[diagnosticKey]:CMF4.diagnostic.append(old,e)});}catch{diagnosticWriteFailures++;}});return diagnosticQueue;
+}
+async function exportDiagnostic(m){if(m.explicit!==true||![0,1,24,168].includes(m.hours)||typeof m.failures!=='boolean')return err('DIAGNÓSTICO NO CONFIRMADO');await diagnosticQueue;const ua=typeof navigator!=='undefined'?navigator.userAgent||'':'',edge=ua.match(/Edg\/(\d+)/),chromeVersion=ua.match(/Chrome\/(\d+)/);return {diagnostic:CMF4.diagnostic.exportLog(await get(diagnosticKey),{now:Date.now(),hours:m.hours,failures:m.failures,version:chrome.runtime.getManifest?.().version||'',browser:edge?'Edge '+edge[1]:chromeVersion?'Chrome '+chromeVersion[1]:'',writeFailures:diagnosticWriteFailures})};}
+
 async function inject(tab,job,action,args=job){
  const current=await chrome.tabs.get(tab.id);if(!CMF4.sameChat(current.url,tab.url))throw Error('DESTINO CAMBIÓ');
  let doc=job?.documentId;if(!doc){const [x]=await chrome.scripting.executeScript({target:{tabId:tab.id},files:['profiles.js','engine.js'],world:'ISOLATED'});if(x?.frameId!==0||!x.documentId)throw Error('DOCUMENTO NO DISPONIBLE');doc=x.documentId;if(job?.id){job.documentId=doc;await db.set({[jobKey(job.id)]:job});}}
@@ -656,6 +663,8 @@ async function dispatch(m,pilot=null){
  if(['targetNews','generalNews'].includes(m.type))return operationalNews({...m,allVersions:false});
  if(m.type==='activityFeed')return operationalNews({...m,type:'generalNews',allVersions:true});
  if(m.type==='monitorSnapshot')return monitorSnapshot();
+ if(m.type==='diagnosticExport')return exportDiagnostic(m);
+ if(m.type==='diagnosticUI'&&m.explicit===true&&({uiStart:['REQUEST'],uiBlocked:['BLOCKED_CONNECTION','BLOCKED_PENDING'],uiCancel:['CANCELED'],uiError:['EXCEPTION']}[m.action]||[]).includes(m.code)){await recordDiagnostic(m.action,m.code,m.chat);return {ok:true};}
  if(m.type==='listOpenChats'&&m.explicit===true){const [p,s]=await Promise.all([get(prefsKey),aliases()]);return tabCatalog.list(Object.entries(p||{}).map(([alias,r])=>({chat:r.chat,alias,bindingTabId:s[alias]?.chat===r.chat?s[alias].tabId:null})));}
  if(m.type==='openCatalogTab')return tabCatalog.open(m);
  if(m.type==='inspectCatalogTab')return tabCatalog.inspect(m);
@@ -841,6 +850,7 @@ async function stopPilotRecord(chat,token,reason){
  if(await get(cancelKey(token))&&reason==='LIMIT')reason='PAUSED';
  await db.set({[cancelKey(token)]:true,[pilotKey(chat)]:{...p,active:false,phase:reason==='LIMIT'?'PILOTO COMPLETADO':'PILOTO DETENIDO',reason}});
  await chrome.storage.session.remove(pilotSession(chat));
+ recordDiagnostic('pilotEnded',reason==='WAITING_ESCALATED'?'WAITING_ESCALATED':reason==='LIMIT'?'ACCEPTED':reason==='DESTINATION_LOST'||reason==='JOB_CHANGED'?'CONNECTION':reason==='PAUSED'?'PAUSED':'REJECTED',chat);
 }
 async function pilotReservation(ctx,j,t){
  const p=await currentPilot(j.chat);if(!await enabledPilot(p)||p.token!==ctx.token||!bindMatches(p,t))return null;
@@ -878,9 +888,9 @@ async function pilotEvent(m,s){
 }
 
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
- if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){pilotTxn(CMF4.route(s.url)?.chat,()=>pilotEvent(m,s)).then(reply,()=>reply({accepted:false}));return true;}
+ if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{if(out?.accepted===true)recordDiagnostic(m.type,m.type==='pilotEnded'&&m.reason==='WAITING_ESCALATED'?'WAITING_ESCALATED':'ACCEPTED',chat,Math.max(0,Date.now()-started));reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
  if(![chrome.runtime.getURL('popup.html'),chrome.runtime.getURL('monitor.html'),chrome.runtime.getURL('monitor.html')+'?panel=1',chrome.runtime.getURL('monitor.html')+'?side=1'].includes(s.url)||(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id))return false;
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type))return false;
  if(s.url===chrome.runtime.getURL('popup.html')&&m?.type!=='focusPanel')return false;
- dispatch(m).then(reply,()=>reply(err('ERROR DE OPERACIÓN; REVISÁ EL RESULTADO')));return true;
+ const tracked=CMF4.diagnostic.tracked(m?.type),started=Date.now(),chat=m?.chat??m?.newChat;if(tracked)recordDiagnostic(m.type,'REQUEST',chat);dispatch(m).then(out=>{if(tracked)recordDiagnostic(m.type,CMF4.diagnostic.result(out),chat,Math.max(0,Date.now()-started),out?.report||out);reply(out);},()=>{if(tracked)recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply(err('ERROR DE OPERACIÓN; REVISÁ EL RESULTADO'));});return true;
 });
