@@ -76,9 +76,10 @@ async function verify(profiles,engine,worker,previousWorker){
  ok(engine.includes("const calm=endCandidate(c,m,seen,disappeared);")&&engine.includes("FIN APARENTE SIN MARCADOR"),"actual engine uses classification");
  ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
  const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
- let failSessionRename=false,failRollback=false,failProjectWrite=false,localReads=0,sessionReads=0;
+ let failSessionRename=false,failRollback=false,failProjectWrite=false,failDiagnosticWrite=false,localReads=0,sessionReads=0;
  const area=store=>({get:async k=>{if(store===local)localReads++;else sessionReads++;return k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])});},set:async v=>{
  if(store===session&&failSessionRename&&Object.hasOwn(v,'cmF4Targets')){failSessionRename=false;throw Error('synthetic session write failure');}
+ if(store===local&&failDiagnosticWrite&&Object.hasOwn(v,'cmTechnicalLogV1')){failDiagnosticWrite=false;throw Error('synthetic diagnostic write failure');}
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
  if(store===local&&failProjectWrite&&Object.hasOwn(v,'cmF8Projects')&&Object.hasOwn(v,'cmF4Preferences')){failProjectWrite=false;throw Error('synthetic local write failure');}
  Object.assign(store,clone(v));},remove:async k=>{delete store[k];}});
@@ -444,6 +445,30 @@ async function verify(profiles,engine,worker,previousWorker){
  ok((await start(cases[0])).status.includes('YA HAY UN PILOTO ACTIVO'),'duplicate session blocked');
  await dispatch({type:'pilotPause',chat:'PA',explicit:true});ok(!(await dispatch({type:'pilotStatus',chat:'PA'})).active&&(await dispatch({type:'pilotStatus',chat:'PB'})).active&&(await dispatch({type:'pilotStatus',chat:'PC'})).active,'individual pause isolated');
  await dispatch({type:'pilotPauseAll',explicit:true});ok(!(await dispatch({type:'pilotStatus'})).sessions.some(x=>x.active),'global pause all');
+ {
+ const initial=await dispatch({type:'getDefaults'}),prefsBefore=JSON.stringify(local.cmF4Preferences),sessionsBefore=JSON.stringify(session),startsBefore=starts.length;
+ const auto={delayMs:3210,limit:17,periodic:{every:10,message:'Synthetic audit'}},cfg=CMF4.config({base:'component'});const save=await dispatch({type:'saveDefaults',explicit:true,message:'Synthetic continue',auto,cfg,expected:'WAITING',chat:'PRIVATE_CANARY',seed:'PRIVATE_CANARY',handoffBalance:{remaining:9}});
+ ok(save.status.includes('GUARDADOS'),'reusable defaults explicit save');
+ const d=await dispatch({type:'getDefaults'});ok(d.auto.periodic.every===10&&d.auto.periodic.message==='Synthetic audit'&&d.expected==='WAITING'&&d.cfg.base==='component','reusable defaults all fields');
+ ok(!JSON.stringify(d).includes('PRIVATE_CANARY')&&!Object.hasOwn(d,'handoffBalance'),'defaults exclude identity and one shot fields');
+ ok(JSON.stringify(local.cmF4Preferences)===prefsBefore&&JSON.stringify(session)===sessionsBefore&&starts.length===startsBefore,'defaults do not mutate registered chats or sessions');
+ dispatch=boot();ok(JSON.stringify(await dispatch({type:'getDefaults'}))===JSON.stringify(d),'defaults persist across worker restart');
+ ok((await dispatch({type:'saveDefaults',explicit:true,message:'bad',auto:{...auto,periodic:{every:0,message:'X'}}})).status.includes('INVÁLIDOS')&&JSON.stringify(await dispatch({type:'getDefaults'}))===JSON.stringify(d),'invalid periodic leaves defaults intact');
+ tabs.set(998,{id:998,url:'https://fixture.invalid/c/PRESETTEST',doc:'D998',active:true});ok((await reg('PRESETTEST',998)).status==='REGISTRADA','register with new reusable defaults');const v=local.cmF4Preferences.PRESETTEST;ok(v.auto.periodic.every===10&&v.cfg.base==='component'&&v.expected==='WAITING','new record inherits full settings');
+ await dispatch({type:'saveDefaults',explicit:true,message:'Continuá',auto:{delayMs:10000,limit:2,periodic:null},cfg:{},expected:'READY'});ok(!(await dispatch({type:'getDefaults'})).auto.periodic&&v.auto.periodic.every===10,'disable periodic only in default');
+ const request=m=>new Promise((resolve,reject)=>{if(listener(m,{url:'chrome-extension://fixture/monitor.html'},resolve)!==true)reject(Error('fixture request rejected'));});
+ const dlog=()=>request({type:'diagnosticExport',explicit:true,hours:0,failures:false});
+ const before=starts.length;delete local.cmTechnicalLogV1;
+ await request({type:'diagnosticUI',explicit:true,action:'uiBlocked',code:'BLOCKED_CONNECTION',chat:'PRIVATE_CANARY'});
+ await request({type:'diagnosticUI',explicit:true,action:'uiBlocked',code:'PRIVATE_CANARY',chat:'PRIVATE_CANARY'});
+ const exported=(await dlog()).diagnostic;ok(exported.events.length===1&&exported.events[0].chat==='Chat 1'&&!JSON.stringify(exported).includes('PRIVATE_CANARY'),'runtime UI event export is pseudonymized');
+ ok((await request({type:'diagnosticExport',hours:0,failures:false})).status.includes('NO CONFIRMADO'),'explicit export required');
+ ok(starts.length===before,'logging never sends');
+ failDiagnosticWrite=true;const result=await request({type:'diagnosticUI',explicit:true,action:'uiError',code:'EXCEPTION',chat:'PRIVATE_CANARY'});ok(result.ok===true&&(await dlog()).diagnostic.writeFailures===1,'log write failure nonfatal and counted');
+ dispatch=boot();ok((await dlog()).diagnostic.events.length===1,'durable log survives simulated worker restart');
+ const missing=await request({type:'pilotStart',chat:'MISSING_SYNTH',explicit:true});ok(!missing.job&&starts.length===before,'rejected startup never sends');const after=(await dlog()).diagnostic;ok(after.events.some(e=>e.action==='pilotStart'&&e.code==='REQUEST')&&after.events.some(e=>e.action==='pilotStart'&&e.code!=='REQUEST'),'startup request and rejection recorded');
+ ok(!JSON.stringify(after).includes('MISSING_SYNTH'),'startup identifier stays private');
+ }
  const oldDefault=(await dispatch({type:'getDefaults'}));ok(oldDefault.message==='Continuá','initial defaults');ok((await dispatch({type:'saveDefaults',message:'x',auto:{delayMs:20,limit:4}})).status.includes('INVÁLIDOS'),'defaults explicit');ok((await dispatch({type:'saveDefaults',explicit:true,message:'  Siguiente  ',auto:{delayMs:20,limit:4}})).status.includes('GUARDADOS'),'save defaults exact');tabs.set(99,{id:99,url:'https://fixture.invalid/c/NEWDEF',doc:'D99',active:true});ok((await reg('NEWDEF',99)).status==='REGISTRADA'&&local.cmF4Preferences.NEWDEF.message==='  Siguiente  '&&local.cmF4Preferences.NEWDEF.auto.limit===4,'defaults apply only new chat');ok(local.cmF4Preferences.SAVE.message==='Next session','existing settings intact');ok(CMF4.presentation({session:{active:true,temporaryWait:true,waitStreak:1,status:'ESPERA DE 60 S',estimatedDueAt:2000}},3000).detail.includes('comprobación pendiente'),'countdown display not authority');
  {
  const P=CMF4.projects,group=P.addProject(P.empty(),'PRJX','Uno'),two=P.addProject(group,'PRJY','Dos'),attached=P.attach(two,'PRJX','A',['A']),moved=P.move(attached,'A','PRJY',['A']);ok(moved.links[0].projectId==='PRJY'&&attached.links[0].projectId==='PRJX','move project without altering original');ok(P.move(moved,'A',null,['A']).links.length===0,'detach ordinary link');
