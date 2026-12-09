@@ -366,7 +366,8 @@
     "audits/A-E13-0171-consolidation.md",
     "audits/A-E13-100-consolidation-access.md",
     "audits/A-E13-100-rc1-consolidation.md",
-    "audits/A-E13-100-next-start-presets.md"
+    "audits/A-E13-100-next-start-presets.md",
+    "audits/A-E13-100-floating-diagnostic-proposal.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -399,8 +400,8 @@
     "expected_evidence": "audits/A-E13-100-next-start-presets.md",
     "acceptance": "Fixtures positivos/negativos de arranque, navegación y copia completa de ajustes incluyendo periódico; sin afectar identidad, entregas o sesiones activas. Aceptación aislada y alcance aplicable pendientes."
   },
-  "last_confirmed_base": "bda561b78c731cbb512ae96bc194a68becec5019",
-  "last_change": "Incidencia de inicio informada y contrato RC2 documentado; no cambio runtime. RC1 aceptación aislada pendiente.",
+  "last_confirmed_base": "2e0c434645b58c94bbaa4f9f0d55ea4fe03072ae",
+  "last_change": "Propuestas exploratorias de mini monitor y log compartible documentadas; RC2 sigue como próxima tarea, no cambio runtime.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
