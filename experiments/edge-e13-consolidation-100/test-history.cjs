@@ -35,4 +35,4 @@ async function verifyHistory(profiles,worker,Encoder){
  return n;
 }
 
-const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyHistory(get('profiles.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('worker.js'),TextEncoder).then(n=>console.log(n+' history assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
+const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verifyHistory(get('profiles.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('worker.js'),TextEncoder).then(n=>console.log(n+' history assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
