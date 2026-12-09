@@ -1,5 +1,5 @@
 // Test actual offline candidate worker and profile functions; DOM injection mocked.
-async function verify(profiles,engine,worker){
+async function verify(profiles,engine,worker,previousWorker){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x)),local={},session={};
  let ctr=0;
@@ -95,7 +95,7 @@ async function verify(profiles,engine,worker){
    else throw Error("unexpected action");
    return [{documentId:t.doc,frameId:0,result:clone(r)}];
  }}};
- const boot=()=>new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",worker+"\ndispatch.testNotices=nativeNotices;return dispatch;")(chrome,CMF4,()=>{},fn=>{if(expireProbe)Promise.resolve().then(fn);return 1;},()=>{});
+ const boot=(source=worker)=>new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",source+"\ndispatch.testNotices=nativeNotices;return dispatch;")(chrome,CMF4,()=>{},fn=>{if(expireProbe)Promise.resolve().then(fn);return 1;},()=>{});
  let dispatch=boot();
  const reg=(alias,tabId)=>dispatch({type:"registerTarget",alias,tabId,url:tabs.get(tabId).url,explicit:true});
  const send=(alias,text="Continuá",extra={})=>dispatch({type:"sendTarget",alias,chat:alias,text,explicit:true,...extra});
@@ -683,6 +683,27 @@ async function verify(profiles,engine,worker){
  const resumed=await dispatch(order);ok(resumed.job&&starts.length===baseCount+4&&local['cmF7Pilot-'+chat].waitStreak===0&&local['cmF7Pilot-'+chat].periodic.every===3,'manual reauthorization after third waiting resets streak and preserves config');
  ok(!(await dispatch(order)).job&&starts.length===baseCount+4,'repeat resume cannot duplicate seed');await permissionRemoved({permissions:['notifications']});ok((await dispatch({type:'pilotStatus',chat})).active,'notification revocation does not pause session');await permissionRemoved({origins:['https://chatgpt.com/*']});ok(!(await dispatch({type:'pilotStatus',chat})).active&&starts.length===baseCount+4,'host revocation pauses existing session without replay');
  }
+ if(previousWorker){
+  // The actual 0.18.2 worker writes synthetic records to the shared fake store.
+  // Boot the new worker without a session capability, compare projections and rollback.
+  dispatch=boot(previousWorker);const chat='UPGRADE0182',tab=9876;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'OLD-DOC',active:true});
+  ok((await reg(chat,tab)).status==='REGISTRADA','0.18.2 writes old registration');
+  const v={type:'saveTarget',alias:chat,chat,text:'  Synthetic legacy settings  ',expected:'READY',cfg:{},auto:{delayMs:1234,limit:9,periodic:{every:4,message:'Synthetic audit'}},explicit:true};
+  ok((await dispatch(v)).status==='AJUSTES GUARDADOS','0.18.2 writes old settings');
+  const oldJob=await send(chat,'Synthetic legacy pending delivery');ok(oldJob.job,'0.18.2 writes old delivery journal');
+  finish(oldJob.job,'UNCERTAIN','UNKNOWN');
+  const before=JSON.stringify(local),beforeStarts=starts.length;
+  for(const k of Object.keys(session))delete session[k];
+  const legacy=await dispatch({type:'monitorSnapshot'}),legacyProjects=await dispatch({type:'listProjects'}),legacyReport=await dispatch({type:'latestTarget',alias:chat,chat});
+  dispatch=boot();
+  const upgraded=await dispatch({type:'monitorSnapshot'}),upgradedProjects=await dispatch({type:'listProjects'}),upgradedReport=await dispatch({type:'latestTarget',alias:chat,chat});
+  ok(JSON.stringify(upgraded.rows)===JSON.stringify(legacy.rows),'new projection preserves every old row after restart');
+  ok(JSON.stringify(upgradedProjects)===JSON.stringify(legacyProjects)&&JSON.stringify(upgradedReport)===JSON.stringify(legacyReport),'old projects and uncertain report survive upgrade');
+  const row=upgraded.rows.find(x=>x.chat===chat);ok(row.message===v.text&&row.auto.limit===9&&row.auto.periodic.every===4&&row.pending>0&&!row.registered&&!row.session.active,'old preferences, uncertainty and inactive authority');
+  ok(JSON.stringify(local)===before&&Object.keys(session).length===0&&starts.length===beforeStarts,'upgrade read only; no deleted data, grants, sends or replays');
+  dispatch=boot(previousWorker);const rollback=await dispatch({type:'monitorSnapshot'});ok(JSON.stringify(rollback.rows)===JSON.stringify(upgraded.rows)&&JSON.stringify(local)===before&&starts.length===beforeStarts,'rollback reads identical records without mutation');
+  dispatch=boot();
+ }
  return n;
 }
-const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('session-authority.js')+'\n'+get('worker.js')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
+const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('session-authority.js')+'\n'+get('worker.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+fs.readFileSync(path.join(__dirname,'../edge-e13-local-release-0182/worker.js'),'utf8')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

@@ -48,7 +48,7 @@
       "description": "Conceder acceso temporal al chat activo para registrar desde el panel lateral"
     }
   },
-  "version_name": "1.0.0 — candidata de consolidación (no publicar)",
+  "version_name": "1.0.0 RC1 — validación aislada",
   "optional_host_permissions": [
     "https://chatgpt.com/*"
   ]
