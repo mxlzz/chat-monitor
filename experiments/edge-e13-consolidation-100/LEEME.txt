@@ -1,0 +1,41 @@
+Chat Monitor 0.18.2 — uso personal local supervisado
+
+ACTUALIZAR SIN PERDER TUS DATOS
+1. Pausá todos los chats y guardá una copia de la carpeta instalada.
+2. Extraé el ZIP y reemplazá los archivos en la MISMA carpeta que ya cargaste en Edge o Chrome. No desinstales la extensión.
+3. Abrí edge://extensions o chrome://extensions y pulsá Recargar en Chat Monitor.
+4. Si se pierde el acceso temporal, abrí cada conversación y pulsá Registrar / Reconectar con el alias existente. No se reanuda ninguna sesión automáticamente al recargar.
+Instalación nueva: activá Modo desarrollador y elegí Cargar desempaquetada; seleccioná la carpeta que contiene manifest.json.
+
+CAMBIAR DE CHAT SIN PERDER LA INVESTIGACIÓN
+Abrí el chat sucesor existente, pulsá el icono de Chat Monitor y elegí la conversación anterior. El nombre se mantiene por defecto y puede editarse.
+• Actualizar chat cambia la dirección de la misma investigación sin enviar nada. Conserva configuración, historial y crédito de sesión cuando existe.
+• Actualizar y continuar cambia la dirección e inicia explícitamente la continuación con el crédito anterior si había sesión activa comprobada. NO envíes también el mensaje inicial a mano.
+• Si ya enviaste un mensaje manual, utilizá Actualizar chat. No se adopta automáticamente ese turno como entrega del monitor. Revisá el estado del chat antes de decidir otro envío.
+Si no consta el mismo proyecto nativo, confirmá que el sucesor corresponde a la investigación. El anterior conserva su historial; no se modifica ni borra en ChatGPT.
+Si se interrumpe la actualización, reconectá el sucesor exacto. Una actualización no crea una segunda fila activa. El flujo anterior para sucesores ya registrados sigue disponible en Administrar.
+
+SESIONES Y RECUPERACIÓN
+Una sesión nueva tiene un envío inicial y la cantidad finita de continuaciones elegida. Configurá mensaje, demora y mensaje periódico por chat; este último reemplaza una continuación, no agrega envíos. Guardar ajustes afecta la próxima sesión.
+Continuar sesión anterior usa el crédito conservado. Otros créditos, cuando existen, se seleccionan explícitamente sin sumar presupuestos. Recuperar arranque sin envío restaura únicamente evidencia de no envío o revoca un arranque interrumpido antes de reservar; no reenvía nada. Una entrega incierta exige revisión, nunca reintento ciego.
+WAITING: primera espera 1 minuto, segunda consecutiva 5 minutos y tercera detiene y solicita intervención. CONTINUAR reinicia la racha. Pausa individual o global detiene futuras continuaciones; no revierte un envío.
+La cuenta regresiva no depende del foco de pestaña. Una pestaña realmente descargada o cambio de documento requieren comprobar identidad. No se mantiene artificialmente despierto el navegador.
+
+INTERVENCIONES Y AVISOS
+Actividad incluye novedades operativas e historial. La bandeja permite registrar voluntariamente una solicitud y respuesta, elegir gravedad, archivar/restaurar, revisar y responder una vez o responder y reanudar. Recuperar solicitud solo está disponible con evidencia local NOT_SENT exacta; recuperarla no envía nada. La revisión humana del turno sigue siendo necesaria. No se extrae el cuerpo de las respuestas ni se autoaprueba.
+Avisos Windows y sonido son opcionales. Prioridad críticas/sin clasificar filtra únicamente intervenciones normales clasificadas localmente; errores y bloqueos permanecen visibles. No confundir filtro con aprobación. El atajo Ctrl+Shift+Y vuelve al panel (configurable en atajos de extensiones). Abrir chat enfoca una pestaña existente identificable.
+
+HISTORIAL Y PRIVACIDAD
+Los informes son metadatos operativos locales, no resúmenes de conversaciones. El historial, configuración y borradores permanecen en el mismo navegador. Los registros referenciados, activos o inciertos están protegidos. Retención automática opt-in; exportaciones pueden contener metadatos privados. No hay servidor remoto, permisos de host nuevos, captura de cookies, extracción de cuerpos, endpoints privados, costes ni keepalive artificial. iPhone sigue diferido.
+
+ALCANCE
+Versión local supervisada; no certifica todas las variantes de ChatGPT. Las pruebas de entrega y almacenamiento son sintéticas y aisladas, incluidas pruebas MV3 en Chromium; aceptación en el navegador del titular pendiente. Si hay una incidencia, pausá y revisá el chat e informe antes de repetir una orden. No compartas URL, título ni conversaciones privadas en el repositorio público.
+
+0.18.1 — PANEL LATERAL Y REANUDACIÓN
+En el panel lateral, pulsá Registrar pestaña activa. Si el navegador todavía no concedió acceso temporal a ese chat, usá Ctrl+Mayús+U con el chat activo (configurable en los atajos del navegador); después completá el nombre y registrá. El atajo no registra ni envía por sí solo. También podés otorgar acceso mediante el icono de la extensión. No hay permisos de host nuevos. El botón Reanudar ahora ofrece la acción correspondiente o indica el impedimento; una sesión nueva reinicia WAITING, conserva ajustes y confirma el presupuesto. Recuperar un crédito no envía nada.
+
+0.18.2 — NAVEGACIÓN EXPLÍCITA
+El nombre y Abrir enfocan exclusivamente el chat; Ajustes abre el editor; Reanudar usa ajustes guardados (no borradores), confirma la acción y no abre el editor. Si el navegador oculta la URL y no hay otra pestaña verificable, se ofrece abrir el chat original en una nueva pestaña mediante confirmación, nunca enfocar una pestaña no identificada. El panel lateral ya no consume solicitudes destinadas al panel completo ni cambia de página al recibir el atajo de acceso sin que el registro esté abierto.
+La reconexión de un chat registrado comprueba el documento mediante el flujo existente; no se limita a mostrar que ya estaba registrado. Herramientas avanzadas utiliza la misma navegación del panel y distingue preparar reanudación de ejecutarla.
+
+CANDIDATA DE CONSOLIDACIÓN 1.0 — NO DISTRIBUIR. Primer corte: catálogo de pestañas del navegador con permiso de host opcional y revocable. Solo lista metadatos locales al abrir/actualizar el catálogo, y permite enfocar una pestaña exacta mediante clic explícito. No registra por descubrimiento, no inyecta nuevos scripts ni modifica sesiones, historial o claves de almacenamiento. Motor heredado no refactorizado todavía. No usar esta carpeta como actualización real hasta completar aceptación y verificación de alcance.

@@ -1,0 +1,36 @@
+name: Chat Monitor 1.0 consolidation fixture
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/edge-e13-consolidation-100/**'
+      - '.github/workflows/e13-consolidation-100.yml'
+permissions: {}
+jobs:
+  consolidation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public commit
+        run: |
+          git init .
+          git remote add origin https://github.com/mxlzz/chat-monitor.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Offline contracts and browser fixtures
+        run: |
+          cd experiments/edge-e13-consolidation-100
+          for f in *.js; do node --check "$f"; done
+          node test-tab-catalog.cjs
+          node test-core.cjs
+          node test-consolidation.cjs
+          node test-lineage.cjs
+          node test-lineage-registry.cjs
+          node test-lineage-storage.cjs
+          node test-audio.cjs
+          node test-history.cjs
+          node test-popup.cjs
+          CHROME_BIN=google-chrome node test-native.cjs
+          CHROME_BIN=google-chrome node test-monitor.cjs
+          CHROME_BIN=chromium node test-mv3-lineage.cjs
