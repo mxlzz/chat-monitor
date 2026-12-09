@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
-  "milestone": "H0",
-  "task": "H0.12.E13.STABILIZATION.0182.ACCEPTANCE",
+  "status": "ready",
+  "milestone": "H0.12.E13.100",
+  "task": "H0.12.E13.100.CONSOLIDATE_INTERFACE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -266,7 +266,8 @@
     "H0.12.E13.STABILIZATION.0181.PACKAGE",
     "H0.12.E13.STABILIZATION.0182.NAVIGATION_AUDIT",
     "H0.12.E13.STABILIZATION.0182.CI",
-    "H0.12.E13.STABILIZATION.0182.PACKAGE"
+    "H0.12.E13.STABILIZATION.0182.PACKAGE",
+    "H0.12.E13.100.ACCESS_CATALOG_FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -356,7 +357,8 @@
     "audits/A-E13-011-product-ui-marker-review.md",
     "audits/A-E13-0121-approval-and-recovery-proposal.md",
     "audits/A-E13-ANTIGRAVITY-100-comparison.md",
-    "audits/A-E13-0171-consolidation.md"
+    "audits/A-E13-0171-consolidation.md",
+    "audits/A-E13-100-consolidation-access.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -366,7 +368,8 @@
     "LOG.md#2026-11-25--rechazo-de-prototipo-parcial",
     "LOG.md#2026-11-25--alcance-de-envio-y-ensayo",
     "LOG.md#2026-11-25--envío-como-condición-previa",
-    "LOG.md#2026-12-02--prioridad-local-y-acceso-remoto-diferido"
+    "LOG.md#2026-12-02--prioridad-local-y-acceso-remoto-diferido",
+    "LOG.md#consolidación-10-aprobada-2026-12-09"
   ],
   "blockers": [
     "E1 automático sin entrega y control manual positivo, según propietario; no se conoce causa interna ni se ha establecido una vía alternativa de activación desatendida sin eludir controles.",
@@ -383,14 +386,14 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.STABILIZATION.0182.ACCEPTANCE",
-    "description": "Actualizar sobre carpeta existente y comprobar nombre/Abrir enfoca chat, Ajustes separado, reanudación WAITING y registro/reconexión lateral. Reportar incidencia sin datos privados. No ampliar funciones hasta estabilidad.",
-    "expected_evidence": "audits/A-E13-0182-navigation-regression.md",
-    "acceptance": "Navegación correcta en panel/popup/side, sin foco no verificado ni duplicados implícitos; reanudación y registro funcionales dentro del alcance."
+    "task": "H0.12.E13.100.CONSOLIDATE_INTERFACE",
+    "description": "Agrupar navegación, registro/reconexión e interfaz única; reutilizar catálogo y rutas autorizadas, eliminar UI duplicada solo con paridad. Preservar datos, borradores, identidad, saldos, pausas y entrega; refactorizar autoridad de sesión sin ampliar interacción real. Ejecutar regresiones de 0.18.2 y de auditoría Claude. Mantener candidata única.",
+    "expected_evidence": "CONSOLIDATION-100.md",
+    "acceptance": "Misma semántica en popup/lateral/completo; abrir enfoca exacto, ajustes separado, registro explícito, sin duplicados, datos intactos, no envío automático por detección ni tras pausa/reinicio; regresiones positivas."
   },
-  "last_confirmed_base": "50bad53a7ea781c38ddc24a4a3fedff88b0b9b94",
-  "last_change": "0.18.2: auditoría de regresiones de navegación y registro; 25/25 CI y paquete verificado; aceptación real pendiente.",
-  "updated_at": "2026-12-08",
+  "last_confirmed_base": "82203449f60de9f1e7eab38d470d9980d3f1b0af",
+  "last_change": "Aprobada consolidación 1.0; catálogo local opcional implementado y CI positiva. 0.18.2 sigue publicada; candidata parcial no distribuida.",
+  "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
       "status": "completed",
@@ -487,10 +490,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "0.18.2 local instalable, CI 25/25. Incidencias de 0.18.1 corregidas en fixtures; aceptación real pendiente. 0.19.0 no implementada.",
-      "next": "H0.12.E13.STABILIZATION.0182.ACCEPTANCE",
-      "evidence": "audits/A-E13-0182-navigation-regression.md"
+      "status": "ready",
+      "scope": "Candidata 1.0 parcial, catálogo aislado CI positiva; release 0.18.2 permanece, aceptación real sin confirmar. Plan de consolidación aprobado; acceso opcional autorizado por titular, no permiso de servicio para nueva extracción.",
+      "next": "H0.12.E13.100.CONSOLIDATE_INTERFACE",
+      "evidence": "audits/A-E13-100-consolidation-access.md"
     }
   }
 }
