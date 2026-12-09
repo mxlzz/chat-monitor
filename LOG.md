@@ -886,3 +886,6 @@ Titular aprueba diagnóstico exportable RC2 y mini monitor PiP RC3. El mini moni
 
 ## RC2 — primer corte de código (2026-12-09)
 Se modifica candidata aislada (no ZIP) para hacer nombre no interactivo, presentar causa de inicio bloqueado y resultado de cancelación, y reutilizar defaults incluyendo periodicidad, perfil y estado esperado. Cargar afecta borrador, guardar separado; no altera sesión activa, créditos, identificadores ni mensajes puntuales. Defaults legados compatibles. Aceptación real y pruebas de UI/worker pendientes; no declarar reparación de incidencia específica. Siguiente: diagnóstico exportable y regresiones agrupadas. [Evidencia](audits/A-E13-100-rc2-start-presets-stage.md).
+
+## RC2 — diagnóstico técnico exportable, implementación preliminar (2026-12-09)
+Código ce8b3e60e29ce09b4d1699d3d5229ff4ecfa09ab; [evidencia y limitaciones](audits/A-E13-100-rc2-diagnostic-stage.md). Ring de 1000 eventos, filtros, vista previa, pseudónimos, sin telemetría. V8 18 aserciones y sintaxis positivas; relectura confirmada. CI integrada, paquete y aceptación real pendientes. Revisar durabilidad, duplicados y almacenamiento. Próxima unidad H0.12.E13.100.RC2.REGRESSION.

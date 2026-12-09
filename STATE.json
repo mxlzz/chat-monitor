@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC2.DIAGNOSTICS",
+  "task": "H0.12.E13.100.RC2.REGRESSION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -368,7 +368,8 @@
     "audits/A-E13-100-rc1-consolidation.md",
     "audits/A-E13-100-next-start-presets.md",
     "audits/A-E13-100-floating-diagnostic-proposal.md",
-    "audits/A-E13-100-rc2-start-presets-stage.md"
+    "audits/A-E13-100-rc2-start-presets-stage.md",
+    "audits/A-E13-100-rc2-diagnostic-stage.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -396,13 +397,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC2.DIAGNOSTICS",
-    "description": "Completar log técnico exportable RC2 y ejecutar regresiones agrupadas de arranque, navegación, defaults y diagnóstico. No probar chats reales.",
-    "expected_evidence": "audits/A-E13-100-rc2-start-presets-stage.md",
-    "acceptance": "Candidata aislada con pruebas sintéticas UI/worker y privacidad positivas; empaquetar solo tras CI. PiP configurable RC3 a continuación."
+    "task": "H0.12.E13.100.RC2.REGRESSION",
+    "description": "Regresiones RC2 de UI/worker, almacenamiento y privacidad, navegación, inicio y presets; revisar doble registro y durabilidad diagnóstica, medir bytes. Empaquetar tras CI positiva; después RC3 PiP configurable.",
+    "expected_evidence": "audits/A-E13-100-rc2-diagnostic-stage.md",
+    "acceptance": "Regresiones integradas positivas; privacidad y retención medidas; sin pérdida de datos ni nueva interacción real; conservar RC1 y 0.18.2."
   },
-  "last_confirmed_base": "0bfda149fee681f1052d2a4ea94f36703a7e0fdf",
-  "last_change": "Primer corte RC2 de UI/defaults; diagnóstico y regresiones pendientes. PiP configurable aprobado para RC3.",
+  "last_confirmed_base": "ce8b3e60e29ce09b4d1699d3d5229ff4ecfa09ab",
+  "last_change": "RC2 código preliminar de inicio/defaults y diagnóstico guardado; regresiones integradas y paquete pendientes.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
@@ -501,9 +502,9 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "RC2 en desarrollo aislado, diagnóstico aprobado, RC3 PiP configurable aprobado.",
-      "next": "H0.12.E13.100.RC2.DIAGNOSTICS",
-      "evidence": "audits/A-E13-100-rc2-start-presets-stage.md"
+      "scope": "RC2 código preliminar; regresiones y paquete pendientes. RC3 PiP configurable aprobado.",
+      "next": "H0.12.E13.100.RC2.REGRESSION",
+      "evidence": "audits/A-E13-100-rc2-diagnostic-stage.md"
     }
   }
 }
