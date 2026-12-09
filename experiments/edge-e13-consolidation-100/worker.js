@@ -850,7 +850,7 @@ async function stopPilotRecord(chat,token,reason){
  if(await get(cancelKey(token))&&reason==='LIMIT')reason='PAUSED';
  await db.set({[cancelKey(token)]:true,[pilotKey(chat)]:{...p,active:false,phase:reason==='LIMIT'?'PILOTO COMPLETADO':'PILOTO DETENIDO',reason}});
  await chrome.storage.session.remove(pilotSession(chat));
- recordDiagnostic('pilotEnded',reason==='WAITING_ESCALATED'?'WAITING_ESCALATED':reason==='LIMIT'?'ACCEPTED':reason==='DESTINATION_LOST'||reason==='JOB_CHANGED'?'CONNECTION':reason==='PAUSED'?'PAUSED':'REJECTED',chat);
+ recordDiagnostic('sessionStopped',reason==='WAITING_ESCALATED'?'WAITING_ESCALATED':reason==='LIMIT'?'ACCEPTED':reason==='DESTINATION_LOST'||reason==='JOB_CHANGED'?'CONNECTION':reason==='PAUSED'?'PAUSED':'REJECTED',chat);
 }
 async function pilotReservation(ctx,j,t){
  const p=await currentPilot(j.chat);if(!await enabledPilot(p)||p.token!==ctx.token||!bindMatches(p,t))return null;
@@ -888,7 +888,7 @@ async function pilotEvent(m,s){
 }
 
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
- if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{if(out?.accepted===true)recordDiagnostic(m.type,m.type==='pilotEnded'&&m.reason==='WAITING_ESCALATED'?'WAITING_ESCALATED':'ACCEPTED',chat,Math.max(0,Date.now()-started));reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
+ if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{if(out?.accepted===true)recordDiagnostic(m.type,'ACCEPTED',chat,Math.max(0,Date.now()-started));reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
  if(![chrome.runtime.getURL('popup.html'),chrome.runtime.getURL('monitor.html'),chrome.runtime.getURL('monitor.html')+'?panel=1',chrome.runtime.getURL('monitor.html')+'?side=1'].includes(s.url)||(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id))return false;
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type))return false;
  if(s.url===chrome.runtime.getURL('popup.html')&&m?.type!=='focusPanel')return false;

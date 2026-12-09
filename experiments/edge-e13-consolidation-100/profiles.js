@@ -238,7 +238,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
 
  // Local technical log; never serialize arbitrary input, text, URLs, or errors.
  const diagnostic=(()=>{
-  const actions=['uiStart','uiBlocked','uiCancel','uiError','pilotStart','resumeDestination','sendTarget','saveTarget','reconnectTarget','reconnectAll','registerTarget','pilotPause','pilotPauseAll','pilotDue','pilotCaptured','pilotEnded','reconcileTarget','updateDestination'];
+  const actions=['uiStart','uiBlocked','uiCancel','uiError','pilotStart','resumeDestination','sendTarget','saveTarget','reconnectTarget','reconnectAll','registerTarget','pilotPause','pilotPauseAll','pilotDue','pilotCaptured','pilotEnded','sessionStopped','reconcileTarget','updateDestination'];
   const codes=['REQUEST','BLOCKED_CONNECTION','BLOCKED_PENDING','CANCELED','EXCEPTION','ACTIVE','NOT_SENT','UNCERTAIN','MARKER_RECEIVED','WAIT_GENERATION','WAIT_SEND','WAITING_ESCALATED','CONNECTION','PENDING','INVALID','BUSY','REJECTED','ACCEPTED','PAUSED','SAVED','UNKNOWN'];
   const stateSet=['READY','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED','INTERVENCION','CONTINUAR','FINALIZADO'];
   const deliverySet=['RESERVED','ATTEMPTED','UNCERTAIN','GENERATION_OBSERVED','MARKER_RECEIVED','NOT_SENT','RECONCILED','MANUAL'];
