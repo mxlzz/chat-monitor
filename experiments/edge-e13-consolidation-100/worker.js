@@ -386,6 +386,8 @@ function registerNoticeClick(){if(clickNoticeRegistered||!chrome.notifications?.
 });clickNoticeRegistered=true;}
 registerNoticeClick();
 chrome.permissions?.onAdded?.addListener(p=>{if(p.permissions?.includes('notifications')){registerNoticeClick();refreshBadge();}});
+// Explicit revocation of the expanded host grant stops existing leases; other optional permissions do not affect sessions.
+chrome.permissions?.onRemoved?.addListener(p=>{if(p.origins?.includes(CMTabCatalog.pattern))return pauseAll({explicit:true}).catch(()=>{});});
 let badgeRunning=false,badgeDirty=false;
 function refreshBadge(){
  if(!chrome.action?.setBadgeText)return;
@@ -757,7 +759,7 @@ const currentPilot=c=>validChat(c)?get(pilotKey(c)):null;
 const aliasFor=async chat=>Object.entries(await aliases()).find(([,t])=>t.chat===chat)?.[0]||null;
 const knownChats=async()=>[...new Set(Object.values(await get(prefsKey)||{}).map(t=>t.chat).filter(validChat))];
 async function sessionMatches(p){if(!p)return false;const k=pilotSession(p.chat),s=(await chrome.storage.session.get(k))[k];return CMSessionAuthority.leaseMatches(p,s);}
-async function enabledPilot(p){return !!p?.active&&!authority.blocked(p.chat)&&await sessionMatches(p)&&!await get(cancelKey(p.token));}
+async function enabledPilot(p){if(!p?.active)return false;const start=epoch(p.chat);return !authority.blocked(p.chat)&&await sessionMatches(p)&&!await get(cancelKey(p.token))&&unchanged(p.chat,start);}
 const bindMatches=(p,t)=>!!t&&p.chat===t.chat&&p.tabId===t.tabId&&p.documentId===t.documentId&&CMF4.sameChat(p.url,t.url);
 async function endedReport(p){return p?.phase==='WATCHING'&&p.job?endedReportFrom(p,await get(reportKey(p.job))):null;}
 function endedReportFrom(p,r){
@@ -879,5 +881,6 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){pilotTxn(CMF4.route(s.url)?.chat,()=>pilotEvent(m,s)).then(reply,()=>reply({accepted:false}));return true;}
  if(![chrome.runtime.getURL('popup.html'),chrome.runtime.getURL('monitor.html'),chrome.runtime.getURL('monitor.html')+'?panel=1',chrome.runtime.getURL('monitor.html')+'?side=1'].includes(s.url)||(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id))return false;
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type))return false;
+ if(s.url===chrome.runtime.getURL('popup.html')&&m?.type!=='focusPanel')return false;
  dispatch(m).then(reply,()=>reply(err('ERROR DE OPERACIÓN; REVISÁ EL RESULTADO')));return true;
 });
