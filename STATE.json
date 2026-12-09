@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.CONSOLIDATE_INTERFACE",
+  "task": "H0.12.E13.100.RC1.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -267,7 +267,13 @@
     "H0.12.E13.STABILIZATION.0182.NAVIGATION_AUDIT",
     "H0.12.E13.STABILIZATION.0182.CI",
     "H0.12.E13.STABILIZATION.0182.PACKAGE",
-    "H0.12.E13.100.ACCESS_CATALOG_FIXTURE"
+    "H0.12.E13.100.ACCESS_CATALOG_FIXTURE",
+    "H0.12.E13.100.CONSOLIDATE_INTERFACE",
+    "H0.12.E13.100.SESSION_AUTHORITY",
+    "H0.12.E13.100.LEGACY_UI_PARITY",
+    "H0.12.E13.100.UPGRADE_FIXTURE",
+    "H0.12.E13.100.RC1.CI",
+    "H0.12.E13.100.RC1.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -358,7 +364,8 @@
     "audits/A-E13-0121-approval-and-recovery-proposal.md",
     "audits/A-E13-ANTIGRAVITY-100-comparison.md",
     "audits/A-E13-0171-consolidation.md",
-    "audits/A-E13-100-consolidation-access.md"
+    "audits/A-E13-100-consolidation-access.md",
+    "audits/A-E13-100-rc1-consolidation.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -386,13 +393,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.CONSOLIDATE_INTERFACE",
-    "description": "Agrupar navegación, registro/reconexión e interfaz única; reutilizar catálogo y rutas autorizadas, eliminar UI duplicada solo con paridad. Preservar datos, borradores, identidad, saldos, pausas y entrega; refactorizar autoridad de sesión sin ampliar interacción real. Ejecutar regresiones de 0.18.2 y de auditoría Claude. Mantener candidata única.",
-    "expected_evidence": "CONSOLIDATION-100.md",
-    "acceptance": "Misma semántica en popup/lateral/completo; abrir enfoca exacto, ajustes separado, registro explícito, sin duplicados, datos intactos, no envío automático por detección ni tras pausa/reinicio; regresiones positivas."
+    "task": "H0.12.E13.100.RC1.ACCEPTANCE",
+    "description": "Titular: aceptación aislada del RC1 en perfil separado, sin activar sesiones ni enviar mensajes reales. Comprobar catálogo, permiso opcional, revocación, nombre/Abrir/Ajustes y UI compartida; no actualizar carpeta de investigaciones. Establecer autorización aplicable antes de ampliar interacción real. Registrar problemas sin datos privados.",
+    "expected_evidence": "audits/A-E13-100-rc1-consolidation.md",
+    "acceptance": "UI y catálogo funcionales en Edge aislado, revocación confirmada; si falta autorización de servicio para nuevas operaciones reales, mantener alcance limitado y no distribuir como estable."
   },
-  "last_confirmed_base": "82203449f60de9f1e7eab38d470d9980d3f1b0af",
-  "last_change": "Aprobada consolidación 1.0; catálogo local opcional implementado y CI positiva. 0.18.2 sigue publicada; candidata parcial no distribuida.",
+  "last_confirmed_base": "9b0528c0d60ca8c9db721f4e87ccf43e75b6abde",
+  "last_change": "RC1 consolidada y empaquetada para validación aislada; CI positiva, 0.18.2 se mantiene. No aceptación real ni autorización de nueva extracción o automatización.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
@@ -490,10 +497,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "Candidata 1.0 parcial, catálogo aislado CI positiva; release 0.18.2 permanece, aceptación real sin confirmar. Plan de consolidación aprobado; acceso opcional autorizado por titular, no permiso de servicio para nueva extracción.",
-      "next": "H0.12.E13.100.CONSOLIDATE_INTERFACE",
-      "evidence": "audits/A-E13-100-consolidation-access.md"
+      "status": "waiting",
+      "scope": "RC1 completa en fixtures y empaquetada como candidata aislada, no release estable. Aceptación real y alcance pendiente.",
+      "next": "H0.12.E13.100.RC1.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc1-consolidation.md"
     }
   }
 }

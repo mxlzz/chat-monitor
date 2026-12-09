@@ -8,3 +8,5 @@ Registrar A-H0 a A-H6 según PLAN.md; cada auditoría cita evidencias, criterios
 - [A-E13-CLAUDE-100 — Revisión externa 1.0.0](A-E13-CLAUDE-100-review.md)
 
 - [A-E13-100 — Inicio de consolidación y catálogo](A-E13-100-consolidation-access.md)
+
+- [A-E13-100 RC1 — Consolidación funcional](A-E13-100-rc1-consolidation.md)

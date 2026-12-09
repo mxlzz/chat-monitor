@@ -1,0 +1,35 @@
+# A-E13-100 RC1 — Consolidación funcional en fixtures (2026-12-09)
+Titular solicita agrupar avances hasta candidata completa o intervención. Base f76807b5840ec34fe3746a6b7d5ecdd52e629807 y plan CONSOLIDATION-100.md. No se instaló ni probó extensión contra ChatGPT real; permiso opcional de host autorizado por titular, no autorización del servicio para nuevas formas de extracción ni automatización. Ninguna nueva lectura de respuestas ni envío automático por catálogo, descubrimiento o reinicio. La aceptación operativa de 0.18.2 no consta. Se conserva como release de rollback.
+## Implementación
+- 60d21ba0983a6b4e73b5b1e477cd76fdee6ca1d0: rutas de foco de registro y catálogo pasan a mismo módulo tab-catalog; mantiene identidad, preferencia por binding conocido, confirmación para nueva pestaña. Catálogo permite elegir una pestaña exacta, con formulario separado de registro explícito usando rutas heredadas; inspección revalida permiso y chat. Popup edita detalle sin abrir panel completo y comparte navegación de secciones. Diagnóstico local y perfil incorporados. 541 core y 43 catálogo V8. CI 48298570251 falla side: cancelación de selección deja formulario visible; otros formatos pasan.
+- d26f1a646e9b3319caddbac965351f9b997dc0a7: se restaura estado previo al cancelar catálogo y se invalida selección al revocar; borrador no editado no se reescribe; nueva unidad session-authority.js centraliza colas, epochs, bloqueos de pausa, comparación de lease. Se mantienen almacenamiento, motor y política previos, no reescritura total del worker. CI 48298919867 success (541 core, 43 catálogo, 16 autoridad, 205 layout, suites heredadas).
+- 2ff491aa5a293b3cf16f2cb73a36fe9d97f1f77d: se trasladan funciones heredadas de diagnóstico, perfil/estado esperado, observación/stop, envío exacto explícito, preview, historial de proyectos y compatibilidad con plantilla personalizada legada. No se ejecutan al abrir un chat. Se reemplaza popup avanzado por enlace de compatibilidad que solo admite focusPanel; pruebas antiguas de popup se ejecutan expresamente sobre fuente histórica 0.18.2, no se cuentan como cobertura del nuevo popup. Revocación del permiso de host pausa leases existentes; revocar avisos no los pausa. enabledPilot revalida epoch después de awaits. No se añaden permisos más allá del opcional ya aprobado. CI 48299663314 success (544 core, 212 layout). El primer intento de editar fixture listener falló antes de escribir, se corrigió declaración; no commit intermedio incorrecto.
+- 9b0528c0d60ca8c9db721f4e87ccf43e75b6abde: validación de upgrade/rollback simulada con worker histórico 0.18.2: crea registro, preferencias, entrega incierta sintética, elimina capacidad de sesión para simular reinicio, compara todas las filas/proyectos/informe con candidata y vuelta a worker previo; almacén local no cambia, sin envíos nuevos. Borrador con claves y campos heredados comprobado en popup. No es actualización real de perfil del navegador, ni prueba exhaustiva de edición simultánea entre vistas (último cambio local de borrador puede ganar; revisión de ajustes guardados conserva control de revisión). No se cambia esquema durable ni se borra información. Motor engine.js, profiles.js, audio, linaje exactos a release 0.18.2. No se modifica semántica WAITING ni periodicidad, no nuevas reglas/tags/modos sin especificar. R5 diferido.
+## Criterios y evidencia
+CI exacta [48300031956](https://github.com/mxlzz/chat-monitor/actions/runs/48300031956), job 148289546170 success: 43 catálogo, 16 autoridad, 553 core (también V8), 108 protocolo, 23 linaje, 13 registry, 80 storage, 14 audio, 35 historial, 101 popup histórico baseline, 273 integración nativa aislada, 213 layout de candidata (35 popup/57 wide/57 narrow/64 side), 10 MV3 linaje aislado. Regresiones de pausa tras reserva, pausa global, duplicado, entrega incierta, presupuesto y WAITING, reinicio y relevo incluidas en suites heredadas. La prueba native simula documento/navegador con fixture.invalid; no es el DOM de ChatGPT real. No se afirma que todos los controles funcionen en toda versión de Edge, ni permiso real, ni paridad universal.
+Reducción de interfaz HTML/JS (monitor/popup) 114758 a 83025 bytes (-27.7% vs 0.18.2; -31.2% vs candidata intermedia 120054). Runtime descomprimido total 377901 a 354080 bytes (-6.3%); worker aún 93751 bytes, no se afirma refactor completo ni reducción del coste CPU. Una sola UI operativa, compatibilidad histórica de enlace, dos módulos separados, ninguna dependencia nueva.
+Candidata RC1 para validación aislada, no release estable, no activar sobre investigaciones reales. Revisión real de UI, grant/revocation de navegador y alcance aplicable pendientes; no realizar nueva automatización o extracción real sin permiso. Decisión de empaquetar como candidato separado, no reemplazar release 0.18.2. Paquete ZIP STORE `candidates/Chat-Monitor-1.0.0-rc1.zip` blob `61eb3c85167b313f3295080b2e66d0ee34226dad`, 356258 bytes, CRC32 13a22e7, 21/21 entradas exactas por Git SHA-1 y CRC local/central, EOCD; 11 archivos reutilizados de 0.18.2 por hash exacto. Candidata no distribuida como release estable. No se necesitan más microversiones; próximo paso aceptación aislada (UI, catálogo, registro solo donde corresponda, revocación, no mensajes reales). El titular debe probar primero en perfil separado y no usar sobre sus investigaciones. Cualquier prueba real de automatización requiere establecer autorización aplicable y chat de prueba designado. Si no se acredita, limitar alcance real a navegación y registro de metadatos permitido.
+
+| Archivo | Bytes | SHA-1 blob Git |
+|---|---:|---|
+| `LEEME.txt` | 7446 | `e58a9576ef61d07fc1ea6500f06169226d39cc5f` |
+| `alert-audio.js` | 3257 | `d9f4b7c9ff2a0369f5626fa6cc101af11d1e0604` |
+| `alert-tone.html` | 140 | `e082b531d175830a82dda10c99e9f0e6b64b3bb7` |
+| `alert-tone.js` | 1649 | `c8dec0afbdf155939b1faab9ea0a45d237ee8b4d` |
+| `engine.js` | 34668 | `cada3fce1f4f5ca414b08a53af66a2586c6a52df` |
+| `icons/icon128.png` | 49348 | `971138933aff261f34e270d8e4e4a3cad93f35ef` |
+| `icons/icon16.png` | 852 | `b9284e2717d09ef379678e3bd3b7581663159ee5` |
+| `icons/icon32.png` | 3172 | `1869b097c540a760379fc8cdc16bbb04bf1bbcc0` |
+| `icons/icon48.png` | 7028 | `ee88f80ee2e707dbea89db1e6823562f422f232a` |
+| `lineage-contract.js` | 9663 | `3e255539b7f21ba9eb508d8dae3c077853bcb7a8` |
+| `lineage-storage.js` | 8448 | `09714b099ff9d4ecf0f88f1f180582bc5f32b930` |
+| `manifest.json` | 1329 | `f867832e20134b242a0b7b66406f22be771c9030` |
+| `monitor.css` | 13744 | `bd3487244cb60ebc7aa408598dd34fa7d4b8d22a` |
+| `monitor.html` | 16557 | `275f6cf408614a020db40198d55160d9b1fd409f` |
+| `monitor.js` | 65672 | `ff275a64f8e6f4ef6e595e757c5cdf85536327fb` |
+| `popup.html` | 481 | `661386bccda2d034122e585c67708d556eceae1f` |
+| `popup.js` | 315 | `86a558bec7e4ff0ce23c42b90c1af421cbb4fe42` |
+| `profiles.js` | 30615 | `dbe94f80563ad58afff4192aa56a11315f6edd1c` |
+| `session-authority.js` | 1372 | `4ba2a491e66d260ba16cc4588ac5c74dd1348dfb` |
+| `tab-catalog.js` | 4573 | `9bf816b2dbe59df5bfa46cb437c60f33d0ec84c9` |
+| `worker.js` | 93751 | `63ef36f9fe5968c41718e4f474098eefbab6c5ee` |

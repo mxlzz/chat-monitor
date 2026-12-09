@@ -11,3 +11,6 @@ Proyecto de investigación de viabilidad y desarrollo de una interfaz privada pa
 [Índice de evidencias](evidence/README.md) · [Índice de auditorías](audits/README.md).
 
 El repositorio es público: exclusivamente código, documentación y evidencia sintética o anonimizada. No publicar chats reales, credenciales, identificadores privados ni datos de ejecución. El .gitignore original se conserva. No hay licencia de distribución elegida aún.
+
+## Candidata 1.0 RC1 (validación aislada)
+[Paquete RC1](candidates/Chat-Monitor-1.0.0-rc1.zip) · [Auditoría](audits/A-E13-100-rc1-consolidation.md) · [CI](https://github.com/mxlzz/chat-monitor/actions/runs/48300031956). No reemplaza la versión local 0.18.2; no activar sesiones reales ni ampliar extracción/automatización sin autorización aplicable.
