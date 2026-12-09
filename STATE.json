@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC1.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC2.START_PRESETS",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -365,7 +365,8 @@
     "audits/A-E13-ANTIGRAVITY-100-comparison.md",
     "audits/A-E13-0171-consolidation.md",
     "audits/A-E13-100-consolidation-access.md",
-    "audits/A-E13-100-rc1-consolidation.md"
+    "audits/A-E13-100-rc1-consolidation.md",
+    "audits/A-E13-100-next-start-presets.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -393,13 +394,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC1.ACCEPTANCE",
-    "description": "Titular: aceptación aislada del RC1 en perfil separado, sin activar sesiones ni enviar mensajes reales. Comprobar catálogo, permiso opcional, revocación, nombre/Abrir/Ajustes y UI compartida; no actualizar carpeta de investigaciones. Establecer autorización aplicable antes de ampliar interacción real. Registrar problemas sin datos privados.",
-    "expected_evidence": "audits/A-E13-100-rc1-consolidation.md",
-    "acceptance": "UI y catálogo funcionales en Edge aislado, revocación confirmada; si falta autorización de servicio para nuevas operaciones reales, mantener alcance limitado y no distribuir como estable."
+    "task": "H0.12.E13.100.RC2.START_PRESETS",
+    "description": "Implementar juntos diagnóstico de arranque, nombre informativo y defaults reutilizables en candidata aislada 1.0; preservar release 0.18.2 y RC1, probar en fixtures antes de empaquetar. No ejecutar sobre chats reales.",
+    "expected_evidence": "audits/A-E13-100-next-start-presets.md",
+    "acceptance": "Fixtures positivos/negativos de arranque, navegación y copia completa de ajustes incluyendo periódico; sin afectar identidad, entregas o sesiones activas. Aceptación aislada y alcance aplicable pendientes."
   },
-  "last_confirmed_base": "9b0528c0d60ca8c9db721f4e87ccf43e75b6abde",
-  "last_change": "RC1 consolidada y empaquetada para validación aislada; CI positiva, 0.18.2 se mantiene. No aceptación real ni autorización de nueva extracción o automatización.",
+  "last_confirmed_base": "bda561b78c731cbb512ae96bc194a68becec5019",
+  "last_change": "Incidencia de inicio informada y contrato RC2 documentado; no cambio runtime. RC1 aceptación aislada pendiente.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
@@ -497,10 +498,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "RC1 completa en fixtures y empaquetada como candidata aislada, no release estable. Aceptación real y alcance pendiente.",
-      "next": "H0.12.E13.100.RC1.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc1-consolidation.md"
+      "status": "ready",
+      "scope": "RC1 aislada pendiente aceptación; próxima candidata agrupa correcciones solicitadas, sin ampliar automatización real.",
+      "next": "H0.12.E13.100.RC2.START_PRESETS",
+      "evidence": "audits/A-E13-100-next-start-presets.md"
     }
   }
 }
