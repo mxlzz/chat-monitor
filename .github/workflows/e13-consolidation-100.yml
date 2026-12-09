@@ -23,6 +23,7 @@ jobs:
           cd experiments/edge-e13-consolidation-100
           for f in *.js; do node --check "$f"; done
           node test-tab-catalog.cjs
+          node test-session-authority.cjs
           node test-core.cjs
           node test-consolidation.cjs
           node test-lineage.cjs

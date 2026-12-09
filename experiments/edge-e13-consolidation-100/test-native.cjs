@@ -358,7 +358,7 @@ async function nativeFixture(src){
  return n;
 }
 const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
-const src={profiles:get('profiles.js').replace('chatgpt\\.com','fixture\\.invalid'),engine:get('engine.js'),worker:get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('worker.js')};
+const src={profiles:get('profiles.js').replace('chatgpt\\.com','fixture\\.invalid'),engine:get('engine.js'),worker:get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('session-authority.js')+'\n'+get('worker.js')};
 if(src.profiles.includes('chatgpt\\.com')||!src.profiles.includes('fixture\\.invalid'))throw Error('fixture isolation missing');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cm-e13-native-'));
 try{

@@ -1,5 +1,5 @@
 // Personal explicit-order candidate. No auto-send or network calls.
-importScripts('profiles.js','alert-audio.js','lineage-contract.js','lineage-storage.js','tab-catalog.js');
+importScripts('profiles.js','alert-audio.js','lineage-contract.js','lineage-storage.js','tab-catalog.js','session-authority.js');
 const tabCatalog=CMTabCatalog.create(chrome,CMF4.route);
 // All mutations enter through an explicit popup action. Durable intent precedes injection.
 const db=chrome.storage.local,locks=new Set(),indexKey='cm046Index',tabKey=id=>'cm046-tab-'+id,reportKey=id=>'cm046-report-'+id,jobKey=id=>'cm046-job-'+id;
@@ -73,11 +73,11 @@ function resumeView(v,data){const h=v?.handoffResume,b=balanceView(v,data,'hando
 async function recoverHandoffBalance(m,key='handoffBalance'){
  if(m.explicit!==true||!validAlias(m.alias)||!validChat(m.chat))return err('RECUPERACIÓN NO CONFIRMADA');
  return indexTxn(async()=>{const data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias],h=v?.[key],p=data[pilotKey(m.chat)];
-  if(v?.chat!==m.chat||h?.id!==m.handoffId||affected(data[handoffKey],m.alias,m.chat)||pilotQueues.has(m.chat))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
+  if(v?.chat!==m.chat||h?.id!==m.handoffId||affected(data[handoffKey],m.alias,m.chat)||authority.busy(m.chat))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
   const preSeed=key==='handoffResume'&&h?.status==='available'&&h.wasEnabled===true&&p?.resumeId===h.id&&p.phase==='STARTING'&&p.attempt===0&&p.job===''&&p.active===true;
   if(!preSeed&&await enabledPilot(p))return err('SALDO CAMBIÓ O SESIÓN ACTIVA');
   const t=(await aliases())[m.alias];if(t&&locks.has(t.tabId))return err('OPERACIÓN EN CURSO');
-  if(pilotQueues.has(m.chat))return err('OPERACIÓN EN CURSO');
+  if(authority.busy(m.chat))return err('OPERACIÓN EN CURSO');
   if(preSeed){
    if((data[indexKey]||[]).some(i=>{const j=data[jobKey(i.id)],r=data[reportKey(i.id)];return j?.chat===m.chat&&i.mode==='send'&&(!r||r.active||uncertain.includes(r.delivery));}))return err('REVISÁ LA ENTREGA ANTERIOR');
    await db.set({[cancelKey(p.token)]:true,[pilotKey(m.chat)]:{...p,active:false,phase:'PILOTO DETENIDO',reason:'PRE_SEED_RECOVERED'}});
@@ -94,8 +94,8 @@ async function selectResumeCredit(m){
  if(m.explicit!==true||!validAlias(m.alias)||!validChat(m.chat)||typeof m.resumeId!=='string')return err('SELECCIÓN NO CONFIRMADA');
  return indexTxn(async()=>{
   const data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias],parked=v?.handoffResumeParked||[],h=parked.find(x=>x.id===m.resumeId);
-  if(v?.chat!==m.chat||v.handoffResume?.id!==m.currentId||!h||pilotQueues.has(m.chat)||affected(data[handoffKey],m.alias,m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('CRÉDITO CAMBIÓ O SESIÓN ACTIVA');
-  const t=(await aliases())[m.alias];if(t&&locks.has(t.tabId)||pilotQueues.has(m.chat))return err('OPERACIÓN EN CURSO');
+  if(v?.chat!==m.chat||v.handoffResume?.id!==m.currentId||!h||authority.busy(m.chat)||affected(data[handoffKey],m.alias,m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('CRÉDITO CAMBIÓ O SESIÓN ACTIVA');
+  const t=(await aliases())[m.alias];if(t&&locks.has(t.tabId)||authority.busy(m.chat))return err('OPERACIÓN EN CURSO');
   if((data[indexKey]||[]).some(i=>{const j=data[jobKey(i.id)],r=data[reportKey(i.id)];return j?.chat===m.chat&&i.mode==='send'&&(!r||r.active||uncertain.includes(r.delivery));}))return err('REVISÁ LA ENTREGA ANTERIOR');
   const other=parked.filter(x=>x.id!==h.id),current=v.handoffResume;if(current&&(current.status==='available'||balanceRecovery(v,data,'handoffResume')!==null))other.push(current);
   await db.set({[prefsKey]:{...prefs,[m.alias]:{...v,handoffResume:h,handoffResumeParked:other}}});
@@ -115,7 +115,7 @@ async function updateDestination(m){
   if(lines.lines.some(x=>x.chats.includes(m.newChat)))return err('EL CHAT YA TIENE HISTORIA PROPIA');
   if(Object.entries(ts).some(([alias,t])=>alias!==m.alias&&t.tabId===m.tabId))return err('LA PESTAÑA ESTÁ ASIGNADA A OTRA INVESTIGACIÓN');
   const ids=[...new Set([old?.tabId,m.tabId].filter(Number.isInteger))];
-  if(ids.some(id=>locks.has(id))||[m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
+  if(ids.some(id=>locks.has(id))||[m.chat,m.newChat].some(c=>authority.busy(c)))return err('OPERACIÓN EN CURSO');
   ids.forEach(id=>locks.add(id));
   try{
    const tab=await chrome.tabs.get(m.tabId);
@@ -153,11 +153,11 @@ async function updateDestination(m){
    if(enabled&&priorResume&&(priorResume.status==='available'||priorRecoverable)){const previous={...priorResume};if(priorRecoverable){previous.receiptChat=previous.receiptChat??m.chat;if(pilot?.token===previous.pilotToken)previous.seedProof={token:pilot.token,job:pilot.job,attempt:0,limit:pilot.limit};}if(!parked.some(x=>x.id===previous.id))parked.push(previous);}
    // Revoke the old lease in the SAME durable write as the new destination.
    // Failed local commits must leave the old authorization intact.
-   if([m.chat,m.newChat].some(c=>pilotQueues.has(c))||!unchanged(m.chat,sourceEpoch)||!unchanged(m.newChat,targetEpoch))return err('OPERACIÓN EN CURSO');
+   if([m.chat,m.newChat].some(c=>authority.busy(c))||!unchanged(m.chat,sourceEpoch)||!unchanged(m.newChat,targetEpoch))return err('OPERACIÓN EN CURSO');
    const latest=await db.get(null);
    for(const item of latest[indexKey]||[]){const j=latest[jobKey(item.id)];if(![m.chat,m.newChat].includes(j?.chat))continue;const r=latest[reportKey(item.id)];if(r?.active||j.mode==='send'&&(!r||uncertain.includes(r.delivery)))return err('REVISÁ LA ENTREGA ANTERIOR ANTES DE ACTUALIZAR');}
    const nextPrefs={...prefs};delete nextPrefs[m.alias];Object.defineProperty(nextPrefs,m.name,{value:{...v,chat:m.newChat,url:tab.url,...(receipt?{handoffBalance:receipt}:{}),...(resume?{handoffResume:resume}:{}),...(parked.length?{handoffResumeParked:parked}:{})},enumerable:true,writable:true,configurable:true});
-   const result=await handoffStore().stageDirect({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.name,finalAlias:m.name,oldChat:m.chat,newChat:m.newChat,binding,...(pilot?.active?{cancelToken:pilot.token}:{})}},async t=>!!await verifyTarget(t)&&unchanged(m.chat,sourceEpoch)&&unchanged(m.newChat,targetEpoch)&&JSON.stringify(await currentPilot(m.chat))===JSON.stringify(pilot)&&!pilotQueues.has(m.chat)&&!pilotQueues.has(m.newChat));
+   const result=await handoffStore().stageDirect({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.name,finalAlias:m.name,oldChat:m.chat,newChat:m.newChat,binding,...(pilot?.active?{cancelToken:pilot.token}:{})}},async t=>!!await verifyTarget(t)&&unchanged(m.chat,sourceEpoch)&&unchanged(m.newChat,targetEpoch)&&JSON.stringify(await currentPilot(m.chat))===JSON.stringify(pilot)&&!authority.busy(m.chat)&&!authority.busy(m.newChat));
    if(result.status==='complete'&&pilot?.active)try{await cancelCurrent(m.chat,pilot.token);}catch{}
    return result.status==='complete'?err('CHAT ACTUALIZADO; SIN ENVÍO DUPLICADO'):handoffPending();
   }catch(e){return await get(handoffKey)?handoffPending():err(e?.message||'NO SE PUDO ACTUALIZAR EL CHAT');}
@@ -175,7 +175,7 @@ async function replaceProjectChat(m){
   const finalAlias=m.keepAlias===true&&m.numberedAlias!==true?m.alias:m.newAlias;
   if(!next||next.chat!==m.newChat||old&&old.chat!==m.chat)return err('RECONECTÁ LOS DESTINOS');
   const ids=[...new Set([old?.tabId,next.tabId].filter(Number.isInteger))];
-  if(ids.some(id=>locks.has(id))||[m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
+  if(ids.some(id=>locks.has(id))||[m.chat,m.newChat].some(c=>authority.busy(c)))return err('OPERACIÓN EN CURSO');
   ids.forEach(id=>locks.add(id));
   try{
    for(const c of [m.chat,m.newChat])if(await enabledPilot(await currentPilot(c)))return err('PAUSÁ AMBAS SESIONES ANTES DE REEMPLAZAR');
@@ -210,7 +210,7 @@ async function replaceProjectChat(m){
     else{projectNext=CMF4.projects.replace(state,m.chat,m.newChat,Object.values(prefs).map(x=>x.chat),true,true);projectNext.links.find(x=>x.chat===m.chat).label=m.alias;}
     settings=m.inherit===true?{...CMF4.projects.inheritedSettings(prefs[m.alias]),cfg:prefs[m.alias].cfg,expected:prefs[m.alias].expected}:{};
    }catch(ex){return err(ex.message);}
-   if([m.chat,m.newChat].some(c=>pilotQueues.has(c)))return err('OPERACIÓN EN CURSO');
+   if([m.chat,m.newChat].some(c=>authority.busy(c)))return err('OPERACIÓN EN CURSO');
    // Commit durable preferences and intent before switching the session binding.
    const nextTs={...ts},nextPrefs={...prefs,[m.newAlias]:{...prefs[m.newAlias],...settings}};delete nextTs[m.alias];delete nextPrefs[m.alias];
    if(finalAlias===m.alias){Object.defineProperty(nextTs,m.alias,{value:next,enumerable:true,configurable:true,writable:true});Object.defineProperty(nextPrefs,m.alias,{value:nextPrefs[m.newAlias],enumerable:true,configurable:true,writable:true});delete nextTs[m.newAlias];delete nextPrefs[m.newAlias];}
@@ -337,8 +337,8 @@ async function recoverInbox(m){
  if(m.explicit!==true||typeof m.id!=='string'||typeof m.responseJob!=='string')return err('RECUPERACIÓN NO CONFIRMADA');
  return indexTxn(async()=>{
   const view=await inboxView(),q=view.entries.find(x=>x.id===m.id);
-  if(!q?.recoverable||q.signature!==m.signature||q.responseJob!==m.responseJob||pilotQueues.has(q.chat)||await enabledPilot(await currentPilot(q.chat)))return err('RESPUESTA CAMBIÓ O NO SE CONFIRMÓ QUE NO FUE ENVIADA');
-  const t=(await aliases())[q.alias];if(t&&locks.has(t.tabId)||pilotQueues.has(q.chat)||await pendingHandoff(q.alias,q.chat))return err('OPERACIÓN EN CURSO');
+  if(!q?.recoverable||q.signature!==m.signature||q.responseJob!==m.responseJob||authority.busy(q.chat)||await enabledPilot(await currentPilot(q.chat)))return err('RESPUESTA CAMBIÓ O NO SE CONFIRMÓ QUE NO FUE ENVIADA');
+  const t=(await aliases())[q.alias];if(t&&locks.has(t.tabId)||authority.busy(q.chat)||await pendingHandoff(q.alias,q.chat))return err('OPERACIÓN EN CURSO');
   const data=await db.get(null),records=data[inboxKey]||[],r=data[reportKey(q.responseJob)],source=data[reportKey(q.job)];
   const latest=(data[indexKey]||[]).filter(i=>data[jobKey(i.id)]?.chat===q.chat).at(-1)?.id;
   if(latest!==q.responseJob||!verifiedNotSent(r)||JSON.stringify(source)!==q.responseSource||!records.some(x=>x.id===q.id&&x.responseJob===q.responseJob))return err('RESPUESTA CAMBIÓ');
@@ -406,7 +406,7 @@ async function reconnectTarget(m){
  if(affected(journal,m.alias,m.chat))return indexTxn(async()=>{
   const j=await get(handoffKey);
   if(!j||j.finalAlias!==m.alias||j.newChat!==m.chat)return err('DESTINO CAMBIÓ; ACTUALIZÁ EL PANEL');
-  if(locks.has(j.binding.tabId)||pilotQueues.has(m.chat))return err('OPERACIÓN EN CURSO');
+  if(locks.has(j.binding.tabId)||authority.busy(m.chat))return err('OPERACIÓN EN CURSO');
   locks.add(j.binding.tabId);
   try{const out=await handoffStore().finishReplacement(verifyTarget);return out.status==='complete'?err('CONVERSACIÓN REEMPLAZADA'):handoffPending();}
   catch{return handoffPending();}finally{locks.delete(j.binding.tabId);}
@@ -426,7 +426,7 @@ async function reconnectTarget(m){
  return indexTxn(async()=>{
   const current=await get(prefsKey)||{},targets=await aliases(),t=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
   if(!Object.hasOwn(current,m.alias)||current[m.alias].chat!==m.chat||!t||t.chat!==m.chat||t.tabId!==old.tabId||t.documentId!==old.documentId)return err('DESTINO CAMBIÓ');
-  if(locks.has(t.tabId)||pilotQueues.has(m.chat))return err('OPERACIÓN EN CURSO; VOLVÉ A COMPROBAR');
+  if(locks.has(t.tabId)||authority.busy(m.chat))return err('OPERACIÓN EN CURSO; VOLVÉ A COMPROBAR');
   locks.add(t.tabId);
   try{
    const entry={...t,url:tab.url,documentId:doc};
@@ -643,7 +643,7 @@ async function dispatch(m,pilot=null){
   if(['sendTarget','observeTarget','stopTarget','forgetTarget','registerTarget','reconcileTarget'].includes(m.type)){
    const chat=m.type==='registerTarget'?CMF4.route(m.url)?.chat:m.chat;
    const running=await currentPilot(chat);
-   if(pilotQueues.has(chat)||running?.active&&await enabledPilot(running)){
+   if(authority.busy(chat)||running?.active&&await enabledPilot(running)){
     await pausePilot({explicit:true,chat,token:running?.token});
     return err('PILOTO PAUSADO; REPETÍ LA ACCIÓN MANUAL SI CORRESPONDE');
    }
@@ -751,16 +751,13 @@ async function dispatch(m,pilot=null){
 // Single supervised pilot; no background keepalive or catch-up. Local durable journal,
 // session capability cleared by browser restart; only a live document can request a due send.
 const pilotKey=c=>'cmF7Pilot-'+c,pilotSession=c=>'cmF7Session-'+c,cancelKey=t=>'cmF6PilotCancel-'+t;
-const pilotQueues=new Map(),epochs=new Map(),pausing=new Map();let globalEpoch=0,globalPausing=0;
+const authority=CMSessionAuthority.create(),epoch=authority.epoch,unchanged=authority.unchanged,pilotTxn=authority.txn;
 const validChat=c=>typeof c==='string'&&/^[A-Za-z0-9_-]+$/.test(c);
-const epoch=c=>[globalEpoch,epochs.get(c)||0];
-const unchanged=(c,e)=>!globalPausing&&!pausing.get(c)&&e[0]===globalEpoch&&e[1]===(epochs.get(c)||0);
-const pilotTxn=(c,fn)=>{const p=(pilotQueues.get(c)||Promise.resolve()).catch(()=>{}).then(fn);pilotQueues.set(c,p);p.finally(()=>{if(pilotQueues.get(c)===p)pilotQueues.delete(c);}).catch(()=>{});return p;};
 const currentPilot=c=>validChat(c)?get(pilotKey(c)):null;
 const aliasFor=async chat=>Object.entries(await aliases()).find(([,t])=>t.chat===chat)?.[0]||null;
 const knownChats=async()=>[...new Set(Object.values(await get(prefsKey)||{}).map(t=>t.chat).filter(validChat))];
-async function sessionMatches(p){if(!p)return false;const k=pilotSession(p.chat),s=(await chrome.storage.session.get(k))[k];return !!p&&s?.token===p.token&&s?.documentId===p.documentId&&s?.tabId===p.tabId&&s?.chat===p.chat;}
-async function enabledPilot(p){return !!p?.active&&!globalPausing&&!pausing.get(p.chat)&&await sessionMatches(p)&&!await get(cancelKey(p.token));}
+async function sessionMatches(p){if(!p)return false;const k=pilotSession(p.chat),s=(await chrome.storage.session.get(k))[k];return CMSessionAuthority.leaseMatches(p,s);}
+async function enabledPilot(p){return !!p?.active&&!authority.blocked(p.chat)&&await sessionMatches(p)&&!await get(cancelKey(p.token));}
 const bindMatches=(p,t)=>!!t&&p.chat===t.chat&&p.tabId===t.tabId&&p.documentId===t.documentId&&CMF4.sameChat(p.url,t.url);
 async function endedReport(p){return p?.phase==='WATCHING'&&p.job?endedReportFrom(p,await get(reportKey(p.job))):null;}
 function endedReportFrom(p,r){
@@ -772,7 +769,7 @@ function endedReportFrom(p,r){
 }
 async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};
  const enabled=await enabledPilot(p),stored=p.job?await get(reportKey(p.job)):null,canceled=p.active&&await get(cancelKey(p.token));return pilotProjection(p,enabled,canceled,stored,await aliasFor(p.chat)||p.alias);}
-function pilotSnapshotView(chat,alias,data,session){const p=data[pilotKey(chat)];if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const s=session[pilotSession(chat)],canceled=p.active&&data[cancelKey(p.token)],enabled=!!p.active&&!globalPausing&&!pausing.get(chat)&&s?.token===p.token&&s?.documentId===p.documentId&&s?.tabId===p.tabId&&s?.chat===p.chat&&!canceled;return pilotProjection(p,enabled,canceled,p.job?data[reportKey(p.job)]:null,alias);}
+function pilotSnapshotView(chat,alias,data,session){const p=data[pilotKey(chat)];if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const s=session[pilotSession(chat)],canceled=p.active&&data[cancelKey(p.token)],enabled=!!p.active&&!authority.blocked(chat)&&CMSessionAuthority.leaseMatches(p,s)&&!canceled;return pilotProjection(p,enabled,canceled,p.job?data[reportKey(p.job)]:null,alias);}
 function pilotProjection(p,enabled,canceled,stored,alias){const ended=enabled?endedReportFrom(p,stored):null,policy=CMF4.nextPolicy(p,stored?.state),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE','ESPERANDO FIN DE GENERACIÓN','ESPERANDO BOTÓN ENVIAR'].includes(stored.status)?stored.status:null;
  return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(Number.isFinite(p.connectionPendingSince)?'RECUPERANDO CONEXIÓN':p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,connectionPendingSince:enabled?p.connectionPendingSince??null:null,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&p.stage==='COUNTDOWN'&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
@@ -783,13 +780,13 @@ async function cancelCurrent(chat,token){
 }
 async function pausePilot(m){
  if(m.explicit!==true||!validChat(m.chat))return err('PAUSA NO CONFIRMADA');
- const c=m.chat;epochs.set(c,(epochs.get(c)||0)+1);pausing.set(c,(pausing.get(c)||0)+1);
- try{return await cancelCurrent(c,m.token);}finally{const n=pausing.get(c)-1;if(n)pausing.set(c,n);else pausing.delete(c);}
+ const c=m.chat,done=authority.pause(c);
+ try{return await cancelCurrent(c,m.token);}finally{done();}
 }
 async function pauseAll(m){
  if(m.explicit!==true)return err('PAUSA NO CONFIRMADA');
- globalEpoch++;globalPausing++;
- try{const chats=await knownChats();await Promise.all(chats.map(c=>pausePilot({explicit:true,chat:c})));return err('TODOS LOS PILOTOS PAUSADOS');}finally{globalPausing--;}
+ const done=authority.pauseAll();
+ try{const chats=await knownChats();await Promise.all(chats.map(c=>pausePilot({explicit:true,chat:c})));return err('TODOS LOS PILOTOS PAUSADOS');}finally{done();}
 }
 function validTemplate(text){return typeof text==='string'&&text.trim()&&(CMF4.fullV2Template(text)||text.includes('[[CM:READY:{{CM_NONCE}}]]'));}
 // The user explicitly chooses to send a new seed, rather than adopt a
