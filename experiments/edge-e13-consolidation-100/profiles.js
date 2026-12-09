@@ -87,6 +87,8 @@ globalThis.CMF4=(()=>{
  function validPeriodic(v){return v==null||typeof v==='object'&&Number.isSafeInteger(v.every)&&v.every>0&&typeof v.message==='string'&&!!v.message.trim()&&!v.message.includes('[[CM:')&&!v.message.includes('{{CM_NONCE}}');}
  function periodicFields(every,message){return String(every).trim()===''?null:{every:Number(every),message};}
  function validAuto(a){return !!a&&Number.isSafeInteger(a.delayMs)&&a.delayMs>=0&&a.delayMs<=2147483647&&Number.isSafeInteger(a.limit)&&a.limit>0&&validPeriodic(a.periodic);}
+ function reusableDefaults(v){if(!v||typeof v.message!=='string'||!v.message.trim()||!validAuto(v.auto))throw Error('Valores iniciales inválidos');const message=cleanMessage(v.message);withProtocolV2(message);const out={message,auto:copyAuto(v.auto)};if(v.cfg!==undefined)out.cfg=config(v.cfg);if(v.expected!==undefined){if(!states.includes(v.expected))throw Error('Estado esperado inválido');out.expected=v.expected;}return out;}
+ function startBlock(row,locked=false){return locked?'Operación en curso.':row.pending>0?'Revisá la entrega anterior antes de iniciar.':!row.registered?'Reconectá este chat antes de iniciar.':row.session?.active?'La sesión ya está activa.':'';}
  function copyAuto(a){if(!validAuto(a))throw Error('Ajustes automáticos inválidos');return {delayMs:a.delayMs,limit:a.limit,...(a.periodic?{periodic:{every:a.periodic.every,message:a.periodic.message}}:{})};}
  function continuation(p,state,attempt){
   const rule=p.periodic,last=p.lastPeriodicAttempt??0,periodic=state==='READY'&&!!rule&&validPeriodic(rule)&&Number.isSafeInteger(last)&&last>=0&&Number.isSafeInteger(attempt)&&attempt>0&&attempt+(p.periodicOffset??0)-last>=rule.every;
@@ -233,5 +235,5 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
   return JSON.stringify([row.chat,row.lineId??null,row.message??null,row.expected??null,row.cfg??null,row.auto??null]);
  }
  function draftNeedsReview(draft,row){return !!draft&&typeof row?.revision==='string'&&draft.baseRevision!==row.revision;}
- return {successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
+ return {reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
 })();

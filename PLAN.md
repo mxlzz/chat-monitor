@@ -372,3 +372,9 @@ El titular autoriza ampliación del acceso de navegador y plan de consolidación
 
 ### RC2 — correcciones solicitadas 2026-12-09
 H0.12.E13.100.RC2.START_PRESETS: agrupar arranque visible, nombre no interactivo y configuración predeterminada reutilizable según [contrato](audits/A-E13-100-next-start-presets.md). RC1 permanece aislada y pendiente de aceptación; no ampliar alcance real.
+
+## Aprobación de diagnóstico y mini monitor configurable — 2026-12-09
+Titular aprueba diagnóstico exportable RC2 y mini monitor PiP RC3. El mini monitor permitirá activar/desactivar independientemente recuento, lista de chats, estados y detalles (incluido próximo envío); preferencia persistente local, sin cambios a sesiones. Mantener opción chats + estados sin recuento; evitar vista vacía con acceso a ajustes. Reusar snapshot y funciones existentes, verificar compatibilidad Edge/Chrome y dependencia del origen antes de empaquetar. No instalar PowerToys ni ampliar permisos automáticamente. Diagnóstico: exportación compartible por lista positiva, eventos propios previos al job, buffer acotado y sin telemetría, conforme auditoría de propuesta. RC2 primero; RC3 después de regresiones RC2.
+
+## RC2 — primer corte de código (2026-12-09)
+Se modifica candidata aislada (no ZIP) para hacer nombre no interactivo, presentar causa de inicio bloqueado y resultado de cancelación, y reutilizar defaults incluyendo periodicidad, perfil y estado esperado. Cargar afecta borrador, guardar separado; no altera sesión activa, créditos, identificadores ni mensajes puntuales. Defaults legados compatibles. Aceptación real y pruebas de UI/worker pendientes; no declarar reparación de incidencia específica. Siguiente: diagnóstico exportable y regresiones agrupadas. [Evidencia](audits/A-E13-100-rc2-start-presets-stage.md).

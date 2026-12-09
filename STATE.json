@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC2.START_PRESETS",
+  "task": "H0.12.E13.100.RC2.DIAGNOSTICS",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -367,7 +367,8 @@
     "audits/A-E13-100-consolidation-access.md",
     "audits/A-E13-100-rc1-consolidation.md",
     "audits/A-E13-100-next-start-presets.md",
-    "audits/A-E13-100-floating-diagnostic-proposal.md"
+    "audits/A-E13-100-floating-diagnostic-proposal.md",
+    "audits/A-E13-100-rc2-start-presets-stage.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -395,13 +396,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC2.START_PRESETS",
-    "description": "Implementar juntos diagnóstico de arranque, nombre informativo y defaults reutilizables en candidata aislada 1.0; preservar release 0.18.2 y RC1, probar en fixtures antes de empaquetar. No ejecutar sobre chats reales.",
-    "expected_evidence": "audits/A-E13-100-next-start-presets.md",
-    "acceptance": "Fixtures positivos/negativos de arranque, navegación y copia completa de ajustes incluyendo periódico; sin afectar identidad, entregas o sesiones activas. Aceptación aislada y alcance aplicable pendientes."
+    "task": "H0.12.E13.100.RC2.DIAGNOSTICS",
+    "description": "Completar log técnico exportable RC2 y ejecutar regresiones agrupadas de arranque, navegación, defaults y diagnóstico. No probar chats reales.",
+    "expected_evidence": "audits/A-E13-100-rc2-start-presets-stage.md",
+    "acceptance": "Candidata aislada con pruebas sintéticas UI/worker y privacidad positivas; empaquetar solo tras CI. PiP configurable RC3 a continuación."
   },
-  "last_confirmed_base": "2e0c434645b58c94bbaa4f9f0d55ea4fe03072ae",
-  "last_change": "Propuestas exploratorias de mini monitor y log compartible documentadas; RC2 sigue como próxima tarea, no cambio runtime.",
+  "last_confirmed_base": "0bfda149fee681f1052d2a4ea94f36703a7e0fdf",
+  "last_change": "Primer corte RC2 de UI/defaults; diagnóstico y regresiones pendientes. PiP configurable aprobado para RC3.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
@@ -500,9 +501,9 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "RC1 aislada pendiente aceptación; próxima candidata agrupa correcciones solicitadas, sin ampliar automatización real.",
-      "next": "H0.12.E13.100.RC2.START_PRESETS",
-      "evidence": "audits/A-E13-100-next-start-presets.md"
+      "scope": "RC2 en desarrollo aislado, diagnóstico aprobado, RC3 PiP configurable aprobado.",
+      "next": "H0.12.E13.100.RC2.DIAGNOSTICS",
+      "evidence": "audits/A-E13-100-rc2-start-presets-stage.md"
     }
   }
 }

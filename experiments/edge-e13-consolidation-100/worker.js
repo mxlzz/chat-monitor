@@ -35,8 +35,8 @@ async function verifyTarget(t,bounded=true){
  return await probeDocument(tab,t.documentId,bounded)?tab:null;}catch{return null;}
 }
 const defaultsKey='cmF9Defaults';
-async function readDefaults(){const d=await get(defaultsKey);return typeof d?.message==='string'&&d.message.trim()&&CMF4.validAuto(d.auto)?{message:d.message,auto:d.auto}:{message:'Continuá',auto:{delayMs:10000,limit:2}};}
-async function saveDefaults(m){if(m.explicit!==true||typeof m.message!=='string'||!CMF4.validAuto(m.auto))return err('VALORES INICIALES INVÁLIDOS');try{const message=CMF4.cleanMessage(m.message);CMF4.withProtocolV2(message);await db.set({[defaultsKey]:{message,auto:CMF4.copyAuto(m.auto)}});return err('VALORES INICIALES GUARDADOS');}catch{return err('VALORES INICIALES INVÁLIDOS');}}
+async function readDefaults(){try{return CMF4.reusableDefaults(await get(defaultsKey));}catch{return {message:'Continuá',auto:{delayMs:10000,limit:2}};}}
+async function saveDefaults(m){if(m.explicit!==true||typeof m.message!=='string'||!CMF4.validAuto(m.auto))return err('VALORES INICIALES INVÁLIDOS');try{await indexTxn(async()=>{const previous=await readDefaults();await db.set({[defaultsKey]:CMF4.reusableDefaults({message:m.message,auto:m.auto,cfg:m.cfg??previous.cfg,expected:m.expected??previous.expected})});});return err('VALORES INICIALES GUARDADOS');}catch{return err('VALORES INICIALES INVÁLIDOS');}}
 const prefsKey='cmF4Preferences',projectsKey='cmF8Projects',newsReadKey='cmF8NewsRead',alertsReadKey='cmF8AlertsRead';
 const handoffKey='cmC2Handoff';
 const lineageKey='cmC2Lineage';
@@ -563,7 +563,7 @@ async function registerTarget(m){
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
  const initial=await readDefaults();
- const nextPrefs={...prefs,[m.alias]:{...existing,chat:entry.chat,url:entry.url,message:existing?.message||initial.message,expected:existing?.expected||'READY',cfg:existing?.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||initial.auto}};
+ const nextPrefs={...prefs,[m.alias]:{...existing,chat:entry.chat,url:entry.url,message:existing?.message||initial.message,expected:existing?.expected||initial.expected||'READY',cfg:existing?.cfg||initial.cfg||CMF4.config(await get('cm046Config')||{}),auto:existing?.auto||initial.auto}};
  await db.set({[prefsKey]:nextPrefs,[lineageKey]:await registryWrite(prefs,nextPrefs)});
  const next={...targets,[m.alias]:entry};for(const [a] of stale)delete next[a];for(const [a,t] of Object.entries(targets))if(a!==m.alias&&t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat)delete next[a];await chrome.storage.session.set({[targetKey]:next});return {status:'REGISTRADA',alias:m.alias};});
  }catch(e){return err(e?.message==='DOCUMENT_TIMEOUT'?'EL DOCUMENTO NO RESPONDE; POSIBLE SUSPENSIÓN REAL DEL NAVEGADOR':'NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
