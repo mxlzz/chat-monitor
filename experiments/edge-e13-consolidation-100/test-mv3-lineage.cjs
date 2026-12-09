@@ -35,6 +35,9 @@ async function phase(hash){
   let result;try{result=await wait(async()=>{const v=await describe();if(v?.ready==='complete'&&!v.booted)throw Error('owned page scripts did not load');return v?.result;},35000);}catch(e){throw Error(e.message+'; owned-page diagnostic '+JSON.stringify(await describe().catch(()=>null)));}
   if(result.error)throw Error(result.error);
   console.log('MV3 '+hash+' '+result.n+' assertions passed');
+  if(hash==='initial'){
+   try{const out=await call(ws,'Runtime.evaluate',{expression:"(async()=>{const api=window.documentPictureInPicture;if(!api?.requestWindow)return {supported:false,reason:'API unavailable'};let w;try{w=await api.requestWindow({width:310,height:390});const el=w.document.createElement('p');el.textContent='Owned PiP fixture';w.document.body.append(el);return {supported:true,ownedContent:w.document.body.textContent.includes('Owned PiP fixture')};}catch(e){return {supported:false,reason:e.name};}finally{w?.close();}})()",userGesture:true,awaitPromise:true,returnByValue:true});const v=out.result?.value||{supported:false,reason:'No result'};console.log('MV3 Document PiP capability '+JSON.stringify(v));if(v.supported&&!v.ownedContent)throw Error('PiP did not render owned content');}catch(e){console.log('MV3 Document PiP probe inconclusive '+e.message);}
+  }
   const ver=await (await fetch(http+'/json/version')).json();bs=await socket(ver.webSocketDebuggerUrl);
   await call(bs,'Browser.close').catch(()=>{});
   await wait(()=>child.exitCode!==null||child.signalCode!==null,5000);

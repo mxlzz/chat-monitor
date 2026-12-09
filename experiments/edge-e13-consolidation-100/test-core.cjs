@@ -369,7 +369,8 @@ async function verify(profiles,engine,worker,previousWorker){
  delete session.cmF4Targets.I;ok((await dispatch(reconnect)).status.includes('ABRÍ EL CHAT ORIGINAL'),'no binding after restart requires user');
  {
  // Establish a synthetic current intervention, then use the real notification callback.
- const old=clone(local['cmF7Pilot-I']),oldNotified=clone(local.cmF8NativeNotified),oldRead=clone(local.cmF8AlertsRead);
+ const old=clone(local['cmF7Pilot-I']),oldNotified=clone(local.cmF8NativeNotified),oldRead=clone(local.cmF8AlertsRead),oldIndex=local.cm046Index;
+ local.cm046Index=[...oldIndex,{id:alertJob,mode:'send',date:'2026-01-01'}];local['cm046-job-'+alertJob]={id:alertJob,chat:'I',mode:'send',date:'2026-01-01'};
  local['cmF7Pilot-I']={...old,active:false,reason:'WAITING_ESCALATED'};const live=(await dispatch({type:'listAlerts'})).entries.find(x=>x.chat==='I');
  ok(live?.kind==='INTERVENCION','reviewable current alert');permission=true;await dispatch.testNotices([{...live,read:false}]);
  ok(notices.at(-1).o.buttons?.[0]?.title==='Responder','native reply button');
@@ -380,8 +381,10 @@ async function verify(profiles,engine,worker,previousWorker){
  ok((await request({type:'monitorSnapshot'})).rows.every(x=>x.chat==='I'),'review snapshot scoped');
  ok((await request({type:'sendTarget',chat:'A',explicit:true,text:'no'})).status.includes('NO ADMITIDA')&&starts.length===before,'review rejects wrong chat');
  await notificationButton('cm-alert-I',0);ok(reviewWindows.length===1,'reuse live review window');
+ const oldReport=clone(local['cm046-report-'+alertJob]);local['cm046-report-'+alertJob].status='CHANGED';ok((await request({type:'quickReview'})).status.includes('cambió'),'changed report invalidates exact review');local['cm046-report-'+alertJob]=oldReport;
+ const beforeIndex=local.cm046Index;local.cm046Index=[...beforeIndex,{id:'NEWERREVIEW',mode:'observe',date:'2026-01-02'}];local['cm046-job-NEWERREVIEW']={id:'NEWERREVIEW',chat:'I',mode:'observe'};local['cm046-report-NEWERREVIEW']={active:false};ok((await request({type:'sendTarget',chat:'I',explicit:true,text:'no'})).status.includes('cambió')&&starts.length===before,'newer local job invalidates review even when pilot alert remains');local.cm046Index=beforeIndex;delete local['cm046-job-NEWERREVIEW'];delete local['cm046-report-NEWERREVIEW'];
  local['cmF7Pilot-I'].reason='LIMIT';ok((await request({type:'sendTarget',chat:'I',explicit:true,text:'no'})).status.includes('cambió')&&starts.length===before,'stale intervention cannot send');
- local['cmF7Pilot-I']=old;if(oldNotified===undefined)delete local.cmF8NativeNotified;else local.cmF8NativeNotified=oldNotified;if(oldRead===undefined)delete local.cmF8AlertsRead;else local.cmF8AlertsRead=oldRead;notices.length=0;permission=false;delete session.cmQuickReviewWindows;
+ local.cm046Index=oldIndex;delete local['cm046-job-'+alertJob];local['cmF7Pilot-I']=old;if(oldNotified===undefined)delete local.cmF8NativeNotified;else local.cmF8NativeNotified=oldNotified;if(oldRead===undefined)delete local.cmF8AlertsRead;else local.cmF8AlertsRead=oldRead;notices.length=0;permission=false;delete session.cmQuickReviewWindows;
  }
  const syntheticAlert={chat:'I',alias:'Proyecto sintético',kind:'WAITING',signature:'one',read:false};
  await dispatch.testNotices([syntheticAlert]);ok(notices.length===0,'permission absent no toast');permission=true;
