@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0",
-  "task": "H0.12.E13.STABILIZATION.0181.ACCEPTANCE",
+  "task": "H0.12.E13.STABILIZATION.0182.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -263,7 +263,10 @@
     "H0.12.E13.STABILIZATION.RESUME",
     "H0.12.E13.STABILIZATION.SIDE_REGISTER",
     "H0.12.E13.STABILIZATION.0181.CI",
-    "H0.12.E13.STABILIZATION.0181.PACKAGE"
+    "H0.12.E13.STABILIZATION.0181.PACKAGE",
+    "H0.12.E13.STABILIZATION.0182.NAVIGATION_AUDIT",
+    "H0.12.E13.STABILIZATION.0182.CI",
+    "H0.12.E13.STABILIZATION.0182.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -380,13 +383,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.STABILIZATION.0181.ACCEPTANCE",
-    "description": "Aceptación operativa por titular: actualizar extensión existente a 0.18.1 y comprobar reanudación tras tercer WAITING y registro de pestaña activa desde panel lateral. Si falta activeTab, probar Ctrl+Mayús+U o icono. Agrupar futuras incidencias; 0.19.0 en discusión.",
-    "expected_evidence": "LOG.md",
-    "acceptance": "Una orden explícita válida como máximo al reanudar, sin retorno silencioso, ajustes conservados; registro exacto sin nueva autorización de host; informar si falla el atajo/gesto. Sin datos privados."
+    "task": "H0.12.E13.STABILIZATION.0182.ACCEPTANCE",
+    "description": "Actualizar sobre carpeta existente y comprobar nombre/Abrir enfoca chat, Ajustes separado, reanudación WAITING y registro/reconexión lateral. Reportar incidencia sin datos privados. No ampliar funciones hasta estabilidad.",
+    "expected_evidence": "audits/A-E13-0182-navigation-regression.md",
+    "acceptance": "Navegación correcta en panel/popup/side, sin foco no verificado ni duplicados implícitos; reanudación y registro funcionales dentro del alcance."
   },
-  "last_confirmed_base": "c530313423a3e2e8ad89195693761792127580bf",
-  "last_change": "0.18.1: reanudación WAITING y registro lateral implementados, CI 24/24, paquete verificado; aceptación del titular pendiente.",
+  "last_confirmed_base": "50bad53a7ea781c38ddc24a4a3fedff88b0b9b94",
+  "last_change": "0.18.2: auditoría de regresiones de navegación y registro; 25/25 CI y paquete verificado; aceptación real pendiente.",
   "updated_at": "2026-12-08",
   "parallel_tracks": {
     "F1": {
@@ -485,9 +488,9 @@
     },
     "CONSOLIDATION": {
       "status": "waiting",
-      "scope": "0.18.1 local instalable, CI 24/24. Aceptación real pendiente; ampliaciones configurables no aprobadas.",
-      "next": "H0.12.E13.STABILIZATION.0181.ACCEPTANCE",
-      "evidence": "LOG.md"
+      "scope": "0.18.2 local instalable, CI 25/25. Incidencias de 0.18.1 corregidas en fixtures; aceptación real pendiente. 0.19.0 no implementada.",
+      "next": "H0.12.E13.STABILIZATION.0182.ACCEPTANCE",
+      "evidence": "audits/A-E13-0182-navigation-regression.md"
     }
   }
 }
