@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC2.REGRESSION",
+  "task": "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -371,7 +371,8 @@
     "audits/A-E13-100-rc2-start-presets-stage.md",
     "audits/A-E13-100-rc2-diagnostic-stage.md",
     "audits/A-E13-100-rc2-review-passive.md",
-    "audits/A-E13-100-quick-reply-audio-proposal.md"
+    "audits/A-E13-100-quick-reply-audio-proposal.md",
+    "audits/A-E13-100-rc2-regression-quick-review.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -399,13 +400,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC2.REGRESSION",
-    "description": "Completar pruebas dedicadas de defaults y diagnóstico en worker/UI y durabilidad, corregir deficiencias y empaquetar RC2; luego PiP configurable y estudio de señal pasiva autorizada.",
-    "expected_evidence": "audits/A-E13-100-rc2-review-passive.md",
-    "acceptance": "Regresiones integradas positivas; privacidad y retención medidas; sin pérdida de datos ni nueva interacción real; conservar RC1 y 0.18.2."
+    "task": "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
+    "description": "Consultar CI 48341689375 de respuesta rápida, corregir regresiones, verificar ruta de UI de revisión, estado obsoleto y registro técnico; cerrar RC2 y empaquetar tras validación. Luego PiP RC3 y evaluar mecanismos autorizados de señal pasiva/audio.",
+    "expected_evidence": "audits/A-E13-100-rc2-regression-quick-review.md",
+    "acceptance": "CI positiva con fixtures de respuesta rápida y log/presets; sin envío al abrir ni a destino incorrecto, respuesta obsoleta rechazada, sin nueva lectura ni permisos; conservar RC1 y 0.18.2."
   },
-  "last_confirmed_base": "c4e953cb33888fbeb53c90a54b5e57e131bbe236",
-  "last_change": "Solicitud de respuesta rápida y lectura en voz alta registrada; RC2.REGRESSION permanece próxima.",
+  "last_confirmed_base": "dd9e4113b8fd834caaf0a2d05cc6064350af16bf",
+  "last_change": "Regresiones dedicadas RC2 positivas; respuesta rápida de notificación en código, CI/validación pendientes. Lectura aprobada, vía autorizada no acreditada.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
@@ -504,9 +505,9 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "RC2 código preliminar; regresiones y paquete pendientes. RC3 PiP configurable aprobado.",
-      "next": "H0.12.E13.100.RC2.REGRESSION",
-      "evidence": "audits/A-E13-100-rc2-review-passive.md"
+      "scope": "RC2 pruebas dedicadas positivas, nueva ventana revisión en validación; RC3 PiP y lectura condicionada pendientes.",
+      "next": "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
+      "evidence": "audits/A-E13-100-rc2-regression-quick-review.md"
     }
   }
 }
