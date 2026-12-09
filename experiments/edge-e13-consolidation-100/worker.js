@@ -691,6 +691,7 @@ async function dispatch(m,pilot=null){
  if(m.type==='openCatalogTab')return tabCatalog.open(m);
  if(m.type==='inspectCatalogTab')return tabCatalog.inspect(m);
  if(m.type==='focusPanel'&&m.explicit===true)return focusPanel();
+ if(m.type==='quickReviewOpen'&&m.explicit===true&&validChat(m.chat)){const live=(await alertList()).entries.find(x=>x.chat===m.chat&&reviewKinds.has(x.kind));const out=await openQuickReview(live);return {...out,status:out.ok?'Revisión abierta':'No hay una intervención vigente; revisá el panel.'};}
  if(m.type==='audioStatus')return audio?audio.status():{available:false,enabled:false};
  if(m.type==='audioEnable'&&m.explicit===true&&typeof m.enabled==='boolean')return audio?audio.enable(m.enabled):err('AUDIO NO DISPONIBLE');
  if(m.type==='audioTest'&&m.explicit===true)return audio?audio.test():err('AUDIO NO DISPONIBLE');

@@ -275,5 +275,6 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
   }
   return {tracked,result,event,append,exportLog};
  })();
- return {diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
+ function floatingPrefs(value){const v=value&&typeof value==='object'?value:{};return {counts:v.counts===true,chats:v.chats!==false,states:v.states!==false,details:v.details===true,actions:v.actions===true,filter:['all','running','attention'].includes(v.filter)?v.filter:'all'};}
+ return {floatingPrefs,diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
 })();
