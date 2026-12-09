@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
+  "task": "H0.12.E13.100.RC3.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -273,7 +273,12 @@
     "H0.12.E13.100.LEGACY_UI_PARITY",
     "H0.12.E13.100.UPGRADE_FIXTURE",
     "H0.12.E13.100.RC1.CI",
-    "H0.12.E13.100.RC1.PACKAGE"
+    "H0.12.E13.100.RC1.PACKAGE",
+    "H0.12.E13.100.RC2.REGRESSION",
+    "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
+    "H0.12.E13.100.RC3.PIP_FIXTURE",
+    "H0.12.E13.100.RC3.CI",
+    "H0.12.E13.100.RC3.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -353,7 +358,9 @@
     "audits/A-E13-ANTIGRAVITY-100-comparison.md",
     "evidence/H0.12-e13-f10-antigravity-ui.md",
     "evidence/H0.12-e13-f11-panel-shortcut.md",
-    "evidence/H0.12-e13-f12-project-handoff.md"
+    "evidence/H0.12-e13-f12-project-handoff.md",
+    "audits/A-E13-100-rc3-candidate.md",
+    "candidates/Chat-Monitor-1.0.0-rc3.zip"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -372,7 +379,8 @@
     "audits/A-E13-100-rc2-diagnostic-stage.md",
     "audits/A-E13-100-rc2-review-passive.md",
     "audits/A-E13-100-quick-reply-audio-proposal.md",
-    "audits/A-E13-100-rc2-regression-quick-review.md"
+    "audits/A-E13-100-rc2-regression-quick-review.md",
+    "audits/A-E13-100-rc3-candidate.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -392,7 +400,9 @@
     "H0.04.CLOUD diferida por cuota según propietario; último envío no conciliado.",
     "E8 multidestino manual en ChatGPT positivo según propietario; se observó recepción y nueva respuesta de un marcador sintético en el chat de prueba. Faltan registros independientes de ambos acuses, multiplicidad, visibilidad y foco; no acreditado uso remoto ni ciclos.",
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
-    "Registro 0.7.5 y piloto 0.8.0 positivos reportados; 0.9.0 uso personal local supervisado aprobado y empaquetado, aceptación pendiente; R4 definitivo y R5 pendientes."
+    "Registro 0.7.5 y piloto 0.8.0 positivos reportados; 0.9.0 uso personal local supervisado aprobado y empaquetado, aceptación pendiente; R4 definitivo y R5 pendientes.",
+    "RC3: aceptación aislada en Windows/Edge pendiente del titular; no prueba real de notificaciones ni actualización.",
+    "R2 pasivo y audio: no se acreditó una señal/API autorizada para respuestas manuales y lectura remota de respuestas de chats normales."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -400,13 +410,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
-    "description": "Consultar CI 48341689375 de respuesta rápida, corregir regresiones, verificar ruta de UI de revisión, estado obsoleto y registro técnico; cerrar RC2 y empaquetar tras validación. Luego PiP RC3 y evaluar mecanismos autorizados de señal pasiva/audio.",
-    "expected_evidence": "audits/A-E13-100-rc2-regression-quick-review.md",
-    "acceptance": "CI positiva con fixtures de respuesta rápida y log/presets; sin envío al abrir ni a destino incorrecto, respuesta obsoleta rechazada, sin nueva lectura ni permisos; conservar RC1 y 0.18.2."
+    "task": "H0.12.E13.100.RC3.ACCEPTANCE",
+    "description": "Titular valida candidata RC3 en perfil separado sin usar chats reales ni enviar mensajes: panel→Mini monitor, visibilidad por encima de otras aplicaciones, personalización y cierre/reapertura; revisar UI de ajustes y diagnóstico. Informar versión Edge/Chrome y resultado. Cualquier prueba real necesita autorización aplicable y chat de prueba designado.",
+    "expected_evidence": "audits/A-E13-100-rc3-candidate.md",
+    "acceptance": "Confirmación de PiP en Windows/Edge o fallo reproducible, preferencias y cierre sin efectos sobre sesiones; corregir incidencias. No promover estable ni ampliar automatización/extracción real sin permiso."
   },
-  "last_confirmed_base": "dd9e4113b8fd834caaf0a2d05cc6064350af16bf",
-  "last_change": "Regresiones dedicadas RC2 positivas; respuesta rápida de notificación en código, CI/validación pendientes. Lectura aprobada, vía autorizada no acreditada.",
+  "last_confirmed_base": "8c4a40caf84d14df0dad4f628e9b6ba96e276261",
+  "last_change": "RC3 CI final positiva y paquete aislado preparado; próxima aceptación titular. Pasivo/audio no acreditados.",
   "updated_at": "2026-12-09",
   "parallel_tracks": {
     "F1": {
@@ -504,10 +514,15 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "RC2 pruebas dedicadas positivas, nueva ventana revisión en validación; RC3 PiP y lectura condicionada pendientes.",
-      "next": "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
-      "evidence": "audits/A-E13-100-rc2-regression-quick-review.md"
+      "status": "waiting",
+      "scope": "RC3 candidata aislada (no release estable), CI positiva; aceptación Windows/Edge y autorización aplicable pendientes.",
+      "next": "H0.12.E13.100.RC3.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc3-candidate.md"
+    },
+    "PASSIVE_AUDIO": {
+      "status": "blocked",
+      "scope": "No mecanismo autorizado acreditado para señal pasiva o lectura remota; alternativas nativas manuales, no extracción.",
+      "evidence": "audits/A-E13-100-rc3-candidate.md"
     }
   }
 }
