@@ -393,7 +393,7 @@ async function reviewDispatch(token,m){const r=await quickReviewRecord(token);if
  if(m?.type==='quickReview')return {chat:r.chat,kind:r.kind};
  if(m?.type==='monitorSnapshot'){const snap=await monitorSnapshot();return {...snap,rows:snap.rows.filter(x=>x.chat===r.chat),projects:[]};}
  if(m?.chat!==r.chat||m.explicit!==true||!['saveTarget','sendTarget','pilotStart','openTarget','openNewTarget','diagnosticUI'].includes(m.type))return err('ACCIÓN NO ADMITIDA EN REVISIÓN');
- return dispatch(m);
+ const tracked=CMF4.diagnostic.tracked(m.type),started=Date.now();if(tracked)recordDiagnostic(m.type,'REQUEST',r.chat);try{const out=await dispatch(m);if(tracked)recordDiagnostic(m.type,CMF4.diagnostic.result(out),r.chat,Math.max(0,Date.now()-started),out?.report||out);return out;}catch(e){if(tracked)recordDiagnostic(m.type,'EXCEPTION',r.chat,Math.max(0,Date.now()-started));throw e;}
 }
 const noticeLabels={RECOVERING:'Conexión sin confirmar durante 30 minutos; se sigue comprobando',INTERVENCION:'Requiere intervención',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
 async function nativeNotices(entries){
