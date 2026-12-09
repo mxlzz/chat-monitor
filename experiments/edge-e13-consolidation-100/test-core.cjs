@@ -83,8 +83,8 @@ async function verify(profiles,engine,worker,previousWorker){
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
  if(store===local&&failProjectWrite&&Object.hasOwn(v,'cmF8Projects')&&Object.hasOwn(v,'cmF4Preferences')){failProjectWrite=false;throw Error('synthetic local write failure');}
  Object.assign(store,clone(v));},remove:async k=>{delete store[k];}});
- let listener,permissionRemoved,commandListener,queryFailure=false,contextFailure=false,contexts=[],expireProbe=false,permission=false;const starts=[],running=new Map(),notices=[],focusedTabs=[],focusedWindows=[],createdTabs=[];
- const chrome={commands:{onCommand:{addListener:f=>commandListener=f}},permissions:{contains:async()=>permission,onRemoved:{addListener:f=>permissionRemoved=f}},notifications:{create:async(id,o)=>{notices.push({id,o});},getPermissionLevel:async()=> 'granted'},storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);},query:async()=>{if(queryFailure)throw Error('query failure');return [...tabs.values()].map(clone);},update:async(id,o)=>{focusedTabs.push({id,o});return clone(tabs.get(id));},create:async o=>{createdTabs.push(o);if(o.url==='chrome-extension://fixture/monitor.html?panel=1'){const t={id:1000,url:o.url,windowId:4};tabs.set(t.id,t);return clone(t);}return {id:100};}},windows:{update:async(id,o)=>{focusedWindows.push({id,o});}},runtime:{getContexts:async()=>{if(contextFailure)throw Error('context failure');return clone(contexts);},getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
+ let listener,permissionRemoved,commandListener,notificationButton,queryFailure=false,contextFailure=false,contexts=[],expireProbe=false,permission=false;const starts=[],running=new Map(),notices=[],focusedTabs=[],focusedWindows=[],createdTabs=[],reviewWindows=[];
+ const chrome={commands:{onCommand:{addListener:f=>commandListener=f}},permissions:{contains:async()=>permission,onRemoved:{addListener:f=>permissionRemoved=f}},notifications:{create:async(id,o)=>{notices.push({id,o});},getPermissionLevel:async()=> 'granted',onClicked:{addListener:()=>{}},onButtonClicked:{addListener:f=>notificationButton=f}},storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);},query:async()=>{if(queryFailure)throw Error('query failure');return [...tabs.values()].map(clone);},update:async(id,o)=>{focusedTabs.push({id,o});return clone(tabs.get(id));},create:async o=>{createdTabs.push(o);if(o.url==='chrome-extension://fixture/monitor.html?panel=1'){const t={id:1000,url:o.url,windowId:4};tabs.set(t.id,t);return clone(t);}return {id:100};}},windows:{update:async(id,o)=>{focusedWindows.push({id,o});},create:async o=>{reviewWindows.push(o);return {id:100+reviewWindows.length};},get:async id=>({id})},runtime:{getContexts:async()=>{if(contextFailure)throw Error('context failure');return clone(contexts);},getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
    if(t.unresponsive)return new Promise(()=>{});if(spec.files)return [{documentId:t.doc,frameId:0}];
    if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(spec.args[0],t.url)}];
@@ -367,6 +367,22 @@ async function verify(profiles,engine,worker,previousWorker){
  tabs.get(9).denied=true;ok((await dispatch(reconnect)).status.includes('NO SE PUDO'),'revoked access not bypassed');delete tabs.get(9).denied;
  const batch=await dispatch({type:'reconnectAll',explicit:true});ok(batch.results.some(x=>x.chat==='I'&&x.status==='CONEXIÓN VERIFICADA')&&starts.length===beforeReconnect,'batch no send');
  delete session.cmF4Targets.I;ok((await dispatch(reconnect)).status.includes('ABRÍ EL CHAT ORIGINAL'),'no binding after restart requires user');
+ {
+ // Establish a synthetic current intervention, then use the real notification callback.
+ const old=clone(local['cmF7Pilot-I']),oldNotified=clone(local.cmF8NativeNotified),oldRead=clone(local.cmF8AlertsRead);
+ local['cmF7Pilot-I']={...old,active:false,reason:'WAITING_ESCALATED'};const live=(await dispatch({type:'listAlerts'})).entries.find(x=>x.chat==='I');
+ ok(live?.kind==='INTERVENCION','reviewable current alert');permission=true;await dispatch.testNotices([{...live,read:false}]);
+ ok(notices.at(-1).o.buttons?.[0]?.title==='Responder','native reply button');
+ const before=starts.length;await notificationButton('cm-alert-I',0);
+ ok(reviewWindows.length===1&&reviewWindows[0].type==='popup'&&/\\?review=REV[A-F0-9]{16}$/.test(reviewWindows[0].url)&&starts.length===before,'notification opens review only');
+ const url=reviewWindows[0].url,request=m=>new Promise((resolve,reject)=>{if(listener(m,{url},resolve)!==true)reject(Error('review rejected'));});
+ ok((await request({type:'quickReview'})).chat==='I','review selects exact chat');
+ ok((await request({type:'monitorSnapshot'})).rows.every(x=>x.chat==='I'),'review snapshot scoped');
+ ok((await request({type:'sendTarget',chat:'A',explicit:true,text:'no'})).status.includes('NO ADMITIDA')&&starts.length===before,'review rejects wrong chat');
+ await notificationButton('cm-alert-I',0);ok(reviewWindows.length===1,'reuse live review window');
+ local['cmF7Pilot-I'].reason='LIMIT';ok((await request({type:'sendTarget',chat:'I',explicit:true,text:'no'})).status.includes('cambió')&&starts.length===before,'stale intervention cannot send');
+ local['cmF7Pilot-I']=old;if(oldNotified===undefined)delete local.cmF8NativeNotified;else local.cmF8NativeNotified=oldNotified;if(oldRead===undefined)delete local.cmF8AlertsRead;else local.cmF8AlertsRead=oldRead;notices.length=0;permission=false;delete session.cmQuickReviewWindows;
+ }
  const syntheticAlert={chat:'I',alias:'Proyecto sintético',kind:'WAITING',signature:'one',read:false};
  await dispatch.testNotices([syntheticAlert]);ok(notices.length===0,'permission absent no toast');permission=true;
  await dispatch.testNotices([syntheticAlert]);await dispatch.testNotices([syntheticAlert]);ok(notices.length===1&&notices[0].o.message==='Requiere intervención','one toast per event');

@@ -373,6 +373,28 @@ async function acknowledgeAlerts(m){
 }
 const audio=globalThis.CMAlertAudio?.create({chrome,get,set:v=>db.set(v),alerts:alertList,clients:globalThis.clients});
 const notifiedKey='cmF8NativeNotified';
+const quickReviewKey='cmQuickReviewWindows';
+const reviewKinds=new Set(['INTERVENCION','WAITING','AUDIT_REQUIRED']);
+let reviewQueue=Promise.resolve();
+function quickReviewToken(url){const prefix=chrome.runtime.getURL('monitor.html')+'?review=';if(typeof url!=='string'||!url.startsWith(prefix))return null;const token=url.slice(prefix.length);return /^REV[A-F0-9]{16}$/.test(token)?token:null;}
+async function quickReviewRecord(token){const records=(await chrome.storage.session.get(quickReviewKey))[quickReviewKey]||{};const row=Object.values(records).find(x=>x?.token===token);if(!row)return null;const alert=(await alertList()).entries.find(x=>x.chat===row.chat&&x.signature===row.signature&&reviewKinds.has(x.kind));return alert?{...row,kind:alert.kind,reason:alert.reason}:null;}
+function openQuickReview(alert){const task=reviewQueue.catch(()=>{}).then(async()=>{
+ if(!alert||!reviewKinds.has(alert.kind)||!chrome.windows?.create)return {ok:false};
+ const live=(await alertList()).entries.find(x=>x.chat===alert.chat&&x.signature===alert.signature&&reviewKinds.has(x.kind));if(!live)return {ok:false};
+ const records=(await chrome.storage.session.get(quickReviewKey))[quickReviewKey]||{},old=records[live.chat];
+ if(old?.signature===live.signature&&Number.isInteger(old.windowId)&&chrome.windows?.get){try{const win=await chrome.windows.get(old.windowId);if(win){await chrome.windows.update(old.windowId,{focused:true});return {ok:true};}}catch{}}
+ const registered=new Set(Object.values(await get(prefsKey)||{}).map(x=>x.chat)),next=Object.fromEntries(Object.entries(records).filter(([chat])=>registered.has(chat))),token=CMF4.id('REV');
+ Object.defineProperty(next,live.chat,{value:{chat:live.chat,signature:live.signature,token},enumerable:true,configurable:true,writable:true});
+ await chrome.storage.session.set({[quickReviewKey]:next});
+ try{const win=await chrome.windows.create({url:chrome.runtime.getURL('monitor.html')+'?review='+token,type:'popup',width:480,height:690,focused:true});if(Number.isInteger(win?.id)){next[live.chat]={...next[live.chat],windowId:win.id};await chrome.storage.session.set({[quickReviewKey]:next});}return {ok:true};}catch{delete next[live.chat];await chrome.storage.session.set({[quickReviewKey]:next});return {ok:false};}
+ });reviewQueue=task;return task;}
+async function noticeButton(id,index){if(typeof id!=='string'||!id.startsWith('cm-alert-')||![0,1].includes(index))return;const chat=id.slice('cm-alert-'.length),notified=await get(notifiedKey)||{},live=(await alertList()).entries.find(x=>x.chat===chat&&x.signature===notified[chat]&&reviewKinds.has(x.kind));if(!live)return;if(index===0)return openQuickReview(live);return openTarget({chat,explicit:true});}
+async function reviewDispatch(token,m){const r=await quickReviewRecord(token);if(!r)return err('La intervención cambió o ya no está disponible. Revisá el monitor antes de responder.');
+ if(m?.type==='quickReview')return {chat:r.chat,kind:r.kind};
+ if(m?.type==='monitorSnapshot'){const snap=await monitorSnapshot();return {...snap,rows:snap.rows.filter(x=>x.chat===r.chat),projects:[]};}
+ if(m?.chat!==r.chat||m.explicit!==true||!['saveTarget','sendTarget','pilotStart','openTarget','openNewTarget','diagnosticUI'].includes(m.type))return err('ACCIÓN NO ADMITIDA EN REVISIÓN');
+ return dispatch(m);
+}
 const noticeLabels={RECOVERING:'Conexión sin confirmar durante 30 minutos; se sigue comprobando',INTERVENCION:'Requiere intervención',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
 async function nativeNotices(entries){
  if(!chrome.permissions?.contains||!chrome.notifications?.create||!await chrome.permissions.contains({permissions:['notifications']}))return;
@@ -382,7 +404,7 @@ async function nativeNotices(entries){
   if(x.read||sent[x.chat]===x.signature)continue;
   Object.defineProperty(sent,x.chat,{value:x.signature,enumerable:true,writable:true,configurable:true});
   await db.set({[notifiedKey]:sent});
-  try{await chrome.notifications.create('cm-alert-'+x.chat,{type:'basic',iconUrl:chrome.runtime.getURL('icons/icon32.png'),title:'Chat Monitor · '+x.alias,message:noticeLabels[x.kind]||'Revisar sesión'});}catch{}
+  try{await chrome.notifications.create('cm-alert-'+x.chat,{type:'basic',iconUrl:chrome.runtime.getURL('icons/icon32.png'),title:'Chat Monitor · '+x.alias,message:noticeLabels[x.kind]||'Revisar sesión',...(reviewKinds.has(x.kind)&&chrome.notifications.onButtonClicked&&chrome.windows?.create?{buttons:[{title:'Responder'},{title:'Abrir chat'}]}:{})});}catch{}
  }
 }
 let clickNoticeRegistered=false;
@@ -390,7 +412,7 @@ function registerNoticeClick(){if(clickNoticeRegistered||!chrome.notifications?.
  if(!id.startsWith('cm-alert-'))return;
  const chat=id.slice('cm-alert-'.length),prefs=await get(prefsKey)||{},row=Object.values(prefs).find(r=>r.chat===chat);
  if(row&&CMF4.route(row.url)?.chat===chat)await openTarget({chat,explicit:true});
-});clickNoticeRegistered=true;}
+});chrome.notifications.onButtonClicked?.addListener((id,index)=>noticeButton(id,index).catch(()=>{}));clickNoticeRegistered=true;}
 registerNoticeClick();
 chrome.permissions?.onAdded?.addListener(p=>{if(p.permissions?.includes('notifications')){registerNoticeClick();refreshBadge();}});
 // Explicit revocation of the expanded host grant stops existing leases; other optional permissions do not affect sessions.
@@ -889,6 +911,7 @@ async function pilotEvent(m,s){
 
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{if(out?.accepted===true)recordDiagnostic(m.type,'ACCEPTED',chat,Math.max(0,Date.now()-started));reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
+ const reviewToken=quickReviewToken(s.url);if(reviewToken){if(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id)return false;reviewDispatch(reviewToken,m).then(reply,()=>reply(err('NO SE PUDO REVISAR LA INTERVENCIÓN')));return true;}
  if(![chrome.runtime.getURL('popup.html'),chrome.runtime.getURL('monitor.html'),chrome.runtime.getURL('monitor.html')+'?panel=1',chrome.runtime.getURL('monitor.html')+'?side=1'].includes(s.url)||(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id))return false;
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type))return false;
  if(s.url===chrome.runtime.getURL('popup.html')&&m?.type!=='focusPanel')return false;
