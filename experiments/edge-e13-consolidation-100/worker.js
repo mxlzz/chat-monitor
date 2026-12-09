@@ -450,23 +450,7 @@ async function openTarget(m){
  const prefs=await get(prefsKey)||{},pair=Object.entries(prefs).find(([alias,p])=>p.chat===m.chat&&(m.alias===undefined||alias===m.alias));
  if(!pair||CMF4.route(pair[1].url)?.chat!==m.chat)return err('DESTINO NO DISPONIBLE');
  const [alias,pref]=pair,ts=await aliases(),binding=Object.hasOwn(ts,alias)?ts[alias]:null;
- const match=t=>Number.isInteger(t?.id)&&CMF4.route(t.url)?.chat===m.chat&&(!t.pendingUrl||CMF4.route(t.pendingUrl)?.chat===m.chat);
- let chosen;
- if(binding?.chat===m.chat){try{const tab=await chrome.tabs.get(binding.tabId);if(match(tab))chosen=tab;}catch{}}
- if(!chosen){try{const available=await chrome.tabs.query({});chosen=available.filter(match).sort((a,b)=>Number(b.url===pref.url)-Number(a.url===pref.url)||Number(b.active===true)-Number(a.active===true)||a.id-b.id)[0];}catch{}}
- if(chosen){
-  let current;try{current=await chrome.tabs.get(chosen.id);}catch{}
-  if(match(current)){
-   try{const focused=await chrome.tabs.update(current.id,{active:true});
-    if(!match(focused))return err('LA PESTAÑA CAMBIÓ; VOLVÉ A ABRIR EL CHAT');
-    if(Number.isInteger(focused.windowId))await chrome.windows.update(focused.windowId,{focused:true});
-    return err('PESTAÑA EXISTENTE ABIERTA');
-   }catch{return err('NO SE PUDO ENFOCAR LA PESTAÑA; VOLVÉ A INTENTAR');}
-  }
- }
-
- if(m.type==='openNewTarget'&&m.confirmNew===true){await chrome.tabs.create({url:pref.url});return err('CHAT ABIERTO EN PESTAÑA NUEVA');}
- return err('NO SE PUDO LOCALIZAR EL CHAT EXISTENTE; ABRILO Y RECONECTÁ');
+ return err((await CMTabCatalog.registered(chrome,CMF4.route,{chat:m.chat,url:pref.url,binding,confirmNew:m.type==='openNewTarget'&&m.confirmNew===true})).status);
 }
 async function listTargets(){const targets=await aliases(),data=await db.get(null),prefs=data[prefsKey]||{};return {targets:Object.entries(prefs).map(([alias,p])=>({alias,chat:p.chat,...rowIdentity(data,prefs,p.chat),revision:rowRevision(data,prefs,p),url:p.url,message:p.message,expected:p.expected,cfg:p.cfg,auto:p.auto||{delayMs:10000,limit:2},handoffBalance:balanceView(p,data),handoffResume:resumeView(p,data),handoffResumeParked:parkedResumeView(p,data),registered:!affected(data[handoffKey],alias,p.chat)&&!!(Object.hasOwn(targets,alias)&&targets[alias].chat===p.chat)}))};}
 // Dashboard projection from existing local metadata, one index traversal.
@@ -672,6 +656,7 @@ async function dispatch(m,pilot=null){
  if(m.type==='monitorSnapshot')return monitorSnapshot();
  if(m.type==='listOpenChats'&&m.explicit===true){const [p,s]=await Promise.all([get(prefsKey),aliases()]);return tabCatalog.list(Object.entries(p||{}).map(([alias,r])=>({chat:r.chat,alias,bindingTabId:s[alias]?.chat===r.chat?s[alias].tabId:null})));}
  if(m.type==='openCatalogTab')return tabCatalog.open(m);
+ if(m.type==='inspectCatalogTab')return tabCatalog.inspect(m);
  if(m.type==='focusPanel'&&m.explicit===true)return focusPanel();
  if(m.type==='audioStatus')return audio?audio.status():{available:false,enabled:false};
  if(m.type==='audioEnable'&&m.explicit===true&&typeof m.enabled==='boolean')return audio?audio.enable(m.enabled):err('AUDIO NO DISPONIBLE');

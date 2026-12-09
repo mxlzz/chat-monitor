@@ -18,3 +18,12 @@
 @media(max-width:600px){.row-actions{max-width:150px}.row-actions button{padding:6px}.chat-row{grid-template-columns:minmax(0,1fr) minmax(0,150px)}}
 
 #catalogBox{padding:10px;margin:8px 0 12px}#catalogRows .catalog-item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}#catalogRows .catalog-item>div{min-width:0;overflow-wrap:anywhere}#catalogRows button{flex-shrink:0}#catalogBox summary{margin-bottom:4px}
+
+/* Compact and wide views share the same details and navigation. */
+body:not(.panel) .sidebar{position:relative;min-height:0;border:0;border-bottom:1px solid var(--line);padding:6px 10px}
+body:not(.panel) .sidebar nav{display:flex;flex-wrap:wrap}
+body:not(.panel) .sidebar nav button{width:auto}
+body:not(.panel) .sidebar .side-label,body:not(.panel) .sidebar #projectsNav,body:not(.panel) .sidebar #createProject,body:not(.panel) .sidebar-footer{display:none}
+body:not(.panel):has(#detail:not([hidden])) main{display:none}
+body:not(.panel) #detail:not([hidden]){position:relative;max-height:none;border-left:0;padding:12px}
+#diagReport{font-family:monospace;font-size:12px}#catalogRows .catalog-item>div:last-child{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
