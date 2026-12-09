@@ -36,3 +36,4 @@ En el panel lateral, pulsá Registrar pestaña activa. Si el navegador todavía 
 
 0.18.2 — NAVEGACIÓN EXPLÍCITA
 El nombre y Abrir enfocan exclusivamente el chat; Ajustes abre el editor; Reanudar usa ajustes guardados (no borradores), confirma la acción y no abre el editor. Si el navegador oculta la URL y no hay otra pestaña verificable, se ofrece abrir el chat original en una nueva pestaña mediante confirmación, nunca enfocar una pestaña no identificada. El panel lateral ya no consume solicitudes destinadas al panel completo ni cambia de página al recibir el atajo de acceso sin que el registro esté abierto.
+La reconexión de un chat registrado comprueba el documento mediante el flujo existente; no se limita a mostrar que ya estaba registrado. Herramientas avanzadas utiliza la misma navegación del panel y distingue preparar reanudación de ejecutarla.

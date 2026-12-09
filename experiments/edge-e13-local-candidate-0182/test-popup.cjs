@@ -15,7 +15,7 @@ async function verifyPopup(profileSource,popupSource){
  const row=rows.find(r=>r.alias===m.alias);
  if(m.type==='reconnectTarget')return {status:'RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR'};
  if(m.type==='reconnectAll')return {results:rows.map(x=>({chat:x.chat,alias:x.alias,status:'CONEXIÓN VERIFICADA'}))};
- if(m.type==='openTarget'){if(row)opened.push(row.url);return {status:'PESTAÑA EXISTENTE ABIERTA'};}
+ if(m.type==='focusPanel'){opened.push('chrome-extension://fixture/monitor.html?panel=1');if(blockOpen)await blockOpen;return {ok:true,status:'PANEL ABIERTO'};}if(m.type==='openTarget'){if(row)opened.push(row.url);return {status:'PESTAÑA EXISTENTE ABIERTA'};}
  if(m.type==='reviewState')return {pending:reviewPending,sessionActive:false};
  if(m.type==='reconcileTarget'){reviewPending=0;return {status:'ENTREGA CONCILIADA'};}
  if(m.type==='listProjects')return {projects:projectState};
@@ -81,7 +81,7 @@ async function verifyPopup(profileSource,popupSource){
  const composed=els.message.value;await els.addProtocol.onclick();ok(els.message.value===composed,'protocol addition idempotent');
  ok(calls.filter(x=>x.type==='sendTarget'||x.type==='pilotStart').length===prevSend,'protocol insertion does not send');
  els.message.value='Broken [[CM:WAITING:{{CM_NONCE}}]]';await els.addProtocol.onclick();ok(els.message.value==='Broken [[CM:WAITING:{{CM_NONCE}}]]'&&els.notice.textContent.includes('revisalo'),'custom marker not overwritten');
- await els.openPanel.onclick();ok(opened.at(-1)==='chrome-extension://fixture/monitor.html?panel=1','same extension page in tab');
+ await els.openPanel.onclick();ok(opened.at(-1)==='chrome-extension://fixture/monitor.html?panel=1'&&calls.at(-1).type==='focusPanel'&&calls.at(-1).explicit,'advanced page routes through shared panel focus');
  await els.overviewRefresh.onclick();ok(els.overviewCount.textContent==='2 destinos · 1 sesiones habilitadas'&&els.overviewCards.children.length===2,'one shared registry and status per destination');
  const card=els.overviewCards.children.find(c=>c.children[0].textContent==='Proyecto Renombrado');ok(card.children.some(c=>c.textContent.includes('Último informe final'))&&card.children.some(c=>c.textContent.includes('Inicio de la última orden')),'historical report and date labeled');
  const lastActions=card.children.at(-1);await lastActions.children[1].onclick();ok(calls.some(x=>x.type==='pilotPause'&&x.chat==='F'&&x.explicit),'card pause uses stable chat identity');

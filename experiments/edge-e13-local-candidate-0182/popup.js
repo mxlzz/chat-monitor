@@ -25,7 +25,7 @@ function automaticSettings(){const d=$('delay').value.trim(),l=$('limit').value.
 $('seedMessage').oninput=keep;$('delay').oninput=keep;$('limit').oninput=keep;$('periodEvery').oninput=keep;$('periodMessage').oninput=keep;$('message').oninput=keep;$('expected').onchange=keep;$('cfg').oninput=keep;
 function requireTarget(){if(!selected())throw Error('Seleccioná un destino.');return chosen;}
 $('target').onchange=lock(async()=>{keep();choose($('target').value);if(chosen)renderReport(await call('statusTarget',{alias:chosen}));await refreshPilot();});
-$('openPanel').onclick=lock(async()=>{await chrome.tabs.create({url:chrome.runtime.getURL('monitor.html')+'?panel=1'});});
+$('openPanel').onclick=lock(async()=>{const r=await call('focusPanel',{explicit:true});tell(r.status);});
 $('addProtocol').onclick=lock(async()=>{const previous=$('message').value;const next=CMF4.withProtocolV2(previous);$('message').value=next;keep();tell(next===previous?'El mensaje ya tiene protocolo v2.':'Protocolo añadido al mensaje. Revisalo antes de iniciar.');});
 async function renameRow(row,name){
  if(!CMF4.validAlias(name))throw Error('Ingresá un nombre válido.');
@@ -77,7 +77,7 @@ $('generalNews').onclick=lock(()=>showNews());
   alertSnapshot=r.entries.filter(x=>!x.read);
   $('alertsCount').textContent=alertSnapshot.length+' avisos sin revisar';
   const list=$('alertsList');list.replaceChildren();
-  for(const x of alertSnapshot){const row=overviewNode('div',x.alias+' · '+(alertLabels[x.kind]||'Revisar sesión')+' ('+x.reason+')','alert-item');const open=overviewNode('button','Abrir chat');open.onclick=lock(async()=>{const current=(await call('listTargets')).targets.find(t=>t.chat===x.chat);if(!current||!CMF4.route(current.url))throw Error('Destino no disponible.');tell((await call('openTarget',{alias:current.alias,chat:current.chat,explicit:true})).status);});row.append(open);list.append(row);}
+  for(const x of alertSnapshot){const row=overviewNode('div',x.alias+' · '+(alertLabels[x.kind]||'Revisar sesión')+' ('+x.reason+')','alert-item');const open=overviewNode('button','Abrir chat');open.onclick=lock(async()=>{const current=(await call('listTargets')).targets.find(t=>t.chat===x.chat);if(!current||!CMF4.route(current.url))throw Error('Destino no disponible.');await openExisting(current);});row.append(open);list.append(row);}
   $('ackAlerts').disabled=!alertSnapshot.length;
  }
  $('ackAlerts').onclick=lock(async()=>{const result=await call('ackAlerts',{explicit:true,entries:alertSnapshot.map(x=>({chat:x.chat,signature:x.signature}))});await showAlerts();tell(result.status);});
@@ -123,7 +123,7 @@ async function refreshOverview(){
    actions.append(select);
    const pause=overviewNode('button','Pausar','overview-pause');pause.disabled=!session?.active;pause.onclick=async()=>{try{const result=await call('pilotPause',{chat:row.chat,explicit:true});tell(result.status);await refreshPilot();}catch{tell('No se confirmó la pausa; revisá el chat.');}};
    actions.append(pause);
-   const resume=overviewNode('button','Reanudar');resume.disabled=!!session?.active;resume.onclick=lock(()=>prepareResume(row,report?.state||'UNKNOWN',session));actions.append(resume);
+   const resume=overviewNode('button','Preparar reanudación');resume.disabled=!!session?.active;resume.onclick=lock(()=>prepareResume(row,report?.state||'UNKNOWN',session));actions.append(resume);
    const news=overviewNode('button','Novedades');news.onclick=lock(()=>showNews(row));actions.append(news);
    const reconnect=overviewNode('button','Reconectar');reconnect.onclick=lock(()=>reconnectOne(row));actions.append(reconnect);
    const management=overviewNode('details',undefined,'card-management');
@@ -191,7 +191,8 @@ $('restoreSaved').onclick=lock(async()=>{
 });
 $('save').onclick=lock(async()=>{requireTarget();keep();const r=await saveSettings({...settings(),auto:automaticSettings()});tell(r.status);await refreshPilot();});
 $('forget').onclick=lock(async()=>{requireTarget();await removeRow(selected());});
-$('open').onclick=lock(async()=>{const r=selected();if(!r||!CMF4.route(r.url))throw Error('Sin enlace válido.');tell((await call('openTarget',{alias:r.alias,chat:r.chat,explicit:true})).status);});
+async function openExisting(row){if(!row||!CMF4.route(row.url))throw Error('Sin enlace válido.');const fields={alias:row.alias,chat:row.chat,explicit:true},out=await call('openTarget',fields);tell(out.status);if(/NO SE PUDO LOCALIZAR/.test(out.status||'')&&confirm('No se pudo identificar una pestaña existente de «'+row.alias+'». ¿Abrir el chat original en una nueva? Si ya está abierto sin acceso, podría duplicarse.'))tell((await call('openNewTarget',{...fields,confirmNew:true})).status);}
+$('open').onclick=lock(()=>openExisting(selected()));
 $('latest').onclick=lock(async()=>{requireTarget();renderReport(await call('latestTarget',{alias:chosen}));});
 $('copy').onclick=lock(async()=>{const v=$('report');v.focus();v.select();try{await navigator.clipboard.writeText(v.value);tell('Informe copiado.');}catch{tell('Texto seleccionado: Ctrl+C.');}});
 (async()=>{try{await load();if(chosen)renderReport(await call('statusTarget',{alias:chosen}));else tell('Abrí un chat existente e ingresá un alias.');await refreshPilot();}catch(e){if(!busy)tell(e.message||'Error al iniciar la extensión.');}})();
