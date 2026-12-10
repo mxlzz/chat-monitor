@@ -433,6 +433,15 @@ chrome.storage.onChanged?.addListener((changes,area)=>{
 chrome.runtime.onStartup?.addListener(()=>{refreshBadge();scheduleHistoryRetention();});
 chrome.runtime.onInstalled?.addListener(()=>refreshBadge());
 // Reconnect only the already selected logical chat in its original tab, with existing browser access.
+async function recoverKnownBinding(m,pref,fallback){
+ if(!chrome.permissions?.contains||!await chrome.permissions.contains({origins:[CMTabCatalog.pattern]}))return err(fallback);
+ let candidates;try{candidates=(await chrome.tabs.query({url:CMTabCatalog.pattern})).filter(t=>Number.isInteger(t.id)&&CMF4.route(t.url)?.chat===m.chat&&(!t.pendingUrl||CMF4.route(t.pendingUrl)?.chat===m.chat));}catch{return err(fallback);}
+ if(candidates.length!==1)return err(candidates.length>1?'HAY VARIAS PESTAÑAS DEL MISMO CHAT; ELEGÍ LA ORIGINAL DESDE EL CATÁLOGO':fallback);
+ const tab=candidates[0];if(tab.discarded===true)return err('PESTAÑA DESCARGADA; ABRILA Y ESPERÁ QUE CARGUE');
+ if(!await chrome.permissions.contains({origins:[CMTabCatalog.pattern]}))return err('ACCESO AL CATÁLOGO REVOCADO');
+ const out=await registerTarget({type:'registerTarget',alias:m.alias,tabId:tab.id,url:pref.url,explicit:true});
+ return out.status==='REGISTRADA'?err('RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR'):out;
+}
 async function reconnectTarget(m){
  if(m.explicit!==true||!validAlias(m.alias)||!validChat(m.chat))return err('RECONEXIÓN NO CONFIRMADA');
  const journal=await get(handoffKey);
@@ -446,11 +455,11 @@ async function reconnectTarget(m){
  });
  const prefs=await get(prefsKey)||{},ts=await aliases(),old=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;
  if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');
- if(!old||old.chat!==m.chat)return err('ABRÍ EL CHAT ORIGINAL Y PULSÁ REGISTRAR / RECONECTAR');
- let tab;try{tab=await chrome.tabs.get(old.tabId);}catch{return err('PESTAÑA NO LOCALIZADA; COMPROBACIÓN PENDIENTE');}
+ if(!old||old.chat!==m.chat)return recoverKnownBinding(m,prefs[m.alias],'ABRÍ EL CHAT ORIGINAL Y PULSÁ REGISTRAR / RECONECTAR');
+ let tab;try{tab=await chrome.tabs.get(old.tabId);}catch{return recoverKnownBinding(m,prefs[m.alias],'PESTAÑA NO LOCALIZADA; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');}
  if(tab.discarded===true){return err('PESTAÑA DESCARGADA; ABRILA Y ESPERÁ QUE CARGUE');}
  if(!tab.url)return err('ACCESO NO CONFIRMADO; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');
- if(!CMF4.sameChat(tab.url,old.url)){await pausePilot({explicit:true,chat:m.chat});return err('CHAT CAMBIÓ; ABRÍ EL ICONO DEL MONITOR EN LA PESTAÑA ACTUAL PARA REGISTRAR O RELEVAR');}
+ if(!CMF4.sameChat(tab.url,old.url)){await pausePilot({explicit:true,chat:m.chat});return recoverKnownBinding(m,prefs[m.alias],'CHAT CAMBIÓ; ABRÍ EL ICONO DEL MONITOR EN LA PESTAÑA ACTUAL PARA REGISTRAR O RELEVAR');}
  let doc;try{doc=await probeDocument(tab);}catch(ex){return err(ex?.message==='DOCUMENT_TIMEOUT'?'COMPROBACIÓN PENDIENTE; EL DOCUMENTO NO RESPONDIÓ A TIEMPO, SESIÓN SIN CAMBIOS':'NO SE PUDO CONFIRMAR EL ACCESO; ABRÍ EL CHAT ORIGINAL');}
  if(!doc)return err('DOCUMENTO NO CONFIRMADO; SESIÓN SIN CAMBIOS');
  if(doc===old.documentId)return err('CONEXIÓN VERIFICADA');
@@ -590,6 +599,7 @@ async function registerTarget(m){
  // transient binding. Preferences, job history and uncertainty remain attached to the old chat.
  const stale=Object.entries(targets).filter(([a,t])=>a!==m.alias&&t.tabId===entry.tabId&&t.chat!==entry.chat);
  for(const [,t] of stale)await pausePilot({explicit:true,chat:t.chat});
+ if(prior&&prior.chat===entry.chat&&(prior.documentId!==entry.documentId||prior.tabId!==entry.tabId))await pausePilot({explicit:true,chat:entry.chat});
 
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
@@ -602,7 +612,7 @@ async function registerTarget(m){
 async function reconcileTarget(m,t,tab){
  if(m.humanVerified!==true||locks.has(tab.id))return err('CONCILIACIÓN NO CONFIRMADA');
  locks.add(tab.id);
- try{const ts=await aliases(),current=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!current||current.chat!==t.chat||current.tabId!==t.tabId||current.documentId!==t.documentId)return err('DESTINO CAMBIÓ');const j=await currentJob(tab.id);const r=j?await status(tab,j):null;if(r?.active)return err('OBSERVACIÓN ACTIVA');
+ try{const ts=await aliases(),current=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!current||current.chat!==t.chat||current.tabId!==t.tabId||current.documentId!==t.documentId)return err('DESTINO CAMBIÓ');const j=await currentJob(tab.id);const r=j?.chat===t.chat&&j.documentId===t.documentId?await status(tab,j):null;if(r?.active)return err('OBSERVACIÓN ACTIVA EN ESTE CHAT; DETENELA ANTES DE CONCILIAR');
  const idx=await get(indexKey)||[];for(const item of idx){if(item.mode!=='send')continue;const prior=await get(jobKey(item.id));if(prior?.chat!==t.chat)continue;const saved=await get(reportKey(item.id));if(!saved||saved.active||uncertain.includes(saved.delivery)){
  // A stale document is not proof of delivery. Only a new explicit human verification clears uncertainty.
  await db.set({['cm046-cancel-'+item.id]:true});
@@ -875,7 +885,7 @@ async function stopPilotRecord(chat,token,reason){
  if(await get(cancelKey(token))&&reason==='LIMIT')reason='PAUSED';
  await db.set({[cancelKey(token)]:true,[pilotKey(chat)]:{...p,active:false,phase:reason==='LIMIT'?'PILOTO COMPLETADO':'PILOTO DETENIDO',reason}});
  await chrome.storage.session.remove(pilotSession(chat));
- recordDiagnostic('sessionStopped',reason==='WAITING_ESCALATED'?'WAITING_ESCALATED':reason==='LIMIT'?'ACCEPTED':reason==='DESTINATION_LOST'||reason==='JOB_CHANGED'?'CONNECTION':reason==='PAUSED'?'PAUSED':'REJECTED',chat);
+ recordDiagnostic('sessionStopped',reason==='WAITING_ESCALATED'?'WAITING_ESCALATED':reason==='LIMIT'?'ACCEPTED':reason==='DESTINATION_LOST'||reason==='JOB_CHANGED'?'CONNECTION':reason==='PAUSED'?'PAUSED':'REJECTED',chat,undefined,{...(p.job?await get(reportKey(p.job)):{}),reason});
 }
 async function pilotReservation(ctx,j,t){
  const p=await currentPilot(j.chat);if(!await enabledPilot(p)||p.token!==ctx.token||!bindMatches(p,t))return null;
@@ -913,7 +923,7 @@ async function pilotEvent(m,s){
 }
 
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
- if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{if(out?.accepted===true)recordDiagnostic(m.type,'ACCEPTED',chat,Math.max(0,Date.now()-started));reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
+ if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{if(out?.accepted===true)recordDiagnostic(m.type,'ACCEPTED',chat,Math.max(0,Date.now()-started),{reason:m.reason});reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
  const reviewToken=quickReviewToken(s.url);if(reviewToken){if(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id)return false;reviewDispatch(reviewToken,m).then(reply,()=>reply(err('NO SE PUDO REVISAR LA INTERVENCIÓN')));return true;}
  if(![chrome.runtime.getURL('popup.html'),chrome.runtime.getURL('monitor.html'),chrome.runtime.getURL('monitor.html')+'?panel=1',chrome.runtime.getURL('monitor.html')+'?side=1'].includes(s.url)||(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id))return false;
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type))return false;
