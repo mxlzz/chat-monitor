@@ -749,7 +749,7 @@ async function dispatch(m,pilot=null,reviewProof=null){
  if(m.type==='activityFeed')return operationalNews({...m,type:'generalNews',allVersions:true});
  if(m.type==='monitorSnapshot')return monitorSnapshot();
  if(m.type==='diagnosticExport')return exportDiagnostic(m);
- if(m.type==='diagnosticUI'&&m.explicit===true&&({uiStart:['REQUEST'],uiBlocked:['BLOCKED_CONNECTION','BLOCKED_PENDING'],uiCancel:['CANCELED'],uiError:['EXCEPTION']}[m.action]||[]).includes(m.code)){await recordDiagnostic(m.action,m.code,m.chat);return {ok:true};}
+ if(m.type==='diagnosticUI'&&m.explicit===true&&({uiStart:['REQUEST'],uiBlocked:['BLOCKED_CONNECTION','BLOCKED_PENDING','ACTIVE'],uiCancel:['CANCELED'],uiError:['EXCEPTION']}[m.action]||[]).includes(m.code)){await recordDiagnostic(m.action,m.code,m.chat);return {ok:true};}
  if(m.type==='listOpenChats'&&m.explicit===true){const [p,s]=await Promise.all([get(prefsKey),aliases()]);return tabCatalog.list(Object.entries(p||{}).map(([alias,r])=>({chat:r.chat,alias,bindingTabId:s[alias]?.chat===r.chat?s[alias].tabId:null})));}
  if(m.type==='openCatalogTab')return tabCatalog.open(m);
  if(m.type==='inspectCatalogTab')return tabCatalog.inspect(m);
