@@ -255,7 +255,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
    if(s==='ESPERANDO BOTÓN ENVIAR')return 'WAIT_SEND';if(s==='ESPERANDO CONTROL DE CIERRE'||s==='ESPERANDO MARCADOR O CIERRE'||s==='OBSERVACIÓN NO CONFIRMADA; COMPROBÁ CONEXIÓN')return 'PENDING';
    if(r.active===true)return 'ACTIVE';
    if(/NO REGISTRAD|ACCESO REVOCADO|DESTINO CAMBIÓ|SIN CONEXIÓN|SUSPENSIÓN|NO SE PUDO REGISTRAR|DOCUMENTO NO RESPONDE/.test(s))return 'CONNECTION';
-   if(/PENDIENTE|INCIERTA|CONCILI/.test(s))return 'PENDING';
+   if(s==='ENTREGA CONCILIADA')return 'SAVED';if(/PENDIENTE|INCIERTA|CONCILI/.test(s))return 'PENDING';
    if(/INVÁLID|NO AUTORIZADO|FALTA MARCADOR|NO ADMITID/.test(s))return 'INVALID';
    if(/OPERACIÓN EN CURSO|YA HAY UN PILOTO/.test(s))return 'BUSY';
    if(/PAUSAD/.test(s))return 'PAUSED';

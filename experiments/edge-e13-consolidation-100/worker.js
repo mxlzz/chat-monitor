@@ -617,6 +617,31 @@ async function registerTarget(m){
  const next={...targets,[m.alias]:entry};for(const [a] of stale)delete next[a];for(const [a,t] of Object.entries(targets))if(a!==m.alias&&t.chat===entry.chat&&!Object.hasOwn(prefs,a)&&existing?.chat===entry.chat)delete next[a];await chrome.storage.session.set({[targetKey]:next});return {status:'REGISTRADA',alias:m.alias};});
  }catch(e){return err(e?.message==='DOCUMENT_TIMEOUT'?'EL DOCUMENTO NO RESPONDE; POSIBLE SUSPENSIÓN REAL DEL NAVEGADOR':'NO SE PUDO REGISTRAR: VERIFICÁ EL ACCESO DE LA EXTENSIÓN A ESTE CHAT');}finally{locks.delete(tab.id);}
 }
+// Explicit recovery of historical local records after a positive navigation away.
+// No injection into a different chat, no automatic inference of delivery.
+async function reconcileDeparted(m){
+ if(m.explicit!==true||m.humanVerified!==true)return err('CONCILIACIÓN NO CONFIRMADA');
+ return indexTxn(async()=>{
+  const data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias];if(!Object.hasOwn(prefs,m.alias)||v.chat!==m.chat||affected(data[handoffKey],m.alias,m.chat))return err('DESTINO CAMBIÓ');
+  if(authority.busy(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('PAUSÁ LA SESIÓN ANTES DE CONCILIAR');
+  const pending=d=>(d[indexKey]||[]).filter(i=>i.mode==='send').map(i=>({id:i.id,j:d[jobKey(i.id)],r:d[reportKey(i.id)]})).filter(x=>x.j?.chat===m.chat&&(!x.r||x.r.active||uncertain.includes(x.r.delivery)));
+  const jobs=pending(data);if(!jobs.length)return err('SIN ENTREGA PENDIENTE');
+  const ids=[...new Set(jobs.map(x=>x.j.tabId))];if(ids.some(id=>!Number.isInteger(id)||locks.has(id)))return err('OPERACIÓN EN CURSO; REVISÁ EL CHAT ORIGINAL');
+  ids.forEach(id=>locks.add(id));
+  try{
+   // An inaccessible, suspended or unresponsive document is not proof of departure.
+   // Require a positively identified different conversation in that same tab.
+   for(const id of ids){let tab;try{tab=await chrome.tabs.get(id);}catch{return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}
+    const route=CMF4.route(tab.url);if(!route||route.chat===m.chat||tab.discarded===true||tab.pendingUrl&&CMF4.route(tab.pendingUrl)?.chat!==route.chat)return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');
+   }
+   const latest=await db.get(null);if(JSON.stringify(pending(latest))!==JSON.stringify(jobs)||authority.busy(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('EL INFORME CAMBIÓ; REVISÁ Y VOLVÉ A CONCILIAR');
+   const write={};for(const {id,r} of jobs){write['cm046-cancel-'+id]=true;write[reportKey(id)]={...(r||{}),active:false,delivery:'RECONCILED',status:'REVISADA MANUALMENTE'};}
+   await db.set(write);
+   // Preserve tab latch of successor; historical latch is already non-pending.
+   return err('ENTREGA CONCILIADA');
+  }finally{ids.forEach(id=>locks.delete(id));}
+ });
+}
 async function reconcileTarget(m,t,tab){
  if(m.humanVerified!==true||locks.has(tab.id))return err('CONCILIACIÓN NO CONFIRMADA');
  locks.add(tab.id);
@@ -756,7 +781,7 @@ async function dispatch(m,pilot=null,reviewProof=null){
   const targets=await aliases(),prefs=await get(prefsKey)||{};registered=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
   if(registered&&registered.chat!==m.chat)return err('DESTINO CAMBIÓ');
   if(!Object.hasOwn(prefs,m.alias)||prefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ');
-  const tab=await verifyTarget(registered,!pilot);if(!tab)return err('DESTINO CAMBIÓ O NO REGISTRADO');
+  const tab=await verifyTarget(registered,!pilot);if(!tab)return m.type==='reconcileTarget'?reconcileDeparted(m):err('DESTINO CAMBIÓ O NO REGISTRADO');
   if(m.type==='reconcileTarget')return reconcileTarget(m,registered,tab);
   if(m.type==='sendTarget'&&(m.explicit!==true||typeof m.text!=='string'||!m.text.trim()))return err('ORDEN NO AUTORIZADA O TEXTO VACÍO');
   if(m.type==='observeTarget'&&m.explicit!==true)return err('OBSERVACIÓN NO AUTORIZADA');
