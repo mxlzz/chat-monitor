@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC3.STABILIZATION.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC4.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -279,7 +279,8 @@
     "H0.12.E13.100.RC3.PIP_FIXTURE",
     "H0.12.E13.100.RC3.CI",
     "H0.12.E13.100.RC3.PACKAGE",
-    "H0.12.E13.100.RC3.STABILIZATION"
+    "H0.12.E13.100.RC3.STABILIZATION",
+    "H0.12.E13.100.RC4.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -361,7 +362,9 @@
     "evidence/H0.12-e13-f11-panel-shortcut.md",
     "evidence/H0.12-e13-f12-project-handoff.md",
     "audits/A-E13-100-rc3-candidate.md",
-    "candidates/Chat-Monitor-1.0.0-rc3.zip"
+    "candidates/Chat-Monitor-1.0.0-rc3.zip",
+    "audits/A-E13-100-rc4-package.md",
+    "candidates/Chat-Monitor-1.0.0-rc4.zip"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -382,7 +385,8 @@
     "audits/A-E13-100-quick-reply-audio-proposal.md",
     "audits/A-E13-100-rc2-regression-quick-review.md",
     "audits/A-E13-100-rc3-candidate.md",
-    "audits/A-E13-100-rc3-stabilization.md"
+    "audits/A-E13-100-rc3-stabilization.md",
+    "audits/A-E13-100-rc4-package.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -413,13 +417,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC3.STABILIZATION.ACCEPTANCE",
-    "description": "Presentar resultado acumulado y solicitar decisión del titular sobre levantar congelación de empaquetado para una candidata de estabilización aislada; no probar integración real sin autorización aplicable.",
-    "expected_evidence": "audits/A-E13-100-rc3-stabilization.md",
-    "acceptance": "CI exacta positiva y revisión de ciclo de recuperación. No declarar reparación de entorno real sin evidencia ni empaquetar sin instrucción posterior."
+    "task": "H0.12.E13.100.RC4.ACCEPTANCE",
+    "description": "Aceptación aislada del titular de RC4: verificar instalación/UI y recuperación sobre datos de prueba. Cualquier prueba real requiere autorización aplicable y chat de prueba designado. Informar fallo reproducible mediante diagnóstico saneado, sin datos privados.",
+    "expected_evidence": "audits/A-E13-100-rc4-package.md",
+    "acceptance": "Paquete verificado y CI positiva; aceptación operativa separada, no promover estable sin evidencia. No incorporar nuevas funciones."
   },
-  "last_confirmed_base": "a1e6a78317529728f8d6cb2fc53b5e32aaf07ee1",
-  "last_change": "Campaña agrupada de carreras y recuperación: CI 48641605612: completed / success; job 149492367465; 43 catalog assertions passed; 16 authority assertions passed; 636 assertions passed; 108 consolidation as; sin paquete.",
+  "last_confirmed_base": "84ea5d503b790bb495f438b5c441099196a9f755",
+  "last_change": "RC4 empaquetada con CI exacta positiva; sin funcionalidades nuevas. Aceptación operativa pendiente.",
   "updated_at": "2026-12-10",
   "parallel_tracks": {
     "F1": {
@@ -518,9 +522,9 @@
     },
     "CONSOLIDATION": {
       "status": "waiting",
-      "scope": "Estabilización correctiva; sin funciones ni paquete. Cierre sintético; aceptación operativa pendiente.",
-      "next": "H0.12.E13.100.RC3.STABILIZATION.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc3-stabilization.md"
+      "scope": "RC4 candidata de estabilización aislada; aceptación operativa pendiente.",
+      "next": "H0.12.E13.100.RC4.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc4-package.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
