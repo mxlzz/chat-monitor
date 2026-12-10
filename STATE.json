@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC3.STABILIZATION",
+  "task": "H0.12.E13.100.RC3.STABILIZATION.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -278,7 +278,8 @@
     "H0.12.E13.100.RC2.QUICK_REVIEW_VALIDATION",
     "H0.12.E13.100.RC3.PIP_FIXTURE",
     "H0.12.E13.100.RC3.CI",
-    "H0.12.E13.100.RC3.PACKAGE"
+    "H0.12.E13.100.RC3.PACKAGE",
+    "H0.12.E13.100.RC3.STABILIZATION"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -412,13 +413,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC3.STABILIZATION",
-    "description": "Verificar CI 48640300329 y corregir si falla; contrastar carreras de persistencia/eventos tardíos, recuperación de observadores huérfanos y auditoría de ciclo completo en fixtures propias. No empaquetar ni ampliar integración real.",
+    "task": "H0.12.E13.100.RC3.STABILIZATION.ACCEPTANCE",
+    "description": "Presentar resultado acumulado y solicitar decisión del titular sobre levantar congelación de empaquetado para una candidata de estabilización aislada; no probar integración real sin autorización aplicable.",
     "expected_evidence": "audits/A-E13-100-rc3-stabilization.md",
-    "acceptance": "CI exacta positiva, stop no prepara continuación, informe final espera persistencia, rechazo de ruta conserva incertidumbre, cobertura de recuperación y cierre auditada; no afirmar reparación real sin evidencia."
+    "acceptance": "CI exacta positiva y revisión de ciclo de recuperación. No declarar reparación de entorno real sin evidencia ni empaquetar sin instrucción posterior."
   },
-  "last_confirmed_base": "474c48c31543abd1fb1204d0a7ab2d2ecab5a38f",
-  "last_change": "Auditoría del motor: correcciones de detención, persistencia terminal y rechazo de ruta; CI 48640300329: completed / success; job 149487728217; 43 catalog assertions passed; 16 authority assertions passed; 614 assertions passed; 108 consolidation assertions; new chars ; sin paquete.",
+  "last_confirmed_base": "a1e6a78317529728f8d6cb2fc53b5e32aaf07ee1",
+  "last_change": "Campaña agrupada de carreras y recuperación: CI 48641605612: completed / success; job 149492367465; 43 catalog assertions passed; 16 authority assertions passed; 636 assertions passed; 108 consolidation as; sin paquete.",
   "updated_at": "2026-12-10",
   "parallel_tracks": {
     "F1": {
@@ -516,9 +517,9 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "Estabilización motor y recuperación; no paquete ni funciones nuevas.",
-      "next": "H0.12.E13.100.RC3.STABILIZATION",
+      "status": "waiting",
+      "scope": "Estabilización correctiva; sin funciones ni paquete. Cierre sintético; aceptación operativa pendiente.",
+      "next": "H0.12.E13.100.RC3.STABILIZATION.ACCEPTANCE",
       "evidence": "audits/A-E13-100-rc3-stabilization.md"
     },
     "PASSIVE_AUDIO": {
