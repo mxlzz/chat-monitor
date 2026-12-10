@@ -413,12 +413,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.RC3.STABILIZATION",
-    "description": "Verificar CI 48633131615; corregir regresiones; cubrir recuperación tras cambio de chat, observación huérfana y razones precisas en fixtures propias, evaluar causas de espera de generación sin ampliar integración real. Empaquetar solo tras pruebas positivas y auditoría.",
+    "description": "Verificar CI 48635852461 exacta y 48635650328, corregir regresiones, auditar pruebas de espera previa/cierre y recuperación del ciclo completo en fixtures propias; no cambiar integración real sin autorización aplicable ni empaquetar hasta concluir auditoría y recuperación.",
     "expected_evidence": "audits/A-E13-100-rc3-stabilization.md",
-    "acceptance": "Pruebas reproducibles de recuperación exacta, no envío/duplicación al reconectar, conciliación por chat/documento, estado sin falso vivo, razones diagnósticas saneadas; no declarar reparación de entorno real sin evidencia."
+    "acceptance": "CI final positiva, relevo con documento nuevo y revisión explícita sin duplicación, bloqueo ante SPA/transportes inciertos, estados diagnósticos precisos, auditoría de brechas de cierre y recuperación. No afirmar solución real sin evidencia."
   },
-  "last_confirmed_base": "43615f956159c23452a313d95726e8bda761cb97",
-  "last_change": "Aceptación RC3 negativa; primer corte de recuperación local y diagnóstico específico, CI pendiente. Congeladas nuevas funciones.",
+  "last_confirmed_base": "dea2a985dc13e17e4197c85867420c9f8d20f0a5",
+  "last_change": "CI de recuperación inicial positiva; conciliación histórica y prueba de identidad documental implementadas, CI final pendiente. No empaquetar.",
   "updated_at": "2026-12-10",
   "parallel_tracks": {
     "F1": {
@@ -517,7 +517,7 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Estabilización correctiva de RC3; no release nuevo ni aceptación. CI pendiente.",
+      "scope": "Estabilización correctiva agrupada; no nuevas funciones ni paquete; CI final y auditoría de recuperación pendientes.",
       "next": "H0.12.E13.100.RC3.STABILIZATION",
       "evidence": "audits/A-E13-100-rc3-stabilization.md"
     },
