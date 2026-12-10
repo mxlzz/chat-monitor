@@ -238,7 +238,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
 
  // Local technical log; never serialize arbitrary input, text, URLs, or errors.
  const diagnostic=(()=>{
-  const actions=['uiStart','uiBlocked','uiCancel','uiError','pilotStart','resumeDestination','sendTarget','saveTarget','reconnectTarget','reconnectAll','registerTarget','pilotPause','pilotPauseAll','pilotDue','pilotCaptured','pilotEnded','sessionStopped','reconcileTarget','updateDestination'];
+  const actions=['uiStart','uiBlocked','uiCancel','uiError','pilotStart','resumeDestination','sendTarget','saveTarget','reconnectTarget','reconnectAll','registerTarget','pilotPause','pilotPauseAll','pilotDue','pilotCaptured','pilotEnded','sessionStopped','reconcileTarget','updateDestination','reportTransition'];
   const codes=['REQUEST','BLOCKED_CONNECTION','BLOCKED_PENDING','CANCELED','EXCEPTION','ACTIVE','NOT_SENT','UNCERTAIN','MARKER_RECEIVED','WAIT_GENERATION','WAIT_SEND','WAITING_ESCALATED','CONNECTION','PENDING','INVALID','BUSY','REJECTED','ACCEPTED','PAUSED','SAVED','UNKNOWN'];
   const stateSet=['READY','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED','INTERVENCION','CONTINUAR','FINALIZADO'];
   const deliverySet=['RESERVED','ATTEMPTED','UNCERTAIN','GENERATION_OBSERVED','MARKER_RECEIVED','NOT_SENT','RECONCILED','MANUAL'];
@@ -252,7 +252,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
    if(r.delivery==='NOT_SENT'||s==='NO ENVIADO')return 'NOT_SENT';
    if(r.delivery==='MARKER_RECEIVED')return 'MARKER_RECEIVED';
    if(s==='ESPERANDO FIN DE GENERACIÓN')return 'WAIT_GENERATION';
-   if(s==='ESPERANDO BOTÓN ENVIAR')return 'WAIT_SEND';
+   if(s==='ESPERANDO BOTÓN ENVIAR')return 'WAIT_SEND';if(s==='ESPERANDO CONTROL DE CIERRE'||s==='ESPERANDO MARCADOR O CIERRE'||s==='OBSERVACIÓN NO CONFIRMADA; COMPROBÁ CONEXIÓN')return 'PENDING';
    if(r.active===true)return 'ACTIVE';
    if(/NO REGISTRAD|ACCESO REVOCADO|DESTINO CAMBIÓ|SIN CONEXIÓN|SUSPENSIÓN|NO SE PUDO REGISTRAR|DOCUMENTO NO RESPONDE/.test(s))return 'CONNECTION';
    if(/PENDIENTE|INCIERTA|CONCILI/.test(s))return 'PENDING';
@@ -275,7 +275,8 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
    const counts={};for(const e of safe)counts[e.code]=(counts[e.code]||0)+1;
    return {format:'chat-monitor-diagnostic',version:1,extensionVersion:typeof version==='string'&&/^\d+(?:\.\d+){1,3}$/.test(version)?version:'unknown',browser:typeof browser==='string'&&/^(Edge|Chrome) \d{1,4}$/.test(browser)?browser:'unknown',hours,failures,capacity:max,dropped:Number.isSafeInteger(old?.dropped)&&old.dropped>=0?old.dropped:0,writeFailures:Number.isSafeInteger(writeFailures)&&writeFailures>=0?writeFailures:0,counts,events:safe};
   }
-  return {tracked,result,event,append,exportLog};
+  function transition(before,after){if(!after||before&&['status','active','delivery','state'].every(k=>before[k]===after[k]))return null;const code=result(after);return ['WAIT_SEND','WAIT_GENERATION','PENDING','NOT_SENT','UNCERTAIN','MARKER_RECEIVED','REJECTED','CONNECTION'].includes(code)?code:null;}
+  return {tracked,result,event,append,exportLog,transition};
  })();
  function floatingPrefs(value){const v=value&&typeof value==='object'?value:{};return {counts:v.counts===true,chats:v.chats!==false,states:v.states!==false,details:v.details===true,actions:v.actions===true,filter:['all','running','attention'].includes(v.filter)?v.filter:'all'};}
  return {floatingPrefs,diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};

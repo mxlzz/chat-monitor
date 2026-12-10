@@ -19,7 +19,12 @@ async function inject(tab,job,action,args=job){
 }
 async function currentJob(id){const j=await get(tabKey(id));return j?await get(jobKey(j)):null;}
 async function archive(j,r){if(!j)return;await db.set({[reportKey(j.id)]:CMF4.compactReport(r)});}
-async function status(tab,j){if(!j)return err('SIN PRUEBA');const saved=await get(reportKey(j.id));if(!saved?.active)return saved||err('SIN RESULTADO');try{const r=await inject(tab,j,'read');if(r.status!=='SIN OBSERVACIÓN VIVA'){const c=CMF4.route(tab.url);if(!j.chat&&c?.chat&&r.trace?.some(e=>e.event==='CHAT NUEVO ASOCIADO')){j.chat=c.chat;await db.set({[jobKey(j.id)]:j});}return r;}}catch{}return {...saved,active:false,archived:true,status:'OBSERVACIÓN INTERRUMPIDA; INFORME GUARDADO',delivery:uncertain.includes(saved.delivery)?'UNCERTAIN':saved.delivery};}
+async function status(tab,j){
+ if(!j)return err('SIN PRUEBA');const saved=await get(reportKey(j.id));if(!saved?.active)return saved||err('SIN RESULTADO');
+ try{const r=await boundedProbe(inject(tab,j,'read'));if(r.status!=='SIN OBSERVACIÓN VIVA'){const c=CMF4.route(tab.url);if(!j.chat&&c?.chat&&r.trace?.some(e=>e.event==='CHAT NUEVO ASOCIADO')){j.chat=c.chat;await db.set({[jobKey(j.id)]:j});}return r;}
+  return {...saved,active:false,archived:true,status:'OBSERVACIÓN INTERRUMPIDA; INFORME GUARDADO',delivery:uncertain.includes(saved.delivery)?'UNCERTAIN':saved.delivery};
+ }catch{return {...saved,active:true,storedActive:true,liveUnknown:true,status:'OBSERVACIÓN NO CONFIRMADA; COMPROBÁ CONEXIÓN',maySend:false};}
+}
 
 const targetKey='cmF4Targets';
 const uncertain=['RESERVED','ATTEMPTED','UNCERTAIN','GENERATION_OBSERVED'];
@@ -427,7 +432,10 @@ function refreshBadge(){
 }
 chrome.storage.onChanged?.addListener((changes,area)=>{
  if(!['local','session'].includes(area))return;
- if(area==='local'&&Object.entries(changes).some(([k,v])=>k.startsWith('cm046-report-')&&v.newValue?.active===false&&v.oldValue?.active!==false))scheduleHistoryRetention();
+ if(area==='local'){
+  for(const [k,v] of Object.entries(changes)){if(!k.startsWith('cm046-report-'))continue;const code=CMF4.diagnostic.transition(v.oldValue,v.newValue);if(code)get(jobKey(k.slice('cm046-report-'.length))).then(j=>{if(j?.chat)recordDiagnostic('reportTransition',code,j.chat,undefined,v.newValue);}).catch(()=>{});}
+  if(Object.entries(changes).some(([k,v])=>k.startsWith('cm046-report-')&&v.newValue?.active===false&&v.oldValue?.active!==false))scheduleHistoryRetention();
+ }
  if(Object.keys(changes).some(k=>k===prefsKey||k===alertsReadKey||k===inboxKey||k===notificationModeKey||k.startsWith('cmF7Pilot-')||k.startsWith('cmF7Session-')||k.startsWith('cmF6PilotCancel-')||k.startsWith('cm046-report-')))refreshBadge();
 });
 chrome.runtime.onStartup?.addListener(()=>{refreshBadge();scheduleHistoryRetention();});
@@ -612,11 +620,14 @@ async function registerTarget(m){
 async function reconcileTarget(m,t,tab){
  if(m.humanVerified!==true||locks.has(tab.id))return err('CONCILIACIÓN NO CONFIRMADA');
  locks.add(tab.id);
- try{const ts=await aliases(),current=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!current||current.chat!==t.chat||current.tabId!==t.tabId||current.documentId!==t.documentId)return err('DESTINO CAMBIÓ');const j=await currentJob(tab.id);const r=j?.chat===t.chat&&j.documentId===t.documentId?await status(tab,j):null;if(r?.active)return err('OBSERVACIÓN ACTIVA EN ESTE CHAT; DETENELA ANTES DE CONCILIAR');
+ try{const ts=await aliases(),current=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!current||current.chat!==t.chat||current.tabId!==t.tabId||current.documentId!==t.documentId)return err('DESTINO CAMBIÓ');const j=await currentJob(tab.id);const r=j?.chat===t.chat&&j.documentId===t.documentId?await status(tab,j):null;
+ // The confirmation covers stopping the monitor, not stopping generation or asserting delivery.
+ // A failed read is not evidence that the observer disappeared.
+ if(r?.active&&j.mode!=='send'){try{const stopped=await boundedProbe(inject(tab,j,'stop'));if(stopped.active)return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
  const idx=await get(indexKey)||[];for(const item of idx){if(item.mode!=='send')continue;const prior=await get(jobKey(item.id));if(prior?.chat!==t.chat)continue;const saved=await get(reportKey(item.id));if(!saved||saved.active||uncertain.includes(saved.delivery)){
  // A stale document is not proof of delivery. Only a new explicit human verification clears uncertainty.
  await db.set({['cm046-cancel-'+item.id]:true});
- if(prior.documentId===t.documentId){try{const out=await inject(tab,prior,'stop');if(out.active)return err('OBSERVACIÓN ACTIVA');}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
+ if(prior.tabId===t.tabId&&prior.documentId===t.documentId){try{const out=await boundedProbe(inject(tab,prior,'stop'));if(out.active)return err('OBSERVACIÓN ACTIVA');}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
  await db.set({[reportKey(item.id)]:{...(await get(reportKey(item.id))||saved||{}),active:false,delivery:'RECONCILED',status:'REVISADA MANUALMENTE'}});
  }}
  const latch=await get('cm046-latch-'+tab.id),lj=latch?await get(jobKey(latch)):null;if(lj?.chat===t.chat)await db.remove('cm046-latch-'+tab.id);return err('ENTREGA CONCILIADA');
@@ -764,7 +775,7 @@ async function dispatch(m,pilot=null,reviewProof=null){
   if(!current||current.chat!==registered.chat||current.tabId!==registered.tabId||current.documentId!==registered.documentId||!CMF4.sameChat(current.url,registered.url))return err('DESTINO CAMBIÓ O NO REGISTRADO');
   let j=await currentJob(tab.id);if(j&&(j.chat!==registered.chat||j.documentId!==registered.documentId))j=null;let r=j?await status(tab,j):null;
   if(m.type==='status')return {job:j,report:r?(r.active?r:{...r,archived:true}):err('SIN PRUEBA')};
-  if(m.type==='stop'){if(!j)return err('SIN PRUEBA');if(!r?.active)return r;const out=await inject(tab,j,'stop');return out;}
+  if(m.type==='stop'){if(!j)return err('SIN PRUEBA');if(!r?.active)return r;try{return await boundedProbe(inject(tab,j,'stop'));}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
   if(!['send','observe'].includes(m.type)||!CMF4.states.includes(m.expected))return err('ACCIÓN NO ADMITIDA');
   if(r?.active){if(m.type==='send')return err('HAY UNA OBSERVACIÓN ACTIVA; DETENELA O ESPERÁ SU RESULTADO');try{r=await inject(tab,j,'stop');if(r.active)return err('NO SE PUDO REEMPLAZAR LA OBSERVACIÓN');}catch{return err('NO SE PUDO DETENER LA OBSERVACIÓN ANTERIOR');}}
   if(j&&uncertain.includes(r?.delivery)){if(m.type==='send')return err('ENTREGA ANTERIOR INCIERTA; REVISÁ EL CHAT Y PULSÁ CONCILIAR');}
@@ -821,8 +832,8 @@ function pilotProjection(p,enabled,canceled,stored,alias){const ended=enabled?en
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));
- try{const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);if(tab)await inject(tab,{id:p.job,documentId:p.documentId},'pilotStop',{token:p.token});}catch{}
- return {status:'PILOTO PAUSADO; REVISÁ SI HABÍA UN ENVÍO EN CURSO',active:false,attempt:p.attempt,alias:p.alias,chat};
+ let confirmed=false;try{const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);if(tab){const out=await boundedProbe(inject(tab,{id:p.job,documentId:p.documentId},'pilotStop',{token:p.token}));confirmed=out?.active===false;}}catch{}
+ return {status:confirmed?'PILOTO PAUSADO; REVISÁ SI HABÍA UN ENVÍO EN CURSO':'AUTORIZACIÓN DE ENVÍO REVOCADA; DETENCIÓN DEL MONITOR NO CONFIRMADA',active:false,attempt:p.attempt,alias:p.alias,chat};
 }
 async function pausePilot(m){
  if(m.explicit!==true||!validChat(m.chat))return err('PAUSA NO CONFIRMADA');
@@ -923,7 +934,7 @@ async function pilotEvent(m,s){
 }
 
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
- if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{if(out?.accepted===true)recordDiagnostic(m.type,'ACCEPTED',chat,Math.max(0,Date.now()-started),{reason:m.reason});reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
+ if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type)&&s.tab&&s.frameId===0&&s.documentId){const chat=CMF4.route(s.url)?.chat,started=Date.now();pilotTxn(chat,()=>pilotEvent(m,s)).then(out=>{recordDiagnostic(m.type,out?.accepted===true?'ACCEPTED':out?.pending?'PENDING':'REJECTED',chat,Math.max(0,Date.now()-started),{reason:m.reason});reply(out);},()=>{recordDiagnostic(m.type,'EXCEPTION',chat,Math.max(0,Date.now()-started));reply({accepted:false});});return true;}
  const reviewToken=quickReviewToken(s.url);if(reviewToken){if(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id)return false;reviewDispatch(reviewToken,m).then(reply,()=>reply(err('NO SE PUDO REVISAR LA INTERVENCIÓN')));return true;}
  if(![chrome.runtime.getURL('popup.html'),chrome.runtime.getURL('monitor.html'),chrome.runtime.getURL('monitor.html')+'?panel=1',chrome.runtime.getURL('monitor.html')+'?side=1'].includes(s.url)||(s.id&&chrome.runtime.id&&s.id!==chrome.runtime.id))return false;
  if(['pilotDue','pilotEnded','pilotCaptured'].includes(m?.type))return false;
