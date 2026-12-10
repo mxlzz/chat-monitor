@@ -419,12 +419,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.RC4.START_INCIDENT",
-    "description": "Titular aporta diagnóstico técnico reciente tras intento fallido de inicio (todos los eventos, no solo fallos), y estado visible si no registra evento; analizar ruta exacta, sin datos privados en repo. Verificar versión instalada.",
+    "description": "Obtener captura del panel de la extensión (estado, botón y motivo visible), y error de consola del propio panel si existe. No pedir un nuevo export vacío ni repetir envío. Identificar causa antes de nueva candidata.",
     "expected_evidence": "audits/A-E13-100-rc4-start-incident.md",
-    "acceptance": "Identificar causa de fallo con evidencia; regresión reproducible y CI positiva antes de otra candidata. No declarar caso resuelto por cambios de feedback."
+    "acceptance": "Intento pre-render trazable, excepción visible y bloqueo liberado en fixture; identificar causa de incidencia real antes de declarar resuelta."
   },
-  "last_confirmed_base": "445297eebb77ab71a440dc532a1c26edddb5657e",
-  "last_change": "RC4 aceptación de inicio negativa; corrección de feedback CI positiva; diagnóstico actual pendiente.",
+  "last_confirmed_base": "09871ae24045ded0c2fcd8a3a0558d3eaea59a3e",
+  "last_change": "Ausencia de evento en informe comunicada; trazabilidad pre-render y prueba de excepción; CI 48645371468: completed / success; 43 catalog assertions passed; 16 authority assertions passed; 636 assertions passed; 108 cons",
   "updated_at": "2026-12-10",
   "parallel_tracks": {
     "F1": {
@@ -523,7 +523,7 @@
     },
     "CONSOLIDATION": {
       "status": "waiting",
-      "scope": "RC4 incidente de inicio, evidencia actual pendiente; no empaquetar correcciones hasta diagnóstico.",
+      "scope": "Incidente RC4 sin evento; diagnóstico de interfaz, no nueva funcionalidad ni paquete.",
       "next": "H0.12.E13.100.RC4.START_INCIDENT",
       "evidence": "audits/A-E13-100-rc4-start-incident.md"
     },
