@@ -92,6 +92,7 @@ async function verify(profiles,engine,worker,previousWorker){
    let r;if(action==="start"){starts.push({tab:t.id,job:j.id,doc:t.doc,text:j.mode==="send"?CMF4.prompt(j):null});ok(local["cm046-report-"+j.id].delivery===(j.mode==="send"?"RESERVED":"MANUAL"),"durable reservation before injection");r={status:"OBSERVANDO",active:true,delivery:j.mode==="send"?"GENERATION_OBSERVED":"MANUAL",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
    else if(action==="read"){if(t.readFailure)throw Error("synthetic read failure");r=t.readWrongRoute?{status:"DESTINO NO ADMITIDO",active:false}:running.get(j.id)||{status:"SIN OBSERVACIÓN VIVA",active:false};}
    else if(action==='pilotRead')r={valid:true,due:true,report:clone(running.get(j.id))};
+   else if(action==="pilotStop")r={active:false,status:"PILOTO DETENIDO"};
    else if(action==="stop"){if(t.stopFailure)throw Error("synthetic stop failure");r={...(running.get(j.id)||{}),active:false,status:"DETENIDA POR USUARIO",delivery:"UNCERTAIN",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
    else throw Error("unexpected action");
    return [{documentId:t.doc,frameId:0,result:clone(r)}];
@@ -516,6 +517,19 @@ async function verify(profiles,engine,worker,previousWorker){
  ok((await dispatch(confirm)).status==='ENTREGA CONCILIADA'&&local['cm046-report-'+order.job.id].delivery==='RECONCILED'&&starts.length===before,'explicit historical reconciliation no send into successor');
  ok((await dispatch(update)).status.startsWith('CHAT ACTUALIZADO')&&local.cmF4Preferences[chat].chat===next&&starts.length===before,'same tab handoff after recovery succeeds without send');
  const newOrder=await send(chat,'Synthetic new chat',{chat:next});ok(newOrder.job?.chat===next&&starts.length===before+1,'new explicit order only after recovered handoff');ok(local['cm046-report-'+order.job.id].delivery==='RECONCILED','old report retained');
+ }
+ {
+ const chat='ORPHANPILOT',tab=995;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'D995',active:true});ok((await reg(chat,tab)).status==='REGISTRADA','orphan pilot registration');
+ const order={type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:2}},first=await dispatch(order),before=starts.length;ok(first.report.active,'orphan pilot seed');
+ const p=local['cmF7Pilot-'+chat],sender={url:tabs.get(tab).url,tab:{id:tab},frameId:0,documentId:'D995'},msg=m=>new Promise(resolve=>{if(!listener(m,sender,resolve))resolve({accepted:false});});
+ ok(!(await msg({type:'pilotCaptured',token:p.token,job:p.job})).accepted&&local['cmF7Pilot-'+chat].stage==='GENERATION','premature capture cannot declare countdown');
+ tabs.get(tab).readFailure=true;ok((await status(chat)).report.liveUnknown&&(await dispatch({type:'pilotStatus',chat})).active,'temporary read failure does not revoke valid local authority');delete tabs.get(tab).readFailure;
+ running.delete(first.job.id);ok((await status(chat)).report.archived&&!(await dispatch({type:'pilotStatus',chat})).active&&local['cmF6PilotCancel-'+p.token]===true,'confirmed missing observer revokes orphan pilot');
+ ok(local['cm046-report-'+first.job.id].active&&!(await dispatch(order)).job&&starts.length===before,'orphan recovery retains uncertain delivery');
+ ok(!(await msg({type:'pilotCaptured',token:p.token,job:p.job})).accepted&&!(await msg({type:'pilotEnded',token:p.token,job:p.job,reason:'LIMIT'})).accepted,'late events cannot restore orphan authority');
+ ok((await dispatch({type:'reconcileTarget',alias:chat,chat,explicit:true,humanVerified:true})).status==='ENTREGA CONCILIADA','orphan reconciles explicitly');
+ const next=await dispatch(order);ok(next.job&&starts.length===before+1&&local['cmF7Pilot-'+chat].token!==p.token,'explicit fresh start after orphan recovery');
+ ok(!(await msg({type:'pilotEnded',token:p.token,job:p.job,reason:'LIMIT'})).accepted&&(await dispatch({type:'pilotStatus',chat})).active,'old event cannot stop new session');
  }
  const oldDefault=(await dispatch({type:'getDefaults'}));ok(oldDefault.message==='Continuá','initial defaults');ok((await dispatch({type:'saveDefaults',message:'x',auto:{delayMs:20,limit:4}})).status.includes('INVÁLIDOS'),'defaults explicit');ok((await dispatch({type:'saveDefaults',explicit:true,message:'  Siguiente  ',auto:{delayMs:20,limit:4}})).status.includes('GUARDADOS'),'save defaults exact');tabs.set(99,{id:99,url:'https://fixture.invalid/c/NEWDEF',doc:'D99',active:true});ok((await reg('NEWDEF',99)).status==='REGISTRADA'&&local.cmF4Preferences.NEWDEF.message==='  Siguiente  '&&local.cmF4Preferences.NEWDEF.auto.limit===4,'defaults apply only new chat');ok(local.cmF4Preferences.SAVE.message==='Next session','existing settings intact');ok(CMF4.presentation({session:{active:true,temporaryWait:true,waitStreak:1,status:'ESPERA DE 60 S',estimatedDueAt:2000}},3000).detail.includes('comprobación pendiente'),'countdown display not authority');
  {

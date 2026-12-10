@@ -801,7 +801,12 @@ async function dispatch(m,pilot=null,reviewProof=null){
   if(!Object.hasOwn(currentPrefs,m.alias)||currentPrefs[m.alias].chat!==m.chat)return err('DESTINO CAMBIÓ O NO REGISTRADO');
   if(!current||current.chat!==registered.chat||current.tabId!==registered.tabId||current.documentId!==registered.documentId||!CMF4.sameChat(current.url,registered.url))return err('DESTINO CAMBIÓ O NO REGISTRADO');
   let j=await currentJob(tab.id);if(j&&(j.chat!==registered.chat||j.documentId!==registered.documentId))j=null;let r=j?await status(tab,j):null;
-  if(m.type==='status')return {job:j,report:r?(r.active?r:{...r,archived:true}):err('SIN PRUEBA')};
+  if(m.type==='status'){
+   if(j&&r?.archived===true&&r.status==='OBSERVACIÓN INTERRUMPIDA; INFORME GUARDADO'){
+    const p=await currentPilot(j.chat);if(p?.active&&p.job===j.id&&bindMatches(p,registered)&&await enabledPilot(p))await pausePilot({explicit:true,chat:j.chat,token:p.token});
+   }
+   return {job:j,report:r?(r.active?r:{...r,archived:true}):err('SIN PRUEBA')};
+  }
   if(m.type==='stop'){if(!j)return err('SIN PRUEBA');if(!r?.active)return r;try{return await boundedProbe(inject(tab,j,'stop'));}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
   if(!['send','observe'].includes(m.type)||!CMF4.states.includes(m.expected))return err('ACCIÓN NO ADMITIDA');
   if(r?.active){if(m.type==='send')return err('HAY UNA OBSERVACIÓN ACTIVA; DETENELA O ESPERÁ SU RESULTADO');try{r=await inject(tab,j,'stop');if(r.active)return err('NO SE PUDO REEMPLAZAR LA OBSERVACIÓN');}catch{return err('NO SE PUDO DETENER LA OBSERVACIÓN ANTERIOR');}}
@@ -854,8 +859,8 @@ function endedReportFrom(p,r){
 async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};
  const enabled=await enabledPilot(p),stored=p.job?await get(reportKey(p.job)):null,canceled=p.active&&await get(cancelKey(p.token));return pilotProjection(p,enabled,canceled,stored,await aliasFor(p.chat)||p.alias);}
 function pilotSnapshotView(chat,alias,data,session){const p=data[pilotKey(chat)];if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const s=session[pilotSession(chat)],canceled=p.active&&data[cancelKey(p.token)],enabled=!!p.active&&!authority.blocked(chat)&&CMSessionAuthority.leaseMatches(p,s)&&!canceled;return pilotProjection(p,enabled,canceled,p.job?data[reportKey(p.job)]:null,alias);}
-function pilotProjection(p,enabled,canceled,stored,alias){const ended=enabled?endedReportFrom(p,stored):null,policy=CMF4.nextPolicy(p,stored?.state),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE','ESPERANDO FIN DE GENERACIÓN','ESPERANDO BOTÓN ENVIAR'].includes(stored.status)?stored.status:null;
- return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(Number.isFinite(p.connectionPendingSince)?'RECUPERANDO CONEXIÓN':p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,connectionPendingSince:enabled?p.connectionPendingSince??null:null,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&p.stage==='COUNTDOWN'&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias,reason:ended||p.reason||null};}
+function pilotProjection(p,enabled,canceled,stored,alias){const ended=enabled?endedReportFrom(p,stored):null,policy=CMF4.nextPolicy(p,stored?.state),awaitingLease=p.phase==='WATCHING'&&p.stage!=='COUNTDOWN'&&p.attempt<p.limit&&goodPilotReport(stored,p),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE','ESPERANDO FIN DE GENERACIÓN','ESPERANDO BOTÓN ENVIAR'].includes(stored.status)?stored.status:null;
+ return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(Number.isFinite(p.connectionPendingSince)?'RECUPERANDO CONEXIÓN':p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':awaitingLease?'CIERRE GUARDADO; LEASE SIN CONFIRMAR':pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,connectionPendingSince:enabled?p.connectionPendingSince??null:null,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&p.stage==='COUNTDOWN'&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));
@@ -938,7 +943,10 @@ function goodPilotReport(r,p={},allowTerminalWait=false){
 async function pilotEvent(m,s){
  const chat=CMF4.route(s.url)?.chat,p=await currentPilot(chat);
  if(!await enabledPilot(p)||p.token!==m.token||p.job!==m.job||s.tab?.id!==p.tabId||s.documentId!==p.documentId||s.frameId!==0||!CMF4.sameChat(s.url,p.url))return {accepted:false};
- if(m.type==='pilotCaptured'){await db.set({[pilotKey(p.chat)]:{...p,stage:'COUNTDOWN'}});return {accepted:true};}
+ if(m.type==='pilotCaptured'){
+  const saved=await get(reportKey(p.job));if(p.phase!=='WATCHING'||p.attempt>=p.limit||!goodPilotReport(saved,p)||!Number.isFinite(saved.countdownDueAt)||!await enabledPilot(p))return {accepted:false};
+  if(p.stage!=='COUNTDOWN')await db.set({[pilotKey(p.chat)]:{...p,stage:'COUNTDOWN'}});return {accepted:true};
+ }
  if(m.type==='pilotEnded'){
   const reasons=new Set(['HUMAN','PAGEHIDE','OFFLINE','FREEZE','DOM_CHANGED','MARKER_CHANGED','CONTROL_CHANGED','STRUCTURE_CHANGED','GAP','PREFLIGHT','STOP','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','BLOQUEO VISIBLE','OBSERVACIÓN INTERRUMPIDA','DOCUMENTO O CHAT CAMBIÓ','SIN CONEXIÓN','SUSPENSIÓN','ERROR DE OBSERVACIÓN','FIN APARENTE SIN MARCADOR','RESULTADO GUARDADO','NO ENVIADO','ENTREGA INCIERTA','STORAGE_ERROR','PILOTO PAUSADO']);
   let reason=reasons.has(m.reason)?m.reason:'DOCUMENT_STOP';
