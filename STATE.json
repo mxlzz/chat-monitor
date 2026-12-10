@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC4.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC4.START_INCIDENT",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -386,7 +386,8 @@
     "audits/A-E13-100-rc2-regression-quick-review.md",
     "audits/A-E13-100-rc3-candidate.md",
     "audits/A-E13-100-rc3-stabilization.md",
-    "audits/A-E13-100-rc4-package.md"
+    "audits/A-E13-100-rc4-package.md",
+    "audits/A-E13-100-rc4-start-incident.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -417,13 +418,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC4.ACCEPTANCE",
-    "description": "Aceptación aislada del titular de RC4: verificar instalación/UI y recuperación sobre datos de prueba. Cualquier prueba real requiere autorización aplicable y chat de prueba designado. Informar fallo reproducible mediante diagnóstico saneado, sin datos privados.",
-    "expected_evidence": "audits/A-E13-100-rc4-package.md",
-    "acceptance": "Paquete verificado y CI positiva; aceptación operativa separada, no promover estable sin evidencia. No incorporar nuevas funciones."
+    "task": "H0.12.E13.100.RC4.START_INCIDENT",
+    "description": "Titular aporta diagnóstico técnico reciente tras intento fallido de inicio (todos los eventos, no solo fallos), y estado visible si no registra evento; analizar ruta exacta, sin datos privados en repo. Verificar versión instalada.",
+    "expected_evidence": "audits/A-E13-100-rc4-start-incident.md",
+    "acceptance": "Identificar causa de fallo con evidencia; regresión reproducible y CI positiva antes de otra candidata. No declarar caso resuelto por cambios de feedback."
   },
-  "last_confirmed_base": "84ea5d503b790bb495f438b5c441099196a9f755",
-  "last_change": "RC4 empaquetada con CI exacta positiva; sin funcionalidades nuevas. Aceptación operativa pendiente.",
+  "last_confirmed_base": "445297eebb77ab71a440dc532a1c26edddb5657e",
+  "last_change": "RC4 aceptación de inicio negativa; corrección de feedback CI positiva; diagnóstico actual pendiente.",
   "updated_at": "2026-12-10",
   "parallel_tracks": {
     "F1": {
@@ -522,9 +523,9 @@
     },
     "CONSOLIDATION": {
       "status": "waiting",
-      "scope": "RC4 candidata de estabilización aislada; aceptación operativa pendiente.",
-      "next": "H0.12.E13.100.RC4.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc4-package.md"
+      "scope": "RC4 incidente de inicio, evidencia actual pendiente; no empaquetar correcciones hasta diagnóstico.",
+      "next": "H0.12.E13.100.RC4.START_INCIDENT",
+      "evidence": "audits/A-E13-100-rc4-start-incident.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
