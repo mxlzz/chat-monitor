@@ -607,7 +607,8 @@ async function registerTarget(m){
  // transient binding. Preferences, job history and uncertainty remain attached to the old chat.
  const stale=Object.entries(targets).filter(([a,t])=>a!==m.alias&&t.tabId===entry.tabId&&t.chat!==entry.chat);
  for(const [,t] of stale)await pausePilot({explicit:true,chat:t.chat});
- if(prior&&prior.chat===entry.chat&&(prior.documentId!==entry.documentId||prior.tabId!==entry.tabId))await pausePilot({explicit:true,chat:entry.chat});
+ const priorPilot=await currentPilot(entry.chat);
+ if(prior&&prior.chat===entry.chat&&(prior.documentId!==entry.documentId||prior.tabId!==entry.tabId)||priorPilot?.active&&!bindMatches(priorPilot,entry))await pausePilot({explicit:true,chat:entry.chat});
 
  if(!await verifyTarget(entry))return err('DESTINO CAMBIÓ O ACCESO REVOCADO');
  // Revalidation never deletes a previous delivery latch; only settings persist on disk.
@@ -630,9 +631,10 @@ async function reconcileDeparted(m){
   ids.forEach(id=>locks.add(id));
   try{
    // An inaccessible, suspended or unresponsive document is not proof of departure.
-   // Require a positively identified different conversation in that same tab.
-   for(const id of ids){let tab;try{tab=await chrome.tabs.get(id);}catch{return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}
-    const route=CMF4.route(tab.url);if(!route||route.chat===m.chat||tab.discarded===true||tab.pendingUrl&&CMF4.route(tab.pendingUrl)?.chat!==route.chat)return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');
+   // Require a positively identified different conversation AND document in that tab.
+   // An SPA route change alone does not prove destruction of an old observer.
+   for(const id of ids){let tab,doc;try{tab=await chrome.tabs.get(id);const route=CMF4.route(tab.url);if(!route||route.chat===m.chat||tab.discarded===true||tab.pendingUrl&&CMF4.route(tab.pendingUrl)?.chat!==route.chat)return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');doc=await probeDocument(tab);}catch{return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}
+    if(!doc||jobs.some(x=>x.j.tabId===id&&(!x.j.documentId||x.j.documentId===doc)))return err('EL DOCUMENTO ANTERIOR PUEDE SEGUIR ACTIVO; ABRÍ EL CHAT ORIGINAL Y CONCILIÁ');
    }
    const latest=await db.get(null);if(JSON.stringify(pending(latest))!==JSON.stringify(jobs)||authority.busy(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('EL INFORME CAMBIÓ; REVISÁ Y VOLVÉ A CONCILIAR');
    const write={};for(const {id,r} of jobs){write['cm046-cancel-'+id]=true;write[reportKey(id)]={...(r||{}),active:false,delivery:'RECONCILED',status:'REVISADA MANUALMENTE'};}

@@ -506,7 +506,9 @@ async function verify(profiles,engine,worker,previousWorker){
  const chat='DEPARTEDA',next='DEPARTEDB',tab=996;tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/'+chat,doc:'D996',active:true});ok((await reg(chat,tab)).status==='REGISTRADA','departed recovery origin');const order=await send(chat,'Synthetic pending old order'),before=starts.length;ok(order.report.active,'departed recovery pending');
  const confirm={type:'reconcileTarget',alias:chat,chat,explicit:true,humanVerified:true};
  tabs.get(tab).denied=true;ok((await dispatch(confirm)).status.includes('NO SE PUDO CONFIRMAR LA SALIDA')&&local['cm046-report-'+order.job.id].active,'permission failure on same chat cannot clear delivery');delete tabs.get(tab).denied;
- tabs.get(tab).url='https://fixture.invalid/g/P/c/'+next;tabs.get(tab).doc='D996new';
+ tabs.get(tab).url='https://fixture.invalid/g/P/c/'+next;
+ ok((await dispatch(confirm)).status.includes('DOCUMENTO ANTERIOR PUEDE SEGUIR ACTIVO')&&local['cm046-report-'+order.job.id].active,'same document SPA navigation is not proof of observer destruction');
+ tabs.get(tab).doc='D996new';
  const update={type:'updateDestination',alias:chat,chat,name:chat,newChat:next,tabId:tab,url:tabs.get(tab).url,explicit:true};
  ok((await dispatch(update)).status.includes('REVISÁ LA ENTREGA ANTERIOR'),'rebind preserves unresolved delivery');
  ok((await dispatch({...confirm,humanVerified:false})).status.includes('NO CONFIRMADA'),'departure not sufficient without human review');
