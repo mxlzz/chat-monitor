@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC3.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC3.STABILIZATION",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -380,7 +380,8 @@
     "audits/A-E13-100-rc2-review-passive.md",
     "audits/A-E13-100-quick-reply-audio-proposal.md",
     "audits/A-E13-100-rc2-regression-quick-review.md",
-    "audits/A-E13-100-rc3-candidate.md"
+    "audits/A-E13-100-rc3-candidate.md",
+    "audits/A-E13-100-rc3-stabilization.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -402,7 +403,8 @@
     "E6.BROWSER: cambio documental y cierre detectados, foco C conservado; el cambio de puerto no impidió acceso de diagnóstico. No depender de revocación de activeTab para identidad; exigir identidad documental y URL exacta en cada operación.",
     "Registro 0.7.5 y piloto 0.8.0 positivos reportados; 0.9.0 uso personal local supervisado aprobado y empaquetado, aceptación pendiente; R4 definitivo y R5 pendientes.",
     "RC3: aceptación aislada en Windows/Edge pendiente del titular; no prueba real de notificaciones ni actualización.",
-    "R2 pasivo y audio: no se acreditó una señal/API autorizada para respuestas manuales y lectura remota de respuestas de chats normales."
+    "R2 pasivo y audio: no se acreditó una señal/API autorizada para respuestas manuales y lectura remota de respuestas de chats normales.",
+    "RC3: aceptación operativa negativa comunicada; fallos de inicio, generación y reconexión; no promover release."
   ],
   "risks": [
     "No se ha identificado vía oficial que cumpla R1–R4 simultáneamente",
@@ -410,14 +412,14 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC3.ACCEPTANCE",
-    "description": "Titular valida candidata RC3 en perfil separado sin usar chats reales ni enviar mensajes: panel→Mini monitor, visibilidad por encima de otras aplicaciones, personalización y cierre/reapertura; revisar UI de ajustes y diagnóstico. Informar versión Edge/Chrome y resultado. Cualquier prueba real necesita autorización aplicable y chat de prueba designado.",
-    "expected_evidence": "audits/A-E13-100-rc3-candidate.md",
-    "acceptance": "Confirmación de PiP en Windows/Edge o fallo reproducible, preferencias y cierre sin efectos sobre sesiones; corregir incidencias. No promover estable ni ampliar automatización/extracción real sin permiso."
+    "task": "H0.12.E13.100.RC3.STABILIZATION",
+    "description": "Verificar CI 48633131615; corregir regresiones; cubrir recuperación tras cambio de chat, observación huérfana y razones precisas en fixtures propias, evaluar causas de espera de generación sin ampliar integración real. Empaquetar solo tras pruebas positivas y auditoría.",
+    "expected_evidence": "audits/A-E13-100-rc3-stabilization.md",
+    "acceptance": "Pruebas reproducibles de recuperación exacta, no envío/duplicación al reconectar, conciliación por chat/documento, estado sin falso vivo, razones diagnósticas saneadas; no declarar reparación de entorno real sin evidencia."
   },
-  "last_confirmed_base": "8c4a40caf84d14df0dad4f628e9b6ba96e276261",
-  "last_change": "RC3 CI final positiva y paquete aislado preparado; próxima aceptación titular. Pasivo/audio no acreditados.",
-  "updated_at": "2026-12-09",
+  "last_confirmed_base": "43615f956159c23452a313d95726e8bda761cb97",
+  "last_change": "Aceptación RC3 negativa; primer corte de recuperación local y diagnóstico específico, CI pendiente. Congeladas nuevas funciones.",
+  "updated_at": "2026-12-10",
   "parallel_tracks": {
     "F1": {
       "status": "completed",
@@ -514,10 +516,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "RC3 candidata aislada (no release estable), CI positiva; aceptación Windows/Edge y autorización aplicable pendientes.",
-      "next": "H0.12.E13.100.RC3.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc3-candidate.md"
+      "status": "ready",
+      "scope": "Estabilización correctiva de RC3; no release nuevo ni aceptación. CI pendiente.",
+      "next": "H0.12.E13.100.RC3.STABILIZATION",
+      "evidence": "audits/A-E13-100-rc3-stabilization.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
