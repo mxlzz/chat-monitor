@@ -90,7 +90,7 @@ async function verify(profiles,engine,worker,previousWorker){
    if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(spec.args[0],t.url)}];
    const [action,url,j]=spec.args;if(!CMF4.sameChat(url,t.url))throw Error("url");
    let r;if(action==="start"){starts.push({tab:t.id,job:j.id,doc:t.doc,text:j.mode==="send"?CMF4.prompt(j):null});ok(local["cm046-report-"+j.id].delivery===(j.mode==="send"?"RESERVED":"MANUAL"),"durable reservation before injection");r={status:"OBSERVANDO",active:true,delivery:j.mode==="send"?"GENERATION_OBSERVED":"MANUAL",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
-   else if(action==="read"){if(t.readFailure)throw Error("synthetic read failure");r=running.get(j.id)||{status:"SIN OBSERVACIÓN VIVA",active:false};}
+   else if(action==="read"){if(t.readFailure)throw Error("synthetic read failure");r=t.readWrongRoute?{status:"DESTINO NO ADMITIDO",active:false}:running.get(j.id)||{status:"SIN OBSERVACIÓN VIVA",active:false};}
    else if(action==='pilotRead')r={valid:true,due:true,report:clone(running.get(j.id))};
    else if(action==="stop"){if(t.stopFailure)throw Error("synthetic stop failure");r={...(running.get(j.id)||{}),active:false,status:"DETENIDA POR USUARIO",delivery:"UNCERTAIN",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
    else throw Error("unexpected action");
@@ -495,7 +495,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const first=await send(chat,'Synthetic recovery');const before=starts.length;ok(first.report.active,'recovery fixture has live observation');
  tabs.get(tab).readFailure=true;const unknown=await status(chat);ok(unknown.report.liveUnknown&&unknown.report.active&&local['cm046-report-'+first.job.id].active,'read failure not terminal and preserves reservation');ok(!(await send(chat)).job&&starts.length===before,'read failure never permits duplicate');
  tabs.get(tab).stopFailure=true;const confirm={type:'reconcileTarget',alias:chat,chat,explicit:true,humanVerified:true};ok((await dispatch(confirm)).status.includes('NO SE PUDO CONFIRMAR')&&local['cm046-report-'+first.job.id].active,'failed stop leaves uncertain job blocked');
- delete tabs.get(tab).readFailure;delete tabs.get(tab).stopFailure;
+ delete tabs.get(tab).readFailure;delete tabs.get(tab).stopFailure;tabs.get(tab).readWrongRoute=true;ok((await status(chat)).report.liveUnknown&&!(await send(chat)).job&&starts.length===before,'route rejection is not proof of terminal observation');delete tabs.get(tab).readWrongRoute;
  ok((await dispatch(confirm)).status==='ENTREGA CONCILIADA'&&local['cm046-report-'+first.job.id].delivery==='RECONCILED'&&starts.length===before,'explicit reconciliation stops live observer without sending');
  const second=await send(chat,'Synthetic new order');ok(second.job&&starts.length===before+1,'new deliberate order after reconciliation');
  running.delete(second.job.id);const missing=await status(chat);ok(missing.report.archived&&!missing.report.active&&local['cm046-report-'+second.job.id].active,'confirmed missing observer differs from transport failure, pending still durable');

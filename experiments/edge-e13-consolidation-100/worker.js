@@ -21,7 +21,7 @@ async function currentJob(id){const j=await get(tabKey(id));return j?await get(j
 async function archive(j,r){if(!j)return;await db.set({[reportKey(j.id)]:CMF4.compactReport(r)});}
 async function status(tab,j){
  if(!j)return err('SIN PRUEBA');const saved=await get(reportKey(j.id));if(!saved?.active)return saved||err('SIN RESULTADO');
- try{const r=await boundedProbe(inject(tab,j,'read'));if(r.status!=='SIN OBSERVACIÓN VIVA'){const c=CMF4.route(tab.url);if(!j.chat&&c?.chat&&r.trace?.some(e=>e.event==='CHAT NUEVO ASOCIADO')){j.chat=c.chat;await db.set({[jobKey(j.id)]:j});}return r;}
+ try{const r=await boundedProbe(inject(tab,j,'read'));if(r.status==='DESTINO NO ADMITIDO'||r.status==='DOCUMENTO CAMBIÓ')return {...saved,active:true,storedActive:true,liveUnknown:true,status:'OBSERVACIÓN NO CONFIRMADA; COMPROBÁ CONEXIÓN',maySend:false};if(r.status!=='SIN OBSERVACIÓN VIVA'){const c=CMF4.route(tab.url);if(!j.chat&&c?.chat&&r.trace?.some(e=>e.event==='CHAT NUEVO ASOCIADO')){j.chat=c.chat;await db.set({[jobKey(j.id)]:j});}return r;}
   return {...saved,active:false,archived:true,status:'OBSERVACIÓN INTERRUMPIDA; INFORME GUARDADO',delivery:uncertain.includes(saved.delivery)?'UNCERTAIN':saved.delivery};
  }catch{return {...saved,active:true,storedActive:true,liveUnknown:true,status:'OBSERVACIÓN NO CONFIRMADA; COMPROBÁ CONEXIÓN',maySend:false};}
 }
