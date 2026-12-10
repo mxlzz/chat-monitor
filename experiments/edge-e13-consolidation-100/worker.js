@@ -620,6 +620,17 @@ async function registerTarget(m){
 }
 // Explicit recovery of historical local records after a positive navigation away.
 // No injection into a different chat, no automatic inference of delivery.
+// A failed lookup is not proof of closure. Check only tab IDs in a successful
+// browser enumeration; no URL/title collection or new host permission.
+async function closedTab(id){try{const tabs=await chrome.tabs.query({});return Array.isArray(tabs)&&tabs.every(t=>Number.isInteger(t.id))&&!tabs.some(t=>t.id===id);}catch{return false;}}
+function stopConfirmed(r){return r?.active===false&&typeof r.status==='string'&&!['DESTINO NO ADMITIDO','DOCUMENTO CAMBIÓ','ACCIÓN NO ADMITIDA','PRUEBA INVÁLIDA'].includes(r.status);}
+async function priorDocumentGone(prior,t){
+ if(prior.tabId===t.tabId)return !!prior.documentId&&prior.documentId!==t.documentId;
+ if(!Number.isInteger(prior.tabId)||!prior.documentId)return false;
+ let old;try{old=await chrome.tabs.get(prior.tabId);}catch{return closedTab(prior.tabId);}
+ if(!CMF4.route(old.url)?.chat||old.discarded===true||old.pendingUrl&&!CMF4.sameChat(old.url,old.pendingUrl))return false;
+ try{const doc=await probeDocument(old);return !!doc&&doc!==prior.documentId;}catch{return false;}
+}
 async function reconcileDeparted(m){
  if(m.explicit!==true||m.humanVerified!==true)return err('CONCILIACIÓN NO CONFIRMADA');
  return indexTxn(async()=>{
@@ -633,7 +644,7 @@ async function reconcileDeparted(m){
    // An inaccessible, suspended or unresponsive document is not proof of departure.
    // Require a positively identified different conversation AND document in that tab.
    // An SPA route change alone does not prove destruction of an old observer.
-   for(const id of ids){let tab,doc;try{tab=await chrome.tabs.get(id);const route=CMF4.route(tab.url);if(!route||route.chat===m.chat||tab.discarded===true||tab.pendingUrl&&CMF4.route(tab.pendingUrl)?.chat!==route.chat)return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');doc=await probeDocument(tab);}catch{return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}
+   for(const id of ids){let tab,doc;try{tab=await chrome.tabs.get(id);}catch{if(await closedTab(id))continue;return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}try{const route=CMF4.route(tab.url);if(!route||route.chat===m.chat||tab.discarded===true||tab.pendingUrl&&CMF4.route(tab.pendingUrl)?.chat!==route.chat)return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');doc=await probeDocument(tab);}catch{return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}
     if(!doc||jobs.some(x=>x.j.tabId===id&&(!x.j.documentId||x.j.documentId===doc)))return err('EL DOCUMENTO ANTERIOR PUEDE SEGUIR ACTIVO; ABRÍ EL CHAT ORIGINAL Y CONCILIÁ');
    }
    const latest=await db.get(null);if(JSON.stringify(pending(latest))!==JSON.stringify(jobs)||authority.busy(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('EL INFORME CAMBIÓ; REVISÁ Y VOLVÉ A CONCILIAR');
@@ -650,11 +661,13 @@ async function reconcileTarget(m,t,tab){
  try{const ts=await aliases(),current=Object.hasOwn(ts,m.alias)?ts[m.alias]:null;if(!current||current.chat!==t.chat||current.tabId!==t.tabId||current.documentId!==t.documentId)return err('DESTINO CAMBIÓ');const j=await currentJob(tab.id);const r=j?.chat===t.chat&&j.documentId===t.documentId?await status(tab,j):null;
  // The confirmation covers stopping the monitor, not stopping generation or asserting delivery.
  // A failed read is not evidence that the observer disappeared.
- if(r?.active&&j.mode!=='send'){try{const stopped=await boundedProbe(inject(tab,j,'stop'));if(stopped.active)return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
+ if(r?.active&&j.mode!=='send'){try{const stopped=await boundedProbe(inject(tab,j,'stop'));if(!stopConfirmed(stopped))return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
  const idx=await get(indexKey)||[];for(const item of idx){if(item.mode!=='send')continue;const prior=await get(jobKey(item.id));if(prior?.chat!==t.chat)continue;const saved=await get(reportKey(item.id));if(!saved||saved.active||uncertain.includes(saved.delivery)){
  // A stale document is not proof of delivery. Only a new explicit human verification clears uncertainty.
+ const same=prior.tabId===t.tabId&&prior.documentId===t.documentId;
+ if(!same&&!await priorDocumentGone(prior,t))return err('LA OBSERVACIÓN ANTERIOR PUEDE SEGUIR ACTIVA EN OTRA PESTAÑA; REVISÁ EL DESTINO ORIGINAL');
  await db.set({['cm046-cancel-'+item.id]:true});
- if(prior.tabId===t.tabId&&prior.documentId===t.documentId){try{const out=await boundedProbe(inject(tab,prior,'stop'));if(out.active)return err('OBSERVACIÓN ACTIVA');}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
+ if(same){try{const out=await boundedProbe(inject(tab,prior,'stop'));if(out.active)return err('OBSERVACIÓN ACTIVA');if(!stopConfirmed(out))return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN');}}
  await db.set({[reportKey(item.id)]:{...(await get(reportKey(item.id))||saved||{}),active:false,delivery:'RECONCILED',status:'REVISADA MANUALMENTE'}});
  }}
  const latch=await get('cm046-latch-'+tab.id),lj=latch?await get(jobKey(latch)):null;if(lj?.chat===t.chat)await db.remove('cm046-latch-'+tab.id);return err('ENTREGA CONCILIADA');
@@ -864,7 +877,7 @@ function pilotProjection(p,enabled,canceled,stored,alias){const ended=enabled?en
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));
- let confirmed=false;try{const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);if(tab){const out=await boundedProbe(inject(tab,{id:p.job,documentId:p.documentId},'pilotStop',{token:p.token}));confirmed=out?.active===false;}}catch{}
+ let confirmed=false;try{const t={tabId:p.tabId,documentId:p.documentId,url:p.url,chat:p.chat};const tab=await verifyTarget(t);if(tab){const out=await boundedProbe(inject(tab,{id:p.job,documentId:p.documentId},'pilotStop',{token:p.token}));confirmed=stopConfirmed(out);}}catch{}
  return {status:confirmed?'PILOTO PAUSADO; REVISÁ SI HABÍA UN ENVÍO EN CURSO':'AUTORIZACIÓN DE ENVÍO REVOCADA; DETENCIÓN DEL MONITOR NO CONFIRMADA',active:false,attempt:p.attempt,alias:p.alias,chat};
 }
 async function pausePilot(m){

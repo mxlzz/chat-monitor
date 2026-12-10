@@ -4,8 +4,8 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spa
 async function nativeFixture(src){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};
  const local={},session={},clone=x=>x===undefined?undefined:structuredClone(x);
- const storageListeners=new Set();let onWrite=null;
- const area=store=>({get:async k=>k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};Object.assign(store,clone(v));if(store===local){for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));if(onWrite)await onWrite(v);}},remove:async k=>{delete store[k];}});
+ const storageListeners=new Set();let onWrite=null,beforeWrite=null;
+ const area=store=>({get:async k=>k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])}),set:async v=>{const changes={};for(const [k,x] of Object.entries(v))changes[k]={oldValue:clone(store[k]),newValue:clone(x)};if(store===local&&beforeWrite)await beforeWrite(v);Object.assign(store,clone(v));if(store===local){for(const fn of [...storageListeners])Promise.resolve().then(()=>fn(changes,"local"));if(onWrite)await onWrite(v);}},remove:async k=>{delete store[k];}});
  const pending=new Set();
  function message(t,m,sender={}){const s={url:t.url,tab:{id:t.id},documentId:t.doc,frameId:0,...sender};const p=new Promise(resolve=>{if(!listener(m,s,resolve))resolve(null);});pending.add(p);p.finally(()=>pending.delete(p));return p;}
  async function drain(){for(let i=0;i<8;i++){await Promise.resolve();if(pending.size)await Promise.all([...pending]);}}
@@ -182,6 +182,11 @@ async function nativeFixture(src){
  const persistEdge=await seed('PERSISTEDGE',{delayMs:4000,limit:2});const peJob=job('PERSISTEDGE'),pe=modern(persistEdge,peJob.challenge);pe.p.textContent='[[CM:READY:'+peJob.challenge+']]';await tick(persistEdge,'PERSISTEDGE',350);end(persistEdge);pe.footer();await tick(persistEdge,'PERSISTEDGE',350);
  let releaseWrite,writeReached=false,readFinished=false;const gate=new Promise(r=>releaseWrite=r);onWrite=async value=>{if(value['cm046-report-'+peJob.id]?.active===false){writeReached=true;await gate;}};
  persistEdge.w.clock+=2000;const terminalRead=persistEdge.w.CMF6Engine.run('read',persistEdge.url,peJob).then(r=>{readFinished=true;return r;});for(let i=0;i<30&&!writeReached;i++)await Promise.resolve();ok(writeReached&&!readFinished,'terminal read waits for durable write acknowledgement');ok(journal('PERSISTEDGE').stage==='GENERATION','capture event not published before storage acknowledgement');releaseWrite();const peReport=await terminalRead;onWrite=null;await drain();ok(!peReport.active&&local['cm046-report-'+peJob.id].status===peReport.status,'terminal read matches durable report');ok(journal('PERSISTEDGE').stage==='COUNTDOWN','capture event follows durable report');await dispatch({type:'pilotPause',chat:'PERSISTEDGE',explicit:true});await leaseTick(persistEdge,10000);ok(persistEdge.w.sent.length===1,'pause after durable terminal read cancels continuation');
+ // A failed intermediate report write must remain visible in later persisted snapshots.
+ const storageEdge=await seed('STORAGEEDGE',{delayMs:4000,limit:2});const storageJob=job('STORAGEEDGE');let failedWrite=false;
+ beforeWrite=async value=>{if(!failedWrite&&value['cm046-report-'+storageJob.id]?.active===true){failedWrite=true;throw Error('synthetic report storage failure');}};
+ const storageDone=await finishPilot(storageEdge,'STORAGEEDGE');beforeWrite=null;await drain();
+ ok(failedWrite&&storageDone.r.storageError===true&&local['cm046-report-'+storageJob.id].storageError===true,'intermediate write error persists in terminal report');await leaseTick(storageEdge,10000);ok(storageEdge.w.sent.length===1&&!(await pilotStatus('STORAGEEDGE')).active,'storage error stops session without replay');
  const t=await seed("PILOT");
  const p0={...journal()};ok(p0.attempt===0&&p0.job===job().id&&p0.source==="","seed reservation survives null stripping");
  ok((await message(t,{type:"pilotDue",token:p0.token,job:p0.job},{documentId:"WRONG"})).accepted===false,"wrong document rejected");
