@@ -413,12 +413,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.RC3.STABILIZATION",
-    "description": "Auditar espera previa, cierre y recuperación del ciclo completo en fixtures propias; revisar carreras de persistencia y cobertura, corregir deficiencias compatibles sin ampliar integración real. No empaquetar hasta completar auditoría y recuperación.",
+    "description": "Verificar CI 48640300329 y corregir si falla; contrastar carreras de persistencia/eventos tardíos, recuperación de observadores huérfanos y auditoría de ciclo completo en fixtures propias. No empaquetar ni ampliar integración real.",
     "expected_evidence": "audits/A-E13-100-rc3-stabilization.md",
-    "acceptance": "CI final positiva, relevo con documento nuevo y revisión explícita sin duplicación, bloqueo ante SPA/transportes inciertos, estados diagnósticos precisos, auditoría de brechas de cierre y recuperación. No afirmar solución real sin evidencia."
+    "acceptance": "CI exacta positiva, stop no prepara continuación, informe final espera persistencia, rechazo de ruta conserva incertidumbre, cobertura de recuperación y cierre auditada; no afirmar reparación real sin evidencia."
   },
-  "last_confirmed_base": "86a84d725224da6e7ac23ac658312bc3131ae734",
-  "last_change": "CI final del grupo de recuperación positiva (613 core). Pendiente auditoría específica de espera/cierre y ciclo integral. Sin paquete.",
+  "last_confirmed_base": "474c48c31543abd1fb1204d0a7ab2d2ecab5a38f",
+  "last_change": "Auditoría del motor: correcciones de detención, persistencia terminal y rechazo de ruta; CI 48640300329: completed / success; job 149487728217; 43 catalog assertions passed; 16 authority assertions passed; 614 assertions passed; 108 consolidation assertions; new chars ; sin paquete.",
   "updated_at": "2026-12-10",
   "parallel_tracks": {
     "F1": {
@@ -517,7 +517,7 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Recuperación sintética agrupada positiva; auditoría espera/cierre pendiente; no funciones nuevas ni paquete.",
+      "scope": "Estabilización motor y recuperación; no paquete ni funciones nuevas.",
       "next": "H0.12.E13.100.RC3.STABILIZATION",
       "evidence": "audits/A-E13-100-rc3-stabilization.md"
     },
