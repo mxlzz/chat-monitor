@@ -426,12 +426,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.RC4.ADMIN_CI",
-    "description": "Verificar CI de administración y guardia de catálogo; corregir fallos, completar matriz de acciones y pruebas de recuperación restantes.",
+    "description": "Verificar CI exacta de configuración y administración; completar paridad de modos de instrucciones y reglas periódicas múltiples con contrato de compatibilidad, pruebas y diagnóstico de inicio; no empaquetar.",
     "expected_evidence": "audits/A-E13-100-action-coverage.md",
-    "acceptance": "CI exacta positiva o fallo documentado y corregido; trazabilidad explícita de casos y brechas; sin empaquetar."
+    "acceptance": "CI positiva o fallo documentado; matriz de acciones y compatibilidad de plantillas, instrucciones y periodicidad; inicio real pendiente de evidencia; sin empaquetar."
   },
   "last_confirmed_base": "808aa620b31c7eccdac30761203c4d2d0b95d828",
-  "last_change": "CI 48828756531 success; carreras de respaldo/historial/proyectos y feedback de actividad corregidos; CI pendiente.; titular aprobó defaults de fábrica 50 y auditoría cada 10 para próxima candidata; código y aserciones añadidos, CI pendiente.",
+  "last_change": "Corrección de claridad/copia de plantilla y persistencia de borrador; nuevas solicitudes de paridad tags/periódicos e inicio silencioso; CI de cambios pendiente.",
   "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {
@@ -541,7 +541,7 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "CI navegación positiva (2350 aserciones); administración local corregida; 6 aserciones V8 de respaldo; nueva CI pendiente.",
+      "scope": "CI de defaults previa figura success; corrección de carga de plantilla y pruebas pendientes de CI; modos y reglas múltiples solicitados, no implementados.",
       "next": "H0.12.E13.100.RC4.ADMIN_CI",
       "evidence": "audits/A-E13-100-action-coverage.md"
     }

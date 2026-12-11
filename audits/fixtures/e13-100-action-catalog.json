@@ -537,7 +537,7 @@
       {
         "key": "restoreSaved",
         "kind": "button",
-        "label": "Recuperar ajustes guardados",
+        "label": "Restaurar ajustes de este chat",
         "section": "detail",
         "id": "restoreSaved",
         "page": null,
@@ -557,7 +557,7 @@
       {
         "key": "saveAsDefault",
         "kind": "button",
-        "label": "Guardar como predeterminada",
+        "label": "Guardar como plantilla compartida",
         "section": "detail",
         "id": "saveAsDefault",
         "page": null,
@@ -567,7 +567,7 @@
       {
         "key": "loadDefault",
         "kind": "button",
-        "label": "Cargar configuración predeterminada",
+        "label": "Cargar plantilla compartida",
         "section": "detail",
         "id": "loadDefault",
         "page": null,
