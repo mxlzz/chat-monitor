@@ -1132,7 +1132,7 @@
       }
     ],
     "calls": {
-      "button": 17,
+      "button": 18,
       "input": 2,
       "select": 2
     },
@@ -1441,6 +1441,13 @@
       "surface": "settings",
       "action": "historyDelete selection",
       "execution": "not-run"
+    },
+    {
+      "key": "mini.sessionAction",
+      "kind": "button",
+      "surface": "mini",
+      "action": "pauseChat/resumeRow",
+      "execution": "projection passed; browser pending"
     }
   ],
   "external": [
@@ -1465,15 +1472,6 @@
       "action": "grant-active-tab"
     }
   ],
-  "expectedMissing": [
-    {
-      "key": "mini.resume",
-      "issue": 1
-    },
-    {
-      "key": "mini.pause",
-      "issue": 1
-    }
-  ],
-  "coverageNote": "Inventory and static assertions only. No behavioral case passes inferred. Each case must record visibility, enabled state, dispatch, poststate, persistence, error and side effects when applicable. Surface and state eligibility still require refinement; impossible combinations explicitly excluded."
+  "expectedMissing": [],
+  "coverageNote": "Inventory and static assertions only. No behavioral case passes inferred. Each case must record visibility, enabled state, dispatch, poststate, persistence, error and side effects when applicable. Surface and state eligibility still require refinement; impossible combinations explicitly excluded. Session row policy tests added; new controls use existing explicit confirmation and dispatch, browser fixtures pending CI."
 }

@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC4.ACTION_MATRIX",
+  "task": "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -281,7 +281,8 @@
     "H0.12.E13.100.RC3.PACKAGE",
     "H0.12.E13.100.RC3.STABILIZATION",
     "H0.12.E13.100.RC4.PACKAGE",
-    "H0.12.E13.100.RC4.ACTION_CATALOG"
+    "H0.12.E13.100.RC4.ACTION_CATALOG",
+    "H0.12.E13.100.RC4.ACTION_MATRIX"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -422,13 +423,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC4.ACTION_MATRIX",
-    "description": "Refinar precondiciones y resultados por acción/superficie; ejecutar fixtures de paridad y ciclo resolver/reanudar/pausar; corregir discrepancias sin empaquetar. Mantener incidente de inicio separado.",
+    "task": "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
+    "description": "Verificar CI exacta de paridad, corregir si falla; ampliar cobertura de navegación/registro/reconexión, estados y concurrencia sin empaquetar.",
     "expected_evidence": "audits/A-E13-100-action-coverage.md",
-    "acceptance": "Casos conductuales reproducibles con resultados explícitos; cero envíos duplicados y recuperación comprobada en fixture. No declarar cobertura total ni reparación real."
+    "acceptance": "CI exacta positiva o diagnóstico/corrección del fallo; pruebas de acciones con evidencia reproducible, no declarar aceptación real."
   },
-  "last_confirmed_base": "d6205a6fcf81c1cdbc3a47c423edd592fb293b18",
-  "last_change": "Catálogo estático RC4 y guardia V8, 5 mutaciones detectadas; cobertura conductual pendiente.",
+  "last_confirmed_base": "e2d2bb7eedc90959fb3e20065827d870610172bd",
+  "last_change": "680 aserciones de política compartida V8; correcciones PiP y fila; CI pendiente.",
   "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {
@@ -538,8 +539,8 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "Inventario y guardia estática ejecutados; casos conductuales y paridad pendientes; issue #1/#2.",
-      "next": "H0.12.E13.100.RC4.ACTION_MATRIX",
+      "scope": "Política de fila/PiP y correcciones agrupadas; 680 aserciones V8 positivas; fixture UI y CI pendientes.",
+      "next": "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
       "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
