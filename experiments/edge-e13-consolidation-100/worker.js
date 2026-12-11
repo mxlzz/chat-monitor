@@ -495,8 +495,15 @@ async function reconnectAll(m){
  return {results};
 }
 // Explicit navigation only; never grants access or changes session state.
-async function openTarget(m){
- if(m.explicit!==true||!validChat(m.chat))return err('APERTURA NO CONFIRMADA');
+const openRequests=new Map();
+function openTarget(m){
+ if(m.explicit!==true||!validChat(m.chat))return Promise.resolve(err('APERTURA NO CONFIRMADA'));
+ const key=JSON.stringify([m.chat,m.alias??null,m.type==='openNewTarget'&&m.confirmNew===true]);
+ if(openRequests.has(key))return openRequests.get(key);
+ const task=openRegistered(m).finally(()=>{if(openRequests.get(key)===task)openRequests.delete(key);});
+ openRequests.set(key,task);return task;
+}
+async function openRegistered(m){
  const prefs=await get(prefsKey)||{},pair=Object.entries(prefs).find(([alias,p])=>p.chat===m.chat&&(m.alias===undefined||alias===m.alias));
  if(!pair||CMF4.route(pair[1].url)?.chat!==m.chat)return err('DESTINO NO DISPONIBLE');
  const [alias,pref]=pair,ts=await aliases(),binding=Object.hasOwn(ts,alias)?ts[alias]:null;

@@ -407,7 +407,7 @@ async function verify(profiles,engine,worker,previousWorker){
  tabs.get(30).pendingUrl='https://fixture.invalid/c/OTHER';ok((await dispatch(open)).status==='PESTAÑA EXISTENTE ABIERTA'&&focusedTabs.at(-1).id===31,'avoid pending unrelated navigation');
  delete tabs.get(30).pendingUrl;delete tabs.get(30).url;tabs.delete(31);const beforeHiddenFocus=focusedTabs.length;ok((await dispatch(open)).status.includes('NO SE PUDO LOCALIZAR')&&focusedTabs.length===beforeHiddenFocus&&createdTabs.length===0,'unverified tab must not be focused');
  tabs.delete(30);ok((await dispatch(open)).status.includes('NO SE PUDO LOCALIZAR')&&createdTabs.length===0,'no silent duplicate when unavailable');
- ok((await dispatch({...open,type:'openNewTarget',confirmNew:true})).status==='CHAT ABIERTO EN PESTAÑA NUEVA'&&createdTabs.at(-1).url===row.url,'explicit new tab only');
+ const beforeNew=createdTabs.length,openNew={...open,type:'openNewTarget',confirmNew:true};const simultaneous=await Promise.all([dispatch(openNew),dispatch(openNew)]);ok(simultaneous.every(x=>x.status==='CHAT ABIERTO EN PESTAÑA NUEVA')&&createdTabs.length===beforeNew+1&&createdTabs.at(-1).url===row.url,'concurrent identical confirmed opening creates once');ok((await dispatch({...open,type:'openNewTarget',confirmNew:false})).status.includes('NO SE PUDO LOCALIZAR')&&createdTabs.length===beforeNew+1,'unconfirmed request cannot reuse confirmed opening');
  ok(starts.length===nSend&&session.cmF4Targets.I.documentId==='D30','navigation no send or rebind');
  // Saving next-session preferences must not cancel a running session.
  tabs.set(40,{id:40,url:'https://fixture.invalid/c/SAVE',doc:'D40',active:true});

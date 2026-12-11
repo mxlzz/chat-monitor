@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
+  "task": "H0.12.E13.100.RC4.NAVIGATION_CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -282,7 +282,8 @@
     "H0.12.E13.100.RC3.STABILIZATION",
     "H0.12.E13.100.RC4.PACKAGE",
     "H0.12.E13.100.RC4.ACTION_CATALOG",
-    "H0.12.E13.100.RC4.ACTION_MATRIX"
+    "H0.12.E13.100.RC4.ACTION_MATRIX",
+    "H0.12.E13.100.RC4.ACTION_MATRIX_CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -423,13 +424,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
-    "description": "Verificar CI exacta de paridad, corregir si falla; ampliar cobertura de navegación/registro/reconexión, estados y concurrencia sin empaquetar.",
+    "task": "H0.12.E13.100.RC4.NAVIGATION_CI",
+    "description": "Verificar CI de navegación y corregir fallos; agrupar cobertura de configuración, actividad, proyectos y acciones pendientes.",
     "expected_evidence": "audits/A-E13-100-action-coverage.md",
-    "acceptance": "CI exacta positiva o diagnóstico/corrección del fallo; pruebas de acciones con evidencia reproducible, no declarar aceptación real."
+    "acceptance": "CI exacta positiva o fallo documentado y corregido; cubrir casos de UI y worker con trazabilidad; no empaquetar."
   },
-  "last_confirmed_base": "e2d2bb7eedc90959fb3e20065827d870610172bd",
-  "last_change": "680 aserciones de política compartida V8; correcciones PiP y fila; CI pendiente.",
+  "last_confirmed_base": "8aa8301708cb8f7e1ad88826e48471d78929e53b",
+  "last_change": "CI 48766969470 success; navegación y relevo corregidos, reproducción V8 2->1 aperturas simultáneas idénticas; CI pendiente.",
   "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {
@@ -539,8 +540,8 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "Política de fila/PiP y correcciones agrupadas; 680 aserciones V8 positivas; fixture UI y CI pendientes.",
-      "next": "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
+      "scope": "CI paridad positiva (2342 aserciones); navegación y revalidación de relevo agrupadas, nueva CI pendiente.",
+      "next": "H0.12.E13.100.RC4.NAVIGATION_CI",
       "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
