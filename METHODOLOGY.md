@@ -27,3 +27,6 @@ WAITING v2 es espera temporal comprobable sin intervención, no autorización pa
 
 ## F13 — Decisión de diseño (2026-12-06)
 El mensaje periódico solicitado por el titular sustituye una continuación, nunca agrega envíos; configuración por chat, frecuencia y texto editables, vacío desactiva. El seed no cuenta. WAITING usa mensaje habitual y pospone reemplazo vencido hasta CONTINUAR; intervalo desde último reemplazo reservado. Guardado afecta próxima sesión; herencia de ajustes conserva regla, no fase. No modificar políticas de autorización ni interpretar una auditoría periódica como aprobación de intervención.
+
+## Paridad conductual obligatoria — 2026-12-11
+Antes de retirar/trasladar controles, registrar equivalencia de semántica, accesibilidad, datos y estado. Separar conexión, observación y continuación; snapshot no es estado vivo. Distinguir regresión reproducida, requisito pendiente, reporte no reproducido y mejora verificada. No contabilizar pruebas históricas como cobertura nueva ni promover mientras existan regresiones críticas conocidas.

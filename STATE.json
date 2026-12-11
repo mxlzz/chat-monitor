@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC4.ADMIN_CI",
+  "task": "H0.12.E13.100.PARITY.RECOVERY",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -370,7 +370,8 @@
     "audits/A-E13-100-rc4-package.md",
     "candidates/Chat-Monitor-1.0.0-rc4.zip",
     "audits/fixtures/e13-100-action-catalog.json",
-    "audits/fixtures/check-e13-100-action-catalog.cjs"
+    "audits/fixtures/check-e13-100-action-catalog.cjs",
+    "audits/fixtures/check-e13-100-parity.cjs"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -394,7 +395,8 @@
     "audits/A-E13-100-rc3-stabilization.md",
     "audits/A-E13-100-rc4-package.md",
     "audits/A-E13-100-rc4-start-incident.md",
-    "audits/A-E13-100-action-coverage.md"
+    "audits/A-E13-100-action-coverage.md",
+    "audits/A-E13-100-post-consolidation-parity.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -425,13 +427,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC4.ADMIN_CI",
-    "description": "Verificar CI exacta de configuración y administración; completar paridad de modos de instrucciones y reglas periódicas múltiples con contrato de compatibilidad, pruebas y diagnóstico de inicio; no empaquetar.",
-    "expected_evidence": "audits/A-E13-100-action-coverage.md",
-    "acceptance": "CI positiva o fallo documentado; matriz de acciones y compatibilidad de plantillas, instrucciones y periodicidad; inicio real pendiente de evidencia; sin empaquetar."
+    "task": "H0.12.E13.100.PARITY.RECOVERY",
+    "description": "Corregir P0 de auditoría diferencial: separar observación/sesión y compatibilidad de defaults, validar diagnóstico de inicio; después P1 y matriz de acciones sin empaquetar.",
+    "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
+    "acceptance": "Pruebas diferenciales y CI exacta, sin regresiones críticas conocidas; trazabilidad histórica y aceptación física no simulada."
   },
-  "last_confirmed_base": "808aa620b31c7eccdac30761203c4d2d0b95d828",
-  "last_change": "Corrección de claridad/copia de plantilla y persistencia de borrador; nuevas solicitudes de paridad tags/periódicos e inicio silencioso; CI de cambios pendiente. Restauración conserva mensajes legados personalizados; V8 positivo.",
+  "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
+  "last_change": "Auditoría diferencial: aceptación negativa; dos regresiones reproducidas (observación y defaults legados), PiP presente RC4; recuperar paridad sin paquete.",
   "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {
@@ -529,10 +531,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "Incidente RC4 sin evento; diagnóstico de interfaz, no nueva funcionalidad ni paquete.",
-      "next": "H0.12.E13.100.RC4.START_INCIDENT",
-      "evidence": "audits/A-E13-100-rc4-start-incident.md"
+      "status": "ready",
+      "scope": "Aceptación operativa rechazada; recuperar paridad sin empaquetar.",
+      "next": "H0.12.E13.100.PARITY.RECOVERY",
+      "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -541,9 +543,9 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "CI de defaults previa figura success; corrección de carga de plantilla y pruebas pendientes de CI; modos y reglas múltiples solicitados, no implementados.",
-      "next": "H0.12.E13.100.RC4.ADMIN_CI",
-      "evidence": "audits/A-E13-100-action-coverage.md"
+      "scope": "Integrada en recuperación de paridad; dos fallos reproducidos; CI previa no equivale a aceptación.",
+      "next": "H0.12.E13.100.PARITY.RECOVERY",
+      "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     }
   }
 }
