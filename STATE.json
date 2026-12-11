@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC4.NAVIGATION_CI",
+  "task": "H0.12.E13.100.RC4.ADMIN_CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -283,7 +283,8 @@
     "H0.12.E13.100.RC4.PACKAGE",
     "H0.12.E13.100.RC4.ACTION_CATALOG",
     "H0.12.E13.100.RC4.ACTION_MATRIX",
-    "H0.12.E13.100.RC4.ACTION_MATRIX_CI"
+    "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
+    "H0.12.E13.100.RC4.NAVIGATION_CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -424,13 +425,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC4.NAVIGATION_CI",
-    "description": "Verificar CI de navegación y corregir fallos; agrupar cobertura de configuración, actividad, proyectos y acciones pendientes.",
+    "task": "H0.12.E13.100.RC4.ADMIN_CI",
+    "description": "Verificar CI de administración y guardia de catálogo; corregir fallos, completar matriz de acciones y pruebas de recuperación restantes.",
     "expected_evidence": "audits/A-E13-100-action-coverage.md",
-    "acceptance": "CI exacta positiva o fallo documentado y corregido; cubrir casos de UI y worker con trazabilidad; no empaquetar."
+    "acceptance": "CI exacta positiva o fallo documentado y corregido; trazabilidad explícita de casos y brechas; sin empaquetar."
   },
-  "last_confirmed_base": "8aa8301708cb8f7e1ad88826e48471d78929e53b",
-  "last_change": "CI 48766969470 success; navegación y relevo corregidos, reproducción V8 2->1 aperturas simultáneas idénticas; CI pendiente.",
+  "last_confirmed_base": "808aa620b31c7eccdac30761203c4d2d0b95d828",
+  "last_change": "CI 48828756531 success; carreras de respaldo/historial/proyectos y feedback de actividad corregidos; CI pendiente.",
   "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {
@@ -540,8 +541,8 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "CI paridad positiva (2342 aserciones); navegación y revalidación de relevo agrupadas, nueva CI pendiente.",
-      "next": "H0.12.E13.100.RC4.NAVIGATION_CI",
+      "scope": "CI navegación positiva (2350 aserciones); administración local corregida; 6 aserciones V8 de respaldo; nueva CI pendiente.",
+      "next": "H0.12.E13.100.RC4.ADMIN_CI",
       "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
