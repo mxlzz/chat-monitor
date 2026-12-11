@@ -47,7 +47,7 @@ async function verifyTarget(t,bounded=true){
  return await probeDocument(tab,t.documentId,bounded)?tab:null;}catch{return null;}
 }
 const defaultsKey='cmF9Defaults';
-async function readDefaults(){try{return CMF4.reusableDefaults(await get(defaultsKey));}catch{return {message:'Continuá',auto:{delayMs:10000,limit:2}};}}
+async function readDefaults(){try{return CMF4.reusableDefaults(await get(defaultsKey));}catch{return {message:'Continuá',auto:{delayMs:10000,limit:50,periodic:{every:10,message:"Verificá si seguimos alineados con el objetivo central del proyecto o la investigación y si estamos logrando avances sustantivos. Evaluá si estamos sobrefragmentando el trabajo o los experimentos, y si podemos optimizar, agrupar o paralelizar tareas compatibles sin sacrificar calidad ni rigor. Ajustá el enfoque cuando corresponda y continuá con la estrategia más eficiente."}}};}}
 async function saveDefaults(m){if(m.explicit!==true||typeof m.message!=='string'||!CMF4.validAuto(m.auto))return err('VALORES INICIALES INVÁLIDOS');try{await indexTxn(async()=>{const previous=await readDefaults();await db.set({[defaultsKey]:CMF4.reusableDefaults({message:m.message,auto:m.auto,cfg:m.cfg??previous.cfg,expected:m.expected??previous.expected})});});return err('VALORES INICIALES GUARDADOS');}catch{return err('VALORES INICIALES INVÁLIDOS');}}
 const prefsKey='cmF4Preferences',projectsKey='cmF8Projects',newsReadKey='cmF8NewsRead',alertsReadKey='cmF8AlertsRead';
 const handoffKey='cmC2Handoff';

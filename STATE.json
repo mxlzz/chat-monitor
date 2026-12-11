@@ -431,7 +431,7 @@
     "acceptance": "CI exacta positiva o fallo documentado y corregido; trazabilidad explícita de casos y brechas; sin empaquetar."
   },
   "last_confirmed_base": "808aa620b31c7eccdac30761203c4d2d0b95d828",
-  "last_change": "CI 48828756531 success; carreras de respaldo/historial/proyectos y feedback de actividad corregidos; CI pendiente.",
+  "last_change": "CI 48828756531 success; carreras de respaldo/historial/proyectos y feedback de actividad corregidos; CI pendiente.; titular aprobó defaults de fábrica 50 y auditoría cada 10 para próxima candidata; código y aserciones añadidos, CI pendiente.",
   "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {

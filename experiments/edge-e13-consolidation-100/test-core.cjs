@@ -468,6 +468,8 @@ async function verify(profiles,engine,worker,previousWorker){
  await dispatch({type:'pilotPauseAll',explicit:true});ok(!(await dispatch({type:'pilotStatus'})).sessions.some(x=>x.active),'global pause all');
  {
  const initial=await dispatch({type:'getDefaults'}),prefsBefore=JSON.stringify(local.cmF4Preferences),sessionsBefore=JSON.stringify(session),startsBefore=starts.length;
+ ok(initial.message==='Continuá'&&initial.auto.delayMs===10000&&initial.auto.limit===50&&initial.auto.periodic?.every===10&&initial.auto.periodic.message==="Verificá si seguimos alineados con el objetivo central del proyecto o la investigación y si estamos logrando avances sustantivos. Evaluá si estamos sobrefragmentando el trabajo o los experimentos, y si podemos optimizar, agrupar o paralelizar tareas compatibles sin sacrificar calidad ni rigor. Ajustá el enfoque cuando corresponda y continuá con la estrategia más eficiente.",'factory defaults 50 with audit every 10');
+ ok(JSON.stringify(local.cmF4Preferences.PA.auto)===JSON.stringify(initial.auto),'fresh registration inherits factory defaults');
  const auto={delayMs:3210,limit:17,periodic:{every:10,message:'Synthetic audit'}},cfg=CMF4.config({base:'component'});const save=await dispatch({type:'saveDefaults',explicit:true,message:'Synthetic continue',auto,cfg,expected:'WAITING',chat:'PRIVATE_CANARY',seed:'PRIVATE_CANARY',handoffBalance:{remaining:9}});
  ok(save.status.includes('GUARDADOS'),'reusable defaults explicit save');
  const d=await dispatch({type:'getDefaults'});ok(d.auto.periodic.every===10&&d.auto.periodic.message==='Synthetic audit'&&d.expected==='WAITING'&&d.cfg.base==='component','reusable defaults all fields');
