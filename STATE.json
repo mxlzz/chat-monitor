@@ -431,7 +431,7 @@
     "acceptance": "CI positiva o fallo documentado; matriz de acciones y compatibilidad de plantillas, instrucciones y periodicidad; inicio real pendiente de evidencia; sin empaquetar."
   },
   "last_confirmed_base": "808aa620b31c7eccdac30761203c4d2d0b95d828",
-  "last_change": "Corrección de claridad/copia de plantilla y persistencia de borrador; nuevas solicitudes de paridad tags/periódicos e inicio silencioso; CI de cambios pendiente.",
+  "last_change": "Corrección de claridad/copia de plantilla y persistencia de borrador; nuevas solicitudes de paridad tags/periódicos e inicio silencioso; CI de cambios pendiente. Restauración conserva mensajes legados personalizados; V8 positivo.",
   "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {
