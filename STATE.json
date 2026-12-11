@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC4.START_INCIDENT",
+  "task": "H0.12.E13.100.RC4.ACTION_MATRIX",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -280,7 +280,8 @@
     "H0.12.E13.100.RC3.CI",
     "H0.12.E13.100.RC3.PACKAGE",
     "H0.12.E13.100.RC3.STABILIZATION",
-    "H0.12.E13.100.RC4.PACKAGE"
+    "H0.12.E13.100.RC4.PACKAGE",
+    "H0.12.E13.100.RC4.ACTION_CATALOG"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -364,7 +365,9 @@
     "audits/A-E13-100-rc3-candidate.md",
     "candidates/Chat-Monitor-1.0.0-rc3.zip",
     "audits/A-E13-100-rc4-package.md",
-    "candidates/Chat-Monitor-1.0.0-rc4.zip"
+    "candidates/Chat-Monitor-1.0.0-rc4.zip",
+    "audits/fixtures/e13-100-action-catalog.json",
+    "audits/fixtures/check-e13-100-action-catalog.cjs"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -387,7 +390,8 @@
     "audits/A-E13-100-rc3-candidate.md",
     "audits/A-E13-100-rc3-stabilization.md",
     "audits/A-E13-100-rc4-package.md",
-    "audits/A-E13-100-rc4-start-incident.md"
+    "audits/A-E13-100-rc4-start-incident.md",
+    "audits/A-E13-100-action-coverage.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -418,14 +422,14 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC4.START_INCIDENT",
-    "description": "Obtener captura del panel de la extensión (estado, botón y motivo visible), y error de consola del propio panel si existe. No pedir un nuevo export vacío ni repetir envío. Identificar causa antes de nueva candidata.",
-    "expected_evidence": "audits/A-E13-100-rc4-start-incident.md",
-    "acceptance": "Intento pre-render trazable, excepción visible y bloqueo liberado en fixture; identificar causa de incidencia real antes de declarar resuelta."
+    "task": "H0.12.E13.100.RC4.ACTION_MATRIX",
+    "description": "Refinar precondiciones y resultados por acción/superficie; ejecutar fixtures de paridad y ciclo resolver/reanudar/pausar; corregir discrepancias sin empaquetar. Mantener incidente de inicio separado.",
+    "expected_evidence": "audits/A-E13-100-action-coverage.md",
+    "acceptance": "Casos conductuales reproducibles con resultados explícitos; cero envíos duplicados y recuperación comprobada en fixture. No declarar cobertura total ni reparación real."
   },
-  "last_confirmed_base": "09871ae24045ded0c2fcd8a3a0558d3eaea59a3e",
-  "last_change": "Ausencia de evento en informe comunicada; trazabilidad pre-render y prueba de excepción; CI 48645371468: completed / success; 43 catalog assertions passed; 16 authority assertions passed; 636 assertions passed; 108 cons",
-  "updated_at": "2026-12-10",
+  "last_confirmed_base": "d6205a6fcf81c1cdbc3a47c423edd592fb293b18",
+  "last_change": "Catálogo estático RC4 y guardia V8, 5 mutaciones detectadas; cobertura conductual pendiente.",
+  "updated_at": "2026-12-11",
   "parallel_tracks": {
     "F1": {
       "status": "completed",
@@ -531,6 +535,12 @@
       "status": "blocked",
       "scope": "No mecanismo autorizado acreditado para señal pasiva o lectura remota; alternativas nativas manuales, no extracción.",
       "evidence": "audits/A-E13-100-rc3-candidate.md"
+    },
+    "ACTION_COVERAGE": {
+      "status": "ready",
+      "scope": "Inventario y guardia estática ejecutados; casos conductuales y paridad pendientes; issue #1/#2.",
+      "next": "H0.12.E13.100.RC4.ACTION_MATRIX",
+      "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
 }

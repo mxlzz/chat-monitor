@@ -405,3 +405,7 @@ Titular autoriza empaquetar sin funcionalidades nuevas. [Auditoría de paquete](
 
 ## RC4 — incidencia de inicio y corrección de feedback (2026-12-10)
 [Auditoría focalizada](audits/A-E13-100-rc4-start-incident.md). Aceptación de inicio negativa, causa exacta no acreditada: diagnóstico disponible es anterior. Código 445297eebb77ab71a440dc532a1c26edddb5657e corrige bloqueo local si render falla, botón bloqueado con explicación sin envío, etiqueta recuperación y retorno visible de cancelación/guardado. CI 48644582363 success, 636 core, 288 integración, 266 layout y demás suites positivas. No ZIP nuevo ni funciones/permisos nuevos. Próxima unidad: obtener diagnóstico reciente de versión instalada y analizar ruta específica; no repetir cambios sin evidencia.
+
+
+## RC4 — campaña de cobertura de acciones (2026-12-11)
+Titular solicita inventario y pruebas exhaustivas. [Auditoría](audits/A-E13-100-action-coverage.md): 124 controles estáticos, 25 familias dinámicas catalogadas, 5 acciones externas; guardia estática ejecutada en V8 con cinco mutaciones negativas detectadas. Sin nueva ejecución Chromium/CI ni cambios runtime. Issues #1 y #2. Línea ACTION_COVERAGE ejecutable en paralelo con incidente de inicio, que sigue pendiente de diagnóstico del titular. Próximo: matriz conductual y regresión de reanudación PiP, sin empaquetar.

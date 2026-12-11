@@ -1,0 +1,1479 @@
+{
+  "schema": 1,
+  "baseline": "d6205a6fcf81c1cdbc3a47c423edd592fb293b18",
+  "source": "experiments/edge-e13-consolidation-100/",
+  "inventory": {
+    "controls": [
+      {
+        "key": "floatOpen",
+        "kind": "button",
+        "label": "Mini monitor ↗",
+        "section": "header",
+        "id": "floatOpen",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "pauseAll",
+        "kind": "button",
+        "label": "Ⅱ Pausar todos",
+        "section": "header",
+        "id": "pauseAll",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "openSide",
+        "kind": "button",
+        "label": "Panel lateral",
+        "section": "header",
+        "id": "openSide",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "openPanel",
+        "kind": "button",
+        "label": "Panel ↗",
+        "section": "header",
+        "id": "openPanel",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "sideRegister",
+        "kind": "button",
+        "label": "＋ Registrar pestaña activa",
+        "section": "header",
+        "id": "sideRegister",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "expandSide",
+        "kind": "button",
+        "label": "Panel completo ↗",
+        "section": "header",
+        "id": "expandSide",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "page:conversations",
+        "kind": "button",
+        "label": "Conversaciones",
+        "section": "navigation",
+        "id": null,
+        "page": "conversations",
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "page:activity",
+        "kind": "button",
+        "label": "Actividad",
+        "section": "navigation",
+        "id": null,
+        "page": "activity",
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "page:settings",
+        "kind": "button",
+        "label": "Configuración",
+        "section": "navigation",
+        "id": null,
+        "page": "settings",
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "createProject",
+        "kind": "button",
+        "label": "＋ Nuevo proyecto",
+        "section": "navigation",
+        "id": "createProject",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "cancelCatalogSelection",
+        "kind": "button",
+        "label": "Volver a pestaña activa",
+        "section": "conversations",
+        "id": "cancelCatalogSelection",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "register",
+        "kind": "button",
+        "label": "Registrar",
+        "section": "conversations",
+        "id": "register",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "sameTabHandoff",
+        "kind": "button",
+        "label": "Actualizar chat",
+        "section": "conversations",
+        "id": "sameTabHandoff",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "updateAndResume",
+        "kind": "button",
+        "label": "Actualizar y continuar",
+        "section": "conversations",
+        "id": "updateAndResume",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "reconnectAll",
+        "kind": "button",
+        "label": "Comprobar conexiones",
+        "section": "conversations",
+        "id": "reconnectAll",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "catalogAccess",
+        "kind": "button",
+        "label": "Conceder acceso a ChatGPT",
+        "section": "conversations",
+        "id": "catalogAccess",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "catalogRefresh",
+        "kind": "button",
+        "label": "Actualizar lista",
+        "section": "conversations",
+        "id": "catalogRefresh",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "refresh",
+        "kind": "button",
+        "label": "↻",
+        "section": "conversations",
+        "id": "refresh",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "refreshActivity",
+        "kind": "button",
+        "label": "Actualizar",
+        "section": "activity",
+        "id": "refreshActivity",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "ackActivity",
+        "kind": "button",
+        "label": "Marcar visibles como revisados",
+        "section": "activity",
+        "id": "ackActivity",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "inboxSave",
+        "kind": "button",
+        "label": "Registrar solicitud local",
+        "section": "activity",
+        "id": "inboxSave",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "notifications",
+        "kind": "button",
+        "label": "Comprobar permiso",
+        "section": "settings",
+        "id": "notifications",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "audioToggle",
+        "kind": "button",
+        "label": "Comprobar permiso",
+        "section": "settings",
+        "id": "audioToggle",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "audioTest",
+        "kind": "button",
+        "label": "Probar sonido",
+        "section": "settings",
+        "id": "audioTest",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "renameProject",
+        "kind": "button",
+        "label": "Renombrar",
+        "section": "settings",
+        "id": "renameProject",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "archiveProject",
+        "kind": "button",
+        "label": "Archivar",
+        "section": "settings",
+        "id": "archiveProject",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "newProject",
+        "kind": "button",
+        "label": "Nuevo proyecto",
+        "section": "settings",
+        "id": "newProject",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "saveDefaults",
+        "kind": "button",
+        "label": "Guardar valores iniciales",
+        "section": "settings",
+        "id": "saveDefaults",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "technicalPreview",
+        "kind": "button",
+        "label": "Previsualizar diagnóstico",
+        "section": "settings",
+        "id": "technicalPreview",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "technicalExport",
+        "kind": "button",
+        "label": "Exportar diagnóstico JSON",
+        "section": "settings",
+        "id": "technicalExport",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "historyPreview",
+        "kind": "button",
+        "label": "Ver historial",
+        "section": "settings",
+        "id": "historyPreview",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "historyExport",
+        "kind": "button",
+        "label": "Exportar JSON",
+        "section": "settings",
+        "id": "historyExport",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "historyDelete",
+        "kind": "button",
+        "label": "Eliminar seleccionados",
+        "section": "settings",
+        "id": "historyDelete",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "historyFinish",
+        "kind": "button",
+        "label": "Finalizar limpieza pendiente",
+        "section": "settings",
+        "id": "historyFinish",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "historySavePolicy",
+        "kind": "button",
+        "label": "Guardar política",
+        "section": "settings",
+        "id": "historySavePolicy",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "configExport",
+        "kind": "button",
+        "label": "Exportar configuración",
+        "section": "settings",
+        "id": "configExport",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "configPreview",
+        "kind": "button",
+        "label": "Previsualizar importación",
+        "section": "settings",
+        "id": "configPreview",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "configImport",
+        "kind": "button",
+        "label": "Importar nuevos elementos",
+        "section": "settings",
+        "id": "configImport",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "closeDetail",
+        "kind": "button",
+        "label": "×",
+        "section": "detail",
+        "id": "closeDetail",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "detailOpen",
+        "kind": "button",
+        "label": "Abrir chat ↗",
+        "section": "detail",
+        "id": "detailOpen",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "detailReconnect",
+        "kind": "button",
+        "label": "Reconectar",
+        "section": "detail",
+        "id": "detailReconnect",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "detailNew",
+        "kind": "button",
+        "label": "Abrir en una pestaña nueva…",
+        "section": "detail",
+        "id": "detailNew",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "reconcile",
+        "kind": "button",
+        "label": "Confirmar revisión",
+        "section": "detail",
+        "id": "reconcile",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "start",
+        "kind": "button",
+        "label": "Iniciar sesión",
+        "section": "detail",
+        "id": "start",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "pause",
+        "kind": "button",
+        "label": "Ⅱ Pausar",
+        "section": "detail",
+        "id": "pause",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "sendOnce",
+        "kind": "button",
+        "label": "Enviar una vez con seguimiento",
+        "section": "detail",
+        "id": "sendOnce",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "useBalance",
+        "kind": "button",
+        "label": "Continuar con saldo transferido",
+        "section": "detail",
+        "id": "useBalance",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "recoverBalance",
+        "kind": "button",
+        "label": "Recuperar saldo no utilizado",
+        "section": "detail",
+        "id": "recoverBalance",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "resumeCredit",
+        "kind": "button",
+        "label": "Continuar sesión anterior",
+        "section": "detail",
+        "id": "resumeCredit",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "recoverResumeCredit",
+        "kind": "button",
+        "label": "Recuperar arranque sin envío",
+        "section": "detail",
+        "id": "recoverResumeCredit",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "selectResumeCredit",
+        "kind": "button",
+        "label": "Seleccionar crédito",
+        "section": "detail",
+        "id": "selectResumeCredit",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "decisionSend",
+        "kind": "button",
+        "label": "Revisar y enviar respuesta",
+        "section": "detail",
+        "id": "decisionSend",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "decisionResume",
+        "kind": "button",
+        "label": "Responder y reanudar",
+        "section": "detail",
+        "id": "decisionResume",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "restoreSaved",
+        "kind": "button",
+        "label": "Recuperar ajustes guardados",
+        "section": "detail",
+        "id": "restoreSaved",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "save",
+        "kind": "button",
+        "label": "Guardar ajustes",
+        "section": "detail",
+        "id": "save",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "saveAsDefault",
+        "kind": "button",
+        "label": "Guardar como predeterminada",
+        "section": "detail",
+        "id": "saveAsDefault",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "loadDefault",
+        "kind": "button",
+        "label": "Cargar configuración predeterminada",
+        "section": "detail",
+        "id": "loadDefault",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagLatest",
+        "kind": "button",
+        "label": "Último informe guardado",
+        "section": "detail",
+        "id": "diagLatest",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagCopy",
+        "kind": "button",
+        "label": "Copiar informe",
+        "section": "detail",
+        "id": "diagCopy",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagStatus",
+        "kind": "button",
+        "label": "Comprobar observación",
+        "section": "detail",
+        "id": "diagStatus",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagObserve",
+        "kind": "button",
+        "label": "Observar sin enviar",
+        "section": "detail",
+        "id": "diagObserve",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagStop",
+        "kind": "button",
+        "label": "Detener observación",
+        "section": "detail",
+        "id": "diagStop",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagExact",
+        "kind": "button",
+        "label": "Enviar mensaje habitual exacto, sin agregar protocolo",
+        "section": "detail",
+        "id": "diagExact",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagPreview",
+        "kind": "button",
+        "label": "Previsualizar protocolo de la próxima sesión",
+        "section": "detail",
+        "id": "diagPreview",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "rename",
+        "kind": "button",
+        "label": "Renombrar",
+        "section": "detail",
+        "id": "rename",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "attach",
+        "kind": "button",
+        "label": "Mover o vincular proyecto",
+        "section": "detail",
+        "id": "attach",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "detach",
+        "kind": "button",
+        "label": "Desvincular del proyecto",
+        "section": "detail",
+        "id": "detach",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "replace",
+        "kind": "button",
+        "label": "Reemplazar conservando ajustes",
+        "section": "detail",
+        "id": "replace",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "handoffAlias",
+        "kind": "button",
+        "label": "Relevar conservando el nombre",
+        "section": "detail",
+        "id": "handoffAlias",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "handoffBalance",
+        "kind": "button",
+        "label": "Relevar transfiriendo saldo",
+        "section": "detail",
+        "id": "handoffBalance",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "remove",
+        "kind": "button",
+        "label": "Quitar del monitor",
+        "section": "detail",
+        "id": "remove",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "dialog:cancel",
+        "kind": "button",
+        "label": "Cancelar",
+        "section": "confirmation",
+        "id": null,
+        "page": null,
+        "value": "cancel",
+        "handler": true
+      },
+      {
+        "key": "dialog:ok",
+        "kind": "button",
+        "label": "Confirmar",
+        "section": "confirmation",
+        "id": null,
+        "page": null,
+        "value": "ok",
+        "handler": true
+      },
+      {
+        "key": "alias",
+        "kind": "input",
+        "section": "conversations",
+        "readonly": false,
+        "type": null,
+        "label": "Nombre de conversación"
+      },
+      {
+        "key": "handoffOrigin",
+        "kind": "select",
+        "section": "conversations",
+        "readonly": false,
+        "type": null,
+        "label": "Conversación anterior"
+      },
+      {
+        "key": "handoffName",
+        "kind": "input",
+        "section": "conversations",
+        "readonly": false,
+        "type": null,
+        "label": "Nombre de la investigación"
+      },
+      {
+        "key": "search",
+        "kind": "input",
+        "section": "conversations",
+        "readonly": false,
+        "type": "search",
+        "label": "Buscar conversaciones"
+      },
+      {
+        "key": "filter",
+        "kind": "select",
+        "section": "conversations",
+        "readonly": false,
+        "type": null,
+        "label": "Filtrar por estado"
+      },
+      {
+        "key": "activityFilter",
+        "kind": "select",
+        "section": "activity",
+        "readonly": false,
+        "type": null,
+        "label": "Filtrar actividad"
+      },
+      {
+        "key": "inboxTarget",
+        "kind": "select",
+        "section": "activity",
+        "readonly": false,
+        "type": null,
+        "label": "inboxTarget"
+      },
+      {
+        "key": "inboxSummary",
+        "kind": "textarea",
+        "section": "activity",
+        "readonly": false,
+        "type": null,
+        "label": "inboxSummary"
+      },
+      {
+        "key": "inboxReply",
+        "kind": "textarea",
+        "section": "activity",
+        "readonly": false,
+        "type": null,
+        "label": "inboxReply"
+      },
+      {
+        "key": "inboxSeverity",
+        "kind": "select",
+        "section": "activity",
+        "readonly": false,
+        "type": null,
+        "label": "inboxSeverity"
+      },
+      {
+        "key": "inboxVisibility",
+        "kind": "select",
+        "section": "activity",
+        "readonly": false,
+        "type": null,
+        "label": "inboxVisibility"
+      },
+      {
+        "key": "theme",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "theme"
+      },
+      {
+        "key": "notificationMode",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "notificationMode"
+      },
+      {
+        "key": "manageProject",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "manageProject"
+      },
+      {
+        "key": "projectName",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "projectName"
+      },
+      {
+        "key": "defaultMessage",
+        "kind": "textarea",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "defaultMessage"
+      },
+      {
+        "key": "defaultDelay",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "number",
+        "label": "defaultDelay"
+      },
+      {
+        "key": "defaultLimit",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "number",
+        "label": "defaultLimit"
+      },
+      {
+        "key": "defaultEvery",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "number",
+        "label": "Desactivado"
+      },
+      {
+        "key": "defaultPeriodic",
+        "kind": "textarea",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "defaultPeriodic"
+      },
+      {
+        "key": "technicalHours",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "technicalHours"
+      },
+      {
+        "key": "technicalFailures",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "checkbox",
+        "label": "technicalFailures"
+      },
+      {
+        "key": "technicalData",
+        "kind": "textarea",
+        "section": "settings",
+        "readonly": true,
+        "type": null,
+        "label": "Vista previa del diagnóstico"
+      },
+      {
+        "key": "historyChat",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "historyChat"
+      },
+      {
+        "key": "historyProject",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "historyProject"
+      },
+      {
+        "key": "historyBefore",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "date",
+        "label": "historyBefore"
+      },
+      {
+        "key": "historyAuto",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "checkbox",
+        "label": "historyAuto"
+      },
+      {
+        "key": "historyKeep",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "number",
+        "label": "historyKeep"
+      },
+      {
+        "key": "configFile",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "file",
+        "label": "configFile"
+      },
+      {
+        "key": "message",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "Continuá"
+      },
+      {
+        "key": "delay",
+        "kind": "input",
+        "section": "detail",
+        "readonly": false,
+        "type": "number",
+        "label": "delay"
+      },
+      {
+        "key": "limit",
+        "kind": "input",
+        "section": "detail",
+        "readonly": false,
+        "type": "number",
+        "label": "limit"
+      },
+      {
+        "key": "budgetMode",
+        "kind": "select",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "budgetMode"
+      },
+      {
+        "key": "periodEvery",
+        "kind": "input",
+        "section": "detail",
+        "readonly": false,
+        "type": "number",
+        "label": "Desactivado"
+      },
+      {
+        "key": "periodMessage",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "Hacé una auditoría y evaluá si seguimos alineados con el objetivo del proyecto."
+      },
+      {
+        "key": "seed",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "Apruebo la propuesta. Continuá…"
+      },
+      {
+        "key": "parkedCredit",
+        "kind": "select",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "parkedCredit"
+      },
+      {
+        "key": "decisionReply",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "Apruebo… / Rechazo… / Consulta…"
+      },
+      {
+        "key": "diagExpected",
+        "kind": "select",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "diagExpected"
+      },
+      {
+        "key": "diagCfg",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "diagCfg"
+      },
+      {
+        "key": "diagReport",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": true,
+        "type": null,
+        "label": "diagReport"
+      },
+      {
+        "key": "diagPreviewText",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": true,
+        "type": null,
+        "label": "diagPreviewText"
+      },
+      {
+        "key": "renameName",
+        "kind": "input",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "renameName"
+      },
+      {
+        "key": "attachProject",
+        "kind": "select",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "attachProject"
+      },
+      {
+        "key": "successor",
+        "kind": "select",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "successor"
+      },
+      {
+        "key": "details:catalogBox",
+        "kind": "details",
+        "section": "conversations",
+        "label": "Pestañas de ChatGPT abiertas"
+      },
+      {
+        "key": "details:periodicBox",
+        "kind": "details",
+        "section": "detail",
+        "label": "Mensaje periódico (opcional)"
+      },
+      {
+        "key": "details:seedBox",
+        "kind": "details",
+        "section": "detail",
+        "label": "Respuesta inicial (opcional)"
+      },
+      {
+        "key": "details:decisionBox",
+        "kind": "details",
+        "section": "detail",
+        "label": "Responder intervención"
+      },
+      {
+        "key": "details:diagnostics",
+        "kind": "details",
+        "section": "detail",
+        "label": "Diagnóstico local"
+      },
+      {
+        "key": "details:manage",
+        "kind": "details",
+        "section": "detail",
+        "label": "Administrar conversación"
+      }
+    ],
+    "calls": {
+      "button": 17,
+      "input": 2,
+      "select": 2
+    },
+    "commands": [
+      "focus-monitor-panel",
+      "grant-active-tab"
+    ],
+    "notification": {
+      "click": true,
+      "buttons": true
+    },
+    "popup": "monitor.html",
+    "side": "monitor.html?side=1"
+  },
+  "groups": {
+    "navigation": "floatOpen pauseAll openSide openPanel sideRegister expandSide createProject cancelCatalogSelection register sameTabHandoff updateAndResume reconnectAll catalogAccess catalogRefresh refresh closeDetail detailOpen detailReconnect detailNew",
+    "session": "reconcile start pause sendOnce useBalance recoverBalance resumeCredit recoverResumeCredit selectResumeCredit decisionSend decisionResume",
+    "configuration": "restoreSaved save saveAsDefault loadDefault saveDefaults",
+    "projects": "renameProject archiveProject newProject rename attach detach replace handoffAlias handoffBalance remove",
+    "activity": "refreshActivity ackActivity inboxSave",
+    "permissions": "notifications audioToggle audioTest",
+    "diagnostics": "technicalPreview technicalExport diagLatest diagCopy diagStatus diagObserve diagStop diagExact diagPreview",
+    "history": "historyPreview historyExport historyDelete historyFinish historySavePolicy",
+    "backup": "configExport configPreview configImport"
+  },
+  "stateAxes": {
+    "identity": [
+      "unregistered",
+      "registered-current",
+      "disconnected",
+      "changed-destination",
+      "duplicate-tabs",
+      "permission-revoked"
+    ],
+    "session": [
+      "idle",
+      "active",
+      "generating",
+      "waiting-1",
+      "waiting-2",
+      "waiting-3-escalated",
+      "intervention",
+      "paused",
+      "finished",
+      "error"
+    ],
+    "delivery": [
+      "none",
+      "reserved",
+      "confirmed",
+      "uncertain",
+      "not-sent"
+    ],
+    "budget": [
+      "new",
+      "available",
+      "exhausted",
+      "reserved",
+      "recoverable"
+    ],
+    "surface": [
+      "popup",
+      "panel-wide",
+      "panel-narrow",
+      "side",
+      "quick-review",
+      "mini"
+    ],
+    "result": [
+      "success",
+      "cancel",
+      "rejected",
+      "exception",
+      "double-click",
+      "reload",
+      "concurrent-change"
+    ]
+  },
+  "caseAxes": {
+    "navigation": [
+      "identity",
+      "surface",
+      "result"
+    ],
+    "session": [
+      "identity",
+      "session",
+      "delivery",
+      "budget",
+      "surface",
+      "result"
+    ],
+    "configuration": [
+      "session",
+      "surface",
+      "result"
+    ],
+    "projects": [
+      "identity",
+      "session",
+      "budget",
+      "surface",
+      "result"
+    ],
+    "activity": [
+      "session",
+      "delivery",
+      "surface",
+      "result"
+    ],
+    "permissions": [
+      "identity",
+      "surface",
+      "result"
+    ],
+    "diagnostics": [
+      "identity",
+      "session",
+      "delivery",
+      "surface",
+      "result"
+    ],
+    "history": [
+      "delivery",
+      "surface",
+      "result"
+    ],
+    "backup": [
+      "identity",
+      "surface",
+      "result"
+    ]
+  },
+  "dynamic": [
+    {
+      "key": "mini.back",
+      "kind": "button",
+      "surface": "mini",
+      "action": "focusPanel",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.close",
+      "kind": "button",
+      "surface": "mini",
+      "action": "win.close",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.open",
+      "kind": "button",
+      "surface": "mini",
+      "action": "openTarget",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.resolve",
+      "kind": "button",
+      "surface": "mini",
+      "action": "quickReviewOpen",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.pref.counts",
+      "kind": "input",
+      "surface": "mini",
+      "action": "persist preference",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.pref.chats",
+      "kind": "input",
+      "surface": "mini",
+      "action": "persist preference",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.pref.states",
+      "kind": "input",
+      "surface": "mini",
+      "action": "persist preference",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.pref.details",
+      "kind": "input",
+      "surface": "mini",
+      "action": "persist preference",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.pref.actions",
+      "kind": "input",
+      "surface": "mini",
+      "action": "persist preference",
+      "execution": "not-run"
+    },
+    {
+      "key": "mini.filter",
+      "kind": "select",
+      "surface": "mini",
+      "action": "persist filter",
+      "execution": "not-run"
+    },
+    {
+      "key": "row.open",
+      "kind": "button",
+      "surface": "shared",
+      "action": "openChat",
+      "execution": "not-run"
+    },
+    {
+      "key": "row.action",
+      "kind": "button",
+      "surface": "shared",
+      "action": "pauseChat/resumeRow",
+      "execution": "not-run"
+    },
+    {
+      "key": "row.settings",
+      "kind": "button",
+      "surface": "shared",
+      "action": "choose",
+      "execution": "not-run"
+    },
+    {
+      "key": "row.resolve",
+      "kind": "button",
+      "surface": "shared",
+      "action": "choose+decisionBox",
+      "execution": "not-run"
+    },
+    {
+      "key": "project.filter",
+      "kind": "button",
+      "surface": "panel",
+      "action": "projectFilter",
+      "execution": "not-run"
+    },
+    {
+      "key": "catalog.open",
+      "kind": "button",
+      "surface": "shared",
+      "action": "openCatalogTab",
+      "execution": "not-run"
+    },
+    {
+      "key": "catalog.select",
+      "kind": "button",
+      "surface": "shared",
+      "action": "registerContext",
+      "execution": "not-run"
+    },
+    {
+      "key": "inbox.open",
+      "kind": "button",
+      "surface": "activity",
+      "action": "openChat",
+      "execution": "not-run"
+    },
+    {
+      "key": "inbox.reply",
+      "kind": "button",
+      "surface": "activity",
+      "action": "sendTarget",
+      "execution": "not-run"
+    },
+    {
+      "key": "inbox.resume",
+      "kind": "button",
+      "surface": "activity",
+      "action": "plan.kind",
+      "execution": "not-run"
+    },
+    {
+      "key": "inbox.recover",
+      "kind": "button",
+      "surface": "activity",
+      "action": "recoverInbox",
+      "execution": "not-run"
+    },
+    {
+      "key": "inbox.archive",
+      "kind": "button",
+      "surface": "activity",
+      "action": "archiveInbox",
+      "execution": "not-run"
+    },
+    {
+      "key": "inbox.budget",
+      "kind": "select",
+      "surface": "activity",
+      "action": "balance/new",
+      "execution": "not-run"
+    },
+    {
+      "key": "alert.open",
+      "kind": "button",
+      "surface": "activity",
+      "action": "openChat",
+      "execution": "not-run"
+    },
+    {
+      "key": "history.select",
+      "kind": "input",
+      "surface": "settings",
+      "action": "historyDelete selection",
+      "execution": "not-run"
+    }
+  ],
+  "external": [
+    {
+      "key": "notification.body",
+      "action": "open target"
+    },
+    {
+      "key": "notification.respond",
+      "action": "open review"
+    },
+    {
+      "key": "notification.open",
+      "action": "open target"
+    },
+    {
+      "key": "command:focus-monitor-panel",
+      "action": "focus-monitor-panel"
+    },
+    {
+      "key": "command:grant-active-tab",
+      "action": "grant-active-tab"
+    }
+  ],
+  "expectedMissing": [
+    {
+      "key": "mini.resume",
+      "issue": 1
+    },
+    {
+      "key": "mini.pause",
+      "issue": 1
+    }
+  ],
+  "coverageNote": "Inventory and static assertions only. No behavioral case passes inferred. Each case must record visibility, enabled state, dispatch, poststate, persistence, error and side effects when applicable. Surface and state eligibility still require refinement; impossible combinations explicitly excluded."
+}
