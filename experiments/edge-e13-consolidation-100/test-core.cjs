@@ -43,6 +43,17 @@ async function verify(profiles,engine,worker,previousWorker){
  ok(CMF4.continuation(pp,'READY',4).periodic&&!CMF4.continuation({...pp,lastPeriodicAttempt:4},'READY',6).periodic&&CMF4.continuation({...pp,lastPeriodicAttempt:4},'READY',7).periodic,'defer and reset cadence');
  ok(!CMF4.continuation({...pp,periodic:null},'READY',3).periodic,'disabled remains habitual');
  ok(CMF4.projects.inheritedSettings({message:'Continuá',auto:autoPeriodic}).auto.periodic.every===3,'inherit periodic setting');
+ const minimal=CMF4.withProtocolV2('Normal','minimal');ok(CMF4.fullV2Template(minimal)&&CMF4.sessionMessage(minimal,1)===minimal&&minimal.length<v2.length,'explicit minimal survives normalization');
+ ok(CMF4.matchesReplyProtocol(minimal,'Normal')&&!CMF4.matchesReplyProtocol(minimal,'Other'),'minimal same exact reply proof');
+ const multi={delayMs:1234,limit:10,periodic:{every:2,message:'A'},periodicRules:[{every:3,message:'B'}],instructionMode:'minimal'};
+ ok(JSON.stringify(CMF4.copyAuto(multi))===JSON.stringify(multi),'multi settings exact copy');
+ const multiPlan=CMF4.planSession({text:'Normal',auto:multi});ok(multiPlan.fields.text===minimal&&multiPlan.fields.auto.periodicRules[0].message==='B','planner persists rules and mode');
+ const sequence={message:minimal,protocolVersion:2,periodic:multi.periodic,periodicRules:multi.periodicRules,lastPeriodicAttempt:0,lastPeriodicRules:[0]};
+ const first=CMF4.continuation(sequence,'READY',2);ok(CMF4.cleanMessage(first.text)==='A'&&first.patch.lastPeriodicAttempt===2&&first.patch.lastPeriodicRules[0]===0,'independent cadence primary');
+ const collision=CMF4.continuation({...sequence,lastPeriodicAttempt:4,lastPeriodicRules:[3]},'READY',6);ok(CMF4.cleanMessage(collision.text)==='A\n\nB'&&collision.patch.lastPeriodicAttempt===6&&collision.patch.lastPeriodicRules[0]===6&&CMF4.sessionMessage(collision.text,6)===collision.text,'collision single text and both clocks');
+ const waiting=CMF4.continuation(sequence,'WAITING',6);ok(!waiting.periodic&&Object.keys(waiting.patch).length===0,'waiting keeps both clocks');
+ let off=false;try{CMF4.planSession({text:'Normal',auto:{...multi,instructionMode:'off'}});}catch{off=true;}ok(off,'off never starts automatic');
+ ok(!CMF4.validAuto({...multi,periodicRules:[{every:0,message:'bad'}]}),'invalid additional rule rejected');
  const pol=(streak,state,version=2)=>CMF4.nextPolicy({delayMs:1234,waitStreak:streak,protocolVersion:version},state);
  ok(pol(0,"WAITING").delayMs===60000&&pol(0,"WAITING").streak===1,"first waiting");ok(pol(1,"WAITING").delayMs===300000&&pol(1,"WAITING").streak===2,"second waiting");ok(!pol(2,"WAITING").allow&&pol(2,"WAITING").reason==="WAITING_ESCALATED","third intervention");ok(pol(2,"READY").delayMs===1234&&pol(2,"READY").streak===0,"ready restores");ok(!pol(0,"WAITING",1).allow&&!pol(0,"INTERVENCION").allow&&!pol(0,"COMPLETED").allow&&!pol(0,"UNKNOWN").allow,"legacy waiting and non-ready stop");
  ok(CMF4.presentation({registered:true,session:{active:true,temporaryWait:true,waitStreak:1,status:"ESPERA DE 60 S"}}).label==="Espera temporal","waiting projection");

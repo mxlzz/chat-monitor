@@ -275,6 +275,16 @@
         "handler": true
       },
       {
+        "key": "addDefaultRule",
+        "kind": "button",
+        "label": "＋ Agregar mensaje periódico",
+        "section": "settings",
+        "id": "addDefaultRule",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "saveDefaults",
         "kind": "button",
         "label": "Guardar valores iniciales",
@@ -460,6 +470,16 @@
         "label": "Detener observación",
         "section": "detail",
         "id": "diagStop",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "addPeriodRule",
+        "kind": "button",
+        "label": "＋ Agregar mensaje periódico",
+        "section": "detail",
+        "id": "addPeriodRule",
         "page": null,
         "value": null,
         "handler": true
@@ -879,6 +899,14 @@
         "label": "defaultLimit"
       },
       {
+        "key": "defaultInstructionMode",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "defaultInstructionMode"
+      },
+      {
         "key": "defaultEvery",
         "kind": "input",
         "section": "settings",
@@ -999,6 +1027,14 @@
         "label": "budgetMode"
       },
       {
+        "key": "instructionMode",
+        "kind": "select",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "instructionMode"
+      },
+      {
         "key": "periodEvery",
         "kind": "input",
         "section": "detail",
@@ -1104,7 +1140,7 @@
         "key": "details:periodicBox",
         "kind": "details",
         "section": "detail",
-        "label": "Mensaje periódico (opcional)"
+        "label": "Mensajes periódicos (opcional)"
       },
       {
         "key": "details:seedBox",
@@ -1132,8 +1168,8 @@
       }
     ],
     "calls": {
-      "button": 18,
-      "input": 2,
+      "button": 19,
+      "input": 3,
       "select": 2
     },
     "commands": [
@@ -1150,7 +1186,7 @@
   "groups": {
     "navigation": "floatOpen pauseAll openSide openPanel sideRegister expandSide createProject cancelCatalogSelection register sameTabHandoff updateAndResume reconnectAll catalogAccess catalogRefresh refresh closeDetail detailOpen detailReconnect detailNew",
     "session": "reconcile start pause sendOnce useBalance recoverBalance resumeCredit recoverResumeCredit selectResumeCredit decisionSend decisionResume",
-    "configuration": "restoreSaved save saveAsDefault loadDefault saveDefaults",
+    "configuration": "restoreSaved save saveAsDefault loadDefault saveDefaults addPeriodRule addDefaultRule",
     "projects": "renameProject archiveProject newProject rename attach detach replace handoffAlias handoffBalance remove",
     "activity": "refreshActivity ackActivity inboxSave",
     "permissions": "notifications audioToggle audioTest",

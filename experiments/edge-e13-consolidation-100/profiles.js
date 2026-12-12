@@ -13,7 +13,9 @@ globalThis.CMF4=(()=>{
  const bootstrapSuffixOld=bootstrapSuffix.replace(suffixV2,suffixV2Old);
  // Instruction revisions are independent of the four-state wire protocol.
  const compactV2='\n\nCM: CONTINUAR=podés avanzar sin intervención humana; WAITING=condición temporal comprobable en otro turno sin intervención (no cuota, permiso ni bloqueo); INTERVENCION=acción o decisión humana necesaria; FINALIZADO=objetivo cumplido. No inventes avances. Cerrá con [[CM:ESTADO:{{CM_NONCE}}]] sustituyendo ESTADO; último párrafo independiente, texto plano, sin texto posterior.';
+ const minimalV2=shortSuffix.replace('CM: cerrá','CM: protocolo mínimo; cerrá');
  const envelopes=[
+  {suffix:minimalV2,version:2,revision:'minimal-explicit',full:true},
   {suffix:bootstrapSuffix,version:2,revision:'bootstrap-legacy',full:true},
   {suffix:bootstrapSuffixOld,version:2,revision:'bootstrap-old',full:true},
   {suffix:suffixV2,version:2,revision:'long-legacy',full:true},
@@ -24,17 +26,18 @@ globalThis.CMF4=(()=>{
  ];
  function templateInfo(text){if(typeof text!=='string')throw Error('Mensaje inválido');const e=envelopes.find(x=>text.endsWith(x.suffix));return e?{version:e.version,revision:e.revision,full:e.full,message:text.slice(0,-e.suffix.length)}:{version:1,revision:'custom',full:false,message:text};}
  function cleanMessage(text){return templateInfo(text).message;}
- function withProtocolV2(text){const clean=cleanMessage(text);if(!clean.trim())throw Error('Ingresá un mensaje primero.');if(clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}'))throw Error('El mensaje contiene un protocolo personalizado; revisalo antes de iniciar.');return clean+compactV2;}
+ function withProtocolV2(text,mode='full'){if(!['full','minimal'].includes(mode))throw Error('Modo de instrucciones inválido');const clean=cleanMessage(text);if(!clean.trim())throw Error('Ingresá un mensaje primero.');if(clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}'))throw Error('El mensaje contiene un protocolo personalizado; revisalo antes de iniciar.');return clean+(mode==='minimal'?minimalV2:compactV2);}
  function protocolVersion(text){return typeof text==='string'?templateInfo(text).version:1;}
  function fullV2Template(text){if(typeof text!=='string')return false;const v=templateInfo(text);return v.version===2&&v.full&&!!v.message.trim();}
- function sessionMessage(template,attempt){if(!fullV2Template(template))return template;if(!Number.isSafeInteger(attempt)||attempt<0)throw Error('Turno inválido');return withProtocolV2(template);}
+ function sessionMessage(template,attempt){if(!fullV2Template(template))return template;if(!Number.isSafeInteger(attempt)||attempt<0)throw Error('Turno inválido');return templateInfo(template).revision==='minimal-explicit'?template:withProtocolV2(template);}
  // Pure planning only. The worker still validates current destination, receipt,
  // lease, outstanding orders and consent before dispatch; no authority in this object.
  function planSession({text,seed='',auto,balance=null,mode='auto',allowCustomLegacy=false}){
   if(typeof text!=='string'||typeof seed!=='string'||!['auto','new','balance'].includes(mode))throw Error('Ajustes de sesión inválidos');
+  const instructions=auto?.instructionMode??'full';if(instructions==='off')throw Error('Instrucciones desactivadas: usá Enviar una vez. No se inicia una sesión automática sin protocolo verificable.');if(!['full','minimal'].includes(instructions))throw Error('Modo de instrucciones inválido');
   const clean=cleanMessage(text),custom=clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}');
-  const recurring=allowCustomLegacy&&custom&&text.includes('[[CM:READY:{{CM_NONCE}}]]')?text:withProtocolV2(text);
-  const version=protocolVersion(recurring),initial=seed.trim()?(version===1?withContinuationProtocol(seed):withProtocolV2(seed)):undefined;
+  const recurring=allowCustomLegacy&&custom&&text.includes('[[CM:READY:{{CM_NONCE}}]]')?text:withProtocolV2(text,instructions);
+  const version=protocolVersion(recurring),initial=seed.trim()?(version===1?withContinuationProtocol(seed):withProtocolV2(seed,instructions)):undefined;
   if(initial&&protocolVersion(initial)!==version)throw Error('La respuesta inicial y el mensaje habitual deben usar el mismo protocolo.');
   const available=balance?.status==='available'&&typeof balance.id==='string'&&balance.id&&Number.isSafeInteger(balance.remaining)&&balance.remaining>0;
   const use=mode==='balance'||mode==='auto'&&available;if(use&&!available)throw Error('Saldo no disponible');
@@ -90,15 +93,20 @@ globalThis.CMF4=(()=>{
  }
  function validPeriodic(v){return v==null||typeof v==='object'&&Number.isSafeInteger(v.every)&&v.every>0&&typeof v.message==='string'&&!!v.message.trim()&&!v.message.includes('[[CM:')&&!v.message.includes('{{CM_NONCE}}');}
  function periodicFields(every,message){return String(every).trim()===''?null:{every:Number(every),message};}
- function validAuto(a){return !!a&&Number.isSafeInteger(a.delayMs)&&a.delayMs>=0&&a.delayMs<=2147483647&&Number.isSafeInteger(a.limit)&&a.limit>0&&validPeriodic(a.periodic);}
+ function validAuto(a){return !!a&&Number.isSafeInteger(a.delayMs)&&a.delayMs>=0&&a.delayMs<=2147483647&&Number.isSafeInteger(a.limit)&&a.limit>0&&validPeriodic(a.periodic)&&(a.instructionMode===undefined||['full','minimal','off'].includes(a.instructionMode))&&(a.periodicRules===undefined||Array.isArray(a.periodicRules)&&(!a.periodicRules.length||!!a.periodic)&&a.periodicRules.every(v=>!!v&&validPeriodic(v)));}
  function reusableDefaults(v){if(!v||typeof v.message!=='string'||!v.message.trim()||!validAuto(v.auto))throw Error('Valores iniciales inválidos');const message=cleanMessage(v.message);if(!message.trim())throw Error('Mensaje inicial vacío');const out={message,auto:copyAuto(v.auto)};if(v.cfg!==undefined)out.cfg=config(v.cfg);if(v.expected!==undefined){if(!states.includes(v.expected))throw Error('Estado esperado inválido');out.expected=v.expected;}return out;}
  function startBlock(row,locked=false){return locked?'Operación en curso.':row.pending>0?'Revisá la entrega anterior antes de iniciar.':!row.registered?'Reconectá este chat antes de iniciar.':row.session?.active?'La sesión ya está activa.':'';}
- function copyAuto(a){if(!validAuto(a))throw Error('Ajustes automáticos inválidos');return {delayMs:a.delayMs,limit:a.limit,...(a.periodic?{periodic:{every:a.periodic.every,message:a.periodic.message}}:{})};}
+ function copyAuto(a){if(!validAuto(a))throw Error('Ajustes automáticos inválidos');return {delayMs:a.delayMs,limit:a.limit,...(a.periodic?{periodic:{every:a.periodic.every,message:a.periodic.message}}:{}),...(a.periodicRules?.length?{periodicRules:a.periodicRules.map(v=>({every:v.every,message:v.message}))}:{}),...(a.instructionMode&&a.instructionMode!=='full'?{instructionMode:a.instructionMode}:{})};}
  function continuation(p,state,attempt){
-  const rule=p.periodic,last=p.lastPeriodicAttempt??0,periodic=state==='READY'&&!!rule&&validPeriodic(rule)&&Number.isSafeInteger(last)&&last>=0&&Number.isSafeInteger(attempt)&&attempt>0&&attempt+(p.periodicOffset??0)-last>=rule.every;
-  const template=periodic?(p.protocolVersion===2?withProtocolV2(rule.message):withContinuationProtocol(rule.message)):p.message;
-  return {text:sessionMessage(template,attempt),periodic};
+  const rules=p.periodic?[p.periodic,...(p.periodicRules??[])]:[],last=[p.lastPeriodicAttempt??0,...(p.lastPeriodicRules??(p.periodicRules??[]).map(()=>0))],at=attempt+(p.periodicOffset??0);
+  if(rules.length&&(!rules.every(v=>v&&validPeriodic(v))||last.length!==rules.length||last.some(v=>!Number.isSafeInteger(v)||v<0)||!Number.isSafeInteger(at)))throw Error('Fase periódica inválida');
+  const due=rules.map((rule,i)=>state==='READY'&&Number.isSafeInteger(attempt)&&attempt>0&&at-last[i]>=rule.every);
+  const periodic=due.some(Boolean),message=rules.filter((_,i)=>due[i]).map(v=>v.message).join('\n\n');
+  const template=periodic?(p.protocolVersion===2?withProtocolV2(message,templateInfo(p.message).revision==='minimal-explicit'?'minimal':'full'):withContinuationProtocol(message)):p.message;
+  const patch={...(due[0]?{lastPeriodicAttempt:at}:{}),...(p.periodicRules?.length&&periodic?{lastPeriodicRules:last.slice(1).map((v,i)=>due[i+1]?at:v)}:{})};
+  return {text:sessionMessage(template,attempt),periodic,patch};
  }
+ function matchesReplyProtocol(text,reply){return ['full','minimal'].some(mode=>text===withProtocolV2(reply,mode));}
  function validAlias(a){return typeof a==='string'&&a.length>=1&&a.trim()===a&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(a);}
  const projects=(()=>{
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -283,5 +291,5 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
   return {tracked,result,event,append,exportLog,transition};
  })();
  function floatingPrefs(value){const v=value&&typeof value==='object'?value:{};return {counts:v.counts===true,chats:v.chats!==false,states:v.states!==false,details:v.details===true,actions:v.actions===true,filter:['all','running','attention'].includes(v.filter)?v.filter:'all'};}
- return {floatingPrefs,observationView,rowActions,diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
+ return {floatingPrefs,matchesReplyProtocol,observationView,rowActions,diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
 })();

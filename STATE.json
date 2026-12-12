@@ -428,12 +428,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.PARITY.RECOVERY",
-    "description": "Verificar CI exacta de inicio/PiP, corregir fallos si aparecen; completar modos de instrucciones y reglas periódicas múltiples con compatibilidad y matriz de acciones, sin empaquetar.",
+    "description": "Verificar CI exacta y corregir fallos; ampliar regresiones de ciclo múltiple, respaldo/rollback, inicio y UI; sin empaquetar.",
     "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
     "acceptance": "Pruebas diferenciales y CI exacta, sin regresiones críticas conocidas; trazabilidad histórica y aceptación física no simulada."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "P0/P1: CI previa positiva; correcciones agrupadas de lease preseed, revisión concurrente y acceso/feedback Mini Monitor; nuevas pruebas CI pendientes. Core 649/649 V8 positivo sobre revisión exacta.",
+  "last_change": "P1: modos y reglas múltiples incorporados en candidata aislada; pruebas puras positivas, core/UI y CI pendientes.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -543,7 +543,7 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "CI previa 48970400230 success; cambios de inicio y PiP con fixtures ampliadas, nueva CI pendiente.",
+      "scope": "Modos y reglas múltiples implementados en candidata; pruebas de calendario V8 positivas; CI y cobertura integrada pendientes.",
       "next": "H0.12.E13.100.PARITY.RECOVERY",
       "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     }
