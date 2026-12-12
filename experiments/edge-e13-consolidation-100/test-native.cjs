@@ -232,9 +232,31 @@ async function nativeFixture(src){
  }
  ok(journal('PERIODIC').lastPeriodicAttempt===7,'durable cadence');
  await finishPilot(periodicRun,'PERIODIC','FINALIZADO');ok(!(await pilotStatus('PERIODIC')).active,'periodic respects limit');
- const compactRun=await seed('COMPACT',{delayMs:4000,limit:11},v2Template);
- for(let i=1;i<=11;i++){await finishPilot(compactRun,'COMPACT','CONTINUAR');await leaseTick(compactRun,4000);ok(compactRun.w.sent.length===i+1,'compact continuation '+i);const expected=CMF4.prompt({text:CMF4.sessionMessage(v2Template,i),challenge:job('COMPACT').challenge});ok(compactRun.w.sent.at(-1)===expected,'exact envelope and fresh nonce '+i);}
- await finishPilot(compactRun,'COMPACT','FINALIZADO');ok(!(await pilotStatus('COMPACT')).active,'compact finite completion');
+ // Extended deterministic soak: single explicit start, 48 continuations,
+ // transient missing controls, service-worker restarts and lost transport ACKs.
+ const compactRun=await seed('COMPACT',{delayMs:4000,limit:48},v2Template);
+ const seenChallenges=new Set([job('COMPACT').challenge]);let lostBefore=0,lostAfter=0;
+ const transport=compactRun.w.chrome.runtime.sendMessage;
+ let loss='';
+ compactRun.w.chrome.runtime.sendMessage=async msg=>{
+  if(msg.type==='pilotDue'&&loss==='before'){loss='';lostBefore++;throw Error('synthetic request lost before receiver');}
+  if(msg.type==='pilotDue'&&loss==='after'){loss='';const result=await transport(msg);if(result?.accepted){lostAfter++;throw Error('synthetic acknowledgement lost after reservation');}return result;}
+  return transport(msg);
+ };
+ for(let i=1;i<=48;i++){
+  const {m:closed}=await finishPilot(compactRun,'COMPACT','CONTINUAR');
+  if(i%4===0){const button=compactRun.w.document.querySelector('form button[type=submit]');button.setAttribute('aria-label',i%8===0?'Send':'Enviar');button.disabled=true;button.disabled=false;}
+  if(i%6===0){const copy=closed.turn.querySelector('.turn-action-controls button'),parent=copy.parentElement;copy.remove();await leaseTick(compactRun,4000);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak control loss waits '+i);parent.append(copy);await leaseTick(compactRun,5000);}
+  else if(i%9===0){loss='before';await leaseTick(compactRun,4000);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak lost request keeps source '+i);await leaseTick(compactRun,5000);}
+  else{if(i%7===0)loss='after';if(i%5===0)dispatch=boot();await leaseTick(compactRun,4000);}
+  ok(compactRun.w.sent.length===i+1,'soak exactly one continuation '+i);
+  ok((await pilotStatus('COMPACT')).active&&!(await dispatch({type:'listAlerts'})).entries.some(x=>x.chat==='COMPACT'),'soak no intervention '+i);
+  const challenge=job('COMPACT').challenge;ok(!seenChallenges.has(challenge),'soak unique challenge '+i);seenChallenges.add(challenge);
+  const expected=CMF4.prompt({text:CMF4.sessionMessage(v2Template,i),challenge});ok(compactRun.w.sent.at(-1)===expected,'soak exact envelope '+i);
+ }
+ ok(lostBefore>0&&lostAfter>0,'both lost transport branches exercised');
+ await finishPilot(compactRun,'COMPACT','FINALIZADO');await leaseTick(compactRun,10000);ok(!(await pilotStatus('COMPACT')).active&&compactRun.w.sent.length===49,'soak finite completion no replay');
+ const soakRow=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='COMPACT');ok(soakRow.progress.done===48&&soakRow.progress.limit===48,'soak persistent final count');
  const lateTab=await seed('LATE',{delayMs:4000,limit:1});await finishPilot(lateTab,'LATE');
  // Remove the timer from the scheduler but keep lease checks running. A delayed callback must not expire solely because it is late.
  const lateTimer=[...lateTab.w.pilotTimers.entries()][0];ok(!!lateTimer,'late timer scheduled');lateTab.w.pilotTimers.delete(lateTimer[0]);
@@ -389,7 +411,7 @@ try{
  const script='const src='+JSON.stringify(src).replace(/</g,'\\u003c')+';\n'+nativeFixture.toString()+'\nnativeFixture(src).then(n=>document.getElementById("result").textContent="PASS "+n+" native integration assertions").catch(e=>document.getElementById("result").textContent="FAIL "+(e.stack||e.message));';
  fs.writeFileSync(input,'<!doctype html><meta charset="utf-8"><body><pre id="result">PENDING</pre><script>'+script+'</script></body>');
  const browser=process.env.CHROME_BIN||process.env.CHROMIUM_BIN||'google-chrome';
- const run=spawnSync(browser,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--disable-default-apps','--disable-sync','--user-data-dir='+path.join(dir,'profile'),'--dump-dom','--virtual-time-budget=12000',pathToFileURL(input).href],{encoding:'utf8',timeout:30000,maxBuffer:2*1024*1024});
+ const run=spawnSync(browser,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--disable-default-apps','--disable-sync','--user-data-dir='+path.join(dir,'profile'),'--dump-dom','--virtual-time-budget=30000',pathToFileURL(input).href],{encoding:'utf8',timeout:90000,maxBuffer:2*1024*1024});
  if(run.error)throw run.error;
  const out=run.stdout.match(/<pre id="result">([\s\S]*?)<\/pre>/);
  if(run.status!==0||!out||!/^PASS \d+ native integration assertions$/.test(out[1])){

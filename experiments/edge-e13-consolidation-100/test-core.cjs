@@ -848,14 +848,22 @@ async function verify(profiles,engine,worker,previousWorker){
  ok((await getProgress()).done===0&&(await getProgress()).limit===4,'first seed does not count');
  await dispatch({type:'pilotPause',chat,explicit:true});finish(first.job,'MARKER_RECEIVED','INTERVENCION');
  ok((await getProgress()).done===0,'paused count persists');
- const second=await dispatch({...order,logicalResume:true});ok(second.job&&(await getProgress()).done===1,'same chat reauthorization counts resumed seed');
+ const second=await dispatch({...order,logicalResume:true});ok(second.job&&(await getProgress()).done===1&&(await getProgress()).limit===4&&(await getProgress()).remaining===3,'same chat reauthorization counts resumed seed and spends original budget');
  await dispatch({type:'pilotPause',chat,explicit:true});finish(second.job,'NOT_SENT','UNKNOWN');
- ok((await getProgress()).done===0,'definite non-send not counted');
+ ok((await getProgress()).done===0&&(await getProgress()).remaining===4,'definite non-send not counted or spent');
  const third=await dispatch({...order,logicalResume:true});ok(third.job&&(await getProgress()).done===1,'retry after definite failure counts once');
  await dispatch({type:'pilotPause',chat,explicit:true});finish(third.job,'MARKER_RECEIVED','INTERVENCION');
  const fourth=await dispatch({...order,logicalResume:true});ok(fourth.job&&(await getProgress()).done===2,'later reauthorization accumulates');
  await dispatch({type:'pilotPause',chat,explicit:true});finish(fourth.job,'MARKER_RECEIVED','COMPLETED');dispatch=boot();
- ok((await getProgress()).done===2,'count survives worker restart and terminal status');
+ ok((await getProgress()).done===2&&(await getProgress()).limit===4,'count survives worker restart and terminal status');
+ ok(!(await dispatch({...order,logicalResume:true})).job,'finished session is not silently resumed');
+ }
+ {
+ const chat='FINALCREDIT',tab=993;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'D993',active:true});
+ ok((await reg(chat,tab)).status==='REGISTRADA','final credit target');const order={type:'pilotStart',alias:chat,chat,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit:1}};
+ const first=await dispatch(order);ok(first.job,'final credit first seed');await dispatch({type:'pilotPause',chat,explicit:true});finish(first.job,'MARKER_RECEIVED','INTERVENCION');
+ const last=await dispatch({...order,logicalResume:true});ok(last.job&&local['cmF7Pilot-'+chat].limit===0,'last continuation is a supervised zero-further-turn seed');let row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===chat);ok(row.progress.done===1&&row.progress.limit===1&&row.progress.remaining===0,'last continuation counted exactly once');
+ await dispatch({type:'pilotPause',chat,explicit:true});finish(last.job,'MARKER_RECEIVED','READY');ok(!(await dispatch({...order,logicalResume:true})).job,'exhausted session cannot mint budget');
  }
  {
  const chat='MULTIRULE',tab=9878;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'MULTI-DOC',active:true});

@@ -126,7 +126,7 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
  }
 
  // Pilot authority is a one-use document lease plus a durable reservation from the worker.
- const validPilot=p=>p&&/^PILOT[A-F0-9]{16}$/.test(p.token)&&Number.isInteger(p.attempt)&&p.attempt>=0&&CMF4.validAuto(p)&&p.attempt<=p.limit&&(p.attempt===0?p.source==='':typeof p.source==='string'&&/^OBS[A-F0-9]{16}$/.test(p.source));
+ const validPilot=p=>p&&/^PILOT[A-F0-9]{16}$/.test(p.token)&&Number.isInteger(p.attempt)&&p.attempt>=0&&(CMF4.validAuto(p)||p.limit===0&&p.attempt===0&&CMF4.validAuto({...p,limit:1}))&&p.attempt<=p.limit&&(p.attempt===0?p.source==='':typeof p.source==='string'&&/^OBS[A-F0-9]{16}$/.test(p.source));
  const event=(p,job,type,reason)=>{try{Promise.resolve(chrome.runtime.sendMessage({type,token:p.token,job,reason})).catch(()=>{});}catch{}};
  async function authorized(t){if(!validPilot(t.pilot))return false;const p=t.pilot;
   const key=pilotKey(t.chat),a=await chrome.storage.local.get(key),b=await chrome.storage.local.get(cancelKey(p.token));const r=a[key];
@@ -181,15 +181,22 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
       }});
      pilotHold={job:t.id,token:p.token,attempt:p.attempt,lease,due};pilotCaptured=true;
      chrome.storage.onChanged?.addListener(cancelHeld);
-     const requestDue=async()=>{try{
+     // Retry only the request for the SAME closed source job, never a reserved send.
+     // The worker serializes this request and atomically advances its job before any click.
+     const retryDue=()=>{if(lease.view().valid)timerId=setTimeout(requestDue,5000);};
+     const requestDue=async()=>{let ackTimer;try{
       await writes;if(storageError){lease.stop('STORAGE_ERROR');return;}
       lease.check();if(!lease.view().valid)return;
       if(!await authorized(t))return;
       lease.check();if(!lease.view().valid)return;
-      const out=await chrome.runtime.sendMessage({type:'pilotDue',token:p.token,job:t.id});
-      if(out?.pending&&lease.view().valid){timerId=setTimeout(requestDue,5000);return;}
+      const out=await Promise.race([chrome.runtime.sendMessage({type:'pilotDue',token:p.token,job:t.id}),new Promise((_,reject)=>{ackTimer=setTimeout(()=>reject(Error('DUE_ACK_TIMEOUT')),3000);})]);
+      if(out?.pending){retryDue();return;}
       if(!out?.accepted&&await authorized(t))lease.stop('DUE_UNCONFIRMED');
-     }catch{if(lease.view().valid)lease.stop('DUE_UNCONFIRMED');}};timerId=setTimeout(requestDue,policy.delayMs);
+     }catch{
+      // A lost response says nothing about delivery. A later request first
+      // revalidates the durable source; an advanced job or revoked lease cannot replay.
+      if(storageError)lease.stop('STORAGE_ERROR');else retryDue();
+     }finally{clearTimeout(ackTimer);}};timerId=setTimeout(requestDue,policy.delayMs);
      // Publish countdown only after finish has persisted its terminal report.
     }
    }record('CAPTURA ESTABLE');return finish(m.match?'RESULTADO GUARDADO':'FIN APARENTE SIN MARCADOR');}}else {stableSince=null;if(reason!=='OBSERVANDO'){reason='OBSERVANDO';persist().catch(()=>{});}}if(c.block)return finish('BLOQUEO VISIBLE');if(final)record('MUESTRA FINAL');}catch{finish('ERROR DE OBSERVACIÓN');}}

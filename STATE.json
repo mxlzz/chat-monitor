@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.LOW_FRICTION.CI",
+  "task": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -431,13 +431,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.LOW_FRICTION.CI",
-    "description": "Validar CI exacta del motor de baja fricción y continuidad lógica; contrastar los nuevos casos DOM, corregir negativos y completar auditoría del relevo antes de empaquetar.",
+    "task": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
+    "description": "Comprobar CI exacta de revisión agrupada, incluidos soak de 48 continuaciones sintéticas, transporte, presupuesto de reanudación; corregir negativos, revisar relevo registrado y última unidad antes de empaquetar.",
     "expected_evidence": "audits/A-E13-100-low-friction.md",
-    "acceptance": "CI completa, sin falsos vetos en casos inocuos, no envíos al faltar evidencia, recuperación de controles y no notificación de espera transitoria; conservación de controles materiales."
+    "acceptance": "CI integral positiva, 48 continuaciones sin intervención ni duplicados, presupuesto persistente, comprobación de relevo y aceptación física pendiente."
   },
-  "last_confirmed_base": "0406e7f5e3b70b8dca0e9c79496655a4591fe581",
-  "last_change": "CI anterior 49025280380 positiva; revisión de baja fricción preparada, 740 core V8 positivos; DOM y CI pendientes.",
+  "last_confirmed_base": "8aa8552637d275c9ccea8df0c21146308324f68c",
+  "last_change": "CI 49026446907 success (740 core, 298 navegador); revisión agrupada con 748 core V8 positivos, soak nativo pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -536,8 +536,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Nueva incidencia de detención con marcador válido; reparación agrupada en validación.",
-      "next": "H0.12.E13.100.LOW_FRICTION.CI",
+      "scope": "Transporte, presupuesto y contador agrupados; CI y relevo restante pendientes.",
+      "next": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
       "evidence": "audits/A-E13-100-low-friction.md"
     },
     "PASSIVE_AUDIO": {
@@ -553,8 +553,8 @@
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.LOW_FRICTION.CI",
-      "scope": "CI de contador 49025280380 positiva; falta cerrar auditoría relevo y nuevo motor.",
+      "next": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
+      "scope": "Transporte, presupuesto y contador agrupados; CI y relevo restante pendientes.",
       "evidence": "audits/A-E13-100-logical-session.md"
     }
   }
