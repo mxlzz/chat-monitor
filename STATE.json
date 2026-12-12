@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC6.ACCEPTANCE",
+  "task": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -431,13 +431,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC6.ACCEPTANCE",
-    "description": "Aceptación aislada de RC6 en Windows/Edge por titular; comprobar carga, paneles, configuración, recuperación y diagnóstico con datos sintéticos. No ejecutar integración real sin autorización aplicable. Reabrir auditoría si se informa fallo.",
-    "expected_evidence": "audits/A-E13-100-rc6-package.md",
-    "acceptance": "Paquete verificable, aceptación física comunicada y registrada; no declarar release estable ni causa física probada."
+    "task": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION.CI",
+    "description": "Verificar CI exacta y completar casos de relevo y continuidad de sesión, UI y paridad; no empaquetar hasta validar y autorización pertinente.",
+    "expected_evidence": "audits/A-E13-100-logical-session.md",
+    "acceptance": "CI positiva y pruebas de relevo activo/pausado, límite, periodicidad, WAITING, envíos no confirmados y reanudaciones acumuladas."
   },
-  "last_confirmed_base": "1992c3206049840695cab910c294efeabeca3cfc",
-  "last_change": "Solicitud de continuidad lógica en relevo registrada; RC6 permanece en aceptación.",
+  "last_confirmed_base": "2f6a5a847d949b73e5655223d32765b8db9ab05e",
+  "last_change": "Continuidad lógica y contador persistente implementados en fuente, 740 core V8 positivos; CI pendiente. RC6 ZIP intacto.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -552,10 +552,10 @@
       "evidence": "audits/A-E13-100-action-coverage.md"
     },
     "HANDOFF_CONTINUITY": {
-      "status": "waiting",
-      "scope": "Solicitud de continuidad lógica registrada; propuesta pendiente de aprobación e implementación, sin alterar RC6.",
-      "next": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION",
-      "evidence": "CONSOLIDATION-100.md"
+      "status": "ready",
+      "next": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION.CI",
+      "scope": "Contador y continuidad lógica implementados; validación integral pendiente.",
+      "evidence": "audits/A-E13-100-logical-session.md"
     }
   }
 }

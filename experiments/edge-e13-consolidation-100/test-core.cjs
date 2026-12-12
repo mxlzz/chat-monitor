@@ -735,11 +735,13 @@ async function verify(profiles,engine,worker,previousWorker){
  ok(!(await dispatch({type:'pilotStatus',chat:'ACTIVEA'})).active,'old session cannot continue');
  ok((await dispatch({type:'reconnectTarget',alias,chat:'ACTIVEB',explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','active handoff recovers');
  ok(session.cmF4Targets[alias].chat==='ACTIVEB'&&!(await dispatch({type:'pilotStatus',chat:'ACTIVEB'})).active&&starts.length===before,'no new lease or send fabricated');
+ ok((await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='ACTIVEB').progress.done===0&&(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='ACTIVEB').progress.limit===5,'transferred logical progress independent of lease');
  const resume={type:'resumeDestination',alias,chat:'ACTIVEB',resumeId:snapshot.id,expectedRemaining:5,explicit:true};
  ok(!(await dispatch({...resume,expectedRemaining:6})).job,'resume cannot increase budget');
  const out=await dispatch(resume);ok(out.job&&out.report.active&&starts.length===before+1,'explicit resume sends one seed');
  const active=local['cmF7Pilot-ACTIVEB'];ok(active.limit===4&&active.periodicOffset===1&&active.periodic.every===3&&active.periodicRules[0].message==='Second audit'&&active.lastPeriodicRules[0]===0&&local.cmF4Preferences[alias].handoffResume.status==='reserved','old balance consumed once and cadence preserved');
  ok(!(await dispatch(resume)).job&&starts.length===before+1,'same resume credit cannot be reused');
+ const logical=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='ACTIVEB').progress;ok(logical.done===1&&logical.limit===5,'confirmed handoff seed counts one without resetting original limit');
  const recovery={type:'recoverResumeCredit',alias,chat:'ACTIVEB',handoffId:snapshot.id,explicit:true};
  ok(!(await dispatch(recovery)).status.includes('RECUPERADO'),'active delivery cannot restore credit');
  await dispatch({type:'pilotPause',chat:'ACTIVEB',explicit:true});finish(out.job,'UNCERTAIN','UNKNOWN');
@@ -775,6 +777,8 @@ async function verify(profiles,engine,worker,previousWorker){
  const before=starts.length;
  ok((await dispatch({type:'updateDestination',alias,chat:'PAUSEA',name:alias,newChat:'PAUSEB',tabId:tab,url:tabs.get(tab).url,explicit:true})).status.startsWith('CHAT ACTUALIZADO'),'paused update');
  ok(local.cmF4Preferences[alias].handoffResume.wasEnabled===false&&local.cmF4Preferences[alias].handoffResume.remaining===3&&starts.length===before,'paused stays paused and retains count');
+ const h=local.cmF4Preferences[alias].handoffResume,row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='PAUSEB');ok(row.handoffResume.resumable&&row.progress.done===0&&row.progress.limit===3,'paused handoff remains visible and explicitly resumable');
+ const resumed=await dispatch({type:'resumeDestination',alias,chat:'PAUSEB',resumeId:h.id,expectedRemaining:3,explicit:true});ok(resumed.job&&starts.length===before+1,'paused successor resumes with exactly one message');
  }
  {
  const alias='One click synthetic',tab=908;
@@ -837,6 +841,23 @@ async function verify(profiles,engine,worker,previousWorker){
  const resumed=await dispatch(order);ok(resumed.job&&starts.length===before+3,'explicit restart allowed after known closed delivery and hold failure');await dispatch({type:'pilotPause',chat,explicit:true});
  }
  {
+ const chat='LOGICALCOUNT',tab=992;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'D992',active:true});
+ ok((await reg(chat,tab)).status==='REGISTRADA','logical counter target');const order={type:'pilotStart',alias:chat,chat,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit:4}};
+ const first=await dispatch(order);ok(first.job,'first seed reserved');
+ const getProgress=async()=> (await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===chat).progress;
+ ok((await getProgress()).done===0&&(await getProgress()).limit===4,'first seed does not count');
+ await dispatch({type:'pilotPause',chat,explicit:true});finish(first.job,'MARKER_RECEIVED','INTERVENCION');
+ ok((await getProgress()).done===0,'paused count persists');
+ const second=await dispatch({...order,logicalResume:true});ok(second.job&&(await getProgress()).done===1,'same chat reauthorization counts resumed seed');
+ await dispatch({type:'pilotPause',chat,explicit:true});finish(second.job,'NOT_SENT','UNKNOWN');
+ ok((await getProgress()).done===0,'definite non-send not counted');
+ const third=await dispatch({...order,logicalResume:true});ok(third.job&&(await getProgress()).done===1,'retry after definite failure counts once');
+ await dispatch({type:'pilotPause',chat,explicit:true});finish(third.job,'MARKER_RECEIVED','INTERVENCION');
+ const fourth=await dispatch({...order,logicalResume:true});ok(fourth.job&&(await getProgress()).done===2,'later reauthorization accumulates');
+ await dispatch({type:'pilotPause',chat,explicit:true});finish(fourth.job,'MARKER_RECEIVED','COMPLETED');dispatch=boot();
+ ok((await getProgress()).done===2,'count survives worker restart and terminal status');
+ }
+ {
  const chat='MULTIRULE',tab=9878;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'MULTI-DOC',active:true});
  ok((await reg(chat,tab)).status==='REGISTRADA','multi target');
  const auto={delayMs:4000,limit:9,periodic:{every:2,message:'A'},periodicRules:[{every:3,message:'B'}],instructionMode:'minimal'};
@@ -877,7 +898,7 @@ async function verify(profiles,engine,worker,previousWorker){
   const legacy=await dispatch({type:'monitorSnapshot'}),legacyProjects=await dispatch({type:'listProjects'}),legacyReport=await dispatch({type:'latestTarget',alias:chat,chat});
   dispatch=boot();
   const upgraded=await dispatch({type:'monitorSnapshot'}),upgradedProjects=await dispatch({type:'listProjects'}),upgradedReport=await dispatch({type:'latestTarget',alias:chat,chat});
-  const legacyShape=rows=>rows.map(r=>({...r,report:r.report?Object.fromEntries(Object.entries(r.report).filter(([key])=>key!=='mode')):null}));ok(JSON.stringify(legacyShape(upgraded.rows))===JSON.stringify(legacy.rows)&&upgraded.rows.find(x=>x.chat===chat).report.mode==='send','new projection preserves old rows plus explicit report mode');
+  const legacyShape=rows=>rows.map(({progress,...r})=>({...r,handoffResume:r.handoffResume?Object.fromEntries(Object.entries(r.handoffResume).filter(([key])=>key!=='resumable')):r.handoffResume,handoffResumeParked:r.handoffResumeParked?.map(h=>Object.fromEntries(Object.entries(h).filter(([key])=>key!=='resumable'))),report:r.report?Object.fromEntries(Object.entries(r.report).filter(([key])=>key!=='mode')):null}));ok(JSON.stringify(legacyShape(upgraded.rows))===JSON.stringify(legacy.rows)&&upgraded.rows.find(x=>x.chat===chat).report.mode==='send','new projection preserves old rows plus explicit report mode');
   ok(JSON.stringify(upgradedProjects)===JSON.stringify(legacyProjects)&&JSON.stringify(upgradedReport)===JSON.stringify(legacyReport),'old projects and uncertain report survive upgrade');
   const row=upgraded.rows.find(x=>x.chat===chat);ok(row.message===v.text&&row.auto.limit===9&&row.auto.periodic.every===4&&row.pending>0&&!row.registered&&!row.session.active,'old preferences, uncertainty and inactive authority');
   ok(JSON.stringify(local)===before&&Object.keys(session).length===0&&starts.length===beforeStarts,'upgrade read only; no deleted data, grants, sends or replays');
