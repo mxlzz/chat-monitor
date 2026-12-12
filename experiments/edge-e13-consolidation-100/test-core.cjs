@@ -801,6 +801,12 @@ async function verify(profiles,engine,worker,previousWorker){
  local.cmF4Preferences=saved;ok(starts.length===before,'projection does not send');
  }
  {
+ const ack=new Function(engine.split('// Document-local lease.')[0]+';return confirmCMF6Capture;')();
+ let calls=0,delays=[];ok(await ack({request:async()=>{calls++;if(calls===1)throw Error('lost ack');return {accepted:calls===3};},valid:()=>true,wait:async ms=>delays.push(ms)})&&calls===3&&JSON.stringify(delays)==='[500,1000]','capture metadata acknowledgement retries after loss and rejection');
+ calls=0;ok(!await ack({request:async()=>{calls++;return {accepted:false};},valid:()=>calls===0,wait:async()=>{}})&&calls===1,'capture acknowledgement stops when hold invalidates');
+ calls=0;ok(!await ack({request:async()=>{calls++;throw Error('unavailable');},valid:()=>true,wait:async()=>{}})&&calls===3,'capture acknowledgement bounded; no send retry');
+ }
+ {
  const chat='WAITTHREE',tab=990;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'D990',active:true});
  ok((await reg(chat,tab)).status==='REGISTRADA','waiting regression target');
  const order={type:'pilotStart',alias:chat,chat,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit:5,periodic:{every:3,message:'Audit'}}};
@@ -809,10 +815,26 @@ async function verify(profiles,engine,worker,previousWorker){
  const event=(m)=>new Promise(resolve=>{if(!listener(m,sender,resolve))resolve({accepted:false});});
  const captured={state:'WAITING',expectedMatch:false,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}};
  const report={status:'RESULTADO GUARDADO',active:false,expectedMatch:false,state:'WAITING',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured};
- for(let i=0;i<3;i++){const p=local['cmF7Pilot-'+chat];local['cm046-report-'+p.job]=clone(report);running.set(p.job,clone(report));const action=i<2?'pilotDue':'pilotEnded';const result=await event({type:action,token:p.token,job:p.job,reason:'WAITING_ESCALATED'});ok(result.accepted,'waiting transition '+i); }
+ for(let i=0;i<3;i++){const p=local['cmF7Pilot-'+chat];const saved={...report,countdownDueAt:Date.now()+(i===0?60000:300000)};local['cm046-report-'+p.job]=clone(saved);running.set(p.job,clone(saved));if(i<2){let view=await dispatch({type:'pilotStatus',chat});ok(view.status==='CIERRE GUARDADO; LEASE SIN CONFIRMAR'&&view.estimatedDueAt===saved.countdownDueAt,'waiting capture visible before ack '+i);ok((await event({type:'pilotCaptured',token:p.token,job:p.job})).accepted,'waiting ack '+i);ok((await event({type:'pilotCaptured',token:p.token,job:p.job})).accepted,'duplicate ack idempotent '+i);view=await dispatch({type:'pilotStatus',chat});ok(view.temporaryWait&&view.waitStreak===i+1&&view.estimatedDueAt===saved.countdownDueAt,'waiting countdown confirmed '+i);if(i===1)dispatch=boot();}const action=i<2?'pilotDue':'pilotEnded';const result=await event({type:action,token:p.token,job:p.job,reason:'WAITING_ESCALATED'});ok(result.accepted,'waiting transition '+i);if(i<2)ok(!(await event({type:'pilotDue',token:p.token,job:p.job})).accepted,'stale due cannot duplicate '+i); }
  const ended=await dispatch({type:'pilotStatus',chat});ok(!ended.active&&ended.reason==='WAITING_ESCALATED'&&starts.length===baseCount+3,'third waiting stops without fourth send');
  const resumed=await dispatch(order);ok(resumed.job&&starts.length===baseCount+4&&local['cmF7Pilot-'+chat].waitStreak===0&&local['cmF7Pilot-'+chat].periodic.every===3,'manual reauthorization after third waiting resets streak and preserves config');
  ok(!(await dispatch(order)).job&&starts.length===baseCount+4,'repeat resume cannot duplicate seed');await permissionRemoved({permissions:['notifications']});ok((await dispatch({type:'pilotStatus',chat})).active,'notification revocation does not pause session');await permissionRemoved({origins:['https://chatgpt.com/*']});ok(!(await dispatch({type:'pilotStatus',chat})).active&&starts.length===baseCount+4,'host revocation pauses existing session without replay');
+ }
+ {
+ const chat='WAITLOSTACK',tab=991;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'D991',active:false});
+ ok((await reg(chat,tab)).status==='REGISTRADA','lost ack target');const order={type:'pilotStart',alias:chat,chat,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit:2}};
+ const before=starts.length,seed=await dispatch(order);ok(seed.job,'lost ack seed');
+ const p=local['cmF7Pilot-'+chat],sender={url:tabs.get(tab).url,tab:{id:tab},frameId:0,documentId:'D991'},event=m=>new Promise(resolve=>{if(!listener(m,sender,resolve))resolve({accepted:false});});
+ const captured={state:'WAITING',expectedMatch:false,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}};
+ const r={status:'RESULTADO GUARDADO',active:false,expectedMatch:false,state:'WAITING',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured,countdownDueAt:Date.now()-1};
+ local['cm046-report-'+p.job]=clone(r);running.set(p.job,clone(r));
+ ok((await dispatch({type:'pilotStatus',chat})).status==='CONTINUACIÓN VENCIDA SIN CONFIRMAR','expired missing ack is not silent');
+ ok((await event({type:'pilotDue',token:p.token,job:p.job})).accepted&&starts.length===before+2,'lost metadata ack does not veto valid due');
+ const q=local['cmF7Pilot-'+chat],failed={...r,continuationFailure:'DUE_UNCONFIRMED'};local['cm046-report-'+q.job]=clone(failed);running.set(q.job,clone(failed));dispatch=boot();
+ const view=await dispatch({type:'pilotStatus',chat});ok(!view.active&&view.reason==='CONTINUATION_DUE_UNCONFIRMED','durable hold failure survives lost end event and worker restart');
+ const row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===chat);ok(CMF4.presentation(row).label==='Continuación detenida'&&!row.pending,'lease failure is not uncertain delivery or agent intervention');
+ ok(!(await event({type:'pilotCaptured',token:q.token,job:q.job})).accepted&&!(await event({type:'pilotDue',token:q.token,job:q.job})).accepted&&starts.length===before+2,'invalidated durable report cannot reserve continuation');
+ const resumed=await dispatch(order);ok(resumed.job&&starts.length===before+3,'explicit restart allowed after known closed delivery and hold failure');await dispatch({type:'pilotPause',chat,explicit:true});
  }
  {
  const chat='MULTIRULE',tab=9878;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'MULTI-DOC',active:true});

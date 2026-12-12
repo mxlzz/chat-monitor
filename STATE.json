@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC6.WAITING.DIAG",
+  "task": "H0.12.E13.100.RC6.WAITING.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -429,13 +429,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC6.WAITING.DIAG",
-    "description": "Obtener exportación global privada del diagnóstico técnico con todos los eventos, contrastar transición WAITING y añadir regresión focalizada antes de empaquetar RC6 ya autorizado.",
+    "task": "H0.12.E13.100.RC6.WAITING.CI",
+    "description": "Verificar CI de revisión exacta RC6, corregir cualquier regresión, empaquetar candidata autorizada sólo con CI positiva; aceptación aislada posterior. Diagnóstico real global no recibido; causa física no acreditada.",
     "expected_evidence": "audits/A-E13-100-rc6-waiting-transition.md",
-    "acceptance": "Causa o límite documentado; prueba sintética de transición, no duplicación y detención visible; CI positiva antes de empaquetado; aceptación física posterior."
+    "acceptance": "CI positiva, pruebas de captura, pérdida de ACK, cierre durable, WAITING y regresiones, no duplicación; verificación ZIP y aceptación física pendiente."
   },
-  "last_confirmed_base": "eb5612a52aa5b4a0f05d2b7669a7c2722a436b48",
-  "last_change": "RC6 autorizada; nuevo incidente WAITING reabre auditoría focalizada. Inspección estática del puente captura/lease; diagnóstico global pendiente; sin cambios de runtime ni paquete.",
+  "last_confirmed_base": "ac83c970ec076b85873ed4b2ad157f3ff5276753",
+  "last_change": "RC6 reparación focalizada del puente de captura y fallo durable; 722 aserciones core sintéticas positivas, CI pendiente; sin ZIP.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -533,9 +533,9 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "RC6 autorizada; nuevo bloqueo WAITING pendiente de diagnóstico global y regresión.",
-      "next": "H0.12.E13.100.RC6.WAITING.DIAG",
+      "status": "ready",
+      "scope": "RC6 reparación sintética focalizada; CI y paquete pendientes.",
+      "next": "H0.12.E13.100.RC6.WAITING.CI",
       "evidence": "audits/A-E13-100-rc6-waiting-transition.md"
     },
     "PASSIVE_AUDIO": {
