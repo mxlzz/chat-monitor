@@ -36,6 +36,7 @@ globalThis.CMF4=(()=>{
   if(typeof text!=='string'||typeof seed!=='string'||!['auto','new','balance'].includes(mode))throw Error('Ajustes de sesión inválidos');
   const instructions=auto?.instructionMode??'full';if(instructions==='off')throw Error('Instrucciones desactivadas: usá Enviar una vez. No se inicia una sesión automática sin protocolo verificable.');if(!['full','minimal'].includes(instructions))throw Error('Modo de instrucciones inválido');
   const clean=cleanMessage(text),custom=clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}');
+  if(custom&&instructions==='minimal')throw Error('El mensaje contiene un protocolo personalizado; quitá sus marcadores antes de elegir instrucciones mínimas.');
   const recurring=allowCustomLegacy&&custom&&text.includes('[[CM:READY:{{CM_NONCE}}]]')?text:withProtocolV2(text,instructions);
   const version=protocolVersion(recurring),initial=seed.trim()?(version===1?withContinuationProtocol(seed):withProtocolV2(seed,instructions)):undefined;
   if(initial&&protocolVersion(initial)!==version)throw Error('La respuesta inicial y el mensaje habitual deben usar el mismo protocolo.');

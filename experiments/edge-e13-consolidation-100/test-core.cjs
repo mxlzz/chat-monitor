@@ -704,7 +704,7 @@ async function verify(profiles,engine,worker,previousWorker){
  tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/ACTIVEA',doc:'D905a',active:true});
  tabs.set(successor,{id:successor,url:'https://fixture.invalid/g/P/c/ACTIVEB',doc:'D906b',active:true});
  ok((await reg(alias,tab)).status==='REGISTRADA','active direct origin registered');
- const seeded=await dispatch({type:'pilotStart',alias,chat:'ACTIVEA',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:5,periodic:{every:3,message:'Audit'}}});
+ const seeded=await dispatch({type:'pilotStart',alias,chat:'ACTIVEA',text:recurring,explicit:true,supervised:true,auto:{delayMs:4000,limit:5,periodic:{every:3,message:'Audit'},periodicRules:[{every:2,message:'Second audit'}]}});
  ok(seeded.job&&seeded.report.active,'active origin seed reserved');
  const oldPilot=local['cmF7Pilot-ACTIVEA'],token=oldPilot.token,cancel='cmF6PilotCancel-'+token,before=starts.length;
  // A live, completed correlated response may retain a countdown lease.
@@ -718,14 +718,14 @@ async function verify(profiles,engine,worker,previousWorker){
  failSessionRename=true;
  ok((await dispatch(update)).status.includes('RELEVO GUARDADO')&&local[cancel]===true&&local.cmF4Preferences[alias].chat==='ACTIVEB','durable update revokes old lease even if binding fails');
  const snapshot=local.cmF4Preferences[alias].handoffResume;
- ok(snapshot.wasEnabled&&snapshot.remaining===5&&snapshot.limit===5&&snapshot.attempt===0&&snapshot.periodic.every===3&&snapshot.token===token,'active session snapshot exact');
+ ok(snapshot.wasEnabled&&snapshot.remaining===5&&snapshot.limit===5&&snapshot.attempt===0&&snapshot.periodic.every===3&&snapshot.periodicRules[0].every===2&&snapshot.lastPeriodicRules[0]===0&&snapshot.token===token,'active session snapshot exact');
  ok(!(await dispatch({type:'pilotStatus',chat:'ACTIVEA'})).active,'old session cannot continue');
  ok((await dispatch({type:'reconnectTarget',alias,chat:'ACTIVEB',explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','active handoff recovers');
  ok(session.cmF4Targets[alias].chat==='ACTIVEB'&&!(await dispatch({type:'pilotStatus',chat:'ACTIVEB'})).active&&starts.length===before,'no new lease or send fabricated');
  const resume={type:'resumeDestination',alias,chat:'ACTIVEB',resumeId:snapshot.id,expectedRemaining:5,explicit:true};
  ok(!(await dispatch({...resume,expectedRemaining:6})).job,'resume cannot increase budget');
  const out=await dispatch(resume);ok(out.job&&out.report.active&&starts.length===before+1,'explicit resume sends one seed');
- const active=local['cmF7Pilot-ACTIVEB'];ok(active.limit===4&&active.periodicOffset===1&&active.periodic.every===3&&local.cmF4Preferences[alias].handoffResume.status==='reserved','old balance consumed once and cadence preserved');
+ const active=local['cmF7Pilot-ACTIVEB'];ok(active.limit===4&&active.periodicOffset===1&&active.periodic.every===3&&active.periodicRules[0].message==='Second audit'&&active.lastPeriodicRules[0]===0&&local.cmF4Preferences[alias].handoffResume.status==='reserved','old balance consumed once and cadence preserved');
  ok(!(await dispatch(resume)).job&&starts.length===before+1,'same resume credit cannot be reused');
  const recovery={type:'recoverResumeCredit',alias,chat:'ACTIVEB',handoffId:snapshot.id,explicit:true};
  ok(!(await dispatch(recovery)).status.includes('RECUPERADO'),'active delivery cannot restore credit');
@@ -800,6 +800,23 @@ async function verify(profiles,engine,worker,previousWorker){
  const ended=await dispatch({type:'pilotStatus',chat});ok(!ended.active&&ended.reason==='WAITING_ESCALATED'&&starts.length===baseCount+3,'third waiting stops without fourth send');
  const resumed=await dispatch(order);ok(resumed.job&&starts.length===baseCount+4&&local['cmF7Pilot-'+chat].waitStreak===0&&local['cmF7Pilot-'+chat].periodic.every===3,'manual reauthorization after third waiting resets streak and preserves config');
  ok(!(await dispatch(order)).job&&starts.length===baseCount+4,'repeat resume cannot duplicate seed');await permissionRemoved({permissions:['notifications']});ok((await dispatch({type:'pilotStatus',chat})).active,'notification revocation does not pause session');await permissionRemoved({origins:['https://chatgpt.com/*']});ok(!(await dispatch({type:'pilotStatus',chat})).active&&starts.length===baseCount+4,'host revocation pauses existing session without replay');
+ }
+ {
+ const chat='MULTIRULE',tab=9878;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'MULTI-DOC',active:true});
+ ok((await reg(chat,tab)).status==='REGISTRADA','multi target');
+ const auto={delayMs:4000,limit:9,periodic:{every:2,message:'A'},periodicRules:[{every:3,message:'B'}],instructionMode:'minimal'};
+ const plan=CMF4.planSession({text:'Normal',auto}),order={type:'pilotStart',alias:chat,chat,explicit:true,supervised:true,...plan.fields};
+ const before=starts.length;ok(!(await dispatch({...order,auto:{...auto,instructionMode:'off'}})).job&&starts.length===before,'worker rejects off even with valid marker');
+ ok(!(await dispatch({...order,text:CMF4.withProtocolV2('Normal')})).job&&starts.length===before,'worker rejects mismatched minimal envelope');
+ const seed=await dispatch(order);ok(seed.job&&starts.length===before+1,'multi seed exactly one');
+ const sender={url:tabs.get(tab).url,tab:{id:tab},frameId:0,documentId:'MULTI-DOC'},event=m=>new Promise(resolve=>{if(!listener(m,sender,resolve))resolve({accepted:false});});
+ const captured={state:'READY',expectedMatch:true,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}};
+ const report={status:'RESULTADO GUARDADO',active:false,expectedMatch:true,state:'READY',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured};
+ for(let i=1;i<=7;i++){const p=local['cmF7Pilot-'+chat],state=i===6?'WAITING':'READY',ready=state==='READY',r={...report,state,expectedMatch:ready,captured:{...captured,state,expectedMatch:ready}};local['cm046-report-'+p.job]=clone(r);running.set(p.job,clone(r));if(i===5)dispatch=boot();const e=await event({type:'pilotDue',token:p.token,job:p.job});ok(e.accepted&&starts.length===before+i+1,'multi exact one per due '+i);const text=starts.at(-1).text.split('\n\nCM: protocolo mínimo;')[0];ok(text===['Normal','A','B','A','Normal','Normal','A\n\nB'][i-1],'multi exact text '+i);}
+ const last=local['cmF7Pilot-'+chat];ok(last.lastPeriodicAttempt===7&&last.lastPeriodicRules[0]===7&&last.attempt===7,'multi clocks committed together after collision');
+ await dispatch({type:'pilotPause',chat,explicit:true});
+ const saved=await dispatch({type:'saveDefaults',explicit:true,message:'Normal',auto});ok(saved.status.includes('GUARDADOS')&&JSON.stringify((await dispatch({type:'getDefaults'})).auto)===JSON.stringify(auto),'multi default round trip');
+ await dispatch({type:'saveDefaults',explicit:true,message:'Continuá',auto:{delayMs:10000,limit:2}});
  }
  {
  const chat='LEASEFAIL',tab=9877;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'LEASE-DOC',active:true});
