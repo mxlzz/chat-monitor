@@ -76,8 +76,9 @@ async function verify(profiles,engine,worker,previousWorker){
  ok(engine.includes("const calm=endCandidate(c,m,seen,disappeared);")&&engine.includes("FIN APARENTE SIN MARCADOR"),"actual engine uses classification");
  ok(engine.includes("terminal:'UNKNOWN',maySend:false"),"terminal remains unknown");
  const tabs=new Map([[1,{id:1,url:"https://fixture.invalid/c/A",active:true,doc:"D1"}],[2,{id:2,url:"https://fixture.invalid/g/P/c/B",active:true,doc:"D2"}],[3,{id:3,url:"https://fixture.invalid/c/C",active:true,doc:"D3"}],[4,{id:4,url:"https://chatgpt.com/c/X",active:true,doc:"D4"}],[5,{id:5,url:"https://fixture.invalid/c/A",active:true,doc:"D5"}]]);
- let failSessionRename=false,failRollback=false,failProjectWrite=false,failDiagnosticWrite=false,localReads=0,sessionReads=0;
+ let failPilotLease=false,failSessionRename=false,failRollback=false,failProjectWrite=false,failDiagnosticWrite=false,localReads=0,sessionReads=0;
  const area=store=>({get:async k=>{if(store===local)localReads++;else sessionReads++;return k===null?clone(store):Array.isArray(k)?Object.fromEntries(k.filter(x=>Object.hasOwn(store,x)).map(x=>[x,clone(store[x])])):({[k]:clone(store[k])});},set:async v=>{
+ if(store===session&&failPilotLease&&Object.keys(v).some(k=>k.startsWith('cmF7Session-'))){failPilotLease=false;throw Error('synthetic lease write failure');}
  if(store===session&&failSessionRename&&Object.hasOwn(v,'cmF4Targets')){failSessionRename=false;throw Error('synthetic session write failure');}
  if(store===local&&failDiagnosticWrite&&Object.hasOwn(v,'cmTechnicalLogV1')){failDiagnosticWrite=false;throw Error('synthetic diagnostic write failure');}
  if(store===local&&failRollback&&Object.hasOwn(v,'cmF4Preferences')&&Object.hasOwn(v.cmF4Preferences,'Rollback name')){failRollback=false;throw Error('synthetic rollback failure');}
@@ -788,6 +789,16 @@ async function verify(profiles,engine,worker,previousWorker){
  const ended=await dispatch({type:'pilotStatus',chat});ok(!ended.active&&ended.reason==='WAITING_ESCALATED'&&starts.length===baseCount+3,'third waiting stops without fourth send');
  const resumed=await dispatch(order);ok(resumed.job&&starts.length===baseCount+4&&local['cmF7Pilot-'+chat].waitStreak===0&&local['cmF7Pilot-'+chat].periodic.every===3,'manual reauthorization after third waiting resets streak and preserves config');
  ok(!(await dispatch(order)).job&&starts.length===baseCount+4,'repeat resume cannot duplicate seed');await permissionRemoved({permissions:['notifications']});ok((await dispatch({type:'pilotStatus',chat})).active,'notification revocation does not pause session');await permissionRemoved({origins:['https://chatgpt.com/*']});ok(!(await dispatch({type:'pilotStatus',chat})).active&&starts.length===baseCount+4,'host revocation pauses existing session without replay');
+ }
+ {
+ const chat='LEASEFAIL',tab=9877;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'LEASE-DOC',active:true});
+ ok((await reg(chat,tab)).status==='REGISTRADA','register lease failure fixture');
+ const before=starts.length,order={type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:2}};
+ failPilotLease=true;const failed=await dispatch(order);
+ ok(failed.status.includes('NO SE ENVIÓ EL MENSAJE INICIAL')&&starts.length===before,'failed session lease is visible and never dispatches seed');
+ ok(!(await dispatch({type:'pilotStatus',chat})).active&&local['cmF7Pilot-'+chat].reason==='STORAGE_ERROR'&&!session['cmF7Session-'+chat],'failed lease deactivated durably');
+ const retry=await dispatch(order);ok(retry.job&&retry.report.active&&starts.length===before+1,'new explicit start after definite preseed failure works');
+ await dispatch({type:'pilotPause',chat,explicit:true});
  }
  if(previousWorker){
   // The actual 0.18.2 worker writes synthetic records to the shared fake store.

@@ -937,7 +937,7 @@ async function startPilot(m,epoch,reviewProof=null){
   await db.set({...preserve,[pilotKey(p.chat)]:p});return true;
  });
  if(!prepared)return err(reviewProof?'LA INTERVENCIÓN CAMBIÓ O HAY UNA ORDEN PENDIENTE; REVISÁ EL INFORME':'ESTE CHAT TIENE UNA ORDEN PENDIENTE O CAMBIÓ EL SALDO; REVISÁ EL INFORME');
- await chrome.storage.session.set({[pilotSession(p.chat)]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});
+ try{await chrome.storage.session.set({[pilotSession(p.chat)]:{token,tabId:t.tabId,documentId:t.documentId,chat:t.chat}});}catch{try{await stopPilotRecord(p.chat,token,'STORAGE_ERROR');}catch{}return err('NO SE PUDO GUARDAR LA AUTORIZACIÓN DE SESIÓN; NO SE ENVIÓ EL MENSAJE INICIAL');}
  if(!unchanged(p.chat,epoch)||!await enabledPilot(p)){await stopPilotRecord(p.chat,token,'PAUSE_DURING_START');return err('PILOTO PAUSADO');}
  const r=await dispatch({type:'sendTarget',alias:p.alias,chat:p.chat,text:CMF4.sessionMessage(m.seedText??p.message,0),expected:'READY',cfg:p.cfg,explicit:true,...(m.handoffId!==undefined?{handoffId:m.handoffId,expectedRemaining:m.expectedRemaining,resumeCredit:m.resumeCredit===true}:{}),...(m.inboxId!==undefined?{inboxId:m.inboxId,inboxSignature:m.inboxSignature}:{})},{token,attempt:0,source:''},reviewProof);
  if(!r?.job||!r.report?.active){await stopPilotRecord(p.chat,token,r?.report?.status==='PILOTO INVÁLIDO'?'SEED_INVALID_PROTOCOL':'SEED_NOT_CONFIRMED');return r;}
