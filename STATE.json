@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC6.PACKAGE",
+  "task": "H0.12.E13.100.RC6.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -287,7 +287,8 @@
     "H0.12.E13.100.RC4.NAVIGATION_CI",
     "H0.12.E13.100.PARITY.RECOVERY",
     "H0.12.E13.100.RC5.PACKAGE",
-    "H0.12.E13.100.RC6.WAITING.CI"
+    "H0.12.E13.100.RC6.WAITING.CI",
+    "H0.12.E13.100.RC6.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -430,13 +431,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC6.PACKAGE",
-    "description": "Comprobar CI de revisión versionada RC6 y construir ZIP exacto de 21 archivos; verificar hashes, conservar versiones anteriores y pedir aceptación aislada.",
+    "task": "H0.12.E13.100.RC6.ACCEPTANCE",
+    "description": "Aceptación aislada de RC6 en Windows/Edge por titular; comprobar carga, paneles, configuración, recuperación y diagnóstico con datos sintéticos. No ejecutar integración real sin autorización aplicable. Reabrir auditoría si se informa fallo.",
     "expected_evidence": "audits/A-E13-100-rc6-package.md",
-    "acceptance": "CI positiva, ZIP exacto, versión 1.0.0.6, permisos intactos, relectura y aceptación física pendiente."
+    "acceptance": "Paquete verificable, aceptación física comunicada y registrada; no declarar release estable ni causa física probada."
   },
-  "last_confirmed_base": "d4d679a640a1803faccf9cc4ccef58ec40b5643a",
-  "last_change": "CI 48999678274 success; RC6 versionada para empaquetado; sin ZIP todavía.",
+  "last_confirmed_base": "ae7ed9289c26e1e2dca3e4e1dffc027a95eed97d",
+  "last_change": "RC6 empaquetada; CI 48999962661 success, ZIP 21 archivos verificados. Aceptación física pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -534,10 +535,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "CI integral positiva; manifiesto RC6 y documentación preparados; paquete pendiente.",
-      "next": "H0.12.E13.100.RC6.PACKAGE",
-      "evidence": "audits/A-E13-100-rc6-waiting-transition.md"
+      "status": "waiting",
+      "scope": "RC6 empaquetada y verificada; aceptación aislada del titular pendiente.",
+      "next": "H0.12.E13.100.RC6.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc6-package.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -546,8 +547,8 @@
     },
     "ACTION_COVERAGE": {
       "status": "waiting",
-      "scope": "CI 48990282590 success; flujos solicitados y negativos añadidos; aceptación instalada pendiente.",
-      "next": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
+      "scope": "CI RC6 48999962661 success; aceptación instalada pendiente.",
+      "next": "H0.12.E13.100.RC6.ACCEPTANCE",
       "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
