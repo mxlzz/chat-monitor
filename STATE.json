@@ -436,8 +436,8 @@
     "expected_evidence": "audits/A-E13-100-rc6-package.md",
     "acceptance": "Paquete verificable, aceptación física comunicada y registrada; no declarar release estable ni causa física probada."
   },
-  "last_confirmed_base": "ae7ed9289c26e1e2dca3e4e1dffc027a95eed97d",
-  "last_change": "RC6 empaquetada; CI 48999962661 success, ZIP 21 archivos verificados. Aceptación física pendiente.",
+  "last_confirmed_base": "1992c3206049840695cab910c294efeabeca3cfc",
+  "last_change": "Solicitud de continuidad lógica en relevo registrada; RC6 permanece en aceptación.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -550,6 +550,12 @@
       "scope": "CI RC6 48999962661 success; aceptación instalada pendiente.",
       "next": "H0.12.E13.100.RC6.ACCEPTANCE",
       "evidence": "audits/A-E13-100-action-coverage.md"
+    },
+    "HANDOFF_CONTINUITY": {
+      "status": "waiting",
+      "scope": "Solicitud de continuidad lógica registrada; propuesta pendiente de aprobación e implementación, sin alterar RC6.",
+      "next": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION",
+      "evidence": "CONSOLIDATION-100.md"
     }
   }
 }
