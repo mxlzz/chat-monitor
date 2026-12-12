@@ -470,6 +470,14 @@ async function verify(profiles,engine,worker,previousWorker){
  const initial=await dispatch({type:'getDefaults'}),prefsBefore=JSON.stringify(local.cmF4Preferences),sessionsBefore=JSON.stringify(session),startsBefore=starts.length;
  ok(initial.message==='Continuá'&&initial.auto.delayMs===10000&&initial.auto.limit===50&&initial.auto.periodic?.every===10&&initial.auto.periodic.message==="Verificá si seguimos alineados con el objetivo central del proyecto o la investigación y si estamos logrando avances sustantivos. Evaluá si estamos sobrefragmentando el trabajo o los experimentos, y si podemos optimizar, agrupar o paralelizar tareas compatibles sin sacrificar calidad ni rigor. Ajustá el enfoque cuando corresponda y continuá con la estrategia más eficiente.",'factory defaults 50 with audit every 10');
  ok(JSON.stringify(local.cmF4Preferences.PA.auto)===JSON.stringify(initial.auto),'fresh registration inherits factory defaults');
+ const legacyDefault={message:'Synthetic custom [[CM:READY:{{CM_NONCE}}]]',auto:{delayMs:10000,limit:17}};local.cmF9Defaults=clone(legacyDefault);
+ ok(JSON.stringify(await dispatch({type:'getDefaults'}))===JSON.stringify(legacyDefault),'valid stored custom default preserved');
+ ok((await dispatch({type:'saveDefaults',explicit:true,...legacyDefault})).status.includes('GUARDADOS'),'custom legacy template explicitly saveable');
+ ok(JSON.stringify(await dispatch({type:'getDefaults'}))===JSON.stringify(legacyDefault),'custom legacy template round trip');
+ local.cmF9Defaults={message:'invalid',auto:{delayMs:10000,limit:0}};
+ ok((await dispatch({type:'getDefaults'})).status.includes('NO SE PUDIERON RECUPERAR')&&local.cmF9Defaults.auto.limit===0,'invalid stored default reported, not silently replaced');
+ tabs.set(997,{id:997,url:'https://fixture.invalid/c/INVALIDDEFAULT',doc:'D997',active:true});ok((await reg('INVALIDDEFAULT',997)).status.includes('NO SE PUDIERON RECUPERAR')&&!local.cmF4Preferences.INVALIDDEFAULT,'invalid default not silently assigned to new registration');
+ delete local.cmF9Defaults;
  const auto={delayMs:3210,limit:17,periodic:{every:10,message:'Synthetic audit'}},cfg=CMF4.config({base:'component'});const save=await dispatch({type:'saveDefaults',explicit:true,message:'Synthetic continue',auto,cfg,expected:'WAITING',chat:'PRIVATE_CANARY',seed:'PRIVATE_CANARY',handoffBalance:{remaining:9}});
  ok(save.status.includes('GUARDADOS'),'reusable defaults explicit save');
  const d=await dispatch({type:'getDefaults'});ok(d.auto.periodic.every===10&&d.auto.periodic.message==='Synthetic audit'&&d.expected==='WAITING'&&d.cfg.base==='component','reusable defaults all fields');
@@ -795,11 +803,11 @@ async function verify(profiles,engine,worker,previousWorker){
   const legacy=await dispatch({type:'monitorSnapshot'}),legacyProjects=await dispatch({type:'listProjects'}),legacyReport=await dispatch({type:'latestTarget',alias:chat,chat});
   dispatch=boot();
   const upgraded=await dispatch({type:'monitorSnapshot'}),upgradedProjects=await dispatch({type:'listProjects'}),upgradedReport=await dispatch({type:'latestTarget',alias:chat,chat});
-  ok(JSON.stringify(upgraded.rows)===JSON.stringify(legacy.rows),'new projection preserves every old row after restart');
+  const legacyShape=rows=>rows.map(r=>({...r,report:r.report?Object.fromEntries(Object.entries(r.report).filter(([key])=>key!=='mode')):null}));ok(JSON.stringify(legacyShape(upgraded.rows))===JSON.stringify(legacy.rows)&&upgraded.rows.find(x=>x.chat===chat).report.mode==='send','new projection preserves old rows plus explicit report mode');
   ok(JSON.stringify(upgradedProjects)===JSON.stringify(legacyProjects)&&JSON.stringify(upgradedReport)===JSON.stringify(legacyReport),'old projects and uncertain report survive upgrade');
   const row=upgraded.rows.find(x=>x.chat===chat);ok(row.message===v.text&&row.auto.limit===9&&row.auto.periodic.every===4&&row.pending>0&&!row.registered&&!row.session.active,'old preferences, uncertainty and inactive authority');
   ok(JSON.stringify(local)===before&&Object.keys(session).length===0&&starts.length===beforeStarts,'upgrade read only; no deleted data, grants, sends or replays');
-  dispatch=boot(previousWorker);const rollback=await dispatch({type:'monitorSnapshot'});ok(JSON.stringify(rollback.rows)===JSON.stringify(upgraded.rows)&&JSON.stringify(local)===before&&starts.length===beforeStarts,'rollback reads identical records without mutation');
+  dispatch=boot(previousWorker);const rollback=await dispatch({type:'monitorSnapshot'});ok(JSON.stringify(rollback.rows)===JSON.stringify(legacyShape(upgraded.rows))&&JSON.stringify(local)===before&&starts.length===beforeStarts,'rollback reads identical records without mutation');
   dispatch=boot();
  }
  return n;

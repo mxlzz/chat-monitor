@@ -428,13 +428,13 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.PARITY.RECOVERY",
-    "description": "Corregir P0 de auditoría diferencial: separar observación/sesión y compatibilidad de defaults, validar diagnóstico de inicio; después P1 y matriz de acciones sin empaquetar.",
+    "description": "Verificar CI exacta de P0, resolver fallos si aparecen, auditar inicio y recuperación, luego paridad Mini Monitor y controles; sin empaquetar.",
     "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
     "acceptance": "Pruebas diferenciales y CI exacta, sin regresiones críticas conocidas; trazabilidad histórica y aceptación física no simulada."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "Auditoría diferencial: aceptación negativa; dos regresiones reproducidas (observación y defaults legados), PiP presente RC4; recuperar paridad sin paquete.",
-  "updated_at": "2026-12-11",
+  "last_change": "P0: observación explícita y defaults legados corregidos; pruebas diferenciales, core y política V8 positivas; CI y diagnóstico real pendientes.",
+  "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
       "status": "completed",
@@ -543,7 +543,7 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "Integrada en recuperación de paridad; dos fallos reproducidos; CI previa no equivale a aceptación.",
+      "scope": "P0: pruebas diferenciales/core/política V8 positivas; corrección de observación explícita y defaults legados; CI pendiente.",
       "next": "H0.12.E13.100.PARITY.RECOVERY",
       "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     }

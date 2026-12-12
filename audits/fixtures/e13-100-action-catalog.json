@@ -435,6 +435,36 @@
         "handler": true
       },
       {
+        "key": "diagStatus",
+        "kind": "button",
+        "label": "Comprobar observación",
+        "section": "detail",
+        "id": "diagStatus",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagObserve",
+        "kind": "button",
+        "label": "Observar sin enviar",
+        "section": "detail",
+        "id": "diagObserve",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagStop",
+        "kind": "button",
+        "label": "Detener observación",
+        "section": "detail",
+        "id": "diagStop",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "start",
         "kind": "button",
         "label": "Iniciar sesión",
@@ -590,36 +620,6 @@
         "label": "Copiar informe",
         "section": "detail",
         "id": "diagCopy",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "diagStatus",
-        "kind": "button",
-        "label": "Comprobar observación",
-        "section": "detail",
-        "id": "diagStatus",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "diagObserve",
-        "kind": "button",
-        "label": "Observar sin enviar",
-        "section": "detail",
-        "id": "diagObserve",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "diagStop",
-        "kind": "button",
-        "label": "Detener observación",
-        "section": "detail",
-        "id": "diagStop",
         "page": null,
         "value": null,
         "handler": true
