@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC5.INCIDENTS",
+  "task": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -429,13 +429,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC5.INCIDENTS",
-    "description": "Verificar CI exacta de nuevos flujos UI y corregir regresiones reproducibles; no empaquetar.",
+    "task": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
+    "description": "Solicitar autorización explícita para empaquetar revisión reparada; no modificar más código sin evidencia. Si titular informa nuevo fallo, reabrir auditoría focalizada. No automatización real sin autorización aplicable.",
     "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
-    "acceptance": "Pruebas negativas y positivas de los tres incidentes, controles accesibles y sin envíos extra, CI exacta; aceptación real pendiente."
+    "acceptance": "CI exacta positiva registrada; paquete sólo autorizado y aceptación física posterior."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "CI focalizada: core 698 positivo, fixture popup histórico falló por nuevo click; pruebas actualizadas y mejoras de acceso, CI pendiente.",
+  "last_change": "Reparación focalizada RC5: CI 48990282590 success, 698 core/700 política/384 UI; sin paquete; aceptación física pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -533,9 +533,9 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "RC5 aceptación negativa; reparación de incidencias focalizada.",
-      "next": "H0.12.E13.100.RC5.INCIDENTS",
+      "status": "waiting",
+      "scope": "RC5 rechazada en uso; reparación focalizada verificada sintéticamente, nuevo paquete no autorizado.",
+      "next": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
       "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     },
     "PASSIVE_AUDIO": {
@@ -545,8 +545,8 @@
     },
     "ACTION_COVERAGE": {
       "status": "waiting",
-      "scope": "Guardia diferencial obligatoria y matriz de familias verificadas en CI; cobertura no exhaustiva de combinaciones, aceptación física pendiente.",
-      "next": "H0.12.E13.100.RC5.ACCEPTANCE",
+      "scope": "CI 48990282590 success; flujos solicitados y negativos añadidos; aceptación instalada pendiente.",
+      "next": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
       "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
