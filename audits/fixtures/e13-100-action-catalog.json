@@ -425,6 +425,16 @@
         "handler": true
       },
       {
+        "key": "remove",
+        "kind": "button",
+        "label": "Quitar",
+        "section": "detail",
+        "id": "remove",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "detailNew",
         "kind": "button",
         "label": "Abrir en una pestaña nueva…",
@@ -720,16 +730,6 @@
         "label": "Relevar transfiriendo saldo",
         "section": "detail",
         "id": "handoffBalance",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "remove",
-        "kind": "button",
-        "label": "Quitar del monitor",
-        "section": "detail",
-        "id": "remove",
         "page": null,
         "value": null,
         "handler": true
@@ -1511,6 +1511,13 @@
       "kind": "button",
       "surface": "mini",
       "action": "openPanel(chat)",
+      "execution": "fixture pending"
+    },
+    {
+      "key": "mini.pref.header",
+      "kind": "input",
+      "surface": "mini",
+      "action": "toggle own header only",
       "execution": "fixture pending"
     }
   ],

@@ -430,12 +430,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.RC5.INCIDENTS",
-    "description": "Ejecutar core/CI exacta, verificar navegación, inicio directo, recuperación y conciliación SPA/entregas pendientes; corregir fallos reproducibles; no empaquetar.",
+    "description": "Verificar CI exacta de nuevos flujos UI y corregir regresiones reproducibles; no empaquetar.",
     "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
     "acceptance": "Pruebas negativas y positivas de los tres incidentes, controles accesibles y sin envíos extra, CI exacta; aceptación real pendiente."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "Aceptación RC5 negativa; corrección focalizada de borrador, reconciliación y relevo, acciones de fila/Mini; CI pendiente.",
+  "last_change": "CI focalizada: core 698 positivo, fixture popup histórico falló por nuevo click; pruebas actualizadas y mejoras de acceso, CI pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
