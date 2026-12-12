@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.PARITY.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC5.PACKAGE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -428,13 +428,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.PARITY.ACCEPTANCE",
-    "description": "Esperar autorización explícita para empaquetar candidata aislada de recuperación; después aceptación de instalación Windows/Edge en alcance permitido. No empaquetar ni iniciar pruebas reales sin autorización aplicable.",
-    "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
-    "acceptance": "CI exacta positiva ya comprobada; instalación física y paridad operativa comprobadas por titular en alcance autorizado antes de cualquier promoción estable."
+    "task": "H0.12.E13.100.RC5.PACKAGE",
+    "description": "Empaquetar RC5 autorizada explícitamente. Verificar manifiesto, CI exacta, 21 archivos de distribución y ZIP; no modificar lógica ni permisos.",
+    "expected_evidence": "audits/A-E13-100-rc5-package.md",
+    "acceptance": "ZIP separado con hashes de fuente y relectura; aceptación física pendiente."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "Cierre de código de recuperación: CI 48979988323 success sobre a69b78b, 694 core, 700 política, 368 UI y 11 diferenciales. Sin paquete; pendiente autorización y aceptación física.",
+  "last_change": "Titular autorizó empaquetar candidata consolidada sin funciones nuevas. Metadatos RC5 y nota de instalación/compatibilidad actualizados; falta construir ZIP.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -532,9 +532,9 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "Correcciones sintéticas verificadas; aceptación operativa pendiente, sin empaquetar.",
-      "next": "H0.12.E13.100.PARITY.ACCEPTANCE",
+      "status": "ready",
+      "scope": "Empaquetado RC5 autorizado; sin cambios funcionales.",
+      "next": "H0.12.E13.100.RC5.PACKAGE",
       "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     },
     "PASSIVE_AUDIO": {

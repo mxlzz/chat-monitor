@@ -1,4 +1,10 @@
-Chat Monitor 0.18.2 — uso personal local supervisado
+Chat Monitor 1.0.0 RC5 — candidata de recuperación de paridad
+
+ESTADO DE LA CANDIDATA
+Validada en CI con datos sintéticos. No es una versión estable ni está comprobada en Windows/Edge real. No se agregan permisos ni funcionalidades respecto de la revisión aprobada.
+Para una primera prueba, usá un perfil de navegador separado y comprobá que la extensión carga, que los paneles abren y que el Mini Monitor aparece desde el panel completo. No uses chats reales para pruebas de automatización sin autorización aplicable. Para actualizar luego, pausá todas las sesiones, conservá la carpeta anterior y exportá la configuración. La exportación no guarda créditos, sesiones, borradores, plantilla compartida ni historial: no equivale a una copia completa del almacenamiento.
+Los modos de instrucciones Completas y Mínimas conservan un marcador verificable; Desactivadas sólo permite envío manual sin protocolo añadido y no permite iniciar una sesión automática. En la bandeja, la resolución con recibo requiere marcador. Se pueden agregar reglas periódicas por chat y plantilla compartida; si vencen juntas se combinan en un solo mensaje. WAITING pospone las reglas y usa el mensaje habitual.
+Los respaldos con ajustes avanzados usan formato 2, rechazado por versiones anteriores. No edites ni reanudes configuraciones avanzadas en una versión anterior; preservá el respaldo. Si falla la prueba, informá versión de navegador, panel, acción y mensaje visible; el diagnóstico técnico es local y no debe incluir datos privados.
 
 ACTUALIZAR SIN PERDER TUS DATOS
 1. Pausá todos los chats y guardá una copia de la carpeta instalada.

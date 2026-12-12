@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chat Monitor",
-  "version": "1.0.0.4",
+  "version": "1.0.0.5",
   "permissions": [
     "activeTab",
     "scripting",
@@ -48,7 +48,7 @@
       "description": "Conceder acceso temporal al chat activo para registrar desde el panel lateral"
     }
   },
-  "version_name": "1.0.0 RC4 — estabilización",
+  "version_name": "1.0.0 RC5 — recuperación de paridad",
   "optional_host_permissions": [
     "https://chatgpt.com/*"
   ]
