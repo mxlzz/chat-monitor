@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.PARITY.RECOVERY",
+  "task": "H0.12.E13.100.PARITY.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -284,7 +284,8 @@
     "H0.12.E13.100.RC4.ACTION_CATALOG",
     "H0.12.E13.100.RC4.ACTION_MATRIX",
     "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
-    "H0.12.E13.100.RC4.NAVIGATION_CI"
+    "H0.12.E13.100.RC4.NAVIGATION_CI",
+    "H0.12.E13.100.PARITY.RECOVERY"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -427,13 +428,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.PARITY.RECOVERY",
-    "description": "Verificar CI exacta de guardia y pruebas finales, corregir sólo hallazgos reproducibles; cerrar auditoría de código y solicitar decisión explícita antes de empaquetar candidata para aceptación física.",
+    "task": "H0.12.E13.100.PARITY.ACCEPTANCE",
+    "description": "Esperar autorización explícita para empaquetar candidata aislada de recuperación; después aceptación de instalación Windows/Edge en alcance permitido. No empaquetar ni iniciar pruebas reales sin autorización aplicable.",
     "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
-    "acceptance": "Pruebas diferenciales y CI exacta, sin regresiones críticas conocidas; trazabilidad histórica y aceptación física no simulada."
+    "acceptance": "CI exacta positiva ya comprobada; instalación física y paridad operativa comprobadas por titular en alcance autorizado antes de cualquier promoción estable."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "CI respaldo/respuestas positiva; guardia diferencial integrada y pruebas restantes de modos y configuración añadidas; CI exacta pendiente.",
+  "last_change": "Cierre de código de recuperación: CI 48979988323 success sobre a69b78b, 694 core, 700 política, 368 UI y 11 diferenciales. Sin paquete; pendiente autorización y aceptación física.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -531,9 +532,9 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "Aceptación operativa rechazada; recuperar paridad sin empaquetar.",
-      "next": "H0.12.E13.100.PARITY.RECOVERY",
+      "status": "waiting",
+      "scope": "Correcciones sintéticas verificadas; aceptación operativa pendiente, sin empaquetar.",
+      "next": "H0.12.E13.100.PARITY.ACCEPTANCE",
       "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     },
     "PASSIVE_AUDIO": {
@@ -542,10 +543,10 @@
       "evidence": "audits/A-E13-100-rc3-candidate.md"
     },
     "ACTION_COVERAGE": {
-      "status": "ready",
-      "scope": "CI 48979799433 success; 128 estáticos, 29 dinámicos, 5 externos; guardia diferencial incorporada; CI final pendiente.",
-      "next": "H0.12.E13.100.PARITY.RECOVERY",
-      "evidence": "audits/A-E13-100-post-consolidation-parity.md"
+      "status": "waiting",
+      "scope": "Guardia diferencial obligatoria y matriz de familias verificadas en CI; cobertura no exhaustiva de combinaciones, aceptación física pendiente.",
+      "next": "H0.12.E13.100.PARITY.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
 }
