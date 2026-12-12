@@ -1484,6 +1484,27 @@
       "surface": "mini",
       "action": "pauseChat/resumeRow",
       "execution": "projection passed; browser pending"
+    },
+    {
+      "key": "period.remove",
+      "kind": "button",
+      "surface": "shared/settings",
+      "action": "remove rule and persist draft",
+      "execution": "fixture pending CI for removal and draft persistence; settings and per-chat surfaces distinguished in audit"
+    },
+    {
+      "key": "period.frequency",
+      "kind": "input",
+      "surface": "shared/settings",
+      "action": "edit additional rule frequency",
+      "execution": "fixture pending CI for removal and draft persistence; settings and per-chat surfaces distinguished in audit"
+    },
+    {
+      "key": "period.message",
+      "kind": "textarea",
+      "surface": "shared/settings",
+      "action": "edit additional rule text",
+      "execution": "fixture pending CI for removal and draft persistence; settings and per-chat surfaces distinguished in audit"
     }
   ],
   "external": [
@@ -1509,5 +1530,5 @@
     }
   ],
   "expectedMissing": [],
-  "coverageNote": "Inventory and static assertions only. No behavioral case passes inferred. Each case must record visibility, enabled state, dispatch, poststate, persistence, error and side effects when applicable. Surface and state eligibility still require refinement; impossible combinations explicitly excluded. Session row policy tests added; new controls use existing explicit confirmation and dispatch, browser fixtures pending CI."
+  "coverageNote": "Static inventory and mutation guard, not exhaustive behavioral coverage. CI 48978380431: 686 core, 700 state/action projection, 352 UI assertions across five layouts, 288 native synthetic integration; baseline popup assertions excluded from candidate. See audits/A-E13-100-action-coverage.md for traced families and gaps."
 }

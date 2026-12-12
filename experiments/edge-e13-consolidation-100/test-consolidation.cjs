@@ -15,5 +15,15 @@ for(const v of [1,2])for(const state of ['READY','WAITING','INTERVENCION','COMPL
  const p={protocolVersion:v,delayMs:9876,waitStreak};
  ok(JSON.stringify(now.nextPolicy(p,state))===JSON.stringify(old.nextPolicy(p,state)),'unchanged state policy');
 }
+// Actual rollback parser, not current profile code with an old worker.
+const rollback=load(path.join(__dirname,'../edge-e13-local-release-0182/profiles.js'));
+const pref={A:{chat:'A',url:'https://chatgpt.com/c/A',message:'Synthetic',expected:'READY',cfg:{},auto:{delayMs:10,limit:9,periodic:{every:2,message:'A'},periodicRules:[{every:3,message:'B'}],instructionMode:'minimal'}}},empty=now.projects.empty(),backup=now.backup.exportConfig(pref,empty);
+ok(backup.version===2,'advanced format distinguished');
+let refused=false;try{rollback.backup.plan(backup,{},empty);}catch{refused=true;}ok(refused,'actual old importer refuses advanced format');
+const transitional={...backup,version:1},lost=rollback.backup.plan(transitional,{},empty).prefs.A.auto;
+ok(!lost.periodicRules&&!lost.instructionMode&&lost.periodic.every===2,'historical silent truncation reproduced');
+ok(JSON.stringify(now.backup.plan(transitional,{},empty).prefs.A.auto)===JSON.stringify(pref.A.auto),'new importer recovers transitional format');
+const ordinary={A:{...pref.A,auto:{delayMs:10,limit:9,periodic:{every:2,message:'A'}}}},v1=now.backup.exportConfig(ordinary,empty);
+ok(v1.version===1&&JSON.stringify(rollback.backup.plan(v1,{},empty).prefs.A.auto)===JSON.stringify(ordinary.A.auto),'legacy compatible ordinary export');
 const msg=now.withProtocolV2('Continuá'),legacy=old.withProtocolV2('Continuá');
 console.log(n+' consolidation assertions; new chars '+msg.length+' words '+msg.split(/\s+/).length+'; old initial chars '+old.sessionMessage(legacy,0).length);

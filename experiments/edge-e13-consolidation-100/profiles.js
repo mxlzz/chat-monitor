@@ -146,9 +146,9 @@ function groups(state,rows){
 return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheritedSettings,groups};})();
 
  const backup=(()=>{
- function exportConfig(prefs,projects){return {format:'chat-monitor-config',version:1,targets:Object.entries(prefs).map(([alias,v])=>({alias,chat:v.chat,url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto})),projects:JSON.parse(JSON.stringify(projects))};}
+ function exportConfig(prefs,projects){const advanced=Object.values(prefs).some(v=>v.auto?.periodicRules?.length||v.auto?.instructionMode&&v.auto.instructionMode!=='full');return {format:'chat-monitor-config',version:advanced?2:1,targets:Object.entries(prefs).map(([alias,v])=>({alias,chat:v.chat,url:v.url,message:v.message,expected:v.expected,cfg:v.cfg,auto:v.auto})),projects:JSON.parse(JSON.stringify(projects))};}
  function plan(data,prefs,state){
-  if(!data||data.format!=='chat-monitor-config'||data.version!==1||!Array.isArray(data.targets)||data.projects?.version!==1||!Array.isArray(data.projects.projects)||!Array.isArray(data.projects.links))throw Error('RESPALDO NO COMPATIBLE');
+  if(!data||data.format!=='chat-monitor-config'||![1,2].includes(data.version)||!Array.isArray(data.targets)||data.projects?.version!==1||!Array.isArray(data.projects.projects)||!Array.isArray(data.projects.links))throw Error('RESPALDO NO COMPATIBLE');
   const nextPrefs={...prefs},nextState=JSON.parse(JSON.stringify(state)),skipped=[],added=[],addedProjects=[],seenAlias=new Set(),seenChat=new Set(),known=new Set(),incomingProjects=new Set(),incomingLinks=new Set();
   for(const x of data.targets){
    if(!validAlias(x?.alias)||route(x.url)?.chat!==x.chat||!x.chat||typeof x.message!=='string'||!x.message.trim()||!states.includes(x.expected)||!validAuto(x.auto)||seenAlias.has(x.alias)||seenChat.has(x.chat))throw Error('DESTINO INVÁLIDO O DUPLICADO EN RESPALDO');
