@@ -433,7 +433,7 @@
     "acceptance": "Pruebas diferenciales y CI exacta, sin regresiones críticas conocidas; trazabilidad histórica y aceptación física no simulada."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "P0/P1: CI previa positiva; correcciones agrupadas de lease preseed, revisión concurrente y acceso/feedback Mini Monitor; nuevas pruebas CI pendientes.",
+  "last_change": "P0/P1: CI previa positiva; correcciones agrupadas de lease preseed, revisión concurrente y acceso/feedback Mini Monitor; nuevas pruebas CI pendientes. Core 649/649 V8 positivo sobre revisión exacta.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
