@@ -530,7 +530,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const confirm={type:'reconcileTarget',alias:chat,chat,explicit:true,humanVerified:true};
  tabs.get(tab).denied=true;ok((await dispatch(confirm)).status.includes('NO SE PUDO CONFIRMAR LA SALIDA')&&local['cm046-report-'+order.job.id].active,'permission failure on same chat cannot clear delivery');delete tabs.get(tab).denied;
  tabs.get(tab).url='https://fixture.invalid/g/P/c/'+next;
- ok((await dispatch(confirm)).status.includes('DOCUMENTO ANTERIOR PUEDE SEGUIR ACTIVO')&&local['cm046-report-'+order.job.id].active,'same document SPA navigation is not proof of observer destruction');
+ tabs.get(tab).stopFailure=true;ok((await dispatch(confirm)).status.includes('NO SE PUDO CONFIRMAR LA DETENCIÓN')&&local['cm046-report-'+order.job.id].active,'same document SPA failed stop cannot clear delivery');delete tabs.get(tab).stopFailure;
  tabs.get(tab).doc='D996new';
  const update={type:'updateDestination',alias:chat,chat,name:chat,newChat:next,tabId:tab,url:tabs.get(tab).url,explicit:true};
  ok((await dispatch(update)).status.includes('REVISÁ LA ENTREGA ANTERIOR'),'rebind preserves unresolved delivery');
@@ -539,6 +539,9 @@ async function verify(profiles,engine,worker,previousWorker){
  ok((await dispatch(confirm)).status==='ENTREGA CONCILIADA'&&local['cm046-report-'+order.job.id].delivery==='RECONCILED'&&starts.length===before,'explicit historical reconciliation no send into successor');
  ok((await dispatch(update)).status.startsWith('CHAT ACTUALIZADO')&&local.cmF4Preferences[chat].chat===next&&starts.length===before,'same tab handoff after recovery succeeds without send');
  const newOrder=await send(chat,'Synthetic new chat',{chat:next});ok(newOrder.job?.chat===next&&starts.length===before+1,'new explicit order only after recovered handoff');ok(local['cm046-report-'+order.job.id].delivery==='RECONCILED','old report retained');
+ }
+ {
+ const chat='SPARECON',tab=9949;tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P/c/'+chat,doc:'SPA-DOC',active:true});ok((await reg(chat,tab)).status==='REGISTRADA','SPA reconciliation target');const order=await send(chat,'Synthetic prior'),before=starts.length;tabs.get(tab).url='https://fixture.invalid/g/P/c/SPANEXT';const confirm={type:'reconcileTarget',alias:chat,chat,explicit:true,humanVerified:true};ok((await dispatch(confirm)).status==='ENTREGA CONCILIADA'&&local['cm046-report-'+order.job.id].delivery==='RECONCILED'&&starts.length===before,'same document exact stop and explicit reconciliation, no send');const update=await dispatch({type:'updateDestination',alias:chat,chat,name:chat,newChat:'SPANEXT',tabId:tab,url:tabs.get(tab).url,explicit:true});ok(update.status.startsWith('CHAT ACTUALIZADO')&&typeof update.revision==='string'&&starts.length===before,'rebind after same document reconciliation returns new revision');
  }
  {
  const chat='ORPHANPILOT',tab=995;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'D995',active:true});ok((await reg(chat,tab)).status==='REGISTRADA','orphan pilot registration');

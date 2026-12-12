@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC5.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC5.INCIDENTS",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -429,13 +429,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC5.ACCEPTANCE",
-    "description": "Titular valida instalación aislada RC5 en Windows/Edge; reporta resultado o fallo reproducible saneado. No ampliar integración real sin autorización aplicable; no nuevas funciones especulativas.",
-    "expected_evidence": "audits/A-E13-100-rc5-package.md",
-    "acceptance": "Carga y paridad de interfaz comprobadas en perfil separado, estado/limitaciones documentados; no confundir con aceptación del objetivo global."
+    "task": "H0.12.E13.100.RC5.INCIDENTS",
+    "description": "Ejecutar core/CI exacta, verificar navegación, inicio directo, recuperación y conciliación SPA/entregas pendientes; corregir fallos reproducibles; no empaquetar.",
+    "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
+    "acceptance": "Pruebas negativas y positivas de los tres incidentes, controles accesibles y sin envíos extra, CI exacta; aceptación real pendiente."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "RC5 empaquetada con autorización, CI exacta positiva, 21 entradas, blob 79502ce4f7aa1f3b9535c53e16346014bd6c50a4; aceptación física pendiente.",
+  "last_change": "Aceptación RC5 negativa; corrección focalizada de borrador, reconciliación y relevo, acciones de fila/Mini; CI pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -533,10 +533,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "RC5 empaquetada, sin cambios funcionales; aceptación física pendiente.",
-      "next": "H0.12.E13.100.RC5.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc5-package.md"
+      "status": "ready",
+      "scope": "RC5 aceptación negativa; reparación de incidencias focalizada.",
+      "next": "H0.12.E13.100.RC5.INCIDENTS",
+      "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",

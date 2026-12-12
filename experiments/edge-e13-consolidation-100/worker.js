@@ -171,7 +171,7 @@ async function updateDestination(m){
    const nextPrefs={...prefs};delete nextPrefs[m.alias];Object.defineProperty(nextPrefs,m.name,{value:{...v,chat:m.newChat,url:tab.url,...(receipt?{handoffBalance:receipt}:{}),...(resume?{handoffResume:resume}:{}),...(parked.length?{handoffResumeParked:parked}:{})},enumerable:true,writable:true,configurable:true});
    const result=await handoffStore().stageDirect({before:{prefs,projects:state,bindings:ts},prefs:nextPrefs,projects:projectNext,journal:{id:CMF4.id('REPLACE'),oldAlias:m.alias,newAlias:m.name,finalAlias:m.name,oldChat:m.chat,newChat:m.newChat,binding,...(pilot?.active?{cancelToken:pilot.token}:{})}},async t=>!!await verifyTarget(t)&&unchanged(m.chat,sourceEpoch)&&unchanged(m.newChat,targetEpoch)&&JSON.stringify(await currentPilot(m.chat))===JSON.stringify(pilot)&&!authority.busy(m.chat)&&!authority.busy(m.newChat));
    if(result.status==='complete'&&pilot?.active)try{await cancelCurrent(m.chat,pilot.token);}catch{}
-   return result.status==='complete'?err('CHAT ACTUALIZADO; SIN ENVÍO DUPLICADO'):handoffPending();
+   if(result.status!=='complete')return handoffPending();const committed=await db.get(null),savedPrefs=committed[prefsKey]||{};return {...err('CHAT ACTUALIZADO; SIN ENVÍO DUPLICADO'),revision:rowRevision(committed,savedPrefs,savedPrefs[m.name])};
   }catch(e){return await get(handoffKey)?handoffPending():err(e?.message||'NO SE PUDO ACTUALIZAR EL CHAT');}
   finally{ids.forEach(id=>locks.delete(id));}
  });
@@ -648,15 +648,16 @@ async function reconcileDeparted(m){
   const ids=[...new Set(jobs.map(x=>x.j.tabId))];if(ids.some(id=>!Number.isInteger(id)||locks.has(id)))return err('OPERACIÓN EN CURSO; REVISÁ EL CHAT ORIGINAL');
   ids.forEach(id=>locks.add(id));
   try{
-   // An inaccessible, suspended or unresponsive document is not proof of departure.
-   // Require a positively identified different conversation AND document in that tab.
-   // An SPA route change alone does not prove destruction of an old observer.
+   // A route change alone is not proof of departure. For same-document SPA navigation,
+   // explicitly stop the exact old observer by job ID, without touching the new chat's composer.
+   const stopped=new Set();
    for(const id of ids){let tab,doc;try{tab=await chrome.tabs.get(id);}catch{if(await closedTab(id))continue;return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}try{const route=CMF4.route(tab.url);if(!route||route.chat===m.chat||tab.discarded===true||tab.pendingUrl&&CMF4.route(tab.pendingUrl)?.chat!==route.chat)return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');doc=await probeDocument(tab);}catch{return err('NO SE PUDO CONFIRMAR LA SALIDA DEL CHAT ORIGINAL; ABRILO Y RECONECTÁ');}
-    if(!doc||jobs.some(x=>x.j.tabId===id&&(!x.j.documentId||x.j.documentId===doc)))return err('EL DOCUMENTO ANTERIOR PUEDE SEGUIR ACTIVO; ABRÍ EL CHAT ORIGINAL Y CONCILIÁ');
+    if(!doc||jobs.some(x=>x.j.tabId===id&&!x.j.documentId))return err('EL DOCUMENTO ANTERIOR PUEDE SEGUIR ACTIVO; ABRÍ EL CHAT ORIGINAL Y CONCILIÁ');
+    for(const item of jobs.filter(x=>x.j.tabId===id&&x.j.documentId===doc)){try{const out=await boundedProbe(inject(tab,item.j,'stop'));if(!stopConfirmed(out))return err('NO SE PUDO CONFIRMAR LA DETENCIÓN DEL MONITOR ANTERIOR');stopped.add(item.id);}catch{return err('NO SE PUDO CONFIRMAR LA DETENCIÓN DEL MONITOR ANTERIOR');}}
    }
-   const latest=await db.get(null);if(JSON.stringify(pending(latest))!==JSON.stringify(jobs)||authority.busy(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('EL INFORME CAMBIÓ; REVISÁ Y VOLVÉ A CONCILIAR');
-   const write={};for(const {id,r} of jobs){write['cm046-cancel-'+id]=true;write[reportKey(id)]={...(r||{}),active:false,delivery:'RECONCILED',status:'REVISADA MANUALMENTE'};}
-   await db.set(write);
+   const latest=await db.get(null),remaining=pending(latest);if(remaining.some(x=>{const old=jobs.find(y=>y.id===x.id);return !old||JSON.stringify(old.j)!==JSON.stringify(x.j)||!stopped.has(x.id)&&JSON.stringify(old.r)!==JSON.stringify(x.r);})||authority.busy(m.chat)||await enabledPilot(await currentPilot(m.chat)))return err('EL INFORME CAMBIÓ; REVISÁ Y VOLVÉ A CONCILIAR');
+   const write={};for(const {id,r} of remaining){write['cm046-cancel-'+id]=true;write[reportKey(id)]={...(r||{}),active:false,delivery:'RECONCILED',status:'REVISADA MANUALMENTE'};}
+   if(Object.keys(write).length)await db.set(write);
    // Preserve tab latch of successor; historical latch is already non-pending.
    return err('ENTREGA CONCILIADA');
   }finally{ids.forEach(id=>locks.delete(id));}

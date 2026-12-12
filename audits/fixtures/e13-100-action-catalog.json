@@ -1168,7 +1168,7 @@
       }
     ],
     "calls": {
-      "button": 19,
+      "button": 20,
       "input": 3,
       "select": 2
     },
@@ -1391,7 +1391,7 @@
       "key": "row.settings",
       "kind": "button",
       "surface": "shared",
-      "action": "choose",
+      "action": "click row/accessible info button -> choose",
       "execution": "not-run"
     },
     {
@@ -1505,6 +1505,13 @@
       "surface": "shared/settings",
       "action": "edit additional rule text",
       "execution": "fixture pending CI for removal and draft persistence; settings and per-chat surfaces distinguished in audit"
+    },
+    {
+      "key": "mini.settings",
+      "kind": "button",
+      "surface": "mini",
+      "action": "openPanel(chat)",
+      "execution": "fixture pending"
     }
   ],
   "external": [
