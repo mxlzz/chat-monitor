@@ -27,3 +27,6 @@ const ordinary={A:{...pref.A,auto:{delayMs:10,limit:9,periodic:{every:2,message:
 ok(v1.version===1&&JSON.stringify(rollback.backup.plan(v1,{},empty).prefs.A.auto)===JSON.stringify(ordinary.A.auto),'legacy compatible ordinary export');
 const msg=now.withProtocolV2('Continuá'),legacy=old.withProtocolV2('Continuá');
 console.log(n+' consolidation assertions; new chars '+msg.length+' words '+msg.split(/\s+/).length+'; old initial chars '+old.sessionMessage(legacy,0).length);
+
+// Mandatory parity guard in existing CI suite (nonzero exit code on regression).
+require('../../audits/fixtures/check-e13-100-parity.cjs');

@@ -604,7 +604,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const a=(await dispatch({type:'listInbox'})).candidates.find(x=>x.chat===chat);
  ok(!!a,'inbox candidate exact finished job');
  const req=await dispatch({type:'saveInbox',explicit:true,chat,job:a.job,signature:a.signature,summary:'Synthetic request',reply:'  Synthetic exact reply  ',severity:'critical'});
- const order={type:'sendTarget',alias:chat,chat,explicit:true,text:CMF4.withProtocolV2('  Synthetic exact reply  '),inboxId:req.id,inboxSignature:a.signature};
+ const order={type:'sendTarget',alias:chat,chat,explicit:true,text:CMF4.withProtocolV2('  Synthetic exact reply  ','minimal'),inboxId:req.id,inboxSignature:a.signature};
  const before=starts.length;
  const ar={type:'archiveInbox',id:req.id,signature:a.signature,archived:true,explicit:true};
  ok(!(await dispatch({...ar,explicit:false})).archived,'archive explicit');
@@ -612,6 +612,7 @@ async function verify(profiles,engine,worker,previousWorker){
  ok(!(await dispatch(order)).job&&starts.length===before,'archived request cannot send');
  ok((await dispatch({...ar,archived:false})).archived===false,'restore request without sending');
  ok(!(await dispatch({...order,text:CMF4.withProtocolV2('different')})).job&&starts.length===before,'changed text rejected');
+ ok(!(await dispatch({...order,text:'  Synthetic exact reply  '})).job&&starts.length===before,'inbox receipt cannot be resolved without marker');
  ok(!(await dispatch({...order,inboxSignature:'old'})).job&&starts.length===before,'stale signature rejected');
  const out=await dispatch(order);ok(out.job&&starts.length===before+1,'explicit exact response sends once in fixture');
  let view=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id);
@@ -631,7 +632,7 @@ async function verify(profiles,engine,worker,previousWorker){
  local['cmF7Pilot-'+chat]={chat,alias:chat,job:seed.job.id,token:'INBOXRESUMETEST',active:false,phase:'PILOTO DETENIDO',reason:'RESULTADO GUARDADO'};
  const a=(await dispatch({type:'listInbox'})).candidates.find(x=>x.chat===chat);
  const req=await dispatch({type:'saveInbox',explicit:true,chat,job:a.job,signature:a.signature,summary:'Synthetic request',reply:'  Resume exactly  ',severity:'normal'});
- const plan=CMF4.planSession({text:'Habitual',seed:'  Resume exactly  ',auto:{delayMs:4000,limit:3},mode:'new'});
+ const plan=CMF4.planSession({text:'Habitual',seed:'  Resume exactly  ',auto:{delayMs:4000,limit:3,instructionMode:'minimal'},mode:'new'});
  const order={type:plan.kind,alias:chat,chat,explicit:true,...plan.fields,inboxId:req.id,inboxSignature:a.signature};
  const before=starts.length;
  ok(!(await dispatch({...order,inboxSignature:'wrong'})).job&&local['cmF7Pilot-'+chat].job===seed.job.id,'invalid linked resume preserves old pilot');
@@ -641,7 +642,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const out=await dispatch(order);ok(out.job&&starts.length===before+1,'linked resume sends one seed');
  const view=(await dispatch({type:'listInbox'})).entries.find(x=>x.id===req.id),pilot=local['cmF7Pilot-'+chat];
  ok(view.responseJob===out.job.id&&view.responseState==='sending'&&pilot.job===out.job.id&&pilot.attempt===0&&pilot.limit===3&&!pilot.inboxSource,'request and pilot share reservation');
- ok(CMF4.cleanMessage(pilot.message)==='Habitual','habitual message preserved');
+ ok(CMF4.cleanMessage(pilot.message)==='Habitual'&&CMF4.templateInfo(pilot.message).revision==='minimal-explicit','habitual message and minimal envelope preserved');
  const protectedRows=CMF4.history.entries(local).filter(x=>[seed.job.id,out.job.id].includes(x.id));
  ok(protectedRows.length===2&&protectedRows.every(x=>!x.eligible),'source and response protected from cleanup');
  await dispatch({type:'pilotPause',chat,explicit:true});finish(out.job,'UNCERTAIN','UNKNOWN');

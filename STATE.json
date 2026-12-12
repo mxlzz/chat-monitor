@@ -428,12 +428,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.PARITY.RECOVERY",
-    "description": "Verificar CI exacta del respaldo y respuesta manual; integrar guardia diferencial de paridad, revisar matriz y criterio de cierre sin empaquetar. Aceptación física y autorización de señal pasiva/audio siguen pendientes.",
+    "description": "Verificar CI exacta de guardia y pruebas finales, corregir sólo hallazgos reproducibles; cerrar auditoría de código y solicitar decisión explícita antes de empaquetar candidata para aceptación física.",
     "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
     "acceptance": "Pruebas diferenciales y CI exacta, sin regresiones críticas conocidas; trazabilidad histórica y aceptación física no simulada."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "CI refuerzo P1 success; respaldo avanzado versión 2, compatibilidad de lectura y corrección de modo en respuestas, matriz trazable; nuevas pruebas CI pendientes.",
+  "last_change": "CI respaldo/respuestas positiva; guardia diferencial integrada y pruebas restantes de modos y configuración añadidas; CI exacta pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -543,7 +543,7 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "CI 48978380431 positiva; matriz por familias, respaldo avanzado y modos de respuesta corregidos; CI nueva pendiente.",
+      "scope": "CI 48979799433 success; 128 estáticos, 29 dinámicos, 5 externos; guardia diferencial incorporada; CI final pendiente.",
       "next": "H0.12.E13.100.PARITY.RECOVERY",
       "evidence": "audits/A-E13-100-post-consolidation-parity.md"
     }
