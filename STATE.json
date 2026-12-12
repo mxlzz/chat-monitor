@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC5.PACKAGE",
+  "task": "H0.12.E13.100.RC5.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -285,7 +285,8 @@
     "H0.12.E13.100.RC4.ACTION_MATRIX",
     "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
     "H0.12.E13.100.RC4.NAVIGATION_CI",
-    "H0.12.E13.100.PARITY.RECOVERY"
+    "H0.12.E13.100.PARITY.RECOVERY",
+    "H0.12.E13.100.RC5.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -428,13 +429,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC5.PACKAGE",
-    "description": "Empaquetar RC5 autorizada explícitamente. Verificar manifiesto, CI exacta, 21 archivos de distribución y ZIP; no modificar lógica ni permisos.",
+    "task": "H0.12.E13.100.RC5.ACCEPTANCE",
+    "description": "Titular valida instalación aislada RC5 en Windows/Edge; reporta resultado o fallo reproducible saneado. No ampliar integración real sin autorización aplicable; no nuevas funciones especulativas.",
     "expected_evidence": "audits/A-E13-100-rc5-package.md",
-    "acceptance": "ZIP separado con hashes de fuente y relectura; aceptación física pendiente."
+    "acceptance": "Carga y paridad de interfaz comprobadas en perfil separado, estado/limitaciones documentados; no confundir con aceptación del objetivo global."
   },
   "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "Titular autorizó empaquetar candidata consolidada sin funciones nuevas. Metadatos RC5 y nota de instalación/compatibilidad actualizados; falta construir ZIP.",
+  "last_change": "RC5 empaquetada con autorización, CI exacta positiva, 21 entradas, blob 79502ce4f7aa1f3b9535c53e16346014bd6c50a4; aceptación física pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -532,10 +533,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "Empaquetado RC5 autorizado; sin cambios funcionales.",
-      "next": "H0.12.E13.100.RC5.PACKAGE",
-      "evidence": "audits/A-E13-100-post-consolidation-parity.md"
+      "status": "waiting",
+      "scope": "RC5 empaquetada, sin cambios funcionales; aceptación física pendiente.",
+      "next": "H0.12.E13.100.RC5.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc5-package.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -545,7 +546,7 @@
     "ACTION_COVERAGE": {
       "status": "waiting",
       "scope": "Guardia diferencial obligatoria y matriz de familias verificadas en CI; cobertura no exhaustiva de combinaciones, aceptación física pendiente.",
-      "next": "H0.12.E13.100.PARITY.ACCEPTANCE",
+      "next": "H0.12.E13.100.RC5.ACCEPTANCE",
       "evidence": "audits/A-E13-100-action-coverage.md"
     }
   }
