@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC6.WAITING.CI",
+  "task": "H0.12.E13.100.RC6.PACKAGE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -286,7 +286,8 @@
     "H0.12.E13.100.RC4.ACTION_MATRIX_CI",
     "H0.12.E13.100.RC4.NAVIGATION_CI",
     "H0.12.E13.100.PARITY.RECOVERY",
-    "H0.12.E13.100.RC5.PACKAGE"
+    "H0.12.E13.100.RC5.PACKAGE",
+    "H0.12.E13.100.RC6.WAITING.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -429,13 +430,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC6.WAITING.CI",
-    "description": "Verificar CI de revisión exacta RC6, corregir cualquier regresión, empaquetar candidata autorizada sólo con CI positiva; aceptación aislada posterior. Diagnóstico real global no recibido; causa física no acreditada.",
-    "expected_evidence": "audits/A-E13-100-rc6-waiting-transition.md",
-    "acceptance": "CI positiva, pruebas de captura, pérdida de ACK, cierre durable, WAITING y regresiones, no duplicación; verificación ZIP y aceptación física pendiente."
+    "task": "H0.12.E13.100.RC6.PACKAGE",
+    "description": "Comprobar CI de revisión versionada RC6 y construir ZIP exacto de 21 archivos; verificar hashes, conservar versiones anteriores y pedir aceptación aislada.",
+    "expected_evidence": "audits/A-E13-100-rc6-package.md",
+    "acceptance": "CI positiva, ZIP exacto, versión 1.0.0.6, permisos intactos, relectura y aceptación física pendiente."
   },
-  "last_confirmed_base": "ac83c970ec076b85873ed4b2ad157f3ff5276753",
-  "last_change": "RC6 reparación focalizada del puente de captura y fallo durable; 722 aserciones core sintéticas positivas, CI pendiente; sin ZIP.",
+  "last_confirmed_base": "d4d679a640a1803faccf9cc4ccef58ec40b5643a",
+  "last_change": "CI 48999678274 success; RC6 versionada para empaquetado; sin ZIP todavía.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -534,8 +535,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "RC6 reparación sintética focalizada; CI y paquete pendientes.",
-      "next": "H0.12.E13.100.RC6.WAITING.CI",
+      "scope": "CI integral positiva; manifiesto RC6 y documentación preparados; paquete pendiente.",
+      "next": "H0.12.E13.100.RC6.PACKAGE",
       "evidence": "audits/A-E13-100-rc6-waiting-transition.md"
     },
     "PASSIVE_AUDIO": {
