@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION.CI",
+  "task": "H0.12.E13.100.LOW_FRICTION.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -431,13 +431,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION.CI",
-    "description": "Verificar CI exacta y completar casos de relevo y continuidad de sesión, UI y paridad; no empaquetar hasta validar y autorización pertinente.",
-    "expected_evidence": "audits/A-E13-100-logical-session.md",
-    "acceptance": "CI positiva y pruebas de relevo activo/pausado, límite, periodicidad, WAITING, envíos no confirmados y reanudaciones acumuladas."
+    "task": "H0.12.E13.100.LOW_FRICTION.CI",
+    "description": "Validar CI exacta del motor de baja fricción y continuidad lógica; contrastar los nuevos casos DOM, corregir negativos y completar auditoría del relevo antes de empaquetar.",
+    "expected_evidence": "audits/A-E13-100-low-friction.md",
+    "acceptance": "CI completa, sin falsos vetos en casos inocuos, no envíos al faltar evidencia, recuperación de controles y no notificación de espera transitoria; conservación de controles materiales."
   },
-  "last_confirmed_base": "2f6a5a847d949b73e5655223d32765b8db9ab05e",
-  "last_change": "Continuidad lógica y contador persistente implementados en fuente, 740 core V8 positivos; CI pendiente. RC6 ZIP intacto.",
+  "last_confirmed_base": "0406e7f5e3b70b8dca0e9c79496655a4591fe581",
+  "last_change": "CI anterior 49025280380 positiva; revisión de baja fricción preparada, 740 core V8 positivos; DOM y CI pendientes.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -535,10 +535,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "RC6 empaquetada y verificada; aceptación aislada del titular pendiente.",
-      "next": "H0.12.E13.100.RC6.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc6-package.md"
+      "status": "ready",
+      "scope": "Nueva incidencia de detención con marcador válido; reparación agrupada en validación.",
+      "next": "H0.12.E13.100.LOW_FRICTION.CI",
+      "evidence": "audits/A-E13-100-low-friction.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -553,8 +553,8 @@
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.HANDOFF.LOGICAL_SESSION.CI",
-      "scope": "Contador y continuidad lógica implementados; validación integral pendiente.",
+      "next": "H0.12.E13.100.LOW_FRICTION.CI",
+      "scope": "CI de contador 49025280380 positiva; falta cerrar auditoría relevo y nuevo motor.",
       "evidence": "audits/A-E13-100-logical-session.md"
     }
   }

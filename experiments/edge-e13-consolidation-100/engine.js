@@ -4,63 +4,66 @@ async function confirmCMF6Capture({request,valid,wait,attempts=3}){
 }
 // Document-local lease. No transport or terminal authority.
 // Attach synchronously at stable capture, before disconnecting the generation observer.
-function createCMF6Hold({doc,win,scope,root,turn,marker,editor,criticalSelector,inspect,now=()=>performance.now(),onInvalid=()=>{}}){
- let valid=true,reason='LIVE',writing=false,last=now();
+function createCMF6Hold({doc,win,scope,root,turn,marker,editor,criticalSelector,inspect,getScope=()=>scope,isSend=b=>b?.getAttribute('type')==='submit',now=()=>performance.now(),onInvalid=()=>{}}){
+ let valid=true,reason='LIVE',writing=false,last=now(),ready=true;
  const subscribers=new Set();
- const invalidate=why=>{if(!valid)return;valid=false;reason=why;observer.disconnect();clearInterval(timer);for(const e of events)doc.removeEventListener(e,human,true);win.removeEventListener('pagehide',leave);win.removeEventListener('offline',offline);doc.removeEventListener('freeze',freeze);onInvalid(why);for(const fn of [...subscribers])fn(why);subscribers.clear();};
+ const invalidate=why=>{if(!valid)return;valid=false;ready=false;reason=why;observer.disconnect();clearInterval(timer);for(const e of events)doc.removeEventListener(e,human,true);win.removeEventListener('pagehide',leave);win.removeEventListener('offline',offline);doc.removeEventListener('freeze',freeze);onInvalid(why);for(const fn of [...subscribers])fn(why);subscribers.clear();};
  const human=e=>{
   if(!e.isTrusted)return;
   const target=e.target?.nodeType===1?e.target:e.target?.parentElement;if(!target)return;
-  const inScope=scope.contains(target),editable=target.closest('textarea,input,[contenteditable="true"]'),button=target.closest('button,[role="button"]');
+  const currentScope=getScope(),inScope=!!currentScope?.contains(target),editable=target.closest('textarea,input,[contenteditable="true"]'),button=target.closest('button,[role="button"],input[type="submit"]');
   const changesTurn=button&&button.closest('main')&&/edit|editar|regenerat|reintentar|retry|try again|stop|detener|branch|ramificar|continue generating|continuar generando/i.test([button.id,button.getAttribute('data-testid'),button.getAttribute('aria-label')].filter(Boolean).join(' '));
-  if(e.type==='input'&&(inScope||editable?.closest('main'))||e.type==='submit'&&(inScope||target.closest('main'))||e.type==='keydown'&&e.key==='Enter'&&(inScope||editable?.closest('main'))||['click','pointerdown'].includes(e.type)&&button&&(inScope||changesTurn))invalidate('HUMAN');
+  if(e.type==='input'&&(inScope||editable?.closest('main'))||e.type==='submit'&&(inScope||target.closest('main'))||e.type==='keydown'&&e.key==='Enter'&&editable&&(inScope||editable.closest('main'))||['click','pointerdown'].includes(e.type)&&button&&(changesTurn||inScope&&isSend(button)))invalidate('HUMAN');
  };
  const leave=()=>invalidate('PAGEHIDE'),offline=()=>invalidate('OFFLINE'),freeze=()=>invalidate('FREEZE');
  const events=['click','input','keydown','submit','pointerdown'];
- // Observe material changes, not animations, layout, tooltips or old-turn repaint.
- const touches=(n,target)=>n===target||target.contains(n)||n.nodeType===1&&n.contains(target);
- const structural='[data-turn-key],[data-content-search-unit-key],[data-chatgpt-search-unit-key],[data-markdown-text-style="assistant-message"],[data-user-message-bubble]';
- const identity=new Set(['data-turn-key','data-content-search-unit-key','data-chatgpt-search-unit-key','data-markdown-text-style','data-conversation-role','data-user-message-bubble','data-message-author-role','data-turn','contenteditable','id']);
- const safety=new Set(['disabled','aria-disabled','aria-busy','hidden','inert','aria-hidden','data-testid','aria-label','role','type']);
+ const touches=(n,target)=>n===target||n.nodeType===1&&n.contains(target);
+ const structural='[data-turn-key],[data-content-search-unit-key],[data-chatgpt-search-unit-key],[data-user-message-bubble]';
+ const identity=new Set(['data-turn-key','data-content-search-unit-key','data-chatgpt-search-unit-key','data-markdown-text-style','data-conversation-role','data-user-message-bubble','data-message-author-role','data-turn']);
  const matchesTree=(n,s)=>n.nodeType===1&&(n.matches(s)||!!n.querySelector(s));
- const after=n=>n.nodeType===1&&n.isConnected&&!!(turn.compareDocumentPosition(n)&4)&&!turn.contains(n);
+ const after=n=>n?.nodeType===1&&n.isConnected&&!!(turn.compareDocumentPosition(n)&4)&&!turn.contains(n);
+ const materialCritical=n=>n.nodeType===1&&[...(n.matches(criticalSelector)?[n]:[]),...n.querySelectorAll(criticalSelector)].some(q=>!q.closest('[hidden],[inert],[aria-hidden="true"]')&&q.style?.display!=='none'&&q.style?.visibility!=='hidden'&&(!q.isConnected||q.getClientRects().length>0));
+ function evaluate(){
+  if(!valid)return false;
+  try{
+   if(!root.isConnected||!turn.isConnected||!marker.isConnected){invalidate('STRUCTURE_CHANGED');return false;}
+   const result=inspect(writing);
+   if(result==='pending'){ready=false;return false;}
+   if(result!==true){invalidate('PREFLIGHT');return false;}
+   ready=true;return true;
+  }catch{invalidate('PREFLIGHT');return false;}
+ }
  function mutations(records){
   if(!valid||!records.length)return;
   for(const r of records){
    const target=r.target.nodeType===1?r.target:r.target.parentElement;
    if(r.type==='characterData'&&marker.contains(r.target)){invalidate('MARKER_CHANGED');return;}
    if(r.type==='attributes'){
-    const a=r.attributeName;
-    if((identity.has(a)&&target&&(turn.contains(target)||target.contains(turn)||scope.contains(target)))||
-       (safety.has(a)&&target&&(marker.contains(target)||target.contains(marker)||(!writing&&scope.contains(target)&&target.matches('textarea,[contenteditable="true"],button,[role="button"]'))||target.matches(criticalSelector)))||
-       (a==='aria-busy'&&(r.oldValue==='true'||target?.getAttribute(a)==='true')&&scope.contains(target))){
-      invalidate('CONTROL_CHANGED');return;
-    }
+    if(identity.has(r.attributeName)&&target&&(turn.contains(target)||target.contains(turn))&&r.oldValue!==target.getAttribute(r.attributeName)){invalidate('STRUCTURE_CHANGED');return;}
+    if(target&&target.matches(criticalSelector)&&materialCritical(target)){invalidate('CONTROL_CHANGED');return;}
     continue;
    }
    if(r.type!=='childList')continue;
-   const added=[...r.addedNodes],removed=[...r.removedNodes],nodes=[...added,...removed];
-   if(marker.contains(r.target)||(!writing&&editor.contains(r.target))||
-      removed.some(n=>touches(n,marker)||touches(n,editor)||n===turn||n.nodeType===1&&n.contains(turn)||n===scope||n.nodeType===1&&n.contains(scope)||n===root||n.nodeType===1&&n.contains(root))||
-      nodes.some(n=>matchesTree(n,criticalSelector))||
+   const nodes=[...r.addedNodes,...r.removedNodes];
+   if(marker.contains(r.target)){invalidate('MARKER_CHANGED');return;}
+   if([...r.removedNodes].some(n=>touches(n,marker)||touches(n,turn)||touches(n,root))||
+      nodes.some(materialCritical)||
       nodes.some(n=>matchesTree(n,structural)&&(turn.contains(r.target)||r.target===root||after(r.target)||after(n)))){
     invalidate('STRUCTURE_CHANGED');return;
    }
   }
-  // Each batch also checks current semantic state. Cosmetic changes are allowed
-  // only while the same marker, owner, footer, composer and idle state remain valid.
-  try{if(!root.isConnected||!scope.isConnected||!inspect(writing))invalidate('PREFLIGHT');}catch{invalidate('PREFLIGHT');}
+  evaluate();
  }
  const observer=new win.MutationObserver(mutations);
  observer.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,attributeOldValue:true,characterData:true});
  for(const e of events)doc.addEventListener(e,human,true);
  win.addEventListener('pagehide',leave);win.addEventListener('offline',offline);doc.addEventListener('freeze',freeze);
- function check(){if(!valid)return false;const t=now();if(!Number.isFinite(t)||t<last){invalidate('GAP');return false;}last=t;mutations(observer.takeRecords());if(!valid)return false;try{if(!root.isConnected||!scope.isConnected||!inspect(writing)){invalidate('PREFLIGHT');return false;}}catch{invalidate('PREFLIGHT');return false;}return true;}
+ function check(){if(!valid)return false;const t=now();if(!Number.isFinite(t)||t<last){invalidate('GAP');return false;}last=t;mutations(observer.takeRecords());return evaluate();}
  const timer=setInterval(check,250);
  function beginWrite(){if(writing||!check())return false;writing=true;return true;}
  function consume(){if(!writing||!check())return false;invalidate('CONSUMED');return true;}
  function watch(fn){if(!valid){fn(reason);return ()=>{};}subscribers.add(fn);return ()=>subscribers.delete(fn);}
- return {check,beginWrite,consume,watch,stop:(why='STOP')=>invalidate(why),view:()=>({valid,reason,writing})};
+ return {check,beginWrite,consume,watch,stop:(why='STOP')=>invalidate(why),view:()=>({valid,reason,writing,ready})};
 }
 
 // Explicit user-order candidate; no autonomous transport.
@@ -132,8 +135,8 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
  function pilotState(t){
   const p=pilotHold;
   if(!p||p.job!==t.id||p.token!==t.token)return {status:'SIN LEASE',valid:false,due:false};
-  const valid=p.lease.check(),late=performance.now()-p.due;
-  return {status:valid?'LEASE VIVO':'LEASE INVALIDADO',valid,due:valid&&late>=0,report:live?.id===p.job?live.report():null};
+  const ready=p.lease.check(),valid=p.lease.view().valid,late=performance.now()-p.due;
+  return {status:valid?(ready?'LEASE VIVO':'CONTROL PENDIENTE'):'LEASE INVALIDADO',valid,pending:valid&&!ready,due:valid&&ready&&late>=0,report:live?.id===p.job?live.report():null};
  }
  function begin(t,url,doSend){
   if(live?.active)return safeReport('OBSERVACIÓN YA ACTIVA');
@@ -147,8 +150,8 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
   function record(event,extra={}){if(trace.length>=300){trace.shift();dropped++;}trace.push({ms:Math.round(performance.now()-start),event,...extra});persist().catch(()=>{});}
   function controlSample(c,force=false){const shape=JSON.stringify([!!c.scope,c.editors,c.stop,c.stopEnabled,c.sendCount,c.block,c.busy]);if(!force&&shape===lastControlShape)return false;lastControlShape=shape;const inv=inventory(S,c),sig=JSON.stringify(inv);if(sig===lastControlSig)return false;lastControlSig=sig;if(controlTrace.length>=60){controlTrace.shift();controlDropped++;}controlTrace.push({ms:Math.round(performance.now()-start),afterClick:clickReturned,...inv});persist().catch(()=>{});return true;}
   function context(){if(CMF4.sameChat(location.href,lastUrl)){lastUrl=location.href;return true;}const next=route(location.href);if(!bound&&next?.chat&&(attempted||!doSend)){bound=next.chat;lastUrl=location.href;record('CHAT NUEVO ASOCIADO');return true;}return false;}
-  function finish(why){if(ended)return;ended=true;active=false;live.active=false;reason=why;if(delivery!=='MARKER_RECEIVED'&&(attempted||delivery==='ATTEMPTED'||delivery==='GENERATION_OBSERVED'))delivery=attempted?'UNCERTAIN':'NOT_SENT';if(delivery==='RESERVED')delivery='NOT_SENT';observer?.disconnect();clearInterval(timer);clearTimeout(wakeTimer);document.removeEventListener('click',click,true);document.removeEventListener('input',input,true);window.removeEventListener('pagehide',leave);window.removeEventListener('offline',offline);document.removeEventListener('freeze',freeze);if(p&&chrome.storage.onChanged)chrome.storage.onChanged.removeListener(cancelChange);record('FIN',{reason:why});if(p&&!pilotCaptured){if(!attempted&&source)source.lease.stop();writes.then(()=>event(p,t.id,'pilotEnded',pilotStopReason||why),()=>event(p,t.id,'pilotEnded','STORAGE_ERROR'));}else if(p&&p.attempt===p.limit){writes.then(()=>event(p,t.id,'pilotEnded',storageError?'STORAGE_ERROR':'LIMIT'),()=>event(p,t.id,'pilotEnded','STORAGE_ERROR'));}else if(p&&pilotCaptured){const hold=pilotHold;writes.then(()=>{if(storageError){hold?.lease.stop();event(p,t.id,'pilotEnded','STORAGE_ERROR');}else if(hold?.job===t.id&&hold.lease.check()){
- const valid=()=>pilotHold===hold&&hold.lease.check();
+  function finish(why){if(ended)return;ended=true;active=false;live.active=false;reason=why;if(delivery!=='MARKER_RECEIVED'&&(attempted||delivery==='ATTEMPTED'||delivery==='GENERATION_OBSERVED'))delivery=attempted?'UNCERTAIN':'NOT_SENT';if(delivery==='RESERVED')delivery='NOT_SENT';observer?.disconnect();clearInterval(timer);clearTimeout(wakeTimer);document.removeEventListener('click',click,true);document.removeEventListener('input',input,true);window.removeEventListener('pagehide',leave);window.removeEventListener('offline',offline);document.removeEventListener('freeze',freeze);if(p&&chrome.storage.onChanged)chrome.storage.onChanged.removeListener(cancelChange);record('FIN',{reason:why});if(p&&!pilotCaptured){if(!attempted&&source)source.lease.stop();writes.then(()=>event(p,t.id,'pilotEnded',pilotStopReason||why),()=>event(p,t.id,'pilotEnded','STORAGE_ERROR'));}else if(p&&p.attempt===p.limit){writes.then(()=>event(p,t.id,'pilotEnded',storageError?'STORAGE_ERROR':'LIMIT'),()=>event(p,t.id,'pilotEnded','STORAGE_ERROR'));}else if(p&&pilotCaptured){const hold=pilotHold;writes.then(()=>{if(storageError){hold?.lease.stop();event(p,t.id,'pilotEnded','STORAGE_ERROR');}else if(hold?.job===t.id&&(hold.lease.check()||hold.lease.view().valid)){
+ const valid=()=>pilotHold===hold&&(hold.lease.check()||hold.lease.view().valid);
  const request=async()=>{let timeout;try{return await Promise.race([chrome.runtime.sendMessage({type:'pilotCaptured',token:p.token,job:t.id,reason:'COUNTDOWN'}),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('CAPTURE_ACK_TIMEOUT')),2500);})]);}finally{clearTimeout(timeout);}};
  return confirmCMF6Capture({request,valid,wait:ms=>new Promise(resolve=>setTimeout(resolve,ms))});
  }},()=>{hold?.lease.stop();event(p,t.id,'pilotEnded','STORAGE_ERROR');});}}
@@ -168,12 +171,25 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
      countdownDueAt=Date.now()+policy.delayMs;
      let timerId=null,lease=null;
      const cancelHeld=(changes,area)=>{if(area==='local'&&changes[cancelKey(p.token)]?.newValue===true)lease?.stop();};
-     lease=createCMF6Hold({doc:document,win:window,scope,root,turn,marker:fixed,editor,criticalSelector:S.stop+','+S.block+', [aria-busy="true"]',now:()=>performance.now(),
+     lease=createCMF6Hold({doc:document,win:window,scope,root,turn,marker:fixed,editor,criticalSelector:S.stop+','+S.block,getScope:()=>controls(S).scope,isSend:sendSemantics,now:()=>performance.now(),
       onInvalid:why=>{clearTimeout(timerId);chrome.storage.onChanged?.removeListener(cancelHeld);if(why!=='CONSUMED'){continuationFailure=why;record('CONTINUACIÓN DETENIDA',{reason:why});writes.then(()=>event(p,t.id,'pilotEnded',why),()=>event(p,t.id,'pilotEnded','STORAGE_ERROR'));}},
-      inspect:ownWrite=>{const c2=controls(S),m2=detect(t,S,q=>!baseline.has(q)||dirty.has(q));return CMF4.sameChat(location.href,url)&&navigator.onLine&&c2.scope===scope&&c2.editor===editor&&(!ownWrite?empty(editor):true)&&c2.stop===0&&c2.block===0&&c2.busy===0&&m2.node===fixed&&!m2.ambiguous&&m2.state===captured.state&&fixed.closest('[data-turn-key]')===turn&&metadata(fixed,baselineUnits,baselineActions,baselineTurns).eligible;}});
+      inspect:ownWrite=>{
+       const c2=controls(S),m2=detect(t,S,q=>!baseline.has(q)||dirty.has(q));
+       if(!CMF4.sameChat(location.href,url)||!navigator.onLine||fixed.closest('[data-turn-key]')!==turn||m2.ambiguous||m2.match&&(m2.node!==fixed||m2.state!==captured.state)||c2.stop||c2.block||!ownWrite&&c2.editor&&!empty(c2.editor))return false;
+       if(!c2.scope||!c2.editor||c2.busy||!enabled(c2.editor)||c2.editor.readOnly||c2.sendCount>1||!m2.match||!metadata(fixed,baselineUnits,baselineActions,baselineTurns).eligible)return 'pending';
+       return true;
+      }});
      pilotHold={job:t.id,token:p.token,attempt:p.attempt,lease,due};pilotCaptured=true;
      chrome.storage.onChanged?.addListener(cancelHeld);
-     const requestDue=async()=>{try{await writes;if(storageError){lease.stop('STORAGE_ERROR');return;}if(!lease.check())return;if(!await authorized(t)){lease.stop('PILOTO PAUSADO');return;}if(!lease.check())return;const out=await chrome.runtime.sendMessage({type:'pilotDue',token:p.token,job:t.id});if(out?.pending&&lease.check()){timerId=setTimeout(requestDue,5000);return;}if(!out?.accepted)lease.stop('DUE_UNCONFIRMED');}catch{lease.stop('DUE_UNCONFIRMED');}};timerId=setTimeout(requestDue,policy.delayMs);
+     const requestDue=async()=>{try{
+      await writes;if(storageError){lease.stop('STORAGE_ERROR');return;}
+      lease.check();if(!lease.view().valid)return;
+      if(!await authorized(t))return;
+      lease.check();if(!lease.view().valid)return;
+      const out=await chrome.runtime.sendMessage({type:'pilotDue',token:p.token,job:t.id});
+      if(out?.pending&&lease.view().valid){timerId=setTimeout(requestDue,5000);return;}
+      if(!out?.accepted&&await authorized(t))lease.stop('DUE_UNCONFIRMED');
+     }catch{if(lease.view().valid)lease.stop('DUE_UNCONFIRMED');}};timerId=setTimeout(requestDue,policy.delayMs);
      // Publish countdown only after finish has persisted its terminal report.
     }
    }record('CAPTURA ESTABLE');return finish(m.match?'RESULTADO GUARDADO':'FIN APARENTE SIN MARCADOR');}}else {stableSince=null;if(reason!=='OBSERVANDO'){reason='OBSERVANDO';persist().catch(()=>{});}}if(c.block)return finish('BLOQUEO VISIBLE');if(final)record('MUESTRA FINAL');}catch{finish('ERROR DE OBSERVACIÓN');}}

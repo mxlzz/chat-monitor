@@ -322,13 +322,14 @@ async function alertList(){
  const prefs=await get(prefsKey)||{},read=await get(alertsReadKey)||{},entries=[];
  for(const [alias,row] of Object.entries(prefs)){
   const p=await currentPilot(row.chat);if(!p||!p.job||p.phase==='STARTING')continue;
-  const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null;if(enabled&&!ended){if(Number.isFinite(p.connectionPendingSince)&&Date.now()-p.connectionPendingSince>=1800000){const signature=JSON.stringify([p.job,'CONNECTION_PENDING',p.connectionPendingSince]);entries.push({chat:row.chat,alias,kind:'RECOVERING',reason:'CONNECTION_PENDING',signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});}continue;}
+  const enabled=await enabledPilot(p),ended=enabled?await endedReport(p):null;if(enabled&&!ended){if(Number.isFinite(p.connectionPendingSince)&&Date.now()-p.connectionPendingSince>=1800000){const signature=JSON.stringify([p.job,'CONNECTION_PENDING',p.connectionPendingSince]);entries.push({chat:row.chat,alias,kind:'RECOVERING',reason:p.pendingKind==='CONTROL'?'CONTROL_PENDING':'CONNECTION_PENDING',signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});}continue;}
   const canceled=await get(cancelKey(p.token));
   if(p.active&&canceled)continue;
   if(!p.active&&['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','HUMAN','STOP'].includes(p.reason))continue;
   const r=await get(reportKey(p.job));
   const marker=!r?.active&&r?.match===true&&!r.ambiguous&&CMF4.knownState(r.state)?r.state:'UNKNOWN';
   const reason=ended||(p.active?'SESSION_LOST':p.reason||'UNKNOWN');
+  if(['HUMAN','STOP','PAUSED','PILOTO PAUSADO'].includes(reason))continue;
   const kind=reason==='WAITING_ESCALATED'?'INTERVENCION':reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
   const signature=JSON.stringify([p.job,reason,kind]);
   entries.push({chat:row.chat,alias,job:p.job,kind,reason,signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});
@@ -429,7 +430,7 @@ async function reviewDispatch(token,m){const r=await quickReviewRecord(token);if
  if(m?.chat!==r.chat||m.explicit!==true||!['saveTarget','sendTarget','pilotStart','openTarget','openNewTarget','diagnosticUI'].includes(m.type))return err('ACCIÓN NO ADMITIDA EN REVISIÓN');
  const tracked=CMF4.diagnostic.tracked(m.type),started=Date.now();if(tracked)recordDiagnostic(m.type,'REQUEST',r.chat);try{const out=await dispatch(m,null,['sendTarget','pilotStart'].includes(m.type)?r.proof:null);if(tracked)recordDiagnostic(m.type,CMF4.diagnostic.result(out),r.chat,Math.max(0,Date.now()-started),out?.report||out);return out;}catch(e){if(tracked)recordDiagnostic(m.type,'EXCEPTION',r.chat,Math.max(0,Date.now()-started));throw e;}
 }
-const noticeLabels={RECOVERING:'Conexión sin confirmar durante 30 minutos; se sigue comprobando',INTERVENCION:'Requiere intervención',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
+const noticeLabels={RECOVERING:'Continuidad sin confirmar durante 30 minutos; se sigue comprobando',INTERVENCION:'Requiere intervención',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
 async function nativeNotices(entries){
  if(!chrome.permissions?.contains||!chrome.notifications?.create||!await chrome.permissions.contains({permissions:['notifications']}))return;
  if(chrome.notifications.getPermissionLevel&&await chrome.notifications.getPermissionLevel()!=='granted')return;
@@ -900,7 +901,7 @@ async function endedReport(p){return p?.phase==='WATCHING'&&p.job?endedReportFro
 function endedReportFrom(p,r){
  if(p?.phase!=='WATCHING'||!p.job)return null;
  // A durable lease failure survives a lost pilotEnded message. It is not a delivery failure.
- if(r?.active===false&&r.continuationFailure)return 'CONTINUATION_'+r.continuationFailure;
+ if(r?.active===false&&r.continuationFailure)return ['HUMAN','STOP'].includes(r.continuationFailure)?r.continuationFailure:'CONTINUATION_'+r.continuationFailure;
  // A complete READY/WAITING report may legitimately retain a live countdown lease.
  if(r?.active!==false||goodPilotReport(r,p))return null;
  if(goodPilotReport(r,p,true)&&CMF4.nextPolicy(p,r.state).reason==='WAITING_ESCALATED')return 'WAITING_ESCALATED';
@@ -910,7 +911,7 @@ async function pilotView(chat){const p=await currentPilot(chat);if(!p)return {st
  const enabled=await enabledPilot(p),stored=p.job?await get(reportKey(p.job)):null,canceled=p.active&&await get(cancelKey(p.token));return pilotProjection(p,enabled,canceled,stored,await aliasFor(p.chat)||p.alias);}
 function pilotSnapshotView(chat,alias,data,session){const p=data[pilotKey(chat)];if(!p)return {status:'PILOTO DESACTIVADO',active:false,attempt:0};const s=session[pilotSession(chat)],canceled=p.active&&data[cancelKey(p.token)],enabled=!!p.active&&!authority.blocked(chat)&&CMSessionAuthority.leaseMatches(p,s)&&!canceled;return pilotProjection(p,enabled,canceled,p.job?data[reportKey(p.job)]:null,alias);}
 function pilotProjection(p,enabled,canceled,stored,alias){const ended=enabled?endedReportFrom(p,stored):null,policy=CMF4.nextPolicy(p,stored?.state),awaitingLease=p.phase==='WATCHING'&&p.stage!=='COUNTDOWN'&&p.attempt<p.limit&&goodPilotReport(stored,p),overdue=awaitingLease&&Number.isFinite(stored?.countdownDueAt)&&stored.countdownDueAt<=Date.now(),pending=stored?.active&&['ESPERANDO CONTROL DE CIERRE','ESPERANDO MARCADOR O CIERRE','ESPERANDO FIN DE GENERACIÓN','ESPERANDO BOTÓN ENVIAR'].includes(stored.status)?stored.status:null;
- return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(Number.isFinite(p.connectionPendingSince)?'RECUPERANDO CONEXIÓN':p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':awaitingLease?(overdue?'CONTINUACIÓN VENCIDA SIN CONFIRMAR':'CIERRE GUARDADO; LEASE SIN CONFIRMAR'):pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,connectionPendingSince:enabled?p.connectionPendingSince??null:null,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&(p.stage==='COUNTDOWN'||awaitingLease)&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias,reason:ended||p.reason||null};}
+ return {status:ended?'OBSERVACIÓN TERMINADA · '+ended:enabled?(Number.isFinite(p.connectionPendingSince)?(p.pendingKind==='CONTROL'?'VERIFICANDO CONTINUIDAD':'RECUPERANDO CONEXIÓN'):p.stage==='COUNTDOWN'?'ESPERA DE '+((policy.allow?policy.delayMs:p.delayMs)/1000)+' S':awaitingLease?(overdue?'CONTINUACIÓN VENCIDA SIN CONFIRMAR':'CIERRE GUARDADO; LEASE SIN CONFIRMAR'):pending||p.phase):canceled?'PILOTO PAUSADO':p.active?'PILOTO DETENIDO O SESIÓN PERDIDA':p.phase,active:enabled&&!ended,connectionPendingSince:enabled?p.connectionPendingSince??null:null,attempt:p.attempt,limit:p.limit,delayMs:p.delayMs,waitStreak:policy.streak??p.waitStreak??0,temporaryWait:enabled&&!ended&&p.stage==='COUNTDOWN'&&stored?.state==='WAITING'&&p.protocolVersion===2&&goodPilotReport(stored,p),estimatedDueAt:enabled&&!ended&&(p.stage==='COUNTDOWN'||awaitingLease)&&Number.isFinite(stored?.countdownDueAt)&&goodPilotReport(stored,p)?stored.countdownDueAt:null,chat:p.chat,alias,reason:ended||p.reason||null};}
 async function cancelCurrent(chat,token){
  const p=await currentPilot(chat);if(!p?.active||token&&token!==p.token)return pilotView(chat);
  await db.set({[cancelKey(p.token)]:true});await chrome.storage.session.remove(pilotSession(chat));
@@ -1012,12 +1013,13 @@ async function pilotEvent(m,s){
  }
  if(m.type!=='pilotDue'||p.attempt>=p.limit||p.phase!=='WATCHING')return {accepted:false};
  const targets=await aliases(),alias=Object.keys(targets).find(a=>targets[a].chat===p.chat),t=alias?targets[alias]:null;const probe=bindMatches(p,t)?await dueProbe(t):{lost:true};
- const retry=async()=>{if(!await enabledPilot(p))return {accepted:false};const current=await currentPilot(p.chat);if(current?.token!==p.token||current.job!==p.job)return {accepted:false};const since=Number.isFinite(current.connectionPendingSince)?current.connectionPendingSince:Date.now();if(current.connectionPendingSince!==since)await db.set({[pilotKey(p.chat)]:{...current,connectionPendingSince:since}});refreshBadge();return {accepted:false,pending:true};};
+ const retry=async(kind='CONNECTION')=>{if(!await enabledPilot(p))return {accepted:false};const current=await currentPilot(p.chat);if(current?.token!==p.token||current.job!==p.job)return {accepted:false};const since=Number.isFinite(current.connectionPendingSince)?current.connectionPendingSince:Date.now();if(current.connectionPendingSince!==since||current.pendingKind!==kind)await db.set({[pilotKey(p.chat)]:{...current,connectionPendingSince:since,pendingKind:kind}});refreshBadge();return {accepted:false,pending:true};};
  if(probe.pending)return retry();const tab=probe.tab;if(!tab){await stopPilotRecord(p.chat,p.token,'DESTINATION_LOST');return {accepted:false};}
  const j=await currentJob(tab.id);if(!j||j.id!==p.job||j.documentId!==p.documentId){await stopPilotRecord(p.chat,p.token,'JOB_CHANGED');return {accepted:false};}
  let live;try{live=await boundedProbe(inject(tab,j,'pilotRead',{id:j.id,token:p.token}));}catch{return retry();}
+ if(live?.valid&&live.pending&&goodPilotReport(live.report,p))return retry('CONTROL');
  if(!live?.valid||!live.due||!goodPilotReport(live.report,p)||!await enabledPilot(p)){await stopPilotRecord(p.chat,p.token,'PREFLIGHT');return {accepted:false};}
- if(p.connectionPendingSince!==undefined){const current=await currentPilot(p.chat);if(current?.token!==p.token||!await enabledPilot(current))return {accepted:false};const {connectionPendingSince,...rest}=current;await db.set({[pilotKey(p.chat)]:rest});}
+ if(p.connectionPendingSince!==undefined){const current=await currentPilot(p.chat);if(current?.token!==p.token||!await enabledPilot(current))return {accepted:false};const {connectionPendingSince,pendingKind,...rest}=current;await db.set({[pilotKey(p.chat)]:rest});}
  const choice=CMF4.continuation(p,live.report.state,p.attempt+1);
  const r=await dispatch({type:'sendTarget',alias,chat:p.chat,text:choice.text,expected:'READY',cfg:p.cfg,explicit:true},{token:p.token,attempt:p.attempt+1,source:p.job,periodic:choice.periodic});
  if(!r?.job||!r.report?.active){await stopPilotRecord(p.chat,p.token,'CONTINUATION_NOT_CONFIRMED');return {accepted:false};}
