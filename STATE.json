@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
+  "task": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -431,13 +431,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
-    "description": "Comprobar CI exacta de revisión agrupada, incluidos soak de 48 continuaciones sintéticas, transporte, presupuesto de reanudación; corregir negativos, revisar relevo registrado y última unidad antes de empaquetar.",
+    "task": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
+    "description": "Comprobar CI exacta del soak mixto WAITING/CONTINUAR y cierre al límite; cerrar auditoría de relevo registrado y casos de crédito histórico, consolidar candidata antes de empaquetar.",
     "expected_evidence": "audits/A-E13-100-low-friction.md",
-    "acceptance": "CI integral positiva, 48 continuaciones sin intervención ni duplicados, presupuesto persistente, comprobación de relevo y aceptación física pendiente."
+    "acceptance": "CI completa, 48 continuaciones mixtas sin intervención ni duplicados, tiempos WAITING 60/300 s, cierre durable al límite y aviso técnico diferenciado."
   },
-  "last_confirmed_base": "8aa8552637d275c9ccea8df0c21146308324f68c",
-  "last_change": "CI 49026446907 success (740 core, 298 navegador); revisión agrupada con 748 core V8 positivos, soak nativo pendiente.",
+  "last_confirmed_base": "ea5a031f0c7a69a52553c606ec00c8d6430e9bf8",
+  "last_change": "CI anterior 49027178698 success (748 core, 481 integración, 384 UI); revisión mixta con 750 core V8 positivos; CI pendiente.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -536,8 +536,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Transporte, presupuesto y contador agrupados; CI y relevo restante pendientes.",
-      "next": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
+      "scope": "Soak anterior positivo; regresión WAITING mixto y cierre al límite en validación.",
+      "next": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
       "evidence": "audits/A-E13-100-low-friction.md"
     },
     "PASSIVE_AUDIO": {
@@ -553,8 +553,8 @@
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.LOW_FRICTION.SOAK.CI",
-      "scope": "Transporte, presupuesto y contador agrupados; CI y relevo restante pendientes.",
+      "next": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
+      "scope": "Soak anterior positivo; regresión WAITING mixto y cierre al límite en validación.",
       "evidence": "audits/A-E13-100-logical-session.md"
     }
   }

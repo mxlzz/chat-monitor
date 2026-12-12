@@ -837,6 +837,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const q=local['cmF7Pilot-'+chat],failed={...r,continuationFailure:'DUE_UNCONFIRMED'};local['cm046-report-'+q.job]=clone(failed);running.set(q.job,clone(failed));dispatch=boot();
  const view=await dispatch({type:'pilotStatus',chat});ok(!view.active&&view.reason==='CONTINUATION_DUE_UNCONFIRMED','durable hold failure survives lost end event and worker restart');
  const row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===chat);ok(CMF4.presentation(row).label==='Continuación detenida'&&!row.pending,'lease failure is not uncertain delivery or agent intervention');
+ ok((await dispatch({type:'listAlerts'})).entries.find(x=>x.chat===chat)?.kind==='REVIEW','technical stop after WAITING is not an agent intervention alert');
  ok(!(await event({type:'pilotCaptured',token:q.token,job:q.job})).accepted&&!(await event({type:'pilotDue',token:q.token,job:q.job})).accepted&&starts.length===before+2,'invalidated durable report cannot reserve continuation');
  const resumed=await dispatch(order);ok(resumed.job&&starts.length===before+3,'explicit restart allowed after known closed delivery and hold failure');await dispatch({type:'pilotPause',chat,explicit:true});
  }
@@ -863,7 +864,11 @@ async function verify(profiles,engine,worker,previousWorker){
  ok((await reg(chat,tab)).status==='REGISTRADA','final credit target');const order={type:'pilotStart',alias:chat,chat,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit:1}};
  const first=await dispatch(order);ok(first.job,'final credit first seed');await dispatch({type:'pilotPause',chat,explicit:true});finish(first.job,'MARKER_RECEIVED','INTERVENCION');
  const last=await dispatch({...order,logicalResume:true});ok(last.job&&local['cmF7Pilot-'+chat].limit===0,'last continuation is a supervised zero-further-turn seed');let row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===chat);ok(row.progress.done===1&&row.progress.limit===1&&row.progress.remaining===0,'last continuation counted exactly once');
- await dispatch({type:'pilotPause',chat,explicit:true});finish(last.job,'MARKER_RECEIVED','READY');ok(!(await dispatch({...order,logicalResume:true})).job,'exhausted session cannot mint budget');
+ // Final close can be durable even when the terminal message is lost.
+ const endReport={status:'RESULTADO GUARDADO',active:false,state:'READY',expectedMatch:true,match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured:{state:'READY',expectedMatch:true,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}}};
+ local['cm046-report-'+last.job.id]=clone(endReport);running.set(last.job.id,clone(endReport));
+ const view=await dispatch({type:'pilotStatus',chat});ok(!view.active&&view.reason==='LIMIT','durable final closure finishes budget even if LIMIT event lost');
+ ok(!(await dispatch({...order,logicalResume:true})).job,'exhausted session cannot mint budget');
  }
  {
  const chat='MULTIRULE',tab=9878;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'MULTI-DOC',active:true});

@@ -331,7 +331,7 @@ async function alertList(){
   const marker=!r?.active&&r?.match===true&&!r.ambiguous&&CMF4.knownState(r.state)?r.state:'UNKNOWN';
   const reason=ended||(p.active?'SESSION_LOST':p.reason||'UNKNOWN');
   if(['HUMAN','STOP','PAUSED','PILOTO PAUSADO'].includes(reason))continue;
-  const kind=reason==='WAITING_ESCALATED'?'INTERVENCION':reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
+  const kind=reason==='WAITING_ESCALATED'?'INTERVENCION':reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':reason.startsWith('CONTINUATION_')||['DUE_UNCONFIRMED','CONTROL_CHANGED','STRUCTURE_CHANGED','MARKER_CHANGED','PREFLIGHT','GAP','STORAGE_ERROR'].includes(reason)?'REVIEW':['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
   const signature=JSON.stringify([p.job,reason,kind]);
   entries.push({chat:row.chat,alias,job:p.job,kind,reason,signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});
  }
@@ -904,7 +904,8 @@ function endedReportFrom(p,r){
  // A durable lease failure survives a lost pilotEnded message. It is not a delivery failure.
  if(r?.active===false&&r.continuationFailure)return ['HUMAN','STOP'].includes(r.continuationFailure)?r.continuationFailure:'CONTINUATION_'+r.continuationFailure;
  // A complete READY/WAITING report may legitimately retain a live countdown lease.
- if(r?.active!==false||goodPilotReport(r,p))return null;
+ if(r?.active!==false)return null;
+ if(goodPilotReport(r,p))return p.attempt===p.limit?'LIMIT':null;
  if(goodPilotReport(r,p,true)&&CMF4.nextPolicy(p,r.state).reason==='WAITING_ESCALATED')return 'WAITING_ESCALATED';
  return typeof r.status==='string'?r.status:'OBSERVACIÓN TERMINADA';
 }

@@ -243,18 +243,29 @@ async function nativeFixture(src){
   if(msg.type==='pilotDue'&&loss==='after'){loss='';const result=await transport(msg);if(result?.accepted){lostAfter++;throw Error('synthetic acknowledgement lost after reservation');}return result;}
   return transport(msg);
  };
+ let waitingCount=0,waitStreak=0;
  for(let i=1;i<=48;i++){
-  const {m:closed}=await finishPilot(compactRun,'COMPACT','CONTINUAR');
+  const state=[6,7,9,18,19,27,28,42,43].includes(i)?'WAITING':'CONTINUAR';
+  waitStreak=state==='WAITING'?waitStreak+1:0;
+  const delay=state==='WAITING'?(waitStreak===1?60000:300000):4000;
+  const {m:closed}=await finishPilot(compactRun,'COMPACT',state);
+  if(state==='WAITING'){
+   waitingCount++;const view=await pilotStatus('COMPACT');
+   ok(view.active&&view.temporaryWait&&view.waitStreak===waitStreak&&view.status==='ESPERA DE '+delay/1000+' S','soak WAITING correct delay and streak '+i);
+   compactRun.w.clock+=delay-1;await leaseTick(compactRun,0);
+   ok(compactRun.w.sent.length===i,'soak no premature WAITING send '+i);
+  }
   if(i%4===0){const button=compactRun.w.document.querySelector('form button[type=submit]');button.setAttribute('aria-label',i%8===0?'Send':'Enviar');button.disabled=true;button.disabled=false;}
-  if(i%6===0){const copy=closed.turn.querySelector('.turn-action-controls button'),parent=copy.parentElement;copy.remove();await leaseTick(compactRun,4000);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak control loss waits '+i);parent.append(copy);await leaseTick(compactRun,5000);}
-  else if(i%9===0){loss='before';await leaseTick(compactRun,4000);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak lost request keeps source '+i);await leaseTick(compactRun,5000);}
-  else{if(i%7===0)loss='after';if(i%5===0)dispatch=boot();await leaseTick(compactRun,4000);}
+  const toDue=state==='WAITING'?1:delay;
+  if(i%6===0){const copy=closed.turn.querySelector('.turn-action-controls button'),parent=copy.parentElement;copy.remove();await leaseTick(compactRun,toDue);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak control loss waits '+i);parent.append(copy);await leaseTick(compactRun,5000);}
+  else if(i%9===0){loss='before';await leaseTick(compactRun,toDue);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak lost request keeps source '+i);await leaseTick(compactRun,5000);}
+  else{if(i%7===0)loss='after';if(i%5===0)dispatch=boot();await leaseTick(compactRun,toDue);}
   ok(compactRun.w.sent.length===i+1,'soak exactly one continuation '+i);
   ok((await pilotStatus('COMPACT')).active&&!(await dispatch({type:'listAlerts'})).entries.some(x=>x.chat==='COMPACT'),'soak no intervention '+i);
   const challenge=job('COMPACT').challenge;ok(!seenChallenges.has(challenge),'soak unique challenge '+i);seenChallenges.add(challenge);
   const expected=CMF4.prompt({text:CMF4.sessionMessage(v2Template,i),challenge});ok(compactRun.w.sent.at(-1)===expected,'soak exact envelope '+i);
  }
- ok(lostBefore>0&&lostAfter>0,'both lost transport branches exercised');
+ ok(lostBefore>0&&lostAfter>0&&waitingCount===9,'both lost transport branches and nine WAITING exercised');
  await finishPilot(compactRun,'COMPACT','FINALIZADO');await leaseTick(compactRun,10000);ok(!(await pilotStatus('COMPACT')).active&&compactRun.w.sent.length===49,'soak finite completion no replay');
  const soakRow=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='COMPACT');ok(soakRow.progress.done===48&&soakRow.progress.limit===48,'soak persistent final count');
  const lateTab=await seed('LATE',{delayMs:4000,limit:1});await finishPilot(lateTab,'LATE');
