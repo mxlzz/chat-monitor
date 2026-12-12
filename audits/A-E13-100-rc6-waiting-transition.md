@@ -1,0 +1,10 @@
+# RC6 — revisión focalizada de transición WAITING
+Fecha: 2026-12-12. Base de inspección: eb5612a52aa5b4a0f05d2b7669a7c2722a436b48.
+El titular autorizó empaquetar RC6 y comunicó un nuevo bloqueo de continuidad. Caso abstracto sin información de ejecución: cierre WAITING v2 válido, siguiente acción automática no realizada, interfaz en «Cierre guardado». La aceptación operativa sigue negativa.
+## Inspección estática
+- En experiments/edge-e13-consolidation-100/profiles.js, la etiqueta se proyecta desde CIERRE GUARDADO; LEASE SIN CONFIRMAR.
+- worker.js pilotProjection: sesión habilitada, WATCHING, etapa distinta de COUNTDOWN, presupuesto disponible e informe válido. pilotCaptured establece COUNTDOWN; pilotDue comprueba identidad, autorización, documento, lease local vivo y vencido, e informe antes de reservar envío.
+- engine.js finish persiste informe terminal y emite pilotCaptured sólo si el hold continúa válido; event no comprueba respuesta del controlador y silencia fallo de transporte. requestDue depende de temporizador y autorización local; no hay evidencia suficiente para discriminar ausencia, rechazo o demora del evento. No confundir fin del observador con fin de sesión; archived puede ser añadido por la proyección de diagnóstico, no demuestra pérdida del informe durable.
+- test-core.cjs WAITTHREE ejercita pilotDue directamente mediante mocks; no prueba por sí solo el puente real entre captura, confirmación y temporizador en pestaña oculta.
+## Criterio pendiente
+Obtener diagnóstico global privado con eventos pilotCaptured/pilotDue/pilotEnded/sessionStopped y transición de informe. No publicar registros, identificadores ni datos operativos. Reproducir sintéticamente transición completa, fallo de mensaje, rechazo, vencimiento, reanudación de worker y cancelación; confirmar progreso o detención visible sin envíos duplicados. No desactivar controles de identidad/autorización. Sin cambios de código ni paquete en esta revisión, sin prueba real ni causa física acreditada.

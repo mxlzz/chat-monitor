@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC6.WAITING.DIAG",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -429,13 +429,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
-    "description": "Solicitar autorización explícita para empaquetar revisión reparada; no modificar más código sin evidencia. Si titular informa nuevo fallo, reabrir auditoría focalizada. No automatización real sin autorización aplicable.",
-    "expected_evidence": "audits/A-E13-100-post-consolidation-parity.md",
-    "acceptance": "CI exacta positiva registrada; paquete sólo autorizado y aceptación física posterior."
+    "task": "H0.12.E13.100.RC6.WAITING.DIAG",
+    "description": "Obtener exportación global privada del diagnóstico técnico con todos los eventos, contrastar transición WAITING y añadir regresión focalizada antes de empaquetar RC6 ya autorizado.",
+    "expected_evidence": "audits/A-E13-100-rc6-waiting-transition.md",
+    "acceptance": "Causa o límite documentado; prueba sintética de transición, no duplicación y detención visible; CI positiva antes de empaquetado; aceptación física posterior."
   },
-  "last_confirmed_base": "9fe82fef0aa36c94b9d3fe4ae145c5765d549c57",
-  "last_change": "Reparación focalizada RC5: CI 48990282590 success, 698 core/700 política/384 UI; sin paquete; aceptación física pendiente.",
+  "last_confirmed_base": "eb5612a52aa5b4a0f05d2b7669a7c2722a436b48",
+  "last_change": "RC6 autorizada; nuevo incidente WAITING reabre auditoría focalizada. Inspección estática del puente captura/lease; diagnóstico global pendiente; sin cambios de runtime ni paquete.",
   "updated_at": "2026-12-12",
   "parallel_tracks": {
     "F1": {
@@ -534,9 +534,9 @@
     },
     "CONSOLIDATION": {
       "status": "waiting",
-      "scope": "RC5 rechazada en uso; reparación focalizada verificada sintéticamente, nuevo paquete no autorizado.",
-      "next": "H0.12.E13.100.RC5.INCIDENTS.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-post-consolidation-parity.md"
+      "scope": "RC6 autorizada; nuevo bloqueo WAITING pendiente de diagnóstico global y regresión.",
+      "next": "H0.12.E13.100.RC6.WAITING.DIAG",
+      "evidence": "audits/A-E13-100-rc6-waiting-transition.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
