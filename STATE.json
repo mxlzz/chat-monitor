@@ -565,6 +565,11 @@
       "status": "deferred",
       "scope": "Solicitud titular 2026-12-13: alta/baja/edición de tags, conservar cuatro predeterminados y nonce; evaluar después de estabilización RC8.",
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
+    },
+    "UPGRADE_CONTINUITY": {
+      "status": "deferred",
+      "scope": "Solicitud titular: migración completa y reanudación por lote, origen pausado. Priorizar misma carpeta/ID, evaluar checkpoint y exportación local completa; RC8 origen no cooperante no puede transferir directamente a otra instalación.",
+      "evidence": "audits/A-E13-100-upgrade-continuity-proposal.md"
     }
   }
 }
