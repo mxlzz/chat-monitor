@@ -101,11 +101,11 @@ async function verify(profiles,engine,worker,previousWorker){
  const chrome={commands:{onCommand:{addListener:f=>commandListener=f}},permissions:{contains:async()=>permission,onRemoved:{addListener:f=>permissionRemoved=f}},notifications:{create:async(id,o)=>{notices.push({id,o});},getPermissionLevel:async()=> 'granted',onClicked:{addListener:()=>{}},onButtonClicked:{addListener:f=>notificationButton=f}},storage:{local:area(local),session:area(session)},tabs:{get:async id=>{const t=tabs.get(id);if(!t)throw Error("closed");return clone(t);},query:async()=>{if(queryFailure)throw Error('query failure');return [...tabs.values()].map(clone);},update:async(id,o)=>{focusedTabs.push({id,o});return clone(tabs.get(id));},create:async o=>{createdTabs.push(o);if(o.url==='chrome-extension://fixture/monitor.html?panel=1'){const t={id:1000,url:o.url,windowId:4};tabs.set(t.id,t);return clone(t);}return {id:100};}},windows:{update:async(id,o)=>{focusedWindows.push({id,o});},create:async o=>{reviewWindows.push(o);return {id:100+reviewWindows.length};},get:async id=>({id})},runtime:{getContexts:async()=>{if(contextFailure)throw Error('context failure');return clone(contexts);},getURL:p=>"chrome-extension://fixture/"+p,onMessage:{addListener:f=>listener=f}},scripting:{executeScript:async spec=>{
    const t=tabs.get(spec.target.tabId);if(!t||t.denied||spec.target.documentIds&&!spec.target.documentIds.includes(t.doc))throw Error("stale doc or permission denied");
    if(t.unresponsive)return new Promise(()=>{});if(spec.files)return [{documentId:t.doc,frameId:0}];
-   if(spec.args.length===1)return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(spec.args[0],t.url)}];
+   if(spec.args.length===1){if(t.failNextProbe){t.failNextProbe=false;throw Error('synthetic probe failed before reservation');}return [{documentId:t.doc,frameId:0,result:CMF4.sameChat(spec.args[0],t.url)}];}
    const [action,url,j]=spec.args;if(!CMF4.sameChat(url,t.url))throw Error("url");
    let r;if(action==="start"){starts.push({tab:t.id,job:j.id,doc:t.doc,text:j.mode==="send"?CMF4.prompt(j):null});ok(local["cm046-report-"+j.id].delivery===(j.mode==="send"?"RESERVED":"MANUAL"),"durable reservation before injection");r={status:"OBSERVANDO",active:true,delivery:j.mode==="send"?"GENERATION_OBSERVED":"MANUAL",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
    else if(action==="read"){if(t.readFailure)throw Error("synthetic read failure");r=t.readWrongRoute?{status:"DESTINO NO ADMITIDO",active:false}:running.get(j.id)||{status:"SIN OBSERVACIÓN VIVA",active:false};}
-   else if(action==='pilotRead')r={valid:true,due:true,report:clone(running.get(j.id))};
+   else if(action==='pilotRead'){if(t.failAfterPilotRead)t.failNextProbe=true;r={valid:true,due:!t.pilotNotDue,report:clone(running.get(j.id))};}
    else if(action==="pilotStop")r={active:false,status:"PILOTO DETENIDO"};
    else if(action==="stop"){if(t.stopFailure)throw Error("synthetic stop failure");if(t.stopWrongRoute)return [{documentId:t.doc,frameId:0,result:{status:"DESTINO NO ADMITIDO",active:false}}];r={...(running.get(j.id)||{}),active:false,status:"DETENIDA POR USUARIO",delivery:"UNCERTAIN",terminal:"UNKNOWN",maySend:false};running.set(j.id,r);local["cm046-report-"+j.id]=clone(r);}
    else throw Error("unexpected action");
@@ -839,7 +839,19 @@ async function verify(profiles,engine,worker,previousWorker){
  const r={status:'RESULTADO GUARDADO',active:false,expectedMatch:false,state:'WAITING',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured,countdownDueAt:Date.now()-1};
  local['cm046-report-'+p.job]=clone(r);running.set(p.job,clone(r));
  ok((await dispatch({type:'pilotStatus',chat})).status==='CONTINUACIÓN VENCIDA SIN CONFIRMAR','expired missing ack is not silent');
- ok((await event({type:'pilotDue',token:p.token,job:p.job})).accepted&&starts.length===before+2,'lost metadata ack does not veto valid due');
+ const due=()=>event({type:'pilotDue',token:p.token,job:p.job});
+ tabs.get(tab).pilotNotDue=true;
+ const early=await due();ok(early.pending&&!early.accepted&&starts.length===before+1,'early due remains pending without reservation');
+ const record=()=>local['cmF7Pilot-'+chat];
+ ok(record().job===p.job&&record().attempt===p.attempt&&record().active,'early due preserves source and budget');
+ const pendingSince=Date.now()-1801000;record().connectionPendingSince=pendingSince;
+ tabs.get(tab).pilotNotDue=false;tabs.get(tab).failAfterPilotRead=true;
+ for(let i=0;i<3;i++){const retry=await due();ok(retry.pending&&!retry.accepted&&starts.length===before+1,'controller rejects before reservation '+i);ok(record().connectionPendingSince===pendingSince&&record().job===p.job&&record().attempt===p.attempt&&record().active,'recovery epoch, source and budget unchanged '+i);if(i===1)dispatch=boot();}
+ ok((await dispatch({type:'listAlerts'})).entries.find(x=>x.chat===chat)?.kind==='RECOVERING','prolonged recovery remains observable rather than resetting clock');
+ tabs.get(tab).failAfterPilotRead=false;
+ ok((await due()).accepted&&starts.length===before+2,'lost metadata ack and repeated pre-reservation rejection recover exactly once');
+ ok(record().connectionPendingSince===undefined&&record().pendingKind===undefined&&record().attempt===p.attempt+1,'recovery cleared only at durable reservation');
+ ok(!(await due()).accepted&&starts.length===before+2,'old due never replays after reservation');
  const q=local['cmF7Pilot-'+chat],failed={...r,continuationFailure:'DUE_UNCONFIRMED'};local['cm046-report-'+q.job]=clone(failed);running.set(q.job,clone(failed));dispatch=boot();
  const view=await dispatch({type:'pilotStatus',chat});ok(!view.active&&view.reason==='CONTINUATION_DUE_UNCONFIRMED','durable hold failure survives lost end event and worker restart');
  const row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===chat);ok(CMF4.presentation(row).label==='Continuación detenida'&&!row.pending,'lease failure is not uncertain delivery or agent intervention');

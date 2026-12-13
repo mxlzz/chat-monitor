@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
+  "task": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -432,13 +432,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
-    "description": "Verificar CI de rechazo transitorio y respuesta modal lateral; ampliar pruebas de rechazo antes de reserva, cierre y cancelación, comprobar preservación de presupuesto. No empaquetar hasta validación.",
+    "task": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+    "description": "Verificar CI exacta de recuperación previa a reserva; comprobar ausencia de regresiones y decidir cierre de candidata sin empaquetar hasta validación.",
     "expected_evidence": "audits/A-E13-100-rc7-negative-ack.md",
-    "acceptance": "No detener ante ACK negativo transitorio mientras misma orden siga autorizada; no repetir reservas, pausa y límites preservados; lateral responde sin otra ventana."
+    "acceptance": "CI completa positiva; recuperación con mismo job y presupuesto, reloj persistente hasta reserva, no duplicado, modal lateral vigente."
   },
-  "last_confirmed_base": "c452efa6c12c2ddcd554f2754918641e9b2efbef",
-  "last_change": "Aceptación RC7 negativa por recurrencia de detención de controlador. Reparación del ACK negativo y modal lateral, 784 core V8 positivas; CI pendiente.",
+  "last_confirmed_base": "86196cb7b720b104c2f30e28c35ccbcf7d7bdc5f",
+  "last_change": "CI rechazo negativo positiva; recuperación antes de reserva y reloj persistente, core local positivo, nueva CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -537,9 +537,9 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "RC7 aceptación negativa; reparación focalizada en validación.",
-      "next": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
-      "evidence": "audits/A-E13-100-rc7-package.md"
+      "scope": "RC7 reparación de recuperación previa a reserva; CI exacta pendiente.",
+      "next": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+      "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -548,15 +548,15 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "RC7 aceptación negativa; reparación focalizada en validación.",
-      "next": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
-      "evidence": "audits/A-E13-100-rc7-package.md"
+      "scope": "RC7 reparación de recuperación previa a reserva; CI exacta pendiente.",
+      "next": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+      "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
-      "scope": "RC7 aceptación negativa; reparación focalizada en validación.",
-      "evidence": "audits/A-E13-100-rc7-package.md"
+      "next": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+      "scope": "RC7 reparación de recuperación previa a reserva; CI exacta pendiente.",
+      "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     }
   }
 }

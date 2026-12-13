@@ -1054,7 +1054,7 @@ async function pilotReservation(ctx,j,t){
  const p=await currentPilot(j.chat);if(!await enabledPilot(p)||p.token!==ctx.token||!bindMatches(p,t))return null;
  if(ctx.attempt===0){if(p.phase!=='STARTING'||p.job!==''||ctx.source!=='')return null;}
  else if(p.phase!=='WATCHING'||p.job!==ctx.source||ctx.attempt!==p.attempt+1||ctx.attempt>p.limit)return null;
- if(ctx.attempt>0){const prior=await get(reportKey(ctx.source)),policy=CMF4.nextPolicy(p,prior?.state);if(!goodPilotReport(prior,p)||!policy.allow)return null;const choice=CMF4.continuation(p,prior.state,ctx.attempt);if(choice.periodic!==(ctx.periodic===true))return null;return {...p,waitStreak:policy.streak,phase:'WATCHING',stage:'GENERATION',attempt:ctx.attempt,source:ctx.source,job:j.id,...choice.patch};}
+ if(ctx.attempt>0){const prior=await get(reportKey(ctx.source)),policy=CMF4.nextPolicy(p,prior?.state);if(!goodPilotReport(prior,p)||!policy.allow)return null;const choice=CMF4.continuation(p,prior.state,ctx.attempt);if(choice.periodic!==(ctx.periodic===true))return null;const {connectionPendingSince,pendingKind,...rest}=p;return {...rest,waitStreak:policy.streak,phase:'WATCHING',stage:'GENERATION',attempt:ctx.attempt,source:ctx.source,job:j.id,...choice.patch};}
  const {inboxSource,...rest}=p;return {...rest,phase:'WATCHING',stage:'GENERATION',attempt:ctx.attempt,source:ctx.source,job:j.id};
 }
 function goodPilotReport(r,p={},allowTerminalWait=false){
@@ -1082,9 +1082,9 @@ async function pilotEvent(m,s){
  let live;try{live=await boundedProbe(inject(tab,j,'pilotRead',{id:j.id,token:p.token}));}catch{return retry();}
  if(live?.valid&&(live.pending||!live.due||!goodPilotReport(live.report,p)))return retry('CONTROL');
  if(!live?.valid||!await enabledPilot(p)){await stopPilotRecord(p.chat,p.token,'PREFLIGHT');return {accepted:false};}
- if(p.connectionPendingSince!==undefined){const current=await currentPilot(p.chat);if(current?.token!==p.token||!await enabledPilot(current))return {accepted:false};const {connectionPendingSince,pendingKind,...rest}=current;await db.set({[pilotKey(p.chat)]:rest});}
+ // Preserve the recovery epoch until the next job is durably reserved.
  const choice=CMF4.continuation(p,live.report.state,p.attempt+1);
- const r=await dispatch({type:'sendTarget',alias,chat:p.chat,text:choice.text,expected:'READY',cfg:p.cfg,explicit:true},{token:p.token,attempt:p.attempt+1,source:p.job,periodic:choice.periodic});
+ await dispatch({type:'sendTarget',alias,chat:p.chat,text:choice.text,expected:'READY',cfg:p.cfg,explicit:true},{token:p.token,attempt:p.attempt+1,source:p.job,periodic:choice.periodic});
  // No reservation: retry the same closed source, not the send. If the job
  // advanced, its durable journal owns the result (including uncertain delivery).
  const advanced=await currentPilot(p.chat);
