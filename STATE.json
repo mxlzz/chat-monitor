@@ -441,7 +441,7 @@
     "acceptance": "CI positiva; recuperación no envía ni duplica saldo, espera y racha conservadas, conciliación existente y revisión explícita."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "CI previa positiva; recuperación de créditos interrumpidos/WAITING implementada, CI pendiente.",
+  "last_change": "CI de recuperación falló en fixture WAITING; corregida referencia obsoleta del mock, nueva CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {

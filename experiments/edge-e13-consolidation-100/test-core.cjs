@@ -1065,7 +1065,7 @@ async function verify(profiles,engine,worker,previousWorker){
   ok(!local.cmF4Preferences.UPDONE.handoffResume&&starts.length===before,'paused or terminal not resumed');
   const orphan=local.cmF4Preferences.UPORPHAN.handoffResume;ok(orphan?.remaining===4&&orphan.wasEnabled===false&&orphan.resumable===true,'legacy orphan with exact closure retains credit, never authority');
   ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).status.includes('NO CONFIRMADO')&&local.cmF4Preferences.UPREADY.handoffResume.id===p.id,'release cannot mint duplicate credit');
-  waiting.migrationNotBefore=Date.now()-1;const continued=await dispatch(waitOrder);ok(continued.job&&local['cmF7Pilot-UPWAIT'].waitStreak===1&&starts.length===before+1,'waiting continuation uses remaining credit and preserves streak');
+  local.cmF4Preferences.UPWAIT.handoffResume.migrationNotBefore=Date.now()-1;const continued=await dispatch(waitOrder);ok(continued.job&&local['cmF7Pilot-UPWAIT'].waitStreak===1&&starts.length===before+1,'waiting continuation uses remaining credit and preserves streak: '+JSON.stringify({status:continued.status,report:continued.report?.status,streak:local['cmF7Pilot-UPWAIT'].waitStreak}));
  }
  return n;
 }
