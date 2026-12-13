@@ -34,3 +34,7 @@ CI fda0808 run 49163571145/job 151237834167 completed/success, logs exactos: 857
 
 ## WAITING configurable e importación — 2026-12-13
 Titular autoriza secuencia de esperas configurable y pide reanudar al importar. CI 6582852 run 49165997199/job 151245548947 falla fixture UI de importación, núcleo y native previos positivos. Se cambia File.text del fixture a mock determinista (sin I/O bajo tiempo virtual) y se incluye secuencia en error. WAITING configurable por chat y valores iniciales: lista de minutos, defecto 1,5; ejemplo 1,5,10 -> cuarta intervención; lista vacía -> inmediata; validación finita, configuración congelada por piloto, propagación a transporte existente, recibo y restauración, contador según longitud. Sin cambio de protocolo/nonce ni permisos. CI pendiente. La continuidad automática de un observador invalidado sigue bloqueada por falta de prueba vigente/permiso aplicable; no se fabrican confirmaciones ni se prueba en servicio real. No empaquetar.
+
+
+## Compatibilidad de respaldo WAITING (2026-12-13)
+Se corrige el lector de configuración para formato 3 ya emitido por secuencias WAITING, preservando formatos 1/2; texto UI actualizado. Se añaden pruebas de roundtrip y plantilla entre chats. CI exacta pendiente; no declarar candidata integral.

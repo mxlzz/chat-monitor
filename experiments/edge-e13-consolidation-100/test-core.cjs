@@ -584,6 +584,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const advanced={delayMs:1000,limit:9,periodic:{every:3,message:'A'},periodicRules:[{every:5,message:'B'}],instructionMode:'minimal'},newSource={B:{...source.B,auto:advanced}},v2=CMF4.backup.exportConfig(newSource,P.empty());
  ok(data.version===1&&v2.version===2,'backup version only when advanced settings present');
  ok(JSON.stringify(CMF4.backup.plan(v2,{},P.empty()).prefs.B.auto)===JSON.stringify(advanced),'advanced backup round trip');
+ const v3=CMF4.backup.exportConfig({B:{...source.B,auto:{...advanced,waitDelays:[60000,300000,600000]}}},P.empty());ok(v3.version===3&&JSON.stringify(CMF4.backup.plan(v3,{},P.empty()).prefs.B.auto.waitDelays)==='[60000,300000,600000]','custom waiting backup round trip');
  ok(JSON.stringify(CMF4.backup.plan({...v2,version:1},{},P.empty()).prefs.B.auto)===JSON.stringify(advanced),'transitional v1 advanced backup remains readable');
  const oldPrefs={B:{...source.B,auto:{delayMs:1,limit:2}}};ok(CMF4.backup.plan(v2,oldPrefs,P.empty()).prefs.B===oldPrefs.B,'advanced import does not overwrite existing');
  let invalidAdvanced=false;try{CMF4.backup.plan({...v2,targets:[{...v2.targets[0],auto:{...advanced,periodicRules:[{every:0,message:'B'}]}}]},{},P.empty());}catch{invalidAdvanced=true;}ok(invalidAdvanced,'invalid advanced backup rejected');
