@@ -60,7 +60,25 @@ async function openFloating(){
  const api=window.documentPictureInPicture;if(!api?.requestWindow){floatingMessage('PiP no disponible en este navegador. Usá el panel completo o el fijado manual de ventanas de Windows.');return;}
  floatingOpening=true;try{const win=await api.requestWindow({width:310,height:390,disallowReturnToOpener:true});floatingWindow=win;floatingView=makeFloatingView(win);win.addEventListener('pagehide',()=>{if(floatingWindow===win){floatingWindow=null;floatingView=null;floatingMessage('Mini monitor cerrado.');}},{once:true});renderFloating();floatingMessage('Mini monitor abierto. Conservá esta pestaña para mantenerlo visible.');}catch(e){try{floatingWindow?.close();}catch{}floatingWindow=null;floatingView=null;floatingMessage('No se pudo abrir PiP: '+(e?.name||'no disponible')+'.');}finally{floatingOpening=false;}
 }
-const current=()=>rows.find(r=>r.chat===selected),notice=(s,where='globalNotice')=>{set(where,s||'');if(where==='detailNotice')set('detailActionNotice',s||'');};
+const current=()=>rows.find(r=>r.chat===selected);
+let globalNoticeTimer=null,globalNoticeRevision=0;
+const GLOBAL_NOTICE_MS=4000;
+function notice(s,where='globalNotice'){
+ const message=s||'';
+ if(where==='globalNotice'){
+  const revision=++globalNoticeRevision;
+  if(globalNoticeTimer!==null)clearTimeout(globalNoticeTimer);
+  globalNoticeTimer=null;
+  set(where,message);
+  if(message)globalNoticeTimer=setTimeout(()=>{
+   if(revision!==globalNoticeRevision)return;
+   globalNoticeTimer=null;set('globalNotice','');
+  },GLOBAL_NOTICE_MS);
+  return;
+ }
+ set(where,message);
+ if(where==='detailNotice')set('detailActionNotice',message);
+}
 function readExtraRules(id){return [...$(id).children].map(row=>({every:row.querySelector('input').value,message:row.querySelector('textarea').value}));}
 function renderExtraRules(id,items=[]){$(id).replaceChildren();for(const item of items)addExtraRule(id,item);}
 function addExtraRule(id,item={every:'',message:''}){const row=el('div',null,'field'),every=el('input'),message=el('textarea'),remove=el('button','Quitar regla','quiet');every.type='number';every.min='1';every.step='1';every.value=String(item.every??'');every.setAttribute('aria-label','Frecuencia de regla adicional');message.value=item.message??'';message.rows=2;message.setAttribute('aria-label','Mensaje de regla adicional');remove.type='button';const changed=()=>{if(id==='periodExtras')saveDraft();};every.oninput=message.oninput=changed;remove.onclick=()=>{row.remove();changed();};row.append(every,message,remove);$(id).append(row);}

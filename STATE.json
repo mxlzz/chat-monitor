@@ -439,12 +439,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.RC10.CI",
-    "description": "Verificar CI exacta de integración RC10; corregir regresiones reproducidas en catálogo, UI y demás suites sin añadir funciones.",
+    "description": "Verificar CI de RC10 con correcciones de aviso flotante y popup; reparar regresiones reproducidas sin ampliar funcionalidades.",
     "expected_evidence": "audits/A-E13-100-rc10-integration.md",
-    "acceptance": "CI completa sobre revisión exacta positiva, paridad de acciones y pruebas de WAITING y filtros. No promover paquete hasta validar."
+    "acceptance": "CI completa sobre revisión exacta positiva; paridad de acciones, WAITING, filtros, tamaño popup y caducidad de avisos globales sin ocultar estados de intervención."
   },
   "last_confirmed_base": "b519c60747d492f1bcb083bceeaaaaa393885f31",
-  "last_change": "Solicitud F9 de control de respuesta automática registrada; CI RC10 falló en comprobación de ancho popup; próxima tarea RC10.CI sin cambios.",
+  "last_change": "Corregidos avisos flotantes persistentes y ancho raíz de popup RC10; nuevas regresiones de expiración; CI exacta pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {

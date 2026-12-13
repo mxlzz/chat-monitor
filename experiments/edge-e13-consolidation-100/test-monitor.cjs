@@ -16,6 +16,28 @@ window.addEventListener('error',e=>{document.body.dataset.result='FAIL '+e.messa
 put('test.js',`(async()=>{let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;},wait=()=>new Promise(r=>setTimeout(r,50)),find=id=>document.getElementById(id);await wait();
 if(location.search.includes('review=')){ok(document.body.classList.contains('quick-review'),'review layout');ok(find('detailName').textContent==='Chat B'&&!find('detail').hidden&&find('decisionBox').open,'review opens exact chat form');ok(getComputedStyle(document.querySelector('main')).display==='none','no dashboard in compact review');ok(!sent.some(x=>x.type==='pilotStart'||x.type==='sendTarget'||x.type==='registerTarget'),'opening review never sends or registers');ok(find('decisionReply').value==='Apruebo, continuar','editable proposed reply, no automatic approval');find('decisionReply').value='Synthetic reply';cancelNext=true;find('decisionSend').click();await wait();ok(!sent.some(x=>x.type==='sendTarget'),'cancel review send');find('decisionSend').click();await wait();ok(sent.some(x=>x.type==='sendTarget'&&x.chat==='B'&&x.explicit),'explicit response uses same scoped form');find('decisionReply').value='Synthetic approval';const priorResume=sent.filter(x=>x.type==='pilotStart').length;find('decisionResume').click();await wait();ok(sent.filter(x=>x.type==='pilotStart').length===priorResume+1&&CMF4.cleanMessage(sent.filter(x=>x.type==='pilotStart').at(-1).seedText)==='Synthetic approval','one scoped response seed and resumed session');reviewStale=true;await refresh();ok(find('decisionSend').disabled&&find('decisionResume').disabled&&find('detailNotice').textContent.includes('cambió'),'stale review disables reply visibly');document.body.dataset.result='PASS '+n;return;}ok(find('rows').textContent.includes('Espera temporal')&&find('rows').textContent.includes('Necesita intervención'),'projected row status');
 ok(find('metricRunning').textContent==='1'&&find('metricAttention').textContent==='1','counts');
+{
+ const originalSet=window.setTimeout,originalClear=window.clearTimeout,scheduled=new Map(),cancelled=[];
+ let nextId=100000;
+ try{
+  notice('');
+  window.setTimeout=(fn,ms)=>{const id=++nextId;scheduled.set(id,{fn,ms});return id;};
+  window.clearTimeout=id=>{cancelled.push(id);};
+  notice('Synthetic opened');const first=nextId;
+  ok(find('globalNotice').textContent==='Synthetic opened'&&scheduled.get(first).ms===4000,'global toast has four-second expiry');
+  notice('Synthetic second');const second=nextId;
+  ok(cancelled.includes(first)&&second!==first,'new toast cancels previous timer');
+  scheduled.get(first).fn();
+  ok(find('globalNotice').textContent==='Synthetic second','stale timeout cannot erase newer toast');
+  notice('Persistent detail','detailNotice');scheduled.get(second).fn();
+  ok(find('globalNotice').textContent===''&&getComputedStyle(find('globalNotice')).display==='none','expired toast disappears');
+  ok(find('detailNotice').textContent==='Persistent detail'&&find('detailActionNotice').textContent==='Persistent detail','detail feedback does not expire');
+  notice('Synthetic clear');const third=nextId;notice('');scheduled.get(third).fn();
+  ok(cancelled.includes(third)&&find('globalNotice').textContent==='','explicit clear cancels pending expiry');
+  notice('','detailNotice');
+ }finally{notice('');window.setTimeout=originalSet;window.clearTimeout=originalClear;}
+}
+
 const quickAttention=document.querySelector('[data-quick="attention"]');quickAttention.click();ok(find('filter').value==='attention'&&find('rows').querySelectorAll('.chat-row').length===1&&quickAttention.getAttribute('aria-pressed')==='true','quick metric filters attention');quickAttention.click();ok(find('filter').value==='all'&&find('rows').querySelectorAll('.chat-row').length===2,'quick metric toggle clears filter');
 find('search').value='Chat B';find('search').dispatchEvent(new Event('input'));ok(find('metricRunning').textContent==='0'&&find('metricAttention').textContent==='1'&&find('rows').querySelectorAll('.chat-row').length===1,'metrics use search scope');find('search').value='';find('search').dispatchEvent(new Event('input'));
 fakeRows.push({...fakeRows[1],chat:'RC10FIX',alias:'Other project',projectId:'OTHER',projectName:'Other'});await refresh();ok(find('metricAttention').textContent==='2','global metrics include other project');document.querySelector('#projectsNav [data-project="P"]').click();ok(find('metricAttention').textContent==='1'&&find('rows').querySelectorAll('.chat-row').length===2,'project scope controls metrics');fakeRows.pop();document.querySelector('#projectsNav [data-project=""]').click();await refresh();
