@@ -387,7 +387,7 @@
       {
         "key": "upgradeImport",
         "kind": "button",
-        "label": "Importar instalación anterior",
+        "label": "Importar y recuperar instalación",
         "section": "settings",
         "id": "upgradeImport",
         "page": null,

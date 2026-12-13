@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.UPGRADE.RESUME.CI",
+  "task": "H0.12.E13.100.UPGRADE.ONEFLOW.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.UPGRADE.RESUME.CI",
-    "description": "Validar pruebas exactas de créditos interrumpidos y WAITING; corregir regresiones y auditar criterio de migración parcial con revisión explícita, sin nuevo adaptador de observación.",
+    "task": "H0.12.E13.100.UPGRADE.ONEFLOW.CI",
+    "description": "Validar CI de importación de una sola operación; evaluar recuperación del turno con prueba vigente en fixture aislado y delimitar autorización; no empaquetar como reanudación automática si no se demuestra.",
     "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
-    "acceptance": "CI positiva; recuperación no envía ni duplica saldo, espera y racha conservadas, conciliación existente y revisión explícita."
+    "acceptance": "Una confirmación importa/restaura/reconecta sin duplicación ni envío ciego, recuperación automática sólo con prueba vigente."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "CI de recuperación falló en fixture WAITING; corregida referencia obsoleta del mock, nueva CI pendiente.",
+  "last_change": "CI de créditos 857 positiva; importación/restauración/reconexión unificadas, CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -569,7 +569,7 @@
     "UPGRADE_CONTINUITY": {
       "status": "ready",
       "scope": "Transferencia local y restauración parcial implementadas; recuperación automática de turno y aceptación nativa pendientes.",
-      "next": "H0.12.E13.100.UPGRADE.RESUME.CI",
+      "next": "H0.12.E13.100.UPGRADE.ONEFLOW.CI",
       "evidence": "audits/A-E13-100-upgrade-continuity.md"
     }
   }
