@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
+  "task": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -431,13 +431,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
-    "description": "Verificar CI exacta del relevo registrado y acciones contextuales; corregir negativos y cerrar casos de créditos históricos independientes antes de consolidar candidata.",
+    "task": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
+    "description": "Verificar CI exacta de últimos casos de crédito y preparar candidata RC7 versionada; empaquetar sólo con CI positiva de revisión de distribución.",
     "expected_evidence": "audits/A-E13-100-low-friction.md",
-    "acceptance": "CI integral positiva, contador y saldo original en ambos caminos de relevo, interfaz contextual sin regresiones, no duplicación ni envío al cambiar dirección."
+    "acceptance": "CI integral positiva, créditos independientes preservados, último envío recuperable una vez, cierre de código y candidato distribuible sin permisos nuevos."
   },
-  "last_confirmed_base": "0dd235bea1e8c011e8716e73f798e7739ebcc0f7",
-  "last_change": "CI 49116847454 negativa en expectativa antigua del panel desconectado, 753 core/499 native/59 popup positivas. Relevo registrado unificado, 763 core V8 positivas; CI pendiente.",
+  "last_confirmed_base": "8c078a9db9c8b57d4d6bb4e81d78e61e83032212",
+  "last_change": "CI 49124340472 success (763 core, 499 native, 407 UI); último crédito y selección de saldos históricos con 782 core V8 positivas; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -536,8 +536,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Relevo registrado y controles contextuales corregidos; CI integral pendiente.",
-      "next": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
+      "scope": "CI previa integral positiva; última revisión de créditos en CI. Candidata RC7 pendiente.",
+      "next": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
       "evidence": "audits/A-E13-100-low-friction.md"
     },
     "PASSIVE_AUDIO": {
@@ -553,8 +553,8 @@
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
-      "scope": "Relevo registrado y controles contextuales corregidos; CI integral pendiente.",
+      "next": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
+      "scope": "CI previa integral positiva; última revisión de créditos en CI. Candidata RC7 pendiente.",
       "evidence": "audits/A-E13-100-logical-session.md"
     }
   }

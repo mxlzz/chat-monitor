@@ -894,6 +894,36 @@ async function verify(profiles,engine,worker,previousWorker){
  await dispatch({type:'pilotPause',chat:dest,explicit:true});finish(resumed.job,'MARKER_RECEIVED','READY');
  }
  {
+ const alias='CREDIT_ORIGIN',chat='CREDIT_ORIGIN',dest='CREDIT_DEST',tab=996,other=997;
+ tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P_NATIVE/c/'+chat,doc:'D996',active:false});tabs.set(other,{id:other,url:'https://fixture.invalid/g/P_NATIVE/c/'+dest,doc:'D997',active:true});
+ ok((await reg(alias,tab)).status==='REGISTRADA'&&(await reg(dest,other)).status==='REGISTRADA','two credit targets');
+ const order=(a,c,limit)=>({type:'pilotStart',alias:a,chat:c,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit}});
+ const first=await dispatch(order(alias,chat,1));ok(first.job,'last unit origin seed');await dispatch({type:'pilotPause',chat,explicit:true});finish(first.job,'MARKER_RECEIVED','READY');
+ const independent=await dispatch(order(dest,dest,3));ok(independent.job,'independent successor seed');await dispatch({type:'pilotPause',chat:dest,explicit:true});finish(independent.job,'MARKER_RECEIVED','READY');
+ const replace={type:'replaceProjectChat',alias,chat,newAlias:dest,newChat:dest,inherit:true,keepAlias:true,explicit:true};
+ const oldSource=clone(local.cmF4Preferences[alias]),oldDest=clone(local.cmF4Preferences[dest]),before=starts.length;
+ local.cmF4Preferences[alias].handoffBalance={id:'LEGACY_A',remaining:2,status:'available'};local.cmF4Preferences[dest].handoffBalance={id:'LEGACY_B',remaining:3,status:'available'};
+ ok((await dispatch(replace)).status.includes('SALDOS ANTERIORES DISTINTOS')&&local.cmF4Preferences[alias].handoffBalance.id==='LEGACY_A'&&local.cmF4Preferences[dest].handoffBalance.id==='LEGACY_B'&&starts.length===before,'legacy receipt collision cannot silently discard either budget');
+ local.cmF4Preferences[alias]=oldSource;local.cmF4Preferences[dest]=oldDest;
+ ok((await dispatch(replace)).status==='CONVERSACIÓN REEMPLAZADA','registered successor with independent paused session');
+ const v=()=>local.cmF4Preferences[alias],row=async c=>(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===c);
+ const sourceId=v().handoffResume.id,parkedId=v().handoffResumeParked[0].id;
+ ok((await row(dest)).progress.limit===1&&v().handoffResume.remaining===1&&v().handoffResumeParked[0].remaining===3&&starts.length===before,'both budgets retained separately despite canceled destination pilot');
+ const select=(id,currentId)=>dispatch({type:'selectResumeCredit',alias,chat:dest,resumeId:id,currentId,explicit:true});
+ ok((await select(parkedId,sourceId)).status.includes('SELECCIONADO')&&(await row(dest)).progress.limit===3,'selected parked credit controls projection');
+ ok((await select(sourceId,parkedId)).status.includes('SELECCIONADO')&&(await row(dest)).progress.limit===1&&starts.length===before,'switching selected credits never sends');
+ const resume={type:'resumeDestination',alias,chat:dest,resumeId:sourceId,expectedRemaining:1,explicit:true};
+ const one=await dispatch(resume);ok(one.job&&starts.length===before+1,'last transferred unit one send');
+ finish(one.job,'NOT_SENT','UNKNOWN');ok((await row(dest)).progress.done===0&&(await row(dest)).progress.remaining===1,'last unit proved unsent');
+ const recover={type:'recoverResumeCredit',alias,chat:dest,handoffId:sourceId,explicit:true};
+ ok((await dispatch(recover)).status.includes('SALDO RECUPERADO')&&!(await dispatch(recover)).status.includes('SALDO RECUPERADO'),'recover last unit once without send');
+ const last=await dispatch(resume);ok(last.job&&starts.length===before+2,'recovered last unit sent only by explicit order');finish(last.job,'MARKER_RECEIVED','READY');
+ ok((await row(dest)).progress.done===1&&(await row(dest)).progress.remaining===0&&!(await dispatch(resume)).job,'consumed last unit cannot replay');
+ const next='CREDIT_NEXT';tabs.get(other).url='https://fixture.invalid/g/P_NATIVE/c/'+next;tabs.get(other).doc='D997next';
+ ok((await dispatch({type:'updateDestination',alias,chat:dest,name:alias,newChat:next,tabId:other,url:tabs.get(other).url,explicit:true})).status.startsWith('CHAT ACTUALIZADO'),'further direct handoff retains final one-shot receipt');
+ const final=await row(next);ok(final.progress.done===1&&final.progress.limit===1&&final.progress.remaining===0&&v().handoffResumeParked[0].id===parkedId&&starts.length===before+2,'finished count and independent credit survive another handoff');
+ }
+ {
  const chat='MULTIRULE',tab=9878;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'MULTI-DOC',active:true});
  ok((await reg(chat,tab)).status==='REGISTRADA','multi target');
  const auto={delayMs:4000,limit:9,periodic:{every:2,message:'A'},periodicRules:[{every:3,message:'B'}],instructionMode:'minimal'};
