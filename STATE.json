@@ -432,12 +432,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
-    "description": "Verificar CI exacta de últimos casos de crédito y preparar candidata RC7 versionada; empaquetar sólo con CI positiva de revisión de distribución.",
+    "description": "Verificar CI exacta de revisión RC7 versionada; si es positiva construir y verificar ZIP de distribución, conservar RC6 y registrar aceptación aislada pendiente.",
     "expected_evidence": "audits/A-E13-100-low-friction.md",
     "acceptance": "CI integral positiva, créditos independientes preservados, último envío recuperable una vez, cierre de código y candidato distribuible sin permisos nuevos."
   },
-  "last_confirmed_base": "8c078a9db9c8b57d4d6bb4e81d78e61e83032212",
-  "last_change": "CI 49124340472 success (763 core, 499 native, 407 UI); último crédito y selección de saldos históricos con 782 core V8 positivas; CI pendiente.",
+  "last_confirmed_base": "065524ed6c829a5169dd96075c56fd98fae8dca0",
+  "last_change": "RC7 1.0.0.7 versionada; sólo manifiesto y LEEME respecto de revisión de último crédito. CI exacta de distribución pendiente; no ZIP.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
