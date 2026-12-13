@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
+  "task": "H0.12.E13.100.RC8.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -290,7 +290,9 @@
     "H0.12.E13.100.RC6.WAITING.CI",
     "H0.12.E13.100.RC6.PACKAGE",
     "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
-    "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI"
+    "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+    "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
+    "H0.12.E13.100.RC8.DISTRIBUTION.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -433,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
-    "description": "Verificar CI de revisión RC8 versionada y empaquetar los 21 archivos exactos si es positiva; verificar hashes, CRC y ZIP.",
+    "task": "H0.12.E13.100.RC8.ACCEPTANCE",
+    "description": "Aceptación aislada RC8 por titular Windows/Edge; comprobar carga, paneles, diálogo lateral, diagnóstico y recuperación con fixtures autorizados. No automatizar chats reales sin permiso aplicable.",
     "expected_evidence": "audits/A-E13-100-rc8-package.md",
-    "acceptance": "CI exacta positiva, ZIP verificado sin pruebas ni datos privados, versión 1.0.0.8; sin permisos nuevos."
+    "acceptance": "Paquete verificado, aceptación física comunicada y registrada; no declarar release estable sin evidencia."
   },
-  "last_confirmed_base": "c61fbe35fed307c324ba93ef66d1ade87b40d76f",
-  "last_change": "Preparación RC8 1.0.0.8; nonce conservado por decisión titular y catálogo configurable diferido; CI pendiente.",
+  "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
+  "last_change": "RC8 empaquetada, CI exacta positiva; ZIP 21 archivos verificados. Aceptación física pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -537,10 +539,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "RC8 versionada; CI exacta pendiente antes de empaquetar.",
-      "next": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
-      "evidence": "audits/A-E13-100-rc7-negative-ack.md"
+      "status": "waiting",
+      "scope": "RC8 empaquetada; aceptación aislada del titular pendiente.",
+      "next": "H0.12.E13.100.RC8.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc8-package.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -548,16 +550,16 @@
       "evidence": "audits/A-E13-100-rc3-candidate.md"
     },
     "ACTION_COVERAGE": {
-      "status": "ready",
-      "scope": "RC8 versionada; CI exacta pendiente antes de empaquetar.",
-      "next": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
-      "evidence": "audits/A-E13-100-rc7-negative-ack.md"
+      "status": "waiting",
+      "scope": "RC8 empaquetada; aceptación aislada del titular pendiente.",
+      "next": "H0.12.E13.100.RC8.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc8-package.md"
     },
     "HANDOFF_CONTINUITY": {
-      "status": "ready",
-      "next": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
-      "scope": "RC8 versionada; CI exacta pendiente antes de empaquetar.",
-      "evidence": "audits/A-E13-100-rc7-negative-ack.md"
+      "status": "waiting",
+      "next": "H0.12.E13.100.RC8.ACCEPTANCE",
+      "scope": "RC8 empaquetada; aceptación aislada del titular pendiente.",
+      "evidence": "audits/A-E13-100-rc8-package.md"
     },
     "CONFIGURABLE_TAGS": {
       "status": "deferred",
