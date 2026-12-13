@@ -329,6 +329,7 @@ async function alertList(){
   if(!p.active&&['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','HUMAN','STOP'].includes(p.reason))continue;
   const r=await get(reportKey(p.job));
   const marker=!r?.active&&r?.match===true&&!r.ambiguous&&CMF4.knownState(r.state)?r.state:'UNKNOWN';
+  if(p.reason==='RECONNECTED'&&!['INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker))continue;
   const reason=ended||(p.active?'SESSION_LOST':p.reason||'UNKNOWN');
   if(['HUMAN','STOP','PAUSED','PILOTO PAUSADO'].includes(reason))continue;
   const kind=reason==='WAITING_ESCALATED'?'INTERVENCION':reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':reason.startsWith('CONTINUATION_')||['DUE_UNCONFIRMED','CONTROL_CHANGED','STRUCTURE_CHANGED','MARKER_CHANGED','PREFLIGHT','GAP','STORAGE_ERROR'].includes(reason)?'REVIEW':['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
@@ -477,7 +478,19 @@ async function recoverKnownBinding(m,pref,fallback){
  const tab=candidates[0];if(tab.discarded===true)return err('PESTAÑA DESCARGADA; ABRILA Y ESPERÁ QUE CARGUE');
  if(!await chrome.permissions.contains({origins:[CMTabCatalog.pattern]}))return err('ACCESO AL CATÁLOGO REVOCADO');
  const out=await registerTarget({type:'registerTarget',alias:m.alias,tabId:tab.id,url:pref.url,explicit:true});
- return out.status==='REGISTRADA'?err('RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR'):out;
+ if(out.status==='REGISTRADA'){await acknowledgeReconnection(m.chat);return err('RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR');}return out;
+}
+// Revalidation retires only an orphaned or connection-stopped pilot. It never
+// grants a new session capability or reconciles an uncertain delivery.
+async function acknowledgeReconnection(chat){
+ return indexTxn(async()=>{const p=await currentPilot(chat);if(!p||authority.busy(chat)||await enabledPilot(p))return;
+  const canceled=!!await get(cancelKey(p.token));
+  const lost=p.active&&!canceled&&!await sessionMatches(p)||CMF4.connectionLost({active:false,reason:p.reason});
+  if(!lost)return;
+  const r=p.job?await get(reportKey(p.job)):null;
+  const ended=endedReportFrom(p,r);
+  await stopPilotRecord(chat,p.token,ended==='WAITING_ESCALATED'||ended==='LIMIT'?ended:'RECONNECTED');
+ });
 }
 async function reconnectTarget(m){
  if(m.explicit!==true||!validAlias(m.alias)||!validChat(m.chat))return err('RECONEXIÓN NO CONFIRMADA');
@@ -499,10 +512,10 @@ async function reconnectTarget(m){
  if(!CMF4.sameChat(tab.url,old.url)){await pausePilot({explicit:true,chat:m.chat});return recoverKnownBinding(m,prefs[m.alias],'CHAT CAMBIÓ; ABRÍ EL ICONO DEL MONITOR EN LA PESTAÑA ACTUAL PARA REGISTRAR O RELEVAR');}
  let doc;try{doc=await probeDocument(tab);}catch(ex){return err(ex?.message==='DOCUMENT_TIMEOUT'?'COMPROBACIÓN PENDIENTE; EL DOCUMENTO NO RESPONDIÓ A TIEMPO, SESIÓN SIN CAMBIOS':'NO SE PUDO CONFIRMAR EL ACCESO; ABRÍ EL CHAT ORIGINAL');}
  if(!doc)return err('DOCUMENTO NO CONFIRMADO; SESIÓN SIN CAMBIOS');
- if(doc===old.documentId)return err('CONEXIÓN VERIFICADA');
+ if(doc===old.documentId){await acknowledgeReconnection(m.chat);return err('CONEXIÓN VERIFICADA');}
  // A positive observation of a different document, not a timeout, justifies canceling the old lease.
  await pausePilot({explicit:true,chat:m.chat});
- return indexTxn(async()=>{
+ const result=await indexTxn(async()=>{
   const current=await get(prefsKey)||{},targets=await aliases(),t=Object.hasOwn(targets,m.alias)?targets[m.alias]:null;
   if(!Object.hasOwn(current,m.alias)||current[m.alias].chat!==m.chat||!t||t.chat!==m.chat||t.tabId!==old.tabId||t.documentId!==old.documentId)return err('DESTINO CAMBIÓ');
   if(locks.has(t.tabId)||authority.busy(m.chat))return err('OPERACIÓN EN CURSO; VOLVÉ A COMPROBAR');
@@ -516,6 +529,8 @@ async function reconnectTarget(m){
    return err('RECONECTADO; REVISÁ EL CHAT ANTES DE REANUDAR');
   }catch{return err('NO SE PUDO RECONECTAR; ABRÍ EL CHAT ORIGINAL Y RECONECTÁ');}finally{locks.delete(t.tabId);}
  });
+ if(result.status.startsWith('RECONECTADO'))await acknowledgeReconnection(m.chat);
+ return result;
 }
 async function reconnectAll(m){
  if(m.explicit!==true)return err('RECONEXIÓN NO CONFIRMADA');

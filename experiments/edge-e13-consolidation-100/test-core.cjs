@@ -60,6 +60,8 @@ async function verify(profiles,engine,worker,previousWorker){
  ok(CMF4.presentation({registered:true,session:{reason:"WAITING_ESCALATED"}}).key==="attention","third visible intervention");
  ok(CMF4.presentation({registered:false,session:{},report:{storedActive:true,observedGeneration:true}}).key==="attention","historical not running after lost registration");
  ok(CMF4.presentation({registered:true,session:{reason:"LIMIT"}}).key==="paused","budget not completed");
+ ok(CMF4.connectionLost({status:'PILOTO DETENIDO O SESIÓN PERDIDA'})&&CMF4.presentation({registered:true,session:{reason:'CONTINUATION_OFFLINE'}}).label==='Revisar conexión','historic binding does not mask connection loss');
+ ok(CMF4.presentation({registered:true,session:{reason:'RECONNECTED'},report:{state:'WAITING',match:true,correlated:true,delivery:'MARKER_RECEIVED'}}).key==='paused','reconnected temporary waiting requires explicit resume, not approval');
  ok(CMF4.presentation({registered:true,session:{},report:{state:"COMPLETED",match:true,correlated:true,delivery:"MARKER_RECEIVED"}}).key==="finished","completed marker");
  {
  const initialEnvelope=CMF4.sessionMessage(v2,0),shortEnvelope=CMF4.sessionMessage(v2,1),reminderEnvelope=CMF4.sessionMessage(v2,10);
@@ -373,6 +375,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const reconnect={type:'reconnectTarget',alias:'I',chat:'I',explicit:true};
  ok((await dispatch({...reconnect,explicit:false})).status==='RECONEXIÓN NO CONFIRMADA','explicit reconnect');
  tabs.get(9).active=false;tabs.get(1).active=true;ok((await dispatch(reconnect)).status==='CONEXIÓN VERIFICADA','same document verified independently of focused tab');
+ ok(!local['cmF7Pilot-I'].active&&local['cmF7Pilot-I'].reason==='RECONNECTED'&&starts.length===beforeReconnect,'verified connection retires orphaned capability without sending');
  tabs.get(9).doc='D9new';ok((await dispatch(reconnect)).status.startsWith('RECONECTADO')&&session.cmF4Targets.I.documentId==='D9new','same tab reload recovered');
  ok(local.cmF4Preferences.I===prior&&local['cm046-report-'+seeded.job.id]===oldJob&&starts.length===beforeReconnect,'preferences and history intact, no replay');
  tabs.get(9).discarded=true;ok((await dispatch(reconnect)).status.includes('DESCARGADA'),'discarded no forced wake');delete tabs.get(9).discarded;
