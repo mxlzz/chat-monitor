@@ -111,7 +111,7 @@ async function verify(profiles,engine,worker,previousWorker){
    else throw Error("unexpected action");
    return [{documentId:t.doc,frameId:0,result:clone(r)}];
  }}};
- const boot=(source=worker)=>new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout",source+"\ndispatch.testNotices=nativeNotices;return dispatch;")(chrome,CMF4,()=>{},fn=>{if(expireProbe)Promise.resolve().then(fn);return 1;},()=>{});
+ const boot=(source=worker)=>new Function("chrome","CMF4","importScripts","setTimeout","clearTimeout","crypto",source+"\ndispatch.testNotices=nativeNotices;return dispatch;")(chrome,CMF4,()=>{},fn=>{if(expireProbe)Promise.resolve().then(fn);return 1;},()=>{},require('node:crypto').webcrypto);
  let dispatch=boot();
  const reg=(alias,tabId)=>dispatch({type:"registerTarget",alias,tabId,url:tabs.get(tabId).url,explicit:true});
  const send=(alias,text="Continuá",extra={})=>dispatch({type:"sendTarget",alias,chat:alias,text,explicit:true,...extra});
@@ -1017,13 +1017,14 @@ async function verify(profiles,engine,worker,previousWorker){
   ok(start.job&&start.report.active,'transfer source active');const before=starts.length;
   const x=(await dispatch({type:'upgradePrepare',explicit:true})).checkpoint;ok(x.phase==='SEALED','source sealed');
   const exported=await dispatch({type:'upgradeExport',explicit:true,id:x.id,ui:{'cm-theme':'dark','cm071-draft-TRANSFER':'synthetic draft'}});
-  ok(exported.checkpoint.phase==='EXPORTED'&&exported.backup.data.cmF4Preferences[chat].chat===chat,'complete export locks source');
+  ok(exported.checkpoint.phase==='EXPORTED'&&exported.backup.data.cmF4Preferences[chat].chat===chat&&/^[a-f0-9]{64}$/.test(exported.backup.digest),'complete export locks source and computes SHA-256');
   ok(!Object.keys(exported.backup.data).some(k=>k.startsWith('cm046-tab-')||k.startsWith('cm046-latch-')||k.startsWith('cmF7Session-')),'no live bindings in transfer');
   ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).status.includes('NO CONFIRMADO'),'exported source cannot release');
   ok((await dispatch({type:'upgradePreview',explicit:true,backup:exported.backup})).status.includes('NO VACÍO'),'reject nonempty destination');
   for(const k of Object.keys(local))delete local[k];for(const k of Object.keys(session))delete session[k];dispatch=boot();
   const bad=clone(exported.backup);bad.data['cmF7Session-TRANSFER']={token:'bad'};
   ok((await dispatch({type:'upgradePreview',explicit:true,backup:bad})).status.includes('INVÁLIDA'),'reject imported authority key');
+  const altered=clone(exported.backup);altered.ui['cm-theme']='light';ok((await dispatch({type:'upgradePreview',explicit:true,backup:altered})).status.includes('INTEGRIDAD'),'valid-shape tamper rejected by digest');
   const p=await dispatch({type:'upgradePreview',explicit:true,backup:exported.backup});ok(p.summary.chats===1&&p.summary.sessions===1&&Object.keys(local).length===0,'preview is read only');
   ok((await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup})).status.includes('DESACTIVADO'),'require explicit source disabled');
   const r=await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup,sourceDisabled:true});
@@ -1036,16 +1037,16 @@ async function verify(profiles,engine,worker,previousWorker){
 
  {
   for(const k of Object.keys(local))delete local[k];for(const k of Object.keys(session))delete session[k];dispatch=boot();
-  const chats=['UPREADY','UPWAIT','UPCHANGED','UPDONE'],reportFor=state=>({status:'RESULTADO GUARDADO',active:false,state,expectedMatch:state==='READY',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,countdownDueAt:Date.now()+60000,captured:{state,expectedMatch:state==='READY',match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}}});
+  const chats=['UPREADY','UPWAIT','UPCHANGED','UPDONE','UPORPHAN'],reportFor=state=>({status:'RESULTADO GUARDADO',active:false,state,expectedMatch:state==='READY',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,countdownDueAt:Date.now()+60000,captured:{state,expectedMatch:state==='READY',match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}}});
   for(let i=0;i<chats.length;i++){
    const chat=chats[i],tab=9800+i;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'UP-DOC-'+i,active:true});
    ok((await reg(chat,tab)).status==='REGISTRADA','upgrade fixture '+chat);
    const start=await dispatch({type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:4,periodic:{every:2,message:'Audit'}}});ok(start.job,'upgrade source '+chat);
    const r=reportFor(i===1?'WAITING':i===3?'COMPLETED':'READY');running.set(start.job.id,clone(r));local['cm046-report-'+start.job.id]=clone(r);
-   if(i===3)await dispatch({type:'pilotPause',chat,explicit:true});
+   if(i===3)await dispatch({type:'pilotPause',chat,explicit:true});if(i===4)delete session['cmF7Session-'+chat];
   }
   const before=starts.length,x=(await dispatch({type:'upgradePrepare',explicit:true})).checkpoint;
-  ok(x.rows.length===3&&x.rows.find(r=>r.chat==='UPWAIT').remainingMs>0,'waiting time and active set retained');
+  ok(x.rows.length===4&&x.rows.find(r=>r.chat==='UPWAIT').remainingMs>0,'waiting time and active set retained');
   const modified=local['cmF7Pilot-UPCHANGED'];local['cm046-report-'+modified.job].continuationFailure='HUMAN';
   for(const k of Object.keys(session))delete session[k];dispatch=boot();
   const release=await dispatch({type:'upgradeRelease',explicit:true,id:x.id});
@@ -1054,6 +1055,7 @@ async function verify(profiles,engine,worker,previousWorker){
   ok(!local.cmF4Preferences.UPWAIT.handoffResume&&release.results.find(r=>r.chat==='UPWAIT').status==='REVISAR','waiting never promoted to seed');
   ok(!local.cmF4Preferences.UPCHANGED.handoffResume&&release.results.find(r=>r.chat==='UPCHANGED').status==='REVISAR','changed report not converted to credit');
   ok(!local.cmF4Preferences.UPDONE.handoffResume&&starts.length===before,'paused or terminal not resumed');
+  const orphan=local.cmF4Preferences.UPORPHAN.handoffResume;ok(orphan?.remaining===4&&orphan.wasEnabled===false&&orphan.resumable===true,'legacy orphan with exact closure retains credit, never authority');
   ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).status.includes('NO CONFIRMADO')&&local.cmF4Preferences.UPREADY.handoffResume.id===p.id,'release cannot mint duplicate credit');
  }
  return n;

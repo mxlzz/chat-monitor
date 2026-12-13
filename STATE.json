@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.UPGRADE.RECOVERY.CI",
+  "task": "H0.12.E13.100.UPGRADE.INTEGRITY.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.UPGRADE.RECOVERY.CI",
-    "description": "Validar CI exacta de importación y recuperación; auditar límites y completar flujo permitido de reconexión y reanudación, sin empaquetar parcial.",
+    "task": "H0.12.E13.100.UPGRADE.INTEGRITY.CI",
+    "description": "Verificar CI exacta de integridad y reconexión; cerrar auditoría de migración parcial y delimitar bloqueo de reanudación autónoma tras recarga; no empaquetar como integral si falta criterio.",
     "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
-    "acceptance": "CI completa positiva, no duplicación ni pérdida de estado; recuperación de turno sólo con evidencia vigente y permiso aplicable."
+    "acceptance": "CI positiva, digest correcto, créditos no duplicados, reconexión no envía, límites de autorización y continuidad explícitos."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "CI inicial falló por alcance del fixture de ajustes; corregido y ampliadas pruebas de restauración READY/WAITING/UI. CI pendiente.",
+  "last_change": "CI de restauración positiva; añadida integridad SHA-256 y reconexión por lote, nueva CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -569,7 +569,7 @@
     "UPGRADE_CONTINUITY": {
       "status": "ready",
       "scope": "Transferencia local y restauración parcial implementadas; recuperación automática de turno y aceptación nativa pendientes.",
-      "next": "H0.12.E13.100.UPGRADE.RECOVERY.CI",
+      "next": "H0.12.E13.100.UPGRADE.INTEGRITY.CI",
       "evidence": "audits/A-E13-100-upgrade-continuity.md"
     }
   }
