@@ -792,7 +792,76 @@ async function historyAction(m){
  });
 }
 
-async function dispatch(m,pilot=null,reviewProof=null){
+
+ // Explicit same-installation upgrade preparation. The checkpoint is data,
+ // never a replacement session capability. No new observation or send path.
+ const upgradeKey='cmUpgradeCheckpointV1';
+ let upgradeBusy=false,upgradeOrders=0,upgradeEvents=0;
+ const upgradeReads=new Set(['monitorSnapshot','listTargets','listProjects','listAlerts','listInbox','history','report','latestTarget','pilotStatus','getDefaults','notificationMode','audioStatus','reviewState','configExport','exportDiagnostic']);
+ const upgradeLocked=x=>x&&x.phase!=='RELEASED';
+ const upgradeView=x=>({status:!x?'SIN ACTUALIZACIÓN PREPARADA':x.phase==='SEALED'?'ACTUALIZACIÓN PREPARADA; SESIONES PAUSADAS':x.phase==='RELEASED'?'PREPARACIÓN CERRADA; SIN REANUDACIÓN AUTOMÁTICA':'PREPARACIÓN PENDIENTE; ENVÍOS BLOQUEADOS',checkpoint:x?{id:x.id,phase:x.phase,at:x.at,rows:x.rows.map(({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked})=>({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked}))}:null});
+ async function prepareUpgrade(m){
+  if(m.explicit!==true)return err('PREPARACIÓN NO CONFIRMADA');
+  let x=await get(upgradeKey);
+  if(x?.phase==='SEALED')return upgradeView(x);
+  if(!upgradeLocked(x)){
+   const data=await db.get(null),session=await chrome.storage.session.get(null),prefs=data[prefsKey]||{},at=Date.now(),rows=[],revoked={};
+   for(const [alias,v] of Object.entries(prefs)){
+    const p=data[pilotKey(v.chat)],r=p?.job?data[reportKey(p.job)]:null;
+    if(!p?.active||data[cancelKey(p.token)])continue;
+    const wasEnabled=CMSessionAuthority.leaseMatches(p,session[pilotSession(v.chat)])&&!endedReportFrom(p,r);
+    const closed=goodPilotReport(r,p),state=closed?r.state:r?.active?'IN_PROGRESS':r?.state||'UNKNOWN';
+    rows.push({chat:v.chat,alias,token:p.token,job:p.job,wasEnabled,progress:logicalProgress(p,r),state,remainingMs:closed&&Number.isFinite(r.countdownDueAt)?Math.max(0,r.countdownDueAt-at):null,report:r??null,waitStreak:p.waitStreak??0,periodicOffset:p.periodicOffset??0,lastPeriodicAttempt:p.lastPeriodicAttempt??0,lastPeriodicRules:p.lastPeriodicRules??[],stopConfirmed:false,authorityRevoked:false});
+    revoked[cancelKey(p.token)]=true;
+   }
+   // Refuse orphan active records rather than silently leave a sender alive.
+   if(Object.entries(data).some(([k,p])=>k.startsWith('cmF7Pilot-')&&p?.active&&!data[cancelKey(p.token)]&&!rows.some(row=>row.chat===p.chat&&row.token===p.token)))return err('HAY UNA SESIÓN SIN REGISTRO; REVISÁ ANTES DE PREPARAR');
+   x={version:1,id:CMF4.id('UPGRADE'),at,phase:'PREPARING',rows};
+   // One storage write fences every previously active token and preserves the
+   // exact pre-pause evidence. If it fails, do not claim preparation.
+   await db.set({[upgradeKey]:x,...revoked});
+  }
+  if(x.phase!=='PREPARING'||!Array.isArray(x.rows))return err('PUNTO DE RESTAURACIÓN NO VÁLIDO');
+  const rows=[];
+  for(const row of x.rows){
+   const p=await currentPilot(row.chat);
+   if(p?.token!==row.token||!await get(cancelKey(row.token)))return err('SESIÓN CAMBIÓ; PREPARACIÓN PENDIENTE');
+   const out=await cancelCurrent(row.chat,row.token);
+   const revoked=!!await get(cancelKey(row.token))&&!await sessionMatches(p);
+   rows.push({...row,authorityRevoked:revoked,stopConfirmed:row.stopConfirmed===true||out.status?.startsWith('PILOTO PAUSADO;')===true});
+  }
+  // Stop confirmation can be unknown; authority revocation is mandatory.
+  // Preserve uncertainty and never present unknown delivery as a new seed.
+  x={...x,rows,phase:rows.every(r=>r.authorityRevoked)?'SEALED':'PREPARING'};
+  await db.set({[upgradeKey]:x});
+  return upgradeView(x);
+ }
+ async function releaseUpgrade(m){
+  const x=await get(upgradeKey);
+  if(m.explicit!==true||x?.phase!=='SEALED'||m.id!==x.id)return err('CIERRE DE PREPARACIÓN NO CONFIRMADO');
+  for(const row of x.rows){const p=await currentPilot(row.chat);if(p?.token!==row.token||!await get(cancelKey(row.token))||await sessionMatches(p))return err('AUTORIDAD ANTERIOR NO REVOCADA');}
+  const next={...x,phase:'RELEASED'};await db.set({[upgradeKey]:next});return upgradeView(next);
+ }
+ async function dispatch(m,pilot=null,reviewProof=null){
+  if(!m||typeof m.type!=='string')return err('ACCIÓN NO ADMITIDA');
+  if(m.type==='upgradeStatus')return upgradeView(await get(upgradeKey));
+  if(['upgradePrepare','upgradeRelease'].includes(m.type)){
+   if(upgradeBusy||upgradeOrders||upgradeEvents)return err('OPERACIÓN EN CURSO; VOLVÉ A PREPARAR');
+   upgradeBusy=true;
+   try{return await (m.type==='upgradePrepare'?prepareUpgrade(m):releaseUpgrade(m));}finally{upgradeBusy=false;}
+  }
+  if(upgradeReads.has(m.type))return dispatchCore(m,pilot,reviewProof);
+  // Claim synchronously before storage reads so preparation cannot race
+  // an already admitted order. Explicit pause controls remain available.
+  if(upgradeBusy)return err('PREPARANDO ACTUALIZACIÓN; ENVÍOS BLOQUEADOS');
+  upgradeOrders++;
+  try{
+   if(upgradeLocked(await get(upgradeKey))&&!['pilotPause','pilotPauseAll'].includes(m.type))return err('ACTUALIZACIÓN PREPARADA; CERRÁ LA PREPARACIÓN ANTES DE MODIFICAR');
+   return await dispatchCore(m,pilot,reviewProof);
+  }finally{upgradeOrders--;}
+ }
+
+ async function dispatchCore(m,pilot=null,reviewProof=null){
  if(!m||typeof m.type!=='string')return err('ACCIÓN NO ADMITIDA');
  if(!pilot){
   if(m.type==='pilotStart'){if(await pendingHandoff(m.alias,m.chat))return handoffPending();if(!validChat(m.chat))return err('DESTINO NO ADMITIDO');const e=epoch(m.chat);return pilotTxn(m.chat,()=>startPilot(m,e,reviewProof));}
@@ -1061,6 +1130,11 @@ function goodPilotReport(r,p={},allowTerminalWait=false){
  const c=r?.captured,s=c?.closeSignal,policy=CMF4.nextPolicy({...p,delayMs:p.delayMs??0},r?.state),ready=r?.state==='READY',waiting=r?.state==='WAITING'&&p.protocolVersion===2&&r.protocolVersion===2;return r?.status==='RESULTADO GUARDADO'&&r.active===false&&r.archived!==true&&!r.continuationFailure&&(ready&&r.expectedMatch===true||waiting&&(policy.allow||allowTerminalWait&&policy.reason==='WAITING_ESCALATED'))&&r.match===true&&r.delivery==='MARKER_RECEIVED'&&r.interrupted===false&&r.storageError===false&&r.ambiguous===false&&r.earlyMarker===false&&r.observedGeneration===true&&r.observedStopDisappearance===true&&c?.state===r.state&&(ready?c.expectedMatch===true:waiting)&&c.match===true&&c.ambiguous===false&&c.correlationCandidate===true&&c.continuityUncertain===false&&c.scope===true&&c.stop===0&&c.block===0&&c.busy===0&&s?.candidate===true&&s.variant==='ROLLOUT'&&s.owner===true&&s.freshUnit===true&&s.freshTurn===true&&s.lastAnswer===true&&s.freshCopy===true&&s.copyCount===1&&s.ordered===true&&s.footerWhileGenerating===false;
 }
 async function pilotEvent(m,s){
+ if(upgradeBusy)return {accepted:false,pending:true};
+ upgradeEvents++;
+ try{if(upgradeLocked(await get(upgradeKey)))return {accepted:false};return await pilotEventCore(m,s);}finally{upgradeEvents--;}
+}
+async function pilotEventCore(m,s){
  const chat=CMF4.route(s.url)?.chat,p=await currentPilot(chat);
  if(!await enabledPilot(p)||p.token!==m.token||p.job!==m.job||s.tab?.id!==p.tabId||s.documentId!==p.documentId||s.frameId!==0||!CMF4.sameChat(s.url,p.url))return {accepted:false};
  if(m.type==='pilotCaptured'){

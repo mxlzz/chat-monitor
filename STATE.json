@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC8.ACCEPTANCE",
+  "task": "H0.12.E13.100.UPGRADE.CHECKPOINT.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC8.ACCEPTANCE",
-    "description": "Aceptación aislada RC8 por titular Windows/Edge; comprobar carga, paneles, diálogo lateral, diagnóstico y recuperación con fixtures autorizados. No automatizar chats reales sin permiso aplicable.",
-    "expected_evidence": "audits/A-E13-100-rc8-package.md",
-    "acceptance": "Paquete verificado, aceptación física comunicada y registrada; no declarar release estable sin evidencia."
+    "task": "H0.12.E13.100.UPGRADE.CHECKPOINT.CI",
+    "description": "Validar CI de checkpoint y completar interfaz de preparación/recuperación, pruebas de carreras, pérdida de ACK y restauración; no empaquetar parcial.",
+    "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
+    "acceptance": "Pruebas exactas positivas, checkpoint no concede autoridad y no duplica envíos."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "RC8 empaquetada, CI exacta positiva; ZIP 21 archivos verificados. Aceptación física pendiente.",
+  "last_change": "Checkpoint de origen implementado en candidata de desarrollo; prueba core V8 positiva; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -567,9 +567,10 @@
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "UPGRADE_CONTINUITY": {
-      "status": "deferred",
-      "scope": "Solicitud titular: migración completa y reanudación por lote, origen pausado. Priorizar misma carpeta/ID, evaluar checkpoint y exportación local completa; RC8 origen no cooperante no puede transferir directamente a otra instalación.",
-      "evidence": "audits/A-E13-100-upgrade-continuity-proposal.md"
+      "status": "ready",
+      "scope": "Checkpoint origen implementado, UI, restauración e importación entre instalaciones pendientes; sin nuevas autorizaciones ni pruebas reales.",
+      "next": "H0.12.E13.100.UPGRADE.CHECKPOINT.CI",
+      "evidence": "audits/A-E13-100-upgrade-continuity.md"
     }
   }
 }

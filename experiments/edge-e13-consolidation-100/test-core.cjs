@@ -986,6 +986,28 @@ async function verify(profiles,engine,worker,previousWorker){
   dispatch=boot(previousWorker);const rollback=await dispatch({type:'monitorSnapshot'});ok(JSON.stringify(rollback.rows)===JSON.stringify(legacyShape(upgraded.rows))&&JSON.stringify(local)===before&&starts.length===beforeStarts,'rollback reads identical records without mutation');
   dispatch=boot();
  }
+
+ {
+  const chat='UPGRADEPREP',tab=9875;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'UPGRADE-DOC',active:true});
+  ok((await reg(chat,tab)).status==='REGISTRADA','upgrade source registered');
+  const order={type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:5,periodic:{every:2,message:'Audit'}}};
+  const start=await dispatch(order);ok(start.job&&start.report.active,'upgrade source running');
+  const p=clone(local['cmF7Pilot-'+chat]),before=starts.length;
+  ok((await dispatch({type:'upgradePrepare'})).status.includes('NO CONFIRMADA')&&session['cmF7Session-'+chat],'cancel preparation does not revoke');
+  const prep=await dispatch({type:'upgradePrepare',explicit:true});
+  const x=local.cmUpgradeCheckpointV1,row=x.rows.find(r=>r.chat===chat);
+  ok(x.phase==='SEALED'&&row.wasEnabled&&row.state==='IN_PROGRESS'&&row.job===p.job&&row.progress.remaining===5,'checkpoint keeps in-flight job and remaining credit');
+  ok(row.authorityRevoked&&row.stopConfirmed&&!session['cmF7Session-'+chat]&&local['cmF6PilotCancel-'+p.token],'old authority revoked');
+  ok(prep.checkpoint.id===x.id&&starts.length===before,'preparation no send');
+  ok((await dispatch({type:'upgradePrepare',explicit:true})).checkpoint.id===x.id,'prepare idempotent');
+  ok((await dispatch(order)).status.includes('ACTUALIZACIÓN PREPARADA')&&starts.length===before,'prepared source cannot restart');
+  for(const k of Object.keys(session))delete session[k];dispatch=boot();
+  ok((await dispatch({type:'upgradeStatus'})).checkpoint.id===x.id,'checkpoint survives reload');
+  ok((await dispatch(order)).status.includes('ACTUALIZACIÓN PREPARADA')&&starts.length===before,'reload cannot authorize send');
+  ok((await dispatch({type:'upgradeRelease',explicit:true,id:'wrong'})).status.includes('NO CONFIRMADO'),'stale release blocked');
+  ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).checkpoint.phase==='RELEASED'&&starts.length===before,'release does not send');
+  ok(!(await dispatch({type:'pilotStatus',chat})).active&&local['cmF7Pilot-'+chat].job===p.job,'release retains prior job paused');
+ }
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('session-authority.js')+'\n'+get('worker.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+fs.readFileSync(path.join(__dirname,'../edge-e13-local-release-0182/worker.js'),'utf8')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});
