@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+  "task": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -289,7 +289,8 @@
     "H0.12.E13.100.RC5.PACKAGE",
     "H0.12.E13.100.RC6.WAITING.CI",
     "H0.12.E13.100.RC6.PACKAGE",
-    "H0.12.E13.100.LOW_FRICTION.FINAL.CI"
+    "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
+    "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -432,13 +433,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
-    "description": "Verificar CI exacta de recuperación previa a reserva; comprobar ausencia de regresiones y decidir cierre de candidata sin empaquetar hasta validación.",
+    "task": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
+    "description": "Preparar revisión de distribución RC8 sin cambios funcionales; versionar y validar CI exacta antes de empaquetar. Mantener nonce, diferir evaluación de tags fijos a línea separada.",
     "expected_evidence": "audits/A-E13-100-rc7-negative-ack.md",
-    "acceptance": "CI completa positiva; recuperación con mismo job y presupuesto, reloj persistente hasta reserva, no duplicado, modal lateral vigente."
+    "acceptance": "CI exacta positiva, manifest y guía coherentes, ningún permiso ni cambio funcional, paquete sólo tras validación."
   },
-  "last_confirmed_base": "86196cb7b720b104c2f30e28c35ccbcf7d7bdc5f",
-  "last_change": "CI rechazo negativo positiva; recuperación antes de reserva y reloj persistente, core local positivo, nueva CI pendiente.",
+  "last_confirmed_base": "f94332e7fa1c9b7e867ab84221fb55c360eff99a",
+  "last_change": "Reparación RC7 validada CI 49155147805; 795 core, 503 native, 409 UI. Evaluación diferencial exploratoria nonce registrada; sin cambios wire ni paquete.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -537,8 +538,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "RC7 reparación de recuperación previa a reserva; CI exacta pendiente.",
-      "next": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+      "scope": "Reparación RC7 con CI positiva; preparación de distribución RC8, aceptación real pendiente.",
+      "next": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "PASSIVE_AUDIO": {
@@ -548,14 +549,14 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "RC7 reparación de recuperación previa a reserva; CI exacta pendiente.",
-      "next": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
+      "scope": "Reparación RC7 con CI positiva; preparación de distribución RC8, aceptación real pendiente.",
+      "next": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
-      "scope": "RC7 reparación de recuperación previa a reserva; CI exacta pendiente.",
+      "next": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
+      "scope": "Reparación RC7 con CI positiva; preparación de distribución RC8, aceptación real pendiente.",
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     }
   }
