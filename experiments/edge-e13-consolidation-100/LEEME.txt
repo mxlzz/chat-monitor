@@ -1,4 +1,21 @@
-Chat Monitor 1.0.0 RC8 — candidata de estabilización de continuidad
+Chat Monitor 1.0.0 RC10 — nueva interfaz (sin cambios de motor ni permisos)
+
+NOVEDADES RC10
+- Interfaz rediseñada: cabecera con resumen en vivo («1 en curso · 2 requieren atención») y acciones globales como iconos; pestañas Conversaciones/Actividad/Configuración; proyectos como chips en popup y panel lateral.
+- Los contadores En curso / Atención / Finalizados son filtros rápidos (clic para filtrar, otro clic para quitar).
+- Cada conversación es una tarjeta con franja y forma de estado (no solo color), progreso y una acción principal según el estado (Resolver, Reconectar, Pausar, Reanudar, Iniciar).
+- Detalle reorganizado: Sesión (iniciar/pausar/responder) arriba, luego Continuación, con Guardar fijo al pie; opciones avanzadas en acordeones.
+- Configuración en secciones plegables. Tema claro/oscuro revisado. Todos los IDs y flujos del motor se conservan.
+- Probada solo con datos sintéticos; no con ChatGPT ni Edge reales.
+
+
+NOVEDADES RC9
+- WAITING configurable por chat y en valores iniciales: 1, 5 es el comportamiento anterior; 1, 5, 10 espera tres veces y solicita intervención al cuarto WAITING. Vacío: intervención inmediata. Cambios para la próxima sesión.
+- Configuración > Actualizar o migrar instalación: preparar la actualización pausa las sesiones del monitor, conserva el diario y los créditos; no detiene la generación de ChatGPT. En otra instalación, exportar y bloquear origen, guardar el JSON de forma privada, desactivar el origen e importar en un destino nuevo. Importar recupera datos y reconecta sin enviar.
+- RC8 no tiene el exportador completo. Actualizá en la misma carpeta/identidad, preservá datos y exportá configuración/historial de respaldo antes; no desinstales RC8. Las sesiones pausadas deliberadamente no se consideran activas recuperables. Si se perdió la observación, no hay continuidad automática acreditada.
+- Reanudar todas aparece junto a Pausar todos en panel completo/lateral si existen créditos migrados de sesiones anteriormente habilitadas. Revisá los últimos turnos de las conversaciones listadas y confirmá una vez. Se conserva el saldo; las entregas pendientes, esperas vigentes, intervenciones o sesiones finalizadas quedan fuera. No se recupera automáticamente un observador perdido. No reenvíes un mensaje a mano en paralelo.
+- Candidata para aceptación aislada, sin cambios de permisos, sin prueba real de ChatGPT ni de Edge/Windows por el agente. No es versión estable. La RC8 permanece disponible. Las notas históricas siguientes documentan funciones anteriores; esta sección prevalece en migración y WAITING.
+
 
 ESTADO DE LA CANDIDATA
 Candidata destinada a validación sintética de CI y aceptación aislada. No es una versión estable ni está comprobada en Windows/Edge real. No se agregan permisos. Incluye las correcciones de continuidad de RC6, recuperación de controles transitorios y confirmaciones perdidas, contador acumulado, conservación de saldo y fase periódica al relevar o reanudar, Resolver y Reconectar según estado. La actualización de chat sin envío no aumenta el contador. Un envío incierto nunca se reintenta a ciegas. Dos saldos históricos de formato antiguo incompatibles no se fusionan ni se eliminan al relevar; se conservan ambos registros y se informa el motivo. La causa física del incidente original no está acreditada. RC8 agrega las reparaciones validadas de RC7: rechazo transitorio del controlador antes de reserva conserva la sesión y revalida el mismo turno, sin repetir envíos ni gastar saldo; el reloj de recuperación se mantiene hasta reservar el siguiente trabajo. Resolver en el panel lateral abre un diálogo editable dentro del panel (texto sugerido «Apruebo, continuar» ante intervención), con Enviar y reanudar; cancelar no envía. Las notificaciones externas mantienen su ventana de revisión. Se conserva el nonce por turno y el protocolo de cuatro tags.

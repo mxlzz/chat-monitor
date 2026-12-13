@@ -8,9 +8,8 @@ function inventory(h,j,m,w){
  const section=i=>i<h.indexOf('<div id="layout">')?"header":i<h.indexOf('<main>')?"navigation":i<h.indexOf('<section id="activity"')?"conversations":i<h.indexOf('<section id="settings"')?"activity":i<h.indexOf('<aside id="detail"')?"settings":i<h.indexOf('<dialog id="confirmDialog"')?"detail":"confirmation";
  const controls=[];
  for(const x of h.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)){
- const id=attr(x[1],"id"),page=attr(x[1],"data-page"),value=attr(x[1],"value");
- controls.push({key:id||("page:"+page)||("dialog:"+value),kind:"button",label:clean(x[2]),section:section(x.index),id,page,value,handler:id?j.includes("$('"+id+"').onclick="):page?j.includes("querySelectorAll('[data-page]')"):x[1].includes("value=")&&h.includes('method="dialog"')});
- if(!id&&!page)controls.at(-1).key="dialog:"+value;
+ const id=attr(x[1],"id"),page=attr(x[1],"data-page"),value=attr(x[1],"value"),quick=attr(x[1],"data-quick");
+ controls.push({key:id||(page?"page:"+page:quick?"quick:"+quick:"dialog:"+value),kind:"button",label:clean(x[2]),section:section(x.index),id,page,value,handler:id?j.includes("$('"+id+"').onclick="):page?j.includes("querySelectorAll('[data-page]')"):quick?j.includes("querySelectorAll('.metric'))b.onclick=")&&/\bclass="[^"]*\bmetric\b[^"]*"/.test(x[1]):x[1].includes("value=")&&h.includes('method="dialog"')});
  }
  for(const x of h.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)){
  const id=attr(x[2],"id");controls.push({key:id,kind:x[1],section:section(x.index),readonly:/\breadonly\b/.test(x[2]),type:attr(x[2],"type"),label:attr(x[2],"aria-label")||attr(x[2],"placeholder")||id});

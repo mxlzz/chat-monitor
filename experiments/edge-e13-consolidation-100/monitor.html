@@ -1,22 +1,476 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chat Monitor</title><link rel="stylesheet" href="monitor.css"></head>
-<body><header class="top"><div class="brand"><img src="icons/icon32.png" alt="" width="25" height="25"><h1>Chat Monitor</h1></div><div class="top-actions"><button id="floatOpen" class="quiet">Mini monitor ↗</button><button id="pauseAll" class="quiet">Ⅱ Pausar todos</button><button id="resumeAll" class="quiet panel-only" hidden>Reanudar todas</button><button id="openSide" class="quiet popup-only" hidden>Panel lateral</button><button id="openPanel" class="primary popup-only">Panel ↗</button><button id="sideRegister" class="primary side-only">＋ Registrar pestaña activa</button><button id="expandSide" class="quiet side-only">Panel completo ↗</button></div></header>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat Monitor</title>
+<link rel="stylesheet" href="monitor.css">
+</head>
+<body>
+
+<!-- ───────────── Cabecera ───────────── -->
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <div class="brand-text">
+      <h1>Chat Monitor</h1>
+      <small id="summaryLine" role="status">Cargando…</small>
+    </div>
+  </div>
+  <div class="top-actions" role="toolbar" aria-label="Acciones globales">
+    <button id="floatOpen" class="tool ico i-pip" type="button" title="Mini monitor flotante">Mini monitor</button>
+    <button id="pauseAll" class="tool ico i-pause" type="button" title="Pausar todas las sesiones">Pausar todos</button>
+    <button id="resumeAll" class="tool ico i-play panel-only" type="button" title="Reanudar sesiones recuperadas" hidden>Reanudar todas</button>
+    <button id="openSide" class="tool ico i-side popup-only" type="button" title="Abrir panel lateral" hidden>Panel lateral</button>
+    <button id="openPanel" class="tool ico i-expand popup-only" type="button" title="Abrir panel completo">Panel completo</button>
+    <button id="expandSide" class="tool ico i-expand side-only" type="button" title="Abrir panel completo">Panel completo</button>
+  </div>
+</header>
+<div id="sideCta" class="cta side-only">
+  <button id="sideRegister" class="primary ico i-plus block" type="button">Registrar pestaña activa</button>
+</div>
 <small id="floatHint" role="status" hidden></small>
-<div id="layout"><aside class="sidebar" aria-label="Navegación"><nav><button data-page="conversations" aria-current="page">Conversaciones</button><button data-page="activity">Actividad</button><button data-page="settings">Configuración</button></nav><div class="side-label">PROYECTOS</div><div id="projectsNav"></div><button id="createProject" class="quiet">＋ Nuevo proyecto</button><div class="sidebar-footer"><small id="version"></small></div></aside>
-<main><section id="conversations" aria-labelledby="conversationTitle">
-<div id="registerBox" class="register" hidden><div><strong id="currentChat">Chat actual</strong><small id="registerHint"></small><button id="cancelCatalogSelection" class="quiet" hidden>Volver a pestaña activa</button></div><div class="inline"><input id="alias" aria-label="Nombre de conversación" placeholder="Nombre del chat"><button id="register" class="primary">Registrar</button></div><div id="handoffPicker" hidden><label>Conversación que querés continuar<select id="handoffOrigin" aria-label="Conversación anterior"></select></label><label>Nombre de la investigación<input id="handoffName" aria-label="Nombre de la investigación"></label><button id="sameTabHandoff">Actualizar chat</button><button id="updateAndResume" class="primary">Actualizar y continuar</button><small>Actualizar no envía nada. Actualizar y continuar envía el primer mensaje con el saldo anterior: no lo envíes también a mano.</small></div></div>
-<div class="heading panel-only"><div><h2 id="conversationTitle">Conversaciones</h2><small>Supervisión local de tus chats</small></div><button id="reconnectAll">Comprobar conexiones</button></div>
-<details id="catalogBox" class="surface"><summary>Pestañas de ChatGPT abiertas</summary><small>Detectá conversaciones a partir de las pestañas del navegador. No las registra, lee respuestas ni inicia sesiones automáticamente.</small><div class="inline"><button id="catalogAccess">Conceder acceso a ChatGPT</button><button id="catalogRefresh" disabled>Actualizar lista</button></div><small id="catalogNotice" role="status"></small><div id="catalogRows"></div></details>
-<div id="metrics" class="metrics" aria-label="Resumen"><div><strong id="metricRunning">—</strong><span>En curso</span></div><div><strong id="metricAttention">—</strong><span>Atención</span></div><div><strong id="metricFinished">—</strong><span>Finalizados</span></div></div>
-<div class="toolbar"><input type="search" id="search" aria-label="Buscar conversaciones" placeholder="Buscar conversaciones…"><select id="filter" aria-label="Filtrar por estado"><option value="all">Todos</option><option value="attention">Necesitan atención</option><option value="running">En curso</option><option value="paused">Pausados</option><option value="finished">Finalizados</option><option value="idle">Sin sesión</option></select><button id="refresh" class="quiet" aria-label="Actualizar estado guardado">↻</button></div>
-<div class="stamp" id="stamp" role="status">Cargando conversaciones…</div><div id="rows" aria-label="Conversaciones registradas"></div>
-<div id="empty" hidden><h3>No hay conversaciones para mostrar</h3><p>Para registrar una, abrí el chat original y pulsá el icono de la extensión.</p></div></section>
-<section id="activity" hidden><div class="heading"><div><h2>Actividad</h2><small>Eventos del monitor, no contenido de las conversaciones.</small></div><button id="refreshActivity">Actualizar</button></div><div class="toolbar"><select id="activityFilter" aria-label="Filtrar actividad"><option value="">Todas las conversaciones</option></select><button id="ackActivity">Marcar visibles como revisados</button></div><div id="activityAlerts"></div><section class="surface"><h3>Solicitudes de intervención</h3><small>Registro voluntario y privado en este navegador. Los avisos no se convierten en aprobaciones.</small><label class="field">Turno con intervención<select id="inboxTarget"></select></label><label class="field">Solicitud o decisión pendiente<textarea id="inboxSummary" rows="2"></textarea></label><label class="field">Respuesta propuesta<textarea id="inboxReply" rows="2"></textarea></label><label class="field">Gravedad declarada<select id="inboxSeverity"><option value="unknown">Sin clasificar</option><option value="normal">Normal</option><option value="critical">Crítica</option></select></label><button id="inboxSave">Registrar solicitud local</button><label class="field">Mostrar solicitudes<select id="inboxVisibility"><option value="open">No archivadas</option><option value="archived">Archivadas</option><option value="all">Todas</option></select></label><div id="inboxRows"></div></section><div id="activityRows"></div></section>
-<section id="settings" hidden><h2>Configuración</h2><section class="surface"><h3>General</h3><p><strong>Volver al panel</strong><small id="shortcutHint">Ctrl+Shift+Y (configurable en chrome://extensions/shortcuts o edge://extensions/shortcuts).</small></p><label class="field">Tema<select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label><div class="inline between"><div><strong>Avisos de Windows</strong><small>Notifica intervenciones y detenciones.</small></div><button id="notifications">Comprobar permiso</button></div><hr><div class="inline between"><div><strong>Avisos sonoros</strong><small>Sonido local para avisos nuevos, incluso con el panel cerrado. Desactivado inicialmente.</small></div><button id="audioToggle">Comprobar permiso</button><button id="audioTest" disabled>Probar sonido</button></div><small id="audioHint" role="status"></small><hr><label class="field">Prioridad de avisos<select id="notificationMode"><option value="all">Todas las intervenciones</option><option value="critical">Críticas y sin clasificar</option></select></label><small>Filtra avisos de Windows y sonido; los errores, bloqueos y estados inciertos se mantienen. La bandeja y el contador conservan todas las alertas. No aprueba ni envía respuestas.</small></section>
-<section class="surface"><h3>Proyectos del monitor</h3><p>Archivar oculta la agrupación de la navegación principal, sin eliminar chats, historial ni detener sesiones.</p><label class="field">Proyecto<select id="manageProject"></select></label><label class="field">Nombre<input id="projectName"></label><div class="inline"><button id="renameProject">Renombrar</button><button id="archiveProject">Archivar</button><button id="newProject">Nuevo proyecto</button></div></section><section class="surface"><h3>Valores iniciales para nuevos chats</h3><label class="field">Mensaje habitual<textarea id="defaultMessage" rows="2"></textarea></label><div class="fields"><label>Demora (segundos)<input type="number" min="0" step="0.001" id="defaultDelay"></label><label>Continuaciones<input type="number" min="1" step="1" id="defaultLimit"></label></div><label class="field">WAITING (minutos, separados por comas)<input id="defaultWaitSequence" type="text" value="1, 5" placeholder="1, 5, 10"></label><small>Una espera por cada valor; al siguiente WAITING se solicita intervención. Vacío: intervención inmediata.</small><label class="field">Instrucciones de tags<select id="defaultInstructionMode"><option value="full">Completas</option><option value="minimal">Mínimas</option><option value="off">Desactivadas (sólo envío manual)</option></select></label><small>Las mínimas conservan el marcador del turno; las desactivadas no agregan instrucciones al envío habitual y no permiten inicio automático.</small><label class="field">Frecuencia del mensaje periódico<input type="number" min="1" step="1" id="defaultEvery" placeholder="Desactivado"></label><label class="field">Mensaje periódico<textarea id="defaultPeriodic" rows="2"></textarea></label><div id="defaultExtras"></div><button id="addDefaultRule" type="button">＋ Agregar mensaje periódico</button><small>No modifica conversaciones registradas ni sesiones activas.</small><button id="saveDefaults">Guardar valores iniciales</button></section><section class="surface"><h3>Diagnóstico técnico compartible</h3><small>Eventos locales del monitor, sin mensajes, respuestas, enlaces ni nombres reales. Conserva hasta 1000 eventos recientes; no se envía nada automáticamente.</small><label class="field">Período<select id="technicalHours"><option value="1">Última hora</option><option value="24" selected>Últimas 24 horas</option><option value="168">Últimos 7 días</option><option value="0">Todos los disponibles</option></select></label><label class="check"><input id="technicalFailures" type="checkbox"> Solo errores y advertencias</label><div class="inline"><button id="technicalPreview">Previsualizar diagnóstico</button><button id="technicalExport" disabled>Exportar diagnóstico JSON</button></div><small id="technicalSummary" role="status"></small><textarea id="technicalData" rows="5" readonly aria-label="Vista previa del diagnóstico"></textarea></section><section class="surface"><h3>Historial y almacenamiento</h3><small id="storageUsage"></small><p>Los registros protegidos no se eliminan. La exportación contiene metadatos privados.</p><div class="fields"><label>Conversación<select id="historyChat"><option value="">Todas</option></select></label><label>Proyecto<select id="historyProject"><option value="">Todos</option></select></label><label>Anteriores a<input type="date" id="historyBefore"></label></div><div class="inline"><button id="historyPreview">Ver historial</button><button id="historyExport">Exportar JSON</button></div><div id="historyRows" class="history-list"></div><small id="historySummary"></small><button id="historyDelete" class="danger" disabled>Eliminar seleccionados</button><button id="historyFinish" hidden>Finalizar limpieza pendiente</button><hr><label class="check"><input type="checkbox" id="historyAuto"> Activar retención automática</label><label class="field">Conservar últimos informes por conversación<input type="number" min="1" step="1" id="historyKeep"></label><small>Se aplica tras una observación terminada o al reiniciar, no al guardar. Puede conservar más si hay registros protegidos.</small><button id="historySavePolicy">Guardar política</button></section>
-<section class="surface"><h3>Actualizar o migrar instalación</h3><p>Prepará una actualización en la misma carpeta para conservar los datos. Para otra instalación, exportá el archivo completo y desactivá el origen. El archivo es privado. La importación recupera los créditos y reconecta los chats en la misma operación. No reenvía mensajes ni restablece permisos automáticamente.</p><button id="upgradePrepare">Preparar actualización</button><button id="upgradeExport">Exportar y bloquear origen</button><label class="field">Archivo completo de migración<input id="upgradeFile" type="file" accept="application/json,.json"></label><button id="upgradeImport">Importar y recuperar instalación</button><button id="upgradeRelease" hidden>Recuperar datos y créditos</button><small id="upgradeSummary" role="status"></small></section><section class="surface"><h3>Respaldo de configuración</h3><p>Exportá conversaciones, ajustes y proyectos. No incluye historial, permisos ni sesiones activas. La importación agrega únicamente destinos y proyectos nuevos, sin sobrescribir los existentes. Las configuraciones con instrucciones o reglas adicionales se exportan como formato 2; con secuencia WAITING personalizada, como formato 3. Las versiones antiguas no pueden importarlas. No incluye plantilla compartida, borradores ni créditos. Antes de volver a una versión anterior, pausá todas las sesiones y conservá este respaldo.</p><button id="configExport">Exportar configuración</button><label class="field">Archivo JSON<input id="configFile" type="file" accept="application/json,.json"></label><button id="configPreview">Previsualizar importación</button><small id="configSummary" role="status"></small><button id="configImport" disabled>Importar nuevos elementos</button></section><section class="surface"><h3>Historial de proyectos</h3><div id="projectHistory"></div></section></section></main>
-<aside id="detail" class="detail" hidden aria-label="Detalle de conversación"><div class="detail-head"><div><h2 id="detailName"></h2><small id="detailProject"></small></div><button id="closeDetail" aria-label="Cerrar detalle" class="quiet">×</button></div><div id="detailState" class="state"></div><small id="detailInfo"></small><div class="inline"><button id="detailOpen">Abrir chat ↗</button><button id="detailReconnect" class="quiet">Reconectar</button><button id="remove" class="danger">Quitar</button></div><button id="detailNew" hidden>Abrir en una pestaña nueva…</button><div id="detailNotice" role="status" class="notice"></div>
-<div id="reviewBox" hidden class="review"><strong>Entrega sin confirmar</strong><p>Revisá el chat original y confirmá que no hay un envío en curso. La conciliación detiene la observación local, no la generación de ChatGPT.</p><button id="reconcile">Confirmar revisión</button></div>
-<div class="detail-form"><section id="observationSection"><h3>Observación independiente</h3><small id="observationState" role="status"></small><small>Observación explícita local, sin sesión automática ni envío. No garantiza supervisión persistente de todas las respuestas manuales. Detener la observación local no detiene la generación de ChatGPT.</small><div class="inline"><button id="diagStatus">Comprobar observación</button><button id="diagObserve">Observar sin enviar</button><button id="diagStop">Detener observación</button></div></section><h3>Continuación</h3><label class="field">Mensaje habitual<textarea id="message" rows="3" placeholder="Continuá"></textarea></label><div class="fields"><label>Demora (segundos)<input id="delay" type="number" min="0" step="0.001"></label><label>Continuaciones<input id="limit" type="number" min="1" step="1"></label></div><label class="field">WAITING (minutos, separados por comas)<input id="waitSequence" type="text" value="1, 5" placeholder="1, 5, 10"></label><small>Ejemplo: 1, 5, 10; el cuarto WAITING solicita intervención. Vacío: intervención inmediata.</small><small id="budget"></small><label>Presupuesto de sesión<select id="budgetMode"><option value="auto">Usar saldo transferido si existe</option><option value="new">Nuevo presupuesto independiente</option></select></label><label class="field">Instrucciones de tags<select id="instructionMode"><option value="full">Completas</option><option value="minimal">Mínimas</option><option value="off">Desactivadas (sólo envío manual)</option></select></label><small>Las mínimas conservan el marcador del turno; las desactivadas no agregan instrucciones al envío habitual y no permiten inicio automático.</small><details id="periodicBox"><summary>Mensajes periódicos (opcional)</summary><label class="field">Cada cuántas continuaciones<input id="periodEvery" type="number" min="1" step="1" placeholder="Desactivado"></label><label class="field">Mensaje alternativo<textarea id="periodMessage" rows="3" placeholder="Hacé una auditoría y evaluá si seguimos alineados con el objetivo del proyecto."></textarea></label><div id="periodExtras"></div><button id="addPeriodRule" type="button">＋ Agregar mensaje periódico</button><small>Si coinciden, se combinan en una única continuación. Reemplaza un envío habitual, sin sumar turnos. Vaciar la frecuencia desactiva. WAITING conserva la reconsulta habitual; el mensaje periódico se pospone al próximo CONTINUAR. Los cambios se aplican a la próxima sesión.</small></details><details id="seedBox"><summary>Respuesta inicial (opcional)</summary><label class="field">Enviar una sola vez antes del mensaje habitual<textarea id="seed" rows="3" placeholder="Apruebo la propuesta. Continuá…"></textarea></label></details><div class="inline"><button id="start" class="primary">Iniciar sesión</button><button id="pause" hidden>Ⅱ Pausar</button></div><small id="startReason" role="status" aria-live="polite"></small><button id="sendOnce">Enviar una vez con seguimiento</button><div id="balanceBox" hidden><p id="balanceText"></p><button id="useBalance">Continuar con saldo transferido</button><button id="recoverBalance" hidden>Recuperar saldo no utilizado</button><small>Usa el mensaje habitual como siguiente continuación, no repite el arranque del sucesor.</small></div><div id="resumeCreditBox" hidden><p id="resumeCreditText"></p><button id="resumeCredit">Continuar sesión anterior</button><button id="recoverResumeCredit" hidden>Recuperar arranque sin envío</button><div id="parkedCredits" hidden><label>Otros créditos de esta investigación<select id="parkedCredit"></select></label><button id="selectResumeCredit">Seleccionar crédito</button></div></div><details id="decisionBox"><summary>Responder intervención</summary><label class="field">Respuesta manual a la solicitud actual<textarea id="decisionReply" placeholder="Apruebo… / Rechazo… / Consulta…"></textarea></label><button id="decisionSend">Revisar y enviar respuesta</button><button id="decisionResume">Responder y reanudar</button><small>Revisá la solicitud antes de confirmar. Responder y reanudar envía tu respuesta como siguiente turno y continúa sólo ante un cierre válido. Conserva el presupuesto restante cuando corresponde. No modifica el mensaje habitual ni aprueba controles nativos.</small></details><small>El seguimiento agrega el protocolo automáticamente. WAITING utiliza la secuencia configurada; al agotarla solicita intervención. Los ajustes guardados no cambian una sesión activa.</small><h3>Configuración del chat y plantilla compartida</h3><small>Para copiar ajustes entre chats, guardá la plantilla compartida en el origen, abrí los ajustes del destino, cargá la plantilla y guardá los ajustes. Restaurar este chat no copia la plantilla.</small><button id="restoreSaved" type="button">Restaurar ajustes de este chat</button><button id="save" class="quiet">Guardar ajustes</button><button id="saveAsDefault" class="quiet">Guardar como plantilla compartida</button><button id="loadDefault" class="quiet">Cargar plantilla compartida</button><div id="detailActionNotice" class="notice" role="status"></div></div>
-<details id="diagnostics"><summary>Diagnóstico local</summary><small>Informe guardado del monitor, no una lectura nueva de la respuesta del chat.</small><label class="field">Estado esperado (compatibilidad)<select id="diagExpected"><option>READY</option><option>WAITING</option><option>AUDIT_REQUIRED</option><option>BLOCKED</option><option>ERROR</option><option>COMPLETED</option></select></label><label class="field">Perfil de compatibilidad JSON<textarea id="diagCfg" rows="4"></textarea></label><button id="diagLatest">Último informe guardado</button><label class="field">Informe técnico<textarea id="diagReport" rows="6" readonly></textarea></label><button id="diagCopy">Copiar informe</button><small>Las acciones técnicas no se ejecutan al abrir el diagnóstico. El envío exacto es una función heredada de uso explícito.</small><button id="diagExact">Enviar mensaje habitual exacto, sin agregar protocolo</button><button id="diagPreview">Previsualizar protocolo de la próxima sesión</button><label class="field">Desafío / vista previa<textarea id="diagPreviewText" rows="4" readonly></textarea></label></details><details id="manage"><summary>Administrar conversación</summary><label class="field">Nombre<input id="renameName"></label><button id="rename">Renombrar</button><label class="field">Proyecto<select id="attachProject"></select></label><button id="attach">Mover o vincular proyecto</button><button id="detach">Desvincular del proyecto</button><label class="field">Conversación sucesora<select id="successor"></select></label><button id="replace">Reemplazar conservando ajustes</button><button id="handoffAlias">Relevar conservando el nombre</button><button id="handoffBalance">Relevar transfiriendo saldo</button><small>El relevo asistido requiere un sucesor registrado en el mismo proyecto. No inicia una sesión ni transfiere autorizaciones.</small></details></aside></div><footer id="globalNotice" role="status" aria-live="polite"></footer>
-<dialog id="confirmDialog" aria-labelledby="confirmTitle"><form method="dialog"><h3 id="confirmTitle">Confirmar acción</h3><p id="confirmText"></p><label id="inlineReplyBox" class="field" hidden>Respuesta<textarea id="inlineReply" placeholder="Escribí tu respuesta"></textarea></label><div class="inline"><button value="cancel" autofocus>Cancelar</button><button value="ok" class="primary">Confirmar</button></div></form></dialog><script src="profiles.js"></script><script src="monitor.js"></script></body></html>
+
+<div id="layout">
+
+<!-- ───────────── Navegación ───────────── -->
+<aside class="sidebar" aria-label="Navegación">
+  <nav class="tabs">
+    <button class="ico i-chat" data-page="conversations" aria-current="page">Conversaciones</button>
+    <button class="ico i-activity" data-page="activity">Actividad</button>
+    <button class="ico i-settings" data-page="settings">Configuración</button>
+  </nav>
+  <div class="projects-wrap">
+    <div class="side-label">Proyectos</div>
+    <div id="projectsNav"></div>
+    <button id="createProject" class="quiet ico i-plus" type="button">Nuevo proyecto</button>
+  </div>
+  <div class="sidebar-footer"><small id="version"></small></div>
+</aside>
+
+<main>
+
+<!-- ═════════════ CONVERSACIONES ═════════════ -->
+<section id="conversations" aria-labelledby="conversationTitle">
+
+  <div id="registerBox" class="register" hidden>
+    <div class="register-head">
+      <div>
+        <strong id="currentChat">Chat actual</strong>
+        <small id="registerHint"></small>
+      </div>
+      <button id="cancelCatalogSelection" class="quiet" type="button" hidden>Volver a pestaña activa</button>
+    </div>
+    <div class="inline nowrap">
+      <input id="alias" aria-label="Nombre de conversación" placeholder="Nombre del chat">
+      <button id="register" class="primary" type="button">Registrar</button>
+    </div>
+    <div id="handoffPicker" class="handoff" hidden>
+      <label>Conversación que querés continuar
+        <select id="handoffOrigin" aria-label="Conversación anterior"></select>
+      </label>
+      <label>Nombre de la investigación
+        <input id="handoffName" aria-label="Nombre de la investigación">
+      </label>
+      <div class="inline">
+        <button id="sameTabHandoff" type="button">Actualizar chat</button>
+        <button id="updateAndResume" class="primary" type="button">Actualizar y continuar</button>
+      </div>
+      <small>Actualizar no envía nada. Actualizar y continuar envía el primer mensaje con el saldo anterior: no lo envíes también a mano.</small>
+    </div>
+  </div>
+
+  <div class="heading panel-only">
+    <div><h2 id="conversationTitle">Conversaciones</h2><small>Supervisión local de tus chats</small></div>
+  </div>
+
+  <div id="metrics" class="metrics" role="group" aria-label="Resumen de la selección y filtros rápidos">
+    <button type="button" class="metric" data-quick="running"><strong id="metricRunning">—</strong><span>En curso</span></button>
+    <button type="button" class="metric" data-quick="attention"><strong id="metricAttention">—</strong><span>Atención</span></button>
+    <button type="button" class="metric" data-quick="finished"><strong id="metricFinished">—</strong><span>Finalizados</span></button>
+  </div>
+
+  <div class="toolbar">
+    <div class="search"><input type="search" id="search" aria-label="Buscar conversaciones" placeholder="Buscar conversaciones…"></div>
+    <select id="filter" aria-label="Filtrar por estado">
+      <option value="all">Todos</option>
+      <option value="attention">Necesitan atención</option>
+      <option value="running">En curso</option>
+      <option value="paused">Pausados</option>
+      <option value="finished">Finalizados</option>
+      <option value="idle">Sin sesión</option>
+    </select>
+    <button id="refresh" class="tool ico i-refresh" type="button" aria-label="Actualizar estado guardado" title="Actualizar estado guardado"></button>
+    <button id="reconnectAll" class="tool ico i-link" type="button" aria-label="Comprobar conexiones" title="Comprobar conexiones">Conexiones</button>
+  </div>
+  <div class="stamp" id="stamp" role="status">Cargando conversaciones…</div>
+
+  <div id="rows" aria-label="Conversaciones registradas"></div>
+  <div id="empty" class="empty" hidden>
+    <div class="empty-art" aria-hidden="true"></div>
+    <h3>No hay conversaciones para mostrar</h3>
+    <p>Abrí el chat original en ChatGPT y pulsá el icono de la extensión para registrarlo.</p>
+  </div>
+
+  <details id="catalogBox" class="card acc">
+    <summary>Pestañas de ChatGPT abiertas</summary>
+    <small>Detectá conversaciones a partir de las pestañas del navegador. No las registra, lee respuestas ni inicia sesiones automáticamente.</small>
+    <div class="inline">
+      <button id="catalogAccess" type="button">Conceder acceso a ChatGPT</button>
+      <button id="catalogRefresh" type="button" disabled>Actualizar lista</button>
+    </div>
+    <small id="catalogNotice" role="status"></small>
+    <div id="catalogRows"></div>
+  </details>
+</section>
+
+<!-- ═════════════ ACTIVIDAD ═════════════ -->
+<section id="activity" hidden>
+  <div class="heading">
+    <div><h2>Actividad</h2><small>Eventos del monitor, no contenido de las conversaciones.</small></div>
+    <button id="refreshActivity" class="tool ico i-refresh" type="button">Actualizar</button>
+  </div>
+  <div class="toolbar">
+    <select id="activityFilter" aria-label="Filtrar actividad"><option value="">Todas las conversaciones</option></select>
+    <button id="ackActivity" type="button">Marcar visibles como revisados</button>
+  </div>
+  <div id="activityAlerts"></div>
+
+  <details id="inboxSection" class="card acc">
+    <summary>Solicitudes de intervención</summary>
+    <small>Registro voluntario y privado en este navegador. Los avisos no se convierten en aprobaciones.</small>
+    <label class="field">Turno con intervención<select id="inboxTarget"></select></label>
+    <label class="field">Solicitud o decisión pendiente<textarea id="inboxSummary" rows="2"></textarea></label>
+    <label class="field">Respuesta propuesta<textarea id="inboxReply" rows="2"></textarea></label>
+    <div class="fields">
+      <label>Gravedad declarada
+        <select id="inboxSeverity"><option value="unknown">Sin clasificar</option><option value="normal">Normal</option><option value="critical">Crítica</option></select>
+      </label>
+      <label>Mostrar solicitudes
+        <select id="inboxVisibility"><option value="open">No archivadas</option><option value="archived">Archivadas</option><option value="all">Todas</option></select>
+      </label>
+    </div>
+    <button id="inboxSave" type="button">Registrar solicitud local</button>
+  </details>
+  <div id="inboxRows"></div>
+  <div id="activityRows"></div>
+</section>
+
+<!-- ═════════════ CONFIGURACIÓN ═════════════ -->
+<section id="settings" hidden>
+  <div class="heading"><div><h2>Configuración</h2><small id="storageUsage"></small></div></div>
+
+  <details id="generalSettings" class="card acc" open>
+    <summary>General y avisos</summary>
+    <label class="field">Tema
+      <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select>
+    </label>
+    <p class="setting"><strong>Volver al panel</strong><small id="shortcutHint">Ctrl+Shift+Y (configurable en chrome://extensions/shortcuts o edge://extensions/shortcuts).</small></p>
+    <hr>
+    <div class="setting-row">
+      <div><strong>Avisos de Windows</strong><small>Notifica intervenciones y detenciones.</small></div>
+      <button id="notifications" type="button">Comprobar permiso</button>
+    </div>
+    <hr>
+    <div class="setting-row">
+      <div><strong>Avisos sonoros</strong><small>Sonido local para avisos nuevos, incluso con el panel cerrado. Desactivado inicialmente.</small></div>
+      <div class="inline nowrap"><button id="audioToggle" type="button">Comprobar permiso</button><button id="audioTest" type="button" disabled>Probar</button></div>
+    </div>
+    <small id="audioHint" role="status"></small>
+    <hr>
+    <label class="field">Prioridad de avisos
+      <select id="notificationMode"><option value="all">Todas las intervenciones</option><option value="critical">Críticas y sin clasificar</option></select>
+    </label>
+    <small>Filtra avisos de Windows y sonido; los errores, bloqueos y estados inciertos se mantienen. La bandeja y el contador conservan todas las alertas. No aprueba ni envía respuestas.</small>
+  </details>
+
+  <details id="defaultsSection" class="card acc">
+    <summary>Valores iniciales para nuevos chats</summary>
+    <label class="field">Mensaje habitual<textarea id="defaultMessage" rows="2"></textarea></label>
+    <div class="fields">
+      <label>Demora (segundos)<input type="number" min="0" step="0.001" id="defaultDelay"></label>
+      <label>Continuaciones<input type="number" min="1" step="1" id="defaultLimit"></label>
+    </div>
+    <label class="field">WAITING (minutos, separados por comas)<input id="defaultWaitSequence" type="text" value="1, 5" placeholder="1, 5, 10"></label>
+    <small>Una espera por cada valor; al siguiente WAITING se solicita intervención. Vacío: intervención inmediata.</small>
+    <label class="field">Instrucciones de tags
+      <select id="defaultInstructionMode"><option value="full">Completas</option><option value="minimal">Mínimas</option><option value="off">Desactivadas (sólo envío manual)</option></select>
+    </label>
+    <small>Las mínimas conservan el marcador del turno; las desactivadas no agregan instrucciones al envío habitual y no permiten inicio automático.</small>
+    <label class="field">Frecuencia del mensaje periódico<input type="number" min="1" step="1" id="defaultEvery" placeholder="Desactivado"></label>
+    <label class="field">Mensaje periódico<textarea id="defaultPeriodic" rows="2"></textarea></label>
+    <div id="defaultExtras"></div>
+    <button id="addDefaultRule" type="button" class="quiet ico i-plus">Agregar mensaje periódico</button>
+    <small>No modifica conversaciones registradas ni sesiones activas.</small>
+    <button id="saveDefaults" class="primary" type="button">Guardar valores iniciales</button>
+  </details>
+
+  <details id="projectSettings" class="card acc">
+    <summary>Proyectos del monitor</summary>
+    <p>Archivar oculta la agrupación de la navegación principal, sin eliminar chats, historial ni detener sesiones.</p>
+    <label class="field">Proyecto<select id="manageProject"></select></label>
+    <label class="field">Nombre<input id="projectName"></label>
+    <div class="inline">
+      <button id="renameProject" type="button">Renombrar</button>
+      <button id="archiveProject" type="button">Archivar</button>
+      <button id="newProject" type="button" class="ico i-plus">Nuevo proyecto</button>
+    </div>
+    <h3 class="sub">Historial de proyectos</h3>
+    <div id="projectHistory"></div>
+  </details>
+
+  <details id="historySection" class="card acc">
+    <summary>Historial y almacenamiento</summary>
+    <p>Los registros protegidos no se eliminan. La exportación contiene metadatos privados.</p>
+    <div class="fields three">
+      <label>Conversación<select id="historyChat"><option value="">Todas</option></select></label>
+      <label>Proyecto<select id="historyProject"><option value="">Todos</option></select></label>
+      <label>Anteriores a<input type="date" id="historyBefore"></label>
+    </div>
+    <div class="inline">
+      <button id="historyPreview" type="button">Ver historial</button>
+      <button id="historyExport" type="button">Exportar JSON</button>
+    </div>
+    <div id="historyRows" class="history-list"></div>
+    <small id="historySummary"></small>
+    <div class="inline">
+      <button id="historyDelete" class="danger" type="button" disabled>Eliminar seleccionados</button>
+      <button id="historyFinish" type="button" hidden>Finalizar limpieza pendiente</button>
+    </div>
+    <hr>
+    <label class="check"><input type="checkbox" id="historyAuto"> Activar retención automática</label>
+    <label class="field">Conservar últimos informes por conversación<input type="number" min="1" step="1" id="historyKeep"></label>
+    <small>Se aplica tras una observación terminada o al reiniciar, no al guardar. Puede conservar más si hay registros protegidos.</small>
+    <button id="historySavePolicy" type="button">Guardar política</button>
+  </details>
+
+  <details id="upgradeSection" class="card acc">
+    <summary>Actualizar o migrar instalación</summary>
+    <p>Prepará una actualización en la misma carpeta para conservar los datos. Para otra instalación, exportá el archivo completo y desactivá el origen. El archivo es privado. La importación recupera los créditos y reconecta los chats en la misma operación. No reenvía mensajes ni restablece permisos automáticamente.</p>
+    <div class="inline">
+      <button id="upgradePrepare" type="button">Preparar actualización</button>
+      <button id="upgradeExport" type="button">Exportar y bloquear origen</button>
+    </div>
+    <label class="field">Archivo completo de migración<input id="upgradeFile" type="file" accept="application/json,.json"></label>
+    <div class="inline">
+      <button id="upgradeImport" type="button">Importar y recuperar instalación</button>
+      <button id="upgradeRelease" type="button" hidden>Recuperar datos y créditos</button>
+    </div>
+    <small id="upgradeSummary" role="status"></small>
+  </details>
+
+  <details id="backupSection" class="card acc">
+    <summary>Respaldo de configuración</summary>
+    <p>Exportá conversaciones, ajustes y proyectos. No incluye historial, permisos ni sesiones activas. La importación agrega únicamente destinos y proyectos nuevos, sin sobrescribir los existentes. Las configuraciones con instrucciones o reglas adicionales se exportan como formato 2; con secuencia WAITING personalizada, como formato 3. Las versiones antiguas no pueden importarlas. No incluye plantilla compartida, borradores ni créditos. Antes de volver a una versión anterior, pausá todas las sesiones y conservá este respaldo.</p>
+    <button id="configExport" type="button">Exportar configuración</button>
+    <label class="field">Archivo JSON<input id="configFile" type="file" accept="application/json,.json"></label>
+    <div class="inline">
+      <button id="configPreview" type="button">Previsualizar importación</button>
+      <button id="configImport" type="button" disabled>Importar nuevos elementos</button>
+    </div>
+    <small id="configSummary" role="status"></small>
+  </details>
+
+  <details id="technicalSection" class="card acc">
+    <summary>Diagnóstico técnico compartible</summary>
+    <small>Eventos locales del monitor, sin mensajes, respuestas, enlaces ni nombres reales. Conserva hasta 1000 eventos recientes; no se envía nada automáticamente.</small>
+    <label class="field">Período
+      <select id="technicalHours"><option value="1">Última hora</option><option value="24" selected>Últimas 24 horas</option><option value="168">Últimos 7 días</option><option value="0">Todos los disponibles</option></select>
+    </label>
+    <label class="check"><input id="technicalFailures" type="checkbox"> Solo errores y advertencias</label>
+    <div class="inline">
+      <button id="technicalPreview" type="button">Previsualizar diagnóstico</button>
+      <button id="technicalExport" type="button" disabled>Exportar diagnóstico JSON</button>
+    </div>
+    <small id="technicalSummary" role="status"></small>
+    <textarea id="technicalData" rows="5" readonly aria-label="Vista previa del diagnóstico"></textarea>
+  </details>
+</section>
+</main>
+
+<!-- ═════════════ DETALLE DE CONVERSACIÓN ═════════════ -->
+<aside id="detail" class="detail" hidden aria-label="Detalle de conversación">
+
+  <div class="detail-head">
+    <button id="closeDetail" class="quiet ico i-back" type="button" aria-label="Cerrar detalle"></button>
+    <div class="detail-title">
+      <h2 id="detailName"></h2>
+      <small id="detailProject"></small>
+    </div>
+    <div id="detailState" class="state"></div>
+  </div>
+  <small id="detailInfo" class="detail-info"></small>
+
+  <div class="detail-actions">
+    <button id="detailOpen" class="ico i-open" type="button">Abrir chat</button>
+    <button id="detailReconnect" class="ico i-link" type="button">Reconectar</button>
+    <button id="remove" class="danger ico i-trash" type="button">Quitar</button>
+  </div>
+  <button id="detailNew" type="button" hidden>Abrir en una pestaña nueva…</button>
+  <div id="detailNotice" role="status" class="notice"></div>
+
+  <div id="reviewBox" hidden class="review">
+    <strong>Entrega sin confirmar</strong>
+    <p>Revisá el chat original y confirmá que no hay un envío en curso. La conciliación detiene la observación local, no la generación de ChatGPT.</p>
+    <button id="reconcile" type="button">Confirmar revisión</button>
+  </div>
+
+  <!-- Sesión: lo que se hace con más frecuencia, arriba -->
+  <section id="sessionCard" class="card session">
+    <h3>Sesión</h3>
+    <div class="session-buttons">
+      <button id="start" class="primary" type="button">Iniciar sesión</button>
+      <button id="pause" type="button" hidden>Pausar sesión</button>
+    </div>
+    <small id="startReason" role="status" aria-live="polite"></small>
+    <button id="sendOnce" class="quiet block" type="button">Enviar una vez con seguimiento</button>
+    <small>El seguimiento agrega el protocolo automáticamente. WAITING utiliza la secuencia configurada; al agotarla solicita intervención. Los ajustes guardados no cambian una sesión activa.</small>
+
+    <div id="balanceBox" class="credit" hidden>
+      <p id="balanceText"></p>
+      <div class="inline">
+        <button id="useBalance" type="button">Continuar con saldo transferido</button>
+        <button id="recoverBalance" type="button" hidden>Recuperar saldo no utilizado</button>
+      </div>
+      <small>Usa el mensaje habitual como siguiente continuación, no repite el arranque del sucesor.</small>
+    </div>
+
+    <div id="resumeCreditBox" class="credit" hidden>
+      <p id="resumeCreditText"></p>
+      <div class="inline">
+        <button id="resumeCredit" type="button">Continuar sesión anterior</button>
+        <button id="recoverResumeCredit" type="button" hidden>Recuperar arranque sin envío</button>
+      </div>
+      <div id="parkedCredits" hidden>
+        <label>Otros créditos de esta investigación<select id="parkedCredit"></select></label>
+        <button id="selectResumeCredit" type="button">Seleccionar crédito</button>
+      </div>
+    </div>
+
+    <details id="decisionBox" class="acc flat">
+      <summary>Responder intervención</summary>
+      <label class="field">Respuesta manual a la solicitud actual<textarea id="decisionReply" placeholder="Apruebo… / Rechazo… / Consulta…"></textarea></label>
+      <div class="inline">
+        <button id="decisionSend" type="button">Revisar y enviar respuesta</button>
+        <button id="decisionResume" class="primary" type="button">Responder y reanudar</button>
+      </div>
+      <small>Revisá la solicitud antes de confirmar. Responder y reanudar envía tu respuesta como siguiente turno y continúa sólo ante un cierre válido. Conserva el presupuesto restante cuando corresponde. No modifica el mensaje habitual ni aprueba controles nativos.</small>
+    </details>
+  </section>
+
+  <!-- Ajustes de la conversación -->
+  <div class="detail-form">
+    <h3 class="form-title">Continuación</h3>
+    <label class="field">Mensaje habitual<textarea id="message" rows="3" placeholder="Continuá"></textarea></label>
+    <div class="fields">
+      <label>Demora (segundos)<input id="delay" type="number" min="0" step="0.001"></label>
+      <label>Continuaciones<input id="limit" type="number" min="1" step="1"></label>
+    </div>
+    <label class="field">WAITING (minutos, separados por comas)<input id="waitSequence" type="text" value="1, 5" placeholder="1, 5, 10"></label>
+    <small>Ejemplo: 1, 5, 10; el cuarto WAITING solicita intervención. Vacío: intervención inmediata.</small>
+    <small id="budget"></small>
+    <div class="fields">
+      <label>Presupuesto de sesión
+        <select id="budgetMode"><option value="auto">Usar saldo transferido si existe</option><option value="new">Nuevo presupuesto independiente</option></select>
+      </label>
+      <label>Instrucciones de tags
+        <select id="instructionMode"><option value="full">Completas</option><option value="minimal">Mínimas</option><option value="off">Desactivadas (sólo envío manual)</option></select>
+      </label>
+    </div>
+    <small>Las mínimas conservan el marcador del turno; las desactivadas no agregan instrucciones al envío habitual y no permiten inicio automático.</small>
+
+    <details id="periodicBox" class="acc flat">
+      <summary>Mensajes periódicos (opcional)</summary>
+      <label class="field">Cada cuántas continuaciones<input id="periodEvery" type="number" min="1" step="1" placeholder="Desactivado"></label>
+      <label class="field">Mensaje alternativo<textarea id="periodMessage" rows="3" placeholder="Hacé una auditoría y evaluá si seguimos alineados con el objetivo del proyecto."></textarea></label>
+      <div id="periodExtras"></div>
+      <button id="addPeriodRule" type="button" class="quiet ico i-plus">Agregar mensaje periódico</button>
+      <small>Si coinciden, se combinan en una única continuación. Reemplaza un envío habitual, sin sumar turnos. Vaciar la frecuencia desactiva. WAITING conserva la reconsulta habitual; el mensaje periódico se pospone al próximo CONTINUAR. Los cambios se aplican a la próxima sesión.</small>
+    </details>
+
+    <details id="seedBox" class="acc flat">
+      <summary>Respuesta inicial (opcional)</summary>
+      <label class="field">Enviar una sola vez antes del mensaje habitual<textarea id="seed" rows="3" placeholder="Apruebo la propuesta. Continuá…"></textarea></label>
+    </details>
+
+    <div class="save-bar">
+      <button id="save" class="primary" type="button">Guardar ajustes</button>
+      <button id="restoreSaved" class="quiet" type="button">Restaurar</button>
+    </div>
+
+    <details id="templateBox" class="acc flat">
+      <summary>Plantilla compartida</summary>
+      <small>Para copiar ajustes entre chats, guardá la plantilla compartida en el origen, abrí los ajustes del destino, cargá la plantilla y guardá los ajustes. Restaurar este chat no copia la plantilla.</small>
+      <div class="inline">
+        <button id="saveAsDefault" class="quiet" type="button">Guardar como plantilla</button>
+        <button id="loadDefault" class="quiet" type="button">Cargar plantilla</button>
+      </div>
+    </details>
+    <div id="detailActionNotice" class="notice" role="status"></div>
+
+    <details id="observationSection" class="acc flat">
+      <summary>Observación independiente</summary>
+      <small id="observationState" role="status"></small>
+      <small>Observación explícita local, sin sesión automática ni envío. No garantiza supervisión persistente de todas las respuestas manuales. Detener la observación local no detiene la generación de ChatGPT.</small>
+      <div class="inline">
+        <button id="diagStatus" type="button">Comprobar</button>
+        <button id="diagObserve" type="button">Observar sin enviar</button>
+        <button id="diagStop" type="button">Detener</button>
+      </div>
+    </details>
+  </div>
+
+  <details id="diagnostics" class="acc flat">
+    <summary>Diagnóstico local</summary>
+    <small>Informe guardado del monitor, no una lectura nueva de la respuesta del chat.</small>
+    <label class="field">Estado esperado (compatibilidad)
+      <select id="diagExpected"><option>READY</option><option>WAITING</option><option>AUDIT_REQUIRED</option><option>BLOCKED</option><option>ERROR</option><option>COMPLETED</option></select>
+    </label>
+    <label class="field">Perfil de compatibilidad JSON<textarea id="diagCfg" rows="4"></textarea></label>
+    <button id="diagLatest" type="button">Último informe guardado</button>
+    <label class="field">Informe técnico<textarea id="diagReport" rows="6" readonly></textarea></label>
+    <button id="diagCopy" type="button">Copiar informe</button>
+    <small>Las acciones técnicas no se ejecutan al abrir el diagnóstico. El envío exacto es una función heredada de uso explícito.</small>
+    <button id="diagExact" type="button">Enviar mensaje habitual exacto, sin agregar protocolo</button>
+    <button id="diagPreview" type="button">Previsualizar protocolo de la próxima sesión</button>
+    <label class="field">Desafío / vista previa<textarea id="diagPreviewText" rows="4" readonly></textarea></label>
+  </details>
+
+  <details id="manage" class="acc flat">
+    <summary>Administrar conversación</summary>
+    <label class="field">Nombre<input id="renameName"></label>
+    <button id="rename" type="button">Renombrar</button>
+    <label class="field">Proyecto<select id="attachProject"></select></label>
+    <div class="inline">
+      <button id="attach" type="button">Mover o vincular</button>
+      <button id="detach" type="button">Desvincular</button>
+    </div>
+    <label class="field">Conversación sucesora<select id="successor"></select></label>
+    <div class="inline">
+      <button id="replace" type="button">Reemplazar conservando ajustes</button>
+      <button id="handoffAlias" type="button">Relevar conservando el nombre</button>
+      <button id="handoffBalance" type="button">Relevar transfiriendo saldo</button>
+    </div>
+    <small>El relevo asistido requiere un sucesor registrado en el mismo proyecto. No inicia una sesión ni transfiere autorizaciones.</small>
+  </details>
+</aside>
+</div>
+
+<footer id="globalNotice" role="status" aria-live="polite"></footer>
+
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <form method="dialog">
+    <h3 id="confirmTitle">Confirmar acción</h3>
+    <p id="confirmText"></p>
+    <label id="inlineReplyBox" class="field" hidden>Respuesta<textarea id="inlineReply" placeholder="Escribí tu respuesta"></textarea></label>
+    <div class="inline end">
+      <button value="cancel" autofocus>Cancelar</button>
+      <button value="ok" class="primary">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="profiles.js"></script>
+<script src="monitor.js"></script>
+</body>
+</html>

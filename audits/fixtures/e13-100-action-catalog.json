@@ -7,7 +7,7 @@
       {
         "key": "floatOpen",
         "kind": "button",
-        "label": "Mini monitor ↗",
+        "label": "Mini monitor",
         "section": "header",
         "id": "floatOpen",
         "page": null,
@@ -17,7 +17,7 @@
       {
         "key": "pauseAll",
         "kind": "button",
-        "label": "Ⅱ Pausar todos",
+        "label": "Pausar todos",
         "section": "header",
         "id": "pauseAll",
         "page": null,
@@ -47,7 +47,7 @@
       {
         "key": "openPanel",
         "kind": "button",
-        "label": "Panel ↗",
+        "label": "Panel completo",
         "section": "header",
         "id": "openPanel",
         "page": null,
@@ -55,21 +55,21 @@
         "handler": true
       },
       {
-        "key": "sideRegister",
+        "key": "expandSide",
         "kind": "button",
-        "label": "＋ Registrar pestaña activa",
+        "label": "Panel completo",
         "section": "header",
-        "id": "sideRegister",
+        "id": "expandSide",
         "page": null,
         "value": null,
         "handler": true
       },
       {
-        "key": "expandSide",
+        "key": "sideRegister",
         "kind": "button",
-        "label": "Panel completo ↗",
+        "label": "Registrar pestaña activa",
         "section": "header",
-        "id": "expandSide",
+        "id": "sideRegister",
         "page": null,
         "value": null,
         "handler": true
@@ -107,7 +107,7 @@
       {
         "key": "createProject",
         "kind": "button",
-        "label": "＋ Nuevo proyecto",
+        "label": "Nuevo proyecto",
         "section": "navigation",
         "id": "createProject",
         "page": null,
@@ -155,9 +155,49 @@
         "handler": true
       },
       {
+        "key": "quick:running",
+        "kind": "button",
+        "label": "— En curso",
+        "section": "conversations",
+        "id": null,
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "quick:attention",
+        "kind": "button",
+        "label": "— Atención",
+        "section": "conversations",
+        "id": null,
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "quick:finished",
+        "kind": "button",
+        "label": "— Finalizados",
+        "section": "conversations",
+        "id": null,
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "refresh",
+        "kind": "button",
+        "label": "",
+        "section": "conversations",
+        "id": "refresh",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "reconnectAll",
         "kind": "button",
-        "label": "Comprobar conexiones",
+        "label": "Conexiones",
         "section": "conversations",
         "id": "reconnectAll",
         "page": null,
@@ -180,16 +220,6 @@
         "label": "Actualizar lista",
         "section": "conversations",
         "id": "catalogRefresh",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "refresh",
-        "kind": "button",
-        "label": "↻",
-        "section": "conversations",
-        "id": "refresh",
         "page": null,
         "value": null,
         "handler": true
@@ -247,9 +277,29 @@
       {
         "key": "audioTest",
         "kind": "button",
-        "label": "Probar sonido",
+        "label": "Probar",
         "section": "settings",
         "id": "audioTest",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "addDefaultRule",
+        "kind": "button",
+        "label": "Agregar mensaje periódico",
+        "section": "settings",
+        "id": "addDefaultRule",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "saveDefaults",
+        "kind": "button",
+        "label": "Guardar valores iniciales",
+        "section": "settings",
+        "id": "saveDefaults",
         "page": null,
         "value": null,
         "handler": true
@@ -280,46 +330,6 @@
         "label": "Nuevo proyecto",
         "section": "settings",
         "id": "newProject",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "addDefaultRule",
-        "kind": "button",
-        "label": "＋ Agregar mensaje periódico",
-        "section": "settings",
-        "id": "addDefaultRule",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "saveDefaults",
-        "kind": "button",
-        "label": "Guardar valores iniciales",
-        "section": "settings",
-        "id": "saveDefaults",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "technicalPreview",
-        "kind": "button",
-        "label": "Previsualizar diagnóstico",
-        "section": "settings",
-        "id": "technicalPreview",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "technicalExport",
-        "kind": "button",
-        "label": "Exportar diagnóstico JSON",
-        "section": "settings",
-        "id": "technicalExport",
         "page": null,
         "value": null,
         "handler": true
@@ -445,9 +455,29 @@
         "handler": true
       },
       {
+        "key": "technicalPreview",
+        "kind": "button",
+        "label": "Previsualizar diagnóstico",
+        "section": "settings",
+        "id": "technicalPreview",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "technicalExport",
+        "kind": "button",
+        "label": "Exportar diagnóstico JSON",
+        "section": "settings",
+        "id": "technicalExport",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "closeDetail",
         "kind": "button",
-        "label": "×",
+        "label": "",
         "section": "detail",
         "id": "closeDetail",
         "page": null,
@@ -457,7 +487,7 @@
       {
         "key": "detailOpen",
         "kind": "button",
-        "label": "Abrir chat ↗",
+        "label": "Abrir chat",
         "section": "detail",
         "id": "detailOpen",
         "page": null,
@@ -505,46 +535,6 @@
         "handler": true
       },
       {
-        "key": "diagStatus",
-        "kind": "button",
-        "label": "Comprobar observación",
-        "section": "detail",
-        "id": "diagStatus",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "diagObserve",
-        "kind": "button",
-        "label": "Observar sin enviar",
-        "section": "detail",
-        "id": "diagObserve",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "diagStop",
-        "kind": "button",
-        "label": "Detener observación",
-        "section": "detail",
-        "id": "diagStop",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
-        "key": "addPeriodRule",
-        "kind": "button",
-        "label": "＋ Agregar mensaje periódico",
-        "section": "detail",
-        "id": "addPeriodRule",
-        "page": null,
-        "value": null,
-        "handler": true
-      },
-      {
         "key": "start",
         "kind": "button",
         "label": "Iniciar sesión",
@@ -557,7 +547,7 @@
       {
         "key": "pause",
         "kind": "button",
-        "label": "Ⅱ Pausar",
+        "label": "Pausar sesión",
         "section": "detail",
         "id": "pause",
         "page": null,
@@ -645,11 +635,11 @@
         "handler": true
       },
       {
-        "key": "restoreSaved",
+        "key": "addPeriodRule",
         "kind": "button",
-        "label": "Restaurar ajustes de este chat",
+        "label": "Agregar mensaje periódico",
         "section": "detail",
-        "id": "restoreSaved",
+        "id": "addPeriodRule",
         "page": null,
         "value": null,
         "handler": true
@@ -665,9 +655,19 @@
         "handler": true
       },
       {
+        "key": "restoreSaved",
+        "kind": "button",
+        "label": "Restaurar",
+        "section": "detail",
+        "id": "restoreSaved",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "saveAsDefault",
         "kind": "button",
-        "label": "Guardar como plantilla compartida",
+        "label": "Guardar como plantilla",
         "section": "detail",
         "id": "saveAsDefault",
         "page": null,
@@ -677,9 +677,39 @@
       {
         "key": "loadDefault",
         "kind": "button",
-        "label": "Cargar plantilla compartida",
+        "label": "Cargar plantilla",
         "section": "detail",
         "id": "loadDefault",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagStatus",
+        "kind": "button",
+        "label": "Comprobar",
+        "section": "detail",
+        "id": "diagStatus",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagObserve",
+        "kind": "button",
+        "label": "Observar sin enviar",
+        "section": "detail",
+        "id": "diagObserve",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "diagStop",
+        "kind": "button",
+        "label": "Detener",
+        "section": "detail",
+        "id": "diagStop",
         "page": null,
         "value": null,
         "handler": true
@@ -737,7 +767,7 @@
       {
         "key": "attach",
         "kind": "button",
-        "label": "Mover o vincular proyecto",
+        "label": "Mover o vincular",
         "section": "detail",
         "id": "attach",
         "page": null,
@@ -747,7 +777,7 @@
       {
         "key": "detach",
         "kind": "button",
-        "label": "Desvincular del proyecto",
+        "label": "Desvincular",
         "section": "detail",
         "id": "detach",
         "page": null,
@@ -909,22 +939,6 @@
         "label": "notificationMode"
       },
       {
-        "key": "manageProject",
-        "kind": "select",
-        "section": "settings",
-        "readonly": false,
-        "type": null,
-        "label": "manageProject"
-      },
-      {
-        "key": "projectName",
-        "kind": "input",
-        "section": "settings",
-        "readonly": false,
-        "type": null,
-        "label": "projectName"
-      },
-      {
         "key": "defaultMessage",
         "kind": "textarea",
         "section": "settings",
@@ -981,28 +995,20 @@
         "label": "defaultPeriodic"
       },
       {
-        "key": "technicalHours",
+        "key": "manageProject",
         "kind": "select",
         "section": "settings",
         "readonly": false,
         "type": null,
-        "label": "technicalHours"
+        "label": "manageProject"
       },
       {
-        "key": "technicalFailures",
+        "key": "projectName",
         "kind": "input",
         "section": "settings",
         "readonly": false,
-        "type": "checkbox",
-        "label": "technicalFailures"
-      },
-      {
-        "key": "technicalData",
-        "kind": "textarea",
-        "section": "settings",
-        "readonly": true,
         "type": null,
-        "label": "Vista previa del diagnóstico"
+        "label": "projectName"
       },
       {
         "key": "historyChat",
@@ -1059,6 +1065,46 @@
         "readonly": false,
         "type": "file",
         "label": "configFile"
+      },
+      {
+        "key": "technicalHours",
+        "kind": "select",
+        "section": "settings",
+        "readonly": false,
+        "type": null,
+        "label": "technicalHours"
+      },
+      {
+        "key": "technicalFailures",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "checkbox",
+        "label": "technicalFailures"
+      },
+      {
+        "key": "technicalData",
+        "kind": "textarea",
+        "section": "settings",
+        "readonly": true,
+        "type": null,
+        "label": "Vista previa del diagnóstico"
+      },
+      {
+        "key": "parkedCredit",
+        "kind": "select",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "parkedCredit"
+      },
+      {
+        "key": "decisionReply",
+        "kind": "textarea",
+        "section": "detail",
+        "readonly": false,
+        "type": null,
+        "label": "Apruebo… / Rechazo… / Consulta…"
       },
       {
         "key": "message",
@@ -1133,22 +1179,6 @@
         "label": "Apruebo la propuesta. Continuá…"
       },
       {
-        "key": "parkedCredit",
-        "kind": "select",
-        "section": "detail",
-        "readonly": false,
-        "type": null,
-        "label": "parkedCredit"
-      },
-      {
-        "key": "decisionReply",
-        "kind": "textarea",
-        "section": "detail",
-        "readonly": false,
-        "type": null,
-        "label": "Apruebo… / Rechazo… / Consulta…"
-      },
-      {
         "key": "diagExpected",
         "kind": "select",
         "section": "detail",
@@ -1219,6 +1249,60 @@
         "label": "Pestañas de ChatGPT abiertas"
       },
       {
+        "key": "details:inboxSection",
+        "kind": "details",
+        "section": "activity",
+        "label": "Solicitudes de intervención"
+      },
+      {
+        "key": "details:generalSettings",
+        "kind": "details",
+        "section": "settings",
+        "label": "General y avisos"
+      },
+      {
+        "key": "details:defaultsSection",
+        "kind": "details",
+        "section": "settings",
+        "label": "Valores iniciales para nuevos chats"
+      },
+      {
+        "key": "details:projectSettings",
+        "kind": "details",
+        "section": "settings",
+        "label": "Proyectos del monitor"
+      },
+      {
+        "key": "details:historySection",
+        "kind": "details",
+        "section": "settings",
+        "label": "Historial y almacenamiento"
+      },
+      {
+        "key": "details:upgradeSection",
+        "kind": "details",
+        "section": "settings",
+        "label": "Actualizar o migrar instalación"
+      },
+      {
+        "key": "details:backupSection",
+        "kind": "details",
+        "section": "settings",
+        "label": "Respaldo de configuración"
+      },
+      {
+        "key": "details:technicalSection",
+        "kind": "details",
+        "section": "settings",
+        "label": "Diagnóstico técnico compartible"
+      },
+      {
+        "key": "details:decisionBox",
+        "kind": "details",
+        "section": "detail",
+        "label": "Responder intervención"
+      },
+      {
         "key": "details:periodicBox",
         "kind": "details",
         "section": "detail",
@@ -1231,10 +1315,16 @@
         "label": "Respuesta inicial (opcional)"
       },
       {
-        "key": "details:decisionBox",
+        "key": "details:templateBox",
         "kind": "details",
         "section": "detail",
-        "label": "Responder intervención"
+        "label": "Plantilla compartida"
+      },
+      {
+        "key": "details:observationSection",
+        "kind": "details",
+        "section": "detail",
+        "label": "Observación independiente"
       },
       {
         "key": "details:diagnostics",
@@ -1626,5 +1716,5 @@
     }
   ],
   "expectedMissing": [],
-  "coverageNote": "Static inventory and mutation guard, not exhaustive behavioral coverage. CI 48978380431: 686 core, 700 state/action projection, 352 UI assertions across five layouts, 288 native synthetic integration; baseline popup assertions excluded from candidate. See audits/A-E13-100-action-coverage.md for traced families and gaps."
+  "coverageNote": "Static inventory and mutation guard, not exhaustive behavioral coverage. CI 48978380431: 686 core, 700 state/action projection, 352 UI assertions across five layouts, 288 native synthetic integration; baseline popup assertions excluded from candidate. See audits/A-E13-100-action-coverage.md for traced families and gaps. RC10: retained all 137 prior static keys; added 3 quick filters and 10 accordion controls. Exact candidate CI pending."
 }

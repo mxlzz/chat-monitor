@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC9.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC10.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -379,7 +379,8 @@
     "candidates/Chat-Monitor-1.0.0-rc4.zip",
     "audits/fixtures/e13-100-action-catalog.json",
     "audits/fixtures/check-e13-100-action-catalog.cjs",
-    "audits/fixtures/check-e13-100-parity.cjs"
+    "audits/fixtures/check-e13-100-parity.cjs",
+    "audits/A-E13-100-rc10-integration.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -404,7 +405,9 @@
     "audits/A-E13-100-rc4-package.md",
     "audits/A-E13-100-rc4-start-incident.md",
     "audits/A-E13-100-action-coverage.md",
-    "audits/A-E13-100-post-consolidation-parity.md"
+    "audits/A-E13-100-post-consolidation-parity.md",
+    "audits/A-E13-100-rc10-claude-review.md",
+    "audits/A-E13-100-rc10-integration.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -435,13 +438,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC9.ACCEPTANCE",
-    "description": "Aceptación aislada por titular de carga, UI, respaldo/migración de datos sintéticos y control conjunto, sin uso real fuera de autorización aplicable.",
-    "expected_evidence": "audits/A-E13-100-rc9-package.md",
-    "acceptance": "RC9 carga, controles de migración y WAITING visibles y sin pérdida de datos; reportar hallazgos y mantener RC8."
+    "task": "H0.12.E13.100.RC10.CI",
+    "description": "Verificar CI exacta de integración RC10; corregir regresiones reproducidas en catálogo, UI y demás suites sin añadir funciones.",
+    "expected_evidence": "audits/A-E13-100-rc10-integration.md",
+    "acceptance": "CI completa sobre revisión exacta positiva, paridad de acciones y pruebas de WAITING y filtros. No promover paquete hasta validar."
   },
   "last_confirmed_base": "b519c60747d492f1bcb083bceeaaaaa393885f31",
-  "last_change": "RC9 empaquetada y verificada; aceptación física pendiente.",
+  "last_change": "RC10 integrada en fuente candidata; pruebas locales aisladas positivas; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -499,10 +502,10 @@
       "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "UI_REDESIGN": {
-      "status": "waiting",
-      "next": "H0.12.E13.F10.0130.ACCEPTANCE",
-      "evidence": "evidence/H0.12-e13-f10-antigravity-ui.md",
-      "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
+      "status": "ready",
+      "scope": "RC10 integrada; CI exacta y aceptación física pendientes.",
+      "next": "H0.12.E13.100.RC10.CI",
+      "evidence": "audits/A-E13-100-rc10-integration.md"
     },
     "COMPACT_PROTOCOL": {
       "status": "waiting",
@@ -539,10 +542,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
-      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc9-package.md"
+      "status": "ready",
+      "scope": "RC10 integrada; CI exacta y aceptación física pendientes.",
+      "next": "H0.12.E13.100.RC10.CI",
+      "evidence": "audits/A-E13-100-rc10-integration.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -550,10 +553,10 @@
       "evidence": "audits/A-E13-100-rc3-candidate.md"
     },
     "ACTION_COVERAGE": {
-      "status": "waiting",
-      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
-      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc9-package.md"
+      "status": "ready",
+      "scope": "RC10 integrada; CI exacta y aceptación física pendientes.",
+      "next": "H0.12.E13.100.RC10.CI",
+      "evidence": "audits/A-E13-100-rc10-integration.md"
     },
     "HANDOFF_CONTINUITY": {
       "status": "waiting",
