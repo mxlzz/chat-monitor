@@ -1145,3 +1145,7 @@ Fecha 2026-12-13. Titular autorizó incorporar diseño y corregir hallazgos, no 
 - Los siete archivos se trasladaron mediante archivo de texto de transferencia en Library, sin datos privados, a blobs Git; hashes contrastados. No sustituir paquetes históricos. CI completa pendiente; no empaquetar todavía ni declarar release estable.
 Criterio siguiente: confirmar ejecución exacta CI, reparar sólo regresiones reproducidas y volver a comprobar. RC9 sigue siendo último paquete canónico validado sintéticamente.
 
+
+
+## RC10 — resultado de primera CI y nueva solicitud (2026-12-13)
+CI 49177862033/job 151283459045 sobre 3671e220c4bc4596d2bbcfaeb9e45497f40f7b25: completed/failure; 524 integración nativa sintética, 700 proyección de acciones, 11 diferenciales y suites anteriores visibles positivas. Falla test-monitor.cjs en popup: «definite popup width». No se ejecutan restantes modos en ese runner tras fallo. Corregir causa de layout/contrato de ancho antes de promover RC10. Se registra solicitud del titular de conmutador de respuesta automática a intervenciones en F9, diferida hasta cerrar estabilización; no modificar runtime ahora. Ver audits/A-E13-0121-approval-and-recovery-proposal.md.

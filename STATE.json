@@ -444,7 +444,7 @@
     "acceptance": "CI completa sobre revisión exacta positiva, paridad de acciones y pruebas de WAITING y filtros. No promover paquete hasta validar."
   },
   "last_confirmed_base": "b519c60747d492f1bcb083bceeaaaaa393885f31",
-  "last_change": "RC10 integrada en fuente candidata; pruebas locales aisladas positivas; CI pendiente.",
+  "last_change": "Solicitud F9 de control de respuesta automática registrada; CI RC10 falló en comprobación de ancho popup; próxima tarea RC10.CI sin cambios.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -579,6 +579,12 @@
       "status": "completed",
       "scope": "WAITING personalizado validado en CI, incluido reloj virtual y transferencia de saldo; aceptación física pendiente.",
       "evidence": "audits/A-E13-100-rc9-package.md"
+    },
+    "INTERVENTION_AUTO_REPLY": {
+      "status": "deferred",
+      "scope": "Solicitud explícita de titular: conmutador opt-in de respuesta automática a intervenciones, pendiente de verificación de mecanismo autorizado F9 y de cierre RC10. No autoriza aprobación indiscriminada.",
+      "next": "H0.12.E13.F9.AUTO_REPLY.REVIEW",
+      "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
     }
   }
 }
