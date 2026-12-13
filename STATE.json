@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
+  "task": "H0.12.E13.100.RC7.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -288,7 +288,8 @@
     "H0.12.E13.100.PARITY.RECOVERY",
     "H0.12.E13.100.RC5.PACKAGE",
     "H0.12.E13.100.RC6.WAITING.CI",
-    "H0.12.E13.100.RC6.PACKAGE"
+    "H0.12.E13.100.RC6.PACKAGE",
+    "H0.12.E13.100.LOW_FRICTION.FINAL.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -431,13 +432,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
-    "description": "Verificar CI exacta de revisión RC7 versionada; si es positiva construir y verificar ZIP de distribución, conservar RC6 y registrar aceptación aislada pendiente.",
-    "expected_evidence": "audits/A-E13-100-low-friction.md",
-    "acceptance": "CI integral positiva, créditos independientes preservados, último envío recuperable una vez, cierre de código y candidato distribuible sin permisos nuevos."
+    "task": "H0.12.E13.100.RC7.ACCEPTANCE",
+    "description": "Aceptación aislada de RC7 en Windows/Edge por titular; comprobar carga, paneles, configuración y diagnóstico con datos sintéticos. No ejecutar integración real sin autorización aplicable. Reabrir auditoría si se informa fallo.",
+    "expected_evidence": "audits/A-E13-100-rc7-package.md",
+    "acceptance": "Paquete verificable, aceptación física comunicada y registrada; no declarar release estable ni causa física probada."
   },
-  "last_confirmed_base": "065524ed6c829a5169dd96075c56fd98fae8dca0",
-  "last_change": "RC7 1.0.0.7 versionada; sólo manifiesto y LEEME respecto de revisión de último crédito. CI exacta de distribución pendiente; no ZIP.",
+  "last_confirmed_base": "3dbe91fc855415e3235e981c5ba4ff96d234592f",
+  "last_change": "RC7 empaquetada; CI 49128970064 success, ZIP 21 archivos verificados. Aceptación física pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -535,10 +536,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "CI previa integral positiva; última revisión de créditos en CI. Candidata RC7 pendiente.",
-      "next": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
-      "evidence": "audits/A-E13-100-low-friction.md"
+      "status": "waiting",
+      "scope": "RC7 empaquetada y verificada; aceptación aislada del titular pendiente.",
+      "next": "H0.12.E13.100.RC7.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc7-package.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -547,15 +548,15 @@
     },
     "ACTION_COVERAGE": {
       "status": "waiting",
-      "scope": "CI RC6 48999962661 success; aceptación instalada pendiente.",
-      "next": "H0.12.E13.100.RC6.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-action-coverage.md"
+      "scope": "RC7 empaquetada y verificada; aceptación aislada del titular pendiente.",
+      "next": "H0.12.E13.100.RC7.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc7-package.md"
     },
     "HANDOFF_CONTINUITY": {
-      "status": "ready",
-      "next": "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
-      "scope": "CI previa integral positiva; última revisión de créditos en CI. Candidata RC7 pendiente.",
-      "evidence": "audits/A-E13-100-logical-session.md"
+      "status": "waiting",
+      "next": "H0.12.E13.100.RC7.ACCEPTANCE",
+      "scope": "RC7 empaquetada y verificada; aceptación aislada del titular pendiente.",
+      "evidence": "audits/A-E13-100-rc7-package.md"
     }
   }
 }
