@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC9.BATCH.CI",
+  "task": "H0.12.E13.100.RC9.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC9.BATCH.CI",
-    "description": "Validar CI exacta de reanudación conjunta explícita; cerrar RC9 con migración y WAITING configurable, sin prometer observación automática perdida.",
-    "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
-    "acceptance": "Confirmación conjunta con recibos exactos, exclusiones, cancelación y paridad; CI positiva; empaquetado con limitaciones declaradas."
+    "task": "H0.12.E13.100.RC9.ACCEPTANCE",
+    "description": "Aceptación aislada por titular de carga, UI, respaldo/migración de datos sintéticos y control conjunto, sin uso real fuera de autorización aplicable.",
+    "expected_evidence": "audits/A-E13-100-rc9-package.md",
+    "acceptance": "RC9 carga, controles de migración y WAITING visibles y sin pérdida de datos; reportar hallazgos y mantener RC8."
   },
-  "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "Pruebas de concurrencia del lote añadidas; CI pendiente.",
+  "last_confirmed_base": "b519c60747d492f1bcb083bceeaaaaa393885f31",
+  "last_change": "RC9 empaquetada y verificada; aceptación física pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -540,9 +540,9 @@
     },
     "CONSOLIDATION": {
       "status": "waiting",
-      "scope": "RC8 empaquetada; aceptación aislada del titular pendiente.",
-      "next": "H0.12.E13.100.RC8.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc8-package.md"
+      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
+      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc9-package.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -551,15 +551,15 @@
     },
     "ACTION_COVERAGE": {
       "status": "waiting",
-      "scope": "RC8 empaquetada; aceptación aislada del titular pendiente.",
-      "next": "H0.12.E13.100.RC8.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc8-package.md"
+      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
+      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc9-package.md"
     },
     "HANDOFF_CONTINUITY": {
       "status": "waiting",
-      "next": "H0.12.E13.100.RC8.ACCEPTANCE",
-      "scope": "RC8 empaquetada; aceptación aislada del titular pendiente.",
-      "evidence": "audits/A-E13-100-rc8-package.md"
+      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
+      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc9-package.md"
     },
     "CONFIGURABLE_TAGS": {
       "status": "deferred",
@@ -567,15 +567,15 @@
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "UPGRADE_CONTINUITY": {
-      "status": "ready",
-      "scope": "Transferencia local y restauración parcial implementadas; recuperación automática de turno y aceptación nativa pendientes.",
-      "next": "H0.12.E13.100.RC9.BATCH.CI",
-      "evidence": "audits/A-E13-100-upgrade-continuity.md"
+      "status": "waiting",
+      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
+      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
+      "evidence": "audits/A-E13-100-rc9-package.md"
     },
     "WAIT_CONFIG": {
       "status": "completed",
-      "scope": "Secuencia personalizada validada 865 core/518 native/435 UI; aceptación física pendiente",
-      "evidence": "audits/A-E13-100-upgrade-continuity.md"
+      "scope": "WAITING personalizado validado en CI, incluido reloj virtual y transferencia de saldo; aceptación física pendiente.",
+      "evidence": "audits/A-E13-100-rc9-package.md"
     }
   }
 }
