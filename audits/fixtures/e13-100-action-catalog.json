@@ -25,6 +25,16 @@
         "handler": true
       },
       {
+        "key": "resumeAll",
+        "kind": "button",
+        "label": "Reanudar todas",
+        "section": "header",
+        "id": "resumeAll",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "openSide",
         "kind": "button",
         "label": "Panel lateral",

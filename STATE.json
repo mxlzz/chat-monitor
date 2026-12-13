@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.UPGRADE.NATIVE.STOP.CI",
+  "task": "H0.12.E13.100.RC9.BATCH.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.UPGRADE.NATIVE.STOP.CI",
-    "description": "Verificar CI exacta del STOP intencional en migración nativa; cerrar auditoría y separar bloqueo de reanudación automática de lo ya validado.",
+    "task": "H0.12.E13.100.RC9.BATCH.CI",
+    "description": "Validar CI exacta de reanudación conjunta explícita; cerrar RC9 con migración y WAITING configurable, sin prometer observación automática perdida.",
     "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
-    "acceptance": "Cierre histórico idéntico y STOP confirmado conserva crédito; otro cambio no se promueve; cero envío y lease revocado."
+    "acceptance": "Confirmación conjunta con recibos exactos, exclusiones, cancelación y paridad; CI positiva; empaquetado con limitaciones declaradas."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "CI WAITING personalizada positiva; corregido STOP intencional de migración, CI pendiente.",
+  "last_change": "CI STOP nativo positiva; botón de reanudación conjunta implementado, CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -569,7 +569,7 @@
     "UPGRADE_CONTINUITY": {
       "status": "ready",
       "scope": "Transferencia local y restauración parcial implementadas; recuperación automática de turno y aceptación nativa pendientes.",
-      "next": "H0.12.E13.100.UPGRADE.NATIVE.STOP.CI",
+      "next": "H0.12.E13.100.RC9.BATCH.CI",
       "evidence": "audits/A-E13-100-upgrade-continuity.md"
     },
     "WAIT_CONFIG": {
