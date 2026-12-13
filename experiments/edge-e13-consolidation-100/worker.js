@@ -759,6 +759,7 @@ function scheduleHistoryRetention(){
 }
 async function runHistoryRetention(){
  return indexTxn(async()=>{
+  if(upgradeBusy||upgradeLocked(await get(upgradeKey)))return {count:0};
   const H=CMF4.history,policy=await get(H.policyKey);
   if(policy?.enabled!==true)return {count:0};
   const data=await db.get(null),items=H.retention(data);
@@ -799,13 +800,14 @@ async function historyAction(m){
  let upgradeBusy=false,upgradeOrders=0,upgradeEvents=0;
  const upgradeReads=new Set(['monitorSnapshot','listTargets','listProjects','listAlerts','listInbox','history','report','latestTarget','pilotStatus','getDefaults','notificationMode','audioStatus','reviewState','configExport','exportDiagnostic']);
  const upgradeLocked=x=>x&&x.phase!=='RELEASED';
- const upgradeView=x=>({status:!x?'SIN ACTUALIZACIÓN PREPARADA':x.phase==='SEALED'?'ACTUALIZACIÓN PREPARADA; SESIONES PAUSADAS':x.phase==='RELEASED'?'PREPARACIÓN CERRADA; SIN REANUDACIÓN AUTOMÁTICA':'PREPARACIÓN PENDIENTE; ENVÍOS BLOQUEADOS',checkpoint:x?{id:x.id,phase:x.phase,at:x.at,rows:x.rows.map(({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked})=>({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked}))}:null});
+ const upgradeView=x=>({status:!x?'SIN ACTUALIZACIÓN PREPARADA':x.phase==='EXPORTED'?'INSTALACIÓN TRANSFERIDA; ENVÍOS BLOQUEADOS':x.phase==='SEALED'?'ACTUALIZACIÓN PREPARADA; SESIONES PAUSADAS':x.phase==='RELEASED'?'PREPARACIÓN CERRADA; SIN REANUDACIÓN AUTOMÁTICA':'PREPARACIÓN PENDIENTE; ENVÍOS BLOQUEADOS',checkpoint:x?{id:x.id,phase:x.phase,at:x.at,rows:x.rows.map(({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked})=>({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked}))}:null});
  async function prepareUpgrade(m){
   if(m.explicit!==true)return err('PREPARACIÓN NO CONFIRMADA');
   let x=await get(upgradeKey);
-  if(x?.phase==='SEALED')return upgradeView(x);
+  if(['SEALED','EXPORTED'].includes(x?.phase))return upgradeView(x);
   if(!upgradeLocked(x)){
    const data=await db.get(null),session=await chrome.storage.session.get(null),prefs=data[prefsKey]||{},at=Date.now(),rows=[],revoked={};
+   if(data[handoffKey]||data[CMF4.history.journal])return err('FINALIZÁ EL RELEVO O LA LIMPIEZA DE HISTORIAL ANTES DE PREPARAR');
    for(const [alias,v] of Object.entries(prefs)){
     const p=data[pilotKey(v.chat)],r=p?.job?data[reportKey(p.job)]:null;
     if(!p?.active||data[cancelKey(p.token)])continue;
@@ -840,15 +842,78 @@ async function historyAction(m){
   const x=await get(upgradeKey);
   if(m.explicit!==true||x?.phase!=='SEALED'||m.id!==x.id)return err('CIERRE DE PREPARACIÓN NO CONFIRMADO');
   for(const row of x.rows){const p=await currentPilot(row.chat);if(p?.token!==row.token||!await get(cancelKey(row.token))||await sessionMatches(p))return err('AUTORIDAD ANTERIOR NO REVOCADA');}
-  const next={...x,phase:'RELEASED'};await db.set({[upgradeKey]:next});return upgradeView(next);
+  const data=await db.get(null),prefs={...(data[prefsKey]||{})},results=[];
+  for(const row of x.rows){
+   const v=prefs[row.alias],p=data[pilotKey(row.chat)],r=row.job?data[reportKey(row.job)]:null;
+   if(v?.chat!==row.chat||!row.wasEnabled||!row.stopConfirmed||row.state!=='READY'||!goodPilotReport(r,p)||JSON.stringify(r)!==JSON.stringify(row.report)||!row.progress||row.progress.remaining<=0){results.push({chat:row.chat,status:'REVISAR'});continue;}
+   const h=await handoffSnapshot(v,row.chat,data);
+   if(h.resume?.token!==row.token||h.resume.remaining!==row.progress.remaining||h.resume.id===v.handoffResume?.id){results.push({chat:row.chat,status:'CRÉDITO ANTERIOR CONSERVADO; REVISAR'});continue;}
+   const receipt={...h.resume,wasEnabled:true,resumable:true,status:'available',priorDestinationToken:row.token};
+   Object.defineProperty(prefs,row.alias,{value:{...v,...(h.receipt?{handoffBalance:h.receipt}:{}),handoffResume:receipt,handoffResumeParked:h.parked},enumerable:true,writable:true,configurable:true});
+   results.push({chat:row.chat,status:'CRÉDITO RECUPERADO'});
+  }
+  const next={...x,phase:'RELEASED',results};await db.set({[upgradeKey]:next,[prefsKey]:prefs});return {...upgradeView(next),results};
  }
+
+ // Local installation transfer: persistent data only, never browser authority.
+ const upgradeDurable=new Set(['cmF4Preferences','cmF8Projects','cmC2Lineage','cmF9Defaults','cmF8NewsRead','cmF8AlertsRead','cmC3LocalInbox','cmC3NotificationMode','cmF8NativeNotified','cmF8HistoryPolicy','cm046Index','cm044History','cm045History','cm046Config','cmTechnicalLogV1','cmF10Audio','cmF10AudioPlayed']);
+ const upgradeRecord=/^(?:cm046-job-|cm046-report-|cm046-cancel-|cmF7Pilot-|cmF6PilotCancel-)[A-Za-z0-9_-]+$/;
+ const upgradeTransient=/^(?:cm046-tab-|cm046-latch-|cmF7Session-)[A-Za-z0-9_-]+$/;
+ const upgradeUIKey=k=>['cm-theme','cmFloatingPrefsV1','cm071-selected-chat'].includes(k)||/^cm071-draft-[A-Za-z0-9_-]+$/.test(k);
+ const upgradeObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ function validUpgradeUI(ui){return upgradeObject(ui)&&Object.entries(ui).every(([k,v])=>upgradeUIKey(k)&&typeof v==='string');}
+ function validateTransfer(b){
+  if(!upgradeObject(b)||b.format!=='chat-monitor-installation'||b.version!==1||!upgradeObject(b.data)||!validUpgradeUI(b.ui)||!upgradeObject(b.checkpoint))throw Error('ARCHIVO DE MIGRACIÓN NO COMPATIBLE');
+  const x=b.checkpoint,data=b.data,prefs=data[prefsKey]||{},projects=data[projectsKey]||CMF4.projects.empty();
+  if(x.version!==1||typeof x.id!=='string'||!/^UPGRADE[A-F0-9]+$/.test(x.id)||!Number.isFinite(x.at)||x.phase!=='EXPORTED'||!Array.isArray(x.rows)||Object.keys(data).some(k=>!upgradeDurable.has(k)&&!upgradeRecord.test(k)))throw Error('ESTRUCTURA DE MIGRACIÓN INVÁLIDA');
+  if(JSON.stringify(b).length>12*1024*1024)throw Error('ARCHIVO DEMASIADO GRANDE PARA IMPORTACIÓN LOCAL');
+  if(!upgradeObject(prefs))throw Error('REGISTROS INVÁLIDOS');
+  CMF4.backup.plan(CMF4.backup.exportConfig(prefs,projects),{},CMF4.projects.empty());
+  const idx=data[indexKey]||[];
+  if(!Array.isArray(idx)||idx.some(i=>!i||typeof i.id!=='string'||data[jobKey(i.id)]?.id!==i.id)||new Set(idx.map(i=>i.id)).size!==idx.length)throw Error('HISTORIAL INCONSISTENTE');
+  const chats=new Set();
+  for(const row of x.rows){
+   const p=data[pilotKey(row.chat)];
+   if(!validChat(row.chat)||!validAlias(row.alias)||chats.has(row.chat)||prefs[row.alias]?.chat!==row.chat||p?.token!==row.token||p.job!==row.job||!row.authorityRevoked||data[cancelKey(row.token)]!==true)throw Error('SESIÓN DE ORIGEN NO REVOCADA O INCONSISTENTE');
+   chats.add(row.chat);
+  }
+  for(const [k,p] of Object.entries(data))if(k.startsWith('cmF7Pilot-')&&(!upgradeObject(p)||k!==pilotKey(p.chat)||!validChat(p.chat)||typeof p.token!=='string'||p.active&&!data[cancelKey(p.token)]))throw Error('SESIÓN SIN REVOCACIÓN');
+  return {chats:Object.keys(prefs).length,sessions:x.rows.length,reports:idx.length};
+ }
+ async function exportUpgrade(m){
+  if(m.explicit!==true||!validUpgradeUI(m.ui))return err('EXPORTACIÓN NO CONFIRMADA O AJUSTES INVÁLIDOS');
+  const x=await get(upgradeKey);if(!['SEALED','EXPORTED'].includes(x?.phase)||m.id!==x.id)return err('PREPARÁ LA ACTUALIZACIÓN ANTES DE EXPORTAR');
+  const data=await db.get(null),saved={};
+  for(const [k,v] of Object.entries(data)){
+   if(k===upgradeKey||upgradeTransient.test(k))continue;
+   if(!upgradeDurable.has(k)&&!upgradeRecord.test(k))return err('EXISTEN DATOS NO CONTEMPLADOS; NO SE EXPORTÓ UNA COPIA INCOMPLETA');
+   Object.defineProperty(saved,k,{value:v,enumerable:true,writable:true,configurable:true});
+  }
+  for(const row of x.rows){const p=await currentPilot(row.chat);if(p?.token!==row.token||await sessionMatches(p)||saved[cancelKey(row.token)]!==true)return err('AUTORIDAD ANTERIOR NO REVOCADA');}
+  const sealed={...x,phase:'EXPORTED'},backup={format:'chat-monitor-installation',version:1,checkpoint:sealed,data:saved,ui:m.ui};
+  try{validateTransfer(backup);}catch(e){return err(e.message);}
+  await db.set({[upgradeKey]:sealed});return {...upgradeView(sealed),backup};
+ }
+ async function importUpgrade(m,preview=false){
+  if(m.explicit!==true)return err('IMPORTACIÓN NO CONFIRMADA');
+  let summary;try{summary=validateTransfer(m.backup);}catch(e){return err(e.message);}
+  const b=m.backup,data=await db.get(null),current=data[upgradeKey];
+  if(current?.importedFrom===b.checkpoint.id)return {...upgradeView(current),summary,ui:current.importedUI||b.ui};
+  if(Object.keys(data).some(k=>!['cmTechnicalLogV1','cmF8NativeNotified','cmF10AudioPlayed'].includes(k))||Object.keys(await chrome.storage.session.get(null)).length)return err('DESTINO NO VACÍO; USÁ UNA INSTALACIÓN NUEVA');
+  if(preview)return {summary,status:'ARCHIVO COMPATIBLE; SIN CAMBIOS'};
+  if(m.sourceDisabled!==true)return err('CONFIRMÁ QUE EL ORIGEN ESTÁ DESACTIVADO Y QUE ESTE ES EL ÚNICO DESTINO');
+  const x={...b.checkpoint,phase:'SEALED',importedFrom:b.checkpoint.id,importedUI:b.ui},write={...b.data,[upgradeKey]:x};
+  for(const [k,p] of Object.entries(write))if(k.startsWith('cmF7Pilot-')){write[k]={...p,active:false,phase:'PILOTO DETENIDO',reason:p.reason||'MIGRATION'};write[cancelKey(p.token)]=true;}
+  await db.set(write);return {...upgradeView(x),summary,ui:b.ui};
+ }
+
  async function dispatch(m,pilot=null,reviewProof=null){
   if(!m||typeof m.type!=='string')return err('ACCIÓN NO ADMITIDA');
   if(m.type==='upgradeStatus')return upgradeView(await get(upgradeKey));
-  if(['upgradePrepare','upgradeRelease'].includes(m.type)){
+  if(['upgradePrepare','upgradeRelease','upgradeExport','upgradePreview','upgradeImport'].includes(m.type)){
    if(upgradeBusy||upgradeOrders||upgradeEvents)return err('OPERACIÓN EN CURSO; VOLVÉ A PREPARAR');
    upgradeBusy=true;
-   try{return await (m.type==='upgradePrepare'?prepareUpgrade(m):releaseUpgrade(m));}finally{upgradeBusy=false;}
+   try{return await (m.type==='upgradePrepare'?prepareUpgrade(m):m.type==='upgradeRelease'?releaseUpgrade(m):m.type==='upgradeExport'?exportUpgrade(m):importUpgrade(m,m.type==='upgradePreview'));}finally{upgradeBusy=false;}
   }
   if(upgradeReads.has(m.type))return dispatchCore(m,pilot,reviewProof);
   // Claim synchronously before storage reads so preparation cannot race

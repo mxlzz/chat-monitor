@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.UPGRADE.CHECKPOINT.CI",
+  "task": "H0.12.E13.100.UPGRADE.TRANSFER.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.UPGRADE.CHECKPOINT.CI",
-    "description": "Validar CI de checkpoint y completar interfaz de preparación/recuperación, pruebas de carreras, pérdida de ACK y restauración; no empaquetar parcial.",
+    "task": "H0.12.E13.100.UPGRADE.TRANSFER.CI",
+    "description": "Validar CI de migración e interfaz; completar pruebas de recuperación READY, carreras/fallos, UI y criterio de exclusividad; evaluar continuidad temporal sin ampliar permisos.",
     "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
-    "acceptance": "Pruebas exactas positivas, checkpoint no concede autoridad y no duplica envíos."
+    "acceptance": "Importación y recuperación no duplican gasto ni envío, origen bloqueado, datos conservados, límites explícitos; no empaquetar parcial."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "Checkpoint de origen implementado en candidata de desarrollo; prueba core V8 positiva; CI pendiente.",
+  "last_change": "Transferencia local e interfaz implementadas; CI exacta pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -568,8 +568,8 @@
     },
     "UPGRADE_CONTINUITY": {
       "status": "ready",
-      "scope": "Checkpoint origen implementado, UI, restauración e importación entre instalaciones pendientes; sin nuevas autorizaciones ni pruebas reales.",
-      "next": "H0.12.E13.100.UPGRADE.CHECKPOINT.CI",
+      "scope": "Transferencia local y restauración parcial implementadas; recuperación automática de turno y aceptación nativa pendientes.",
+      "next": "H0.12.E13.100.UPGRADE.TRANSFER.CI",
       "evidence": "audits/A-E13-100-upgrade-continuity.md"
     }
   }

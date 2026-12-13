@@ -1008,6 +1008,31 @@ async function verify(profiles,engine,worker,previousWorker){
   ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).checkpoint.phase==='RELEASED'&&starts.length===before,'release does not send');
   ok(!(await dispatch({type:'pilotStatus',chat})).active&&local['cmF7Pilot-'+chat].job===p.job,'release retains prior job paused');
  }
+
+ {
+  const chat='TRANSFER',tab=9874;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'TRANSFER-DOC',active:true});
+  for(const k of Object.keys(local))delete local[k];for(const k of Object.keys(session))delete session[k];dispatch=boot();
+  ok((await reg(chat,tab)).status==='REGISTRADA','transfer source registered');
+  const start=await dispatch({type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:5}});
+  ok(start.job&&start.report.active,'transfer source active');const before=starts.length;
+  const x=(await dispatch({type:'upgradePrepare',explicit:true})).checkpoint;ok(x.phase==='SEALED','source sealed');
+  const exported=await dispatch({type:'upgradeExport',explicit:true,id:x.id,ui:{'cm-theme':'dark','cm071-draft-TRANSFER':'synthetic draft'}});
+  ok(exported.checkpoint.phase==='EXPORTED'&&exported.backup.data.cmF4Preferences[chat].chat===chat,'complete export locks source');
+  ok(!Object.keys(exported.backup.data).some(k=>k.startsWith('cm046-tab-')||k.startsWith('cm046-latch-')||k.startsWith('cmF7Session-')),'no live bindings in transfer');
+  ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).status.includes('NO CONFIRMADO'),'exported source cannot release');
+  ok((await dispatch({type:'upgradePreview',explicit:true,backup:exported.backup})).status.includes('NO VACÍO'),'reject nonempty destination');
+  for(const k of Object.keys(local))delete local[k];for(const k of Object.keys(session))delete session[k];dispatch=boot();
+  const bad=clone(exported.backup);bad.data['cmF7Session-TRANSFER']={token:'bad'};
+  ok((await dispatch({type:'upgradePreview',explicit:true,backup:bad})).status.includes('INVÁLIDA'),'reject imported authority key');
+  const p=await dispatch({type:'upgradePreview',explicit:true,backup:exported.backup});ok(p.summary.chats===1&&p.summary.sessions===1&&Object.keys(local).length===0,'preview is read only');
+  ok((await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup})).status.includes('DESACTIVADO'),'require explicit source disabled');
+  const r=await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup,sourceDisabled:true});
+  ok(r.checkpoint.phase==='SEALED'&&r.ui['cm071-draft-TRANSFER']==='synthetic draft'&&!local['cmF7Pilot-'+chat].active&&Object.keys(session).length===0,'import retains journal and UI without authorization');
+  ok((await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup,sourceDisabled:true})).checkpoint.id===r.checkpoint.id,'import idempotent');
+  const release=await dispatch({type:'upgradeRelease',explicit:true,id:x.id});
+  ok(release.checkpoint.phase==='RELEASED'&&release.results[0].status==='REVISAR'&&starts.length===before,'uncertain generation not resumed or charged');
+  ok((await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup,sourceDisabled:true})).checkpoint.phase==='RELEASED','reimport does not reopen transfer');
+ }
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('session-authority.js')+'\n'+get('worker.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+fs.readFileSync(path.join(__dirname,'../edge-e13-local-release-0182/worker.js'),'utf8')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

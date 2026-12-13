@@ -365,6 +365,46 @@
         "handler": true
       },
       {
+        "key": "upgradePrepare",
+        "kind": "button",
+        "label": "Preparar actualización",
+        "section": "settings",
+        "id": "upgradePrepare",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "upgradeExport",
+        "kind": "button",
+        "label": "Exportar y bloquear origen",
+        "section": "settings",
+        "id": "upgradeExport",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "upgradeImport",
+        "kind": "button",
+        "label": "Importar instalación anterior",
+        "section": "settings",
+        "id": "upgradeImport",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
+        "key": "upgradeRelease",
+        "kind": "button",
+        "label": "Recuperar datos y créditos",
+        "section": "settings",
+        "id": "upgradeRelease",
+        "page": null,
+        "value": null,
+        "handler": true
+      },
+      {
         "key": "configExport",
         "kind": "button",
         "label": "Exportar configuración",
@@ -987,6 +1027,14 @@
         "label": "historyKeep"
       },
       {
+        "key": "upgradeFile",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "file",
+        "label": "upgradeFile"
+      },
+      {
         "key": "configFile",
         "kind": "input",
         "section": "settings",
@@ -1200,7 +1248,7 @@
     "permissions": "notifications audioToggle audioTest",
     "diagnostics": "technicalPreview technicalExport diagLatest diagCopy diagStatus diagObserve diagStop diagExact diagPreview",
     "history": "historyPreview historyExport historyDelete historyFinish historySavePolicy",
-    "backup": "configExport configPreview configImport"
+    "backup": "configExport configPreview configImport upgradePrepare upgradeExport upgradeImport upgradeRelease"
   },
   "stateAxes": {
     "identity": [
