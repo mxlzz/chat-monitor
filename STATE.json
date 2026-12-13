@@ -441,7 +441,7 @@
     "acceptance": "CI positiva, 60/300/600 y cuarto WAITING sin envío, lista vacía, transferencia exacta de fase y presupuesto."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "CI 5d33afe positiva; ampliadas pruebas nativas y de transferencia, CI pendiente.",
+  "last_change": "865 core positivas; reloj del fixture ampliado a 600s; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {

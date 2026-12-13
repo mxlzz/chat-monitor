@@ -15,7 +15,7 @@ async function nativeFixture(src){
    const iframe=document.createElement("iframe");iframe.style.cssText="width:450px;height:300px";document.body.append(iframe);
    const w=iframe.contentWindow,d=w.document;
    d.open();d.write('<!doctype html><html><body><main></main><form><textarea id="prompt-textarea"></textarea><button type="submit" aria-label="Send">Send</button></form></body></html>');d.close();
-   w.loc={href:url};w.clock=0;w.sent=[];w.pilotTimers=new Map();w.fixtureDelays=new Set([10000,4000,7000,60000,300000,5000]);let counter=0;
+   w.loc={href:url};w.clock=0;w.sent=[];w.pilotTimers=new Map();w.fixtureDelays=new Set([10000,4000,7000,60000,300000,600000,5000]);let counter=0;
    w.fixtureSetTimeout=(fn,ms)=>{if(!w.fixtureDelays?.has(ms))return w.setTimeout(fn,ms);const id=1000000+(++counter);w.pilotTimers.set(id,{fn,due:w.clock+ms});return id;};
    w.fixtureClearTimeout=id=>{if(id>=1000000)w.pilotTimers.delete(id);else w.clearTimeout(id);};
    w.chrome={storage:{local:db,onChanged:{addListener:f=>storageListeners.add(f),removeListener:f=>storageListeners.delete(f)}},runtime:{sendMessage:m=>message(tabs.get(id),m)}};
