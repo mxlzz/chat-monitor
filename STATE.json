@@ -441,7 +441,7 @@
     "acceptance": "Confirmación conjunta con recibos exactos, exclusiones, cancelación y paridad; CI positiva; empaquetado con limitaciones declaradas."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "Clasificación de acción conjunta corregida; CI pendiente.",
+  "last_change": "Pruebas de concurrencia del lote añadidas; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {

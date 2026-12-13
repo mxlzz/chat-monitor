@@ -1126,3 +1126,7 @@ CI exacta f2ec99d run 49170311593/job 151259332008 success: 865 core, 524 native
 
 ## Clasificación de acción conjunta (2026-12-13)
 CI b15268d run 49172854989/job 151267465067 falló en catálogo estático: el control ya inventariado no estaba clasificado en familia session. Se corrige clasificación, sin cambiar runtime. Nueva CI pendiente.
+
+
+## Validación de concurrencia del lote RC9 (2026-12-13)
+288bd29 corrige catálogo, pero no genera run push por filtro de rutas. Se añade comparación del informe visible tras consentimiento y pruebas de cambio de informe y pausa durante confirmación conjunta. No cambia transporte ni permisos. CI del nuevo commit pendiente; no empaquetar hasta confirmar.

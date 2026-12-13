@@ -133,7 +133,7 @@ function migrationReceipt(r){const h=r.handoffResume;return !!(h?.migrationRevie
 function migrationEligible(r){const h=r.handoffResume,report=r.report||{},state=report.match&&!report.ambiguous&&!report.storedActive&&report.correlated&&report.delivery==='MARKER_RECEIVED'?report.state:null;return migrationReceipt(r)&&!resumeBlock(r)&&!pending.has(r.chat)&&!CMF4.connectionLost(r.session)&&!h.preSeed&&!h.recoverable&&Number.isFinite(h.migrationNotBefore)&&Date.now()>=h.migrationNotBefore&&!['COMPLETED','INTERVENCION','BLOCKED','ERROR','AUDIT_REQUIRED'].includes(state)&&r.session?.reason!=='WAITING_ESCALATED';}
 function renderResumeAll(){const button=$('resumeAll'),total=rows.filter(migrationReceipt).length,eligible=rows.filter(migrationEligible).length;button.hidden=quickReview||!panel||!total;button.disabled=pending.has('resumeAll')||!eligible;button.textContent='Reanudar todas'+(eligible?' ('+eligible+')':'');button.title=eligible?eligible+' sesiones recuperadas disponibles para revisión conjunta':'Todavía hay esperas, conexiones o entregas pendientes';}
 async function resumeAllRecovered(){
- const epoch=resumeBatchEpoch,approved=rows.filter(migrationEligible).map(r=>({alias:r.alias,chat:r.chat,revision:r.revision,receipt:JSON.stringify(r.handoffResume),remaining:r.handoffResume.remaining}));
+ const epoch=resumeBatchEpoch,approved=rows.filter(migrationEligible).map(r=>({alias:r.alias,chat:r.chat,revision:r.revision,receipt:JSON.stringify(r.handoffResume),report:JSON.stringify(r.report),remaining:r.handoffResume.remaining}));
  if(!approved.length){notice('No hay sesiones recuperadas disponibles para reanudar.');return;}
  const summary=approved.map(r=>'• '+r.alias+' — '+r.remaining+' mensajes restantes').join('\n');
  if(!await confirmAction('¿Reanudar estas '+approved.length+' sesiones recuperadas con su saldo original? Confirmá que revisaste el último turno de TODAS las conversaciones listadas, que no están generando ni requieren intervención y que corresponde continuar. Las demás quedan sin cambios.\n\n'+summary))return;
@@ -143,7 +143,7 @@ async function resumeAllRecovered(){
  // existing worker reservation revalidates destination, balance and lease.
  const results=await Promise.all(approved.map(async r=>{
   const live=snap.rows.find(x=>x.chat===r.chat&&x.alias===r.alias);
-  if(!live||!migrationEligible(live)||live.revision!==r.revision||JSON.stringify(live.handoffResume)!==r.receipt)return {alias:r.alias,status:'Cambió o todavía no está disponible'};
+  if(!live||!migrationEligible(live)||live.revision!==r.revision||JSON.stringify(live.handoffResume)!==r.receipt||JSON.stringify(live.report)!==r.report)return {alias:r.alias,status:'Cambió o todavía no está disponible'};
   if(epoch!==resumeBatchEpoch)return {alias:r.alias,status:'Pausa solicitada'};
   const h=live.handoffResume;pending.add(r.chat);
   try{const out=await send('resumeDestination',{...scope(live),resumeId:h.id,expectedRemaining:h.remaining,humanVerified:true});return {alias:r.alias,status:out.status||out.report?.status||'Orden registrada',ok:!!out.job};}catch(e){return {alias:r.alias,status:e.message||'No se confirmó la reanudación'};}finally{pending.delete(r.chat);}
