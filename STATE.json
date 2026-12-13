@@ -441,7 +441,7 @@
     "acceptance": "Configuración por chat/default, migración y motor coherentes, WAITING 1/5/10 y reset, CI positiva; no envío ciego."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "Compatibilidad de respaldo 3 y pruebas de plantilla WAITING agregadas; CI pendiente.",
+  "last_change": "Proyección WAITING mantiene esquema antiguo por defecto; nueva CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {

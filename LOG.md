@@ -1102,3 +1102,7 @@ Titular autoriza secuencia de esperas configurable y pide reanudar al importar. 
 
 ## Compatibilidad de respaldo WAITING (2026-12-13)
 Se corrige el lector de configuración para formato 3 ya emitido por secuencias WAITING, preservando formatos 1/2; texto UI actualizado. Se añaden pruebas de roundtrip y plantilla entre chats. CI exacta pendiente; no declarar candidata integral.
+
+
+## Compatibilidad de proyección WAITING (2026-12-13)
+CI 8957f32 run 49169109609 falló en paridad de proyección 0.18.2: campo waitTotal aparecía también para pilotos sin configuración personalizada. Se emite sólo si la secuencia fue configurada, UI ya tiene fallback 3. CI exacta pendiente; corregir sin modificar fixture histórico. 
