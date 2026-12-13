@@ -190,8 +190,7 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
       if(!await authorized(t))return;
       lease.check();if(!lease.view().valid)return;
       const out=await Promise.race([chrome.runtime.sendMessage({type:'pilotDue',token:p.token,job:t.id}),new Promise((_,reject)=>{ackTimer=setTimeout(()=>reject(Error('DUE_ACK_TIMEOUT')),3000);})]);
-      if(out?.pending){retryDue();return;}
-      if(!out?.accepted&&await authorized(t))lease.stop('DUE_UNCONFIRMED');
+      if(!out?.accepted&&await authorized(t))retryDue();
      }catch{
       // A lost response says nothing about delivery. A later request first
       // revalidates the durable source; an advanced job or revoked lease cannot replay.

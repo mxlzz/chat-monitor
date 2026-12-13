@@ -235,10 +235,11 @@ async function nativeFixture(src){
  // Extended deterministic soak: single explicit start, 48 continuations,
  // transient missing controls, service-worker restarts and lost transport ACKs.
  const compactRun=await seed('COMPACT',{delayMs:4000,limit:48},v2Template);
- const seenChallenges=new Set([job('COMPACT').challenge]);let lostBefore=0,lostAfter=0;
+ const seenChallenges=new Set([job('COMPACT').challenge]);let lostBefore=0,lostAfter=0,rejected=0;
  const transport=compactRun.w.chrome.runtime.sendMessage;
  let loss='';
  compactRun.w.chrome.runtime.sendMessage=async msg=>{
+  if(msg.type==='pilotDue'&&loss==='reject'){loss='';rejected++;return {accepted:false};}
   if(msg.type==='pilotDue'&&loss==='before'){loss='';lostBefore++;throw Error('synthetic request lost before receiver');}
   if(msg.type==='pilotDue'&&loss==='after'){loss='';const result=await transport(msg);if(result?.accepted){lostAfter++;throw Error('synthetic acknowledgement lost after reservation');}return result;}
   return transport(msg);
@@ -258,14 +259,14 @@ async function nativeFixture(src){
   if(i%4===0){const button=compactRun.w.document.querySelector('form button[type=submit]');button.setAttribute('aria-label',i%8===0?'Send':'Enviar');button.disabled=true;button.disabled=false;}
   const toDue=state==='WAITING'?1:delay;
   if(i%6===0){const copy=closed.turn.querySelector('.turn-action-controls button'),parent=copy.parentElement;copy.remove();await leaseTick(compactRun,toDue);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak control loss waits '+i);parent.append(copy);await leaseTick(compactRun,5000);}
-  else if(i%9===0){loss='before';await leaseTick(compactRun,toDue);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak lost request keeps source '+i);await leaseTick(compactRun,5000);}
+  else if(i%9===0||i%11===0){loss=i%9===0?'before':'reject';await leaseTick(compactRun,toDue);ok(compactRun.w.sent.length===i&&(await pilotStatus('COMPACT')).active,'soak lost request keeps source '+i);await leaseTick(compactRun,5000);}
   else{if(i%7===0)loss='after';if(i%5===0)dispatch=boot();await leaseTick(compactRun,toDue);}
   ok(compactRun.w.sent.length===i+1,'soak exactly one continuation '+i);
   ok((await pilotStatus('COMPACT')).active&&!(await dispatch({type:'listAlerts'})).entries.some(x=>x.chat==='COMPACT'),'soak no intervention '+i);
   const challenge=job('COMPACT').challenge;ok(!seenChallenges.has(challenge),'soak unique challenge '+i);seenChallenges.add(challenge);
   const expected=CMF4.prompt({text:CMF4.sessionMessage(v2Template,i),challenge});ok(compactRun.w.sent.at(-1)===expected,'soak exact envelope '+i);
  }
- ok(lostBefore>0&&lostAfter>0&&waitingCount===9,'both lost transport branches and nine WAITING exercised');
+ ok(lostBefore>0&&lostAfter>0&&rejected>0&&waitingCount===9,'both lost transport branches and nine WAITING exercised');
  await finishPilot(compactRun,'COMPACT','FINALIZADO');await leaseTick(compactRun,10000);ok(!(await pilotStatus('COMPACT')).active&&compactRun.w.sent.length===49,'soak finite completion no replay');
  const soakRow=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat==='COMPACT');ok(soakRow.progress.done===48&&soakRow.progress.limit===48,'soak persistent final count');
  const lateTab=await seed('LATE',{delayMs:4000,limit:1});await finishPilot(lateTab,'LATE');

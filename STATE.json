@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC7.ACCEPTANCE",
+  "task": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -432,13 +432,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC7.ACCEPTANCE",
-    "description": "Aceptación aislada de RC7 en Windows/Edge por titular; comprobar carga, paneles, configuración y diagnóstico con datos sintéticos. No ejecutar integración real sin autorización aplicable. Reabrir auditoría si se informa fallo.",
-    "expected_evidence": "audits/A-E13-100-rc7-package.md",
-    "acceptance": "Paquete verificable, aceptación física comunicada y registrada; no declarar release estable ni causa física probada."
+    "task": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
+    "description": "Verificar CI de rechazo transitorio y respuesta modal lateral; ampliar pruebas de rechazo antes de reserva, cierre y cancelación, comprobar preservación de presupuesto. No empaquetar hasta validación.",
+    "expected_evidence": "audits/A-E13-100-rc7-negative-ack.md",
+    "acceptance": "No detener ante ACK negativo transitorio mientras misma orden siga autorizada; no repetir reservas, pausa y límites preservados; lateral responde sin otra ventana."
   },
-  "last_confirmed_base": "3dbe91fc855415e3235e981c5ba4ff96d234592f",
-  "last_change": "RC7 empaquetada; CI 49128970064 success, ZIP 21 archivos verificados. Aceptación física pendiente.",
+  "last_confirmed_base": "c452efa6c12c2ddcd554f2754918641e9b2efbef",
+  "last_change": "Aceptación RC7 negativa por recurrencia de detención de controlador. Reparación del ACK negativo y modal lateral, 784 core V8 positivas; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -536,9 +536,9 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "waiting",
-      "scope": "RC7 empaquetada y verificada; aceptación aislada del titular pendiente.",
-      "next": "H0.12.E13.100.RC7.ACCEPTANCE",
+      "status": "ready",
+      "scope": "RC7 aceptación negativa; reparación focalizada en validación.",
+      "next": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
       "evidence": "audits/A-E13-100-rc7-package.md"
     },
     "PASSIVE_AUDIO": {
@@ -547,15 +547,15 @@
       "evidence": "audits/A-E13-100-rc3-candidate.md"
     },
     "ACTION_COVERAGE": {
-      "status": "waiting",
-      "scope": "RC7 empaquetada y verificada; aceptación aislada del titular pendiente.",
-      "next": "H0.12.E13.100.RC7.ACCEPTANCE",
+      "status": "ready",
+      "scope": "RC7 aceptación negativa; reparación focalizada en validación.",
+      "next": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
       "evidence": "audits/A-E13-100-rc7-package.md"
     },
     "HANDOFF_CONTINUITY": {
-      "status": "waiting",
-      "next": "H0.12.E13.100.RC7.ACCEPTANCE",
-      "scope": "RC7 empaquetada y verificada; aceptación aislada del titular pendiente.",
+      "status": "ready",
+      "next": "H0.12.E13.100.RC7.NEGATIVE_ACK.CI",
+      "scope": "RC7 aceptación negativa; reparación focalizada en validación.",
       "evidence": "audits/A-E13-100-rc7-package.md"
     }
   }

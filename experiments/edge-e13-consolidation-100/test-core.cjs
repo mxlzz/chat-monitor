@@ -389,7 +389,10 @@ async function verify(profiles,engine,worker,previousWorker){
  const old=clone(local['cmF7Pilot-I']),oldNotified=clone(local.cmF8NativeNotified),oldRead=clone(local.cmF8AlertsRead),oldIndex=local.cm046Index;
  local.cm046Index=[...oldIndex,{id:alertJob,mode:'send',date:'2026-01-01'}];local['cm046-job-'+alertJob]={id:alertJob,chat:'I',mode:'send',date:'2026-01-01'};
  local['cmF7Pilot-I']={...old,active:false,reason:'WAITING_ESCALATED'};const live=(await dispatch({type:'listAlerts'})).entries.find(x=>x.chat==='I');
- ok(live?.kind==='INTERVENCION','reviewable current alert');permission=true;await dispatch.testNotices([{...live,read:false}]);
+ ok(live?.kind==='INTERVENCION','reviewable current alert');
+ const inline=await dispatch({type:'quickReviewPrepare',chat:'I',alias:'I',explicit:true});ok(inline.proof?.chat==='I'&&inline.signature===live.signature&&reviewWindows.length===0,'inline review exact proof without opening window');
+ const staleInline={type:'quickReviewRespond',chat:'I',alias:'I',explicit:true,signature:inline.signature,proof:{...inline.proof,report:'stale'},order:{type:'sendTarget',text:'no'}};
+ const inlineBefore=starts.length;ok((await dispatch(staleInline)).status.includes('cambiaron')&&starts.length===inlineBefore,'inline stale proof cannot send');permission=true;await dispatch.testNotices([{...live,read:false}]);
  ok(notices.at(-1).o.buttons?.[0]?.title==='Responder','native reply button');
  const before=starts.length;await notificationButton('cm-alert-I',0);
  ok(reviewWindows.length===1&&reviewWindows[0].type==='popup'&&/\\?review=REV[A-F0-9]{16}$/.test(reviewWindows[0].url)&&starts.length===before,'notification opens review only');

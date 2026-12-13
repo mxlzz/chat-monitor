@@ -832,6 +832,15 @@ async function dispatch(m,pilot=null,reviewProof=null){
  if(m.type==='openCatalogTab')return tabCatalog.open(m);
  if(m.type==='inspectCatalogTab')return tabCatalog.inspect(m);
  if(m.type==='focusPanel'&&m.explicit===true)return focusPanel();
+ if(m.type==='quickReviewPrepare'&&m.explicit===true&&validChat(m.chat)){
+  const a=(await alertList()).entries.find(x=>x.chat===m.chat&&reviewKinds.has(x.kind)),live=a&&await currentReviewAlert(m.chat,a.signature);
+  return live?{kind:live.kind,reason:live.reason,signature:live.signature,proof:live.proof}:err('La intervención cambió o no está disponible.');
+ }
+ if(m.type==='quickReviewRespond'&&m.explicit===true&&validChat(m.chat)){
+  const live=await currentReviewAlert(m.chat,m.signature),data=await db.get(null),prefs=data[prefsKey]||{},v=prefs[m.alias];
+  if(!live||JSON.stringify(live.proof)!==JSON.stringify(m.proof)||v?.chat!==m.chat||rowRevision(data,prefs,v)!==m.revision||!['pilotStart','sendTarget'].includes(m.order?.type))return err('La intervención o sus ajustes cambiaron; no se envió.');
+  return dispatch({...m.order,chat:m.chat,alias:m.alias,explicit:true},null,live.proof);
+ }
  if(m.type==='quickReviewOpen'&&m.explicit===true&&validChat(m.chat)){const live=(await alertList()).entries.find(x=>x.chat===m.chat&&reviewKinds.has(x.kind));const out=await openQuickReview(live);return {...out,status:out.ok?'Revisión abierta':'No hay una intervención vigente; revisá el panel.'};}
  if(m.type==='audioStatus')return audio?audio.status():{available:false,enabled:false};
  if(m.type==='audioEnable'&&m.explicit===true&&typeof m.enabled==='boolean')return audio?audio.enable(m.enabled):err('AUDIO NO DISPONIBLE');
@@ -1071,13 +1080,17 @@ async function pilotEvent(m,s){
  if(probe.pending)return retry();const tab=probe.tab;if(!tab){await stopPilotRecord(p.chat,p.token,'DESTINATION_LOST');return {accepted:false};}
  const j=await currentJob(tab.id);if(!j||j.id!==p.job||j.documentId!==p.documentId){await stopPilotRecord(p.chat,p.token,'JOB_CHANGED');return {accepted:false};}
  let live;try{live=await boundedProbe(inject(tab,j,'pilotRead',{id:j.id,token:p.token}));}catch{return retry();}
- if(live?.valid&&live.pending&&goodPilotReport(live.report,p))return retry('CONTROL');
- if(!live?.valid||!live.due||!goodPilotReport(live.report,p)||!await enabledPilot(p)){await stopPilotRecord(p.chat,p.token,'PREFLIGHT');return {accepted:false};}
+ if(live?.valid&&(live.pending||!live.due||!goodPilotReport(live.report,p)))return retry('CONTROL');
+ if(!live?.valid||!await enabledPilot(p)){await stopPilotRecord(p.chat,p.token,'PREFLIGHT');return {accepted:false};}
  if(p.connectionPendingSince!==undefined){const current=await currentPilot(p.chat);if(current?.token!==p.token||!await enabledPilot(current))return {accepted:false};const {connectionPendingSince,pendingKind,...rest}=current;await db.set({[pilotKey(p.chat)]:rest});}
  const choice=CMF4.continuation(p,live.report.state,p.attempt+1);
  const r=await dispatch({type:'sendTarget',alias,chat:p.chat,text:choice.text,expected:'READY',cfg:p.cfg,explicit:true},{token:p.token,attempt:p.attempt+1,source:p.job,periodic:choice.periodic});
- if(!r?.job||!r.report?.active){await stopPilotRecord(p.chat,p.token,'CONTINUATION_NOT_CONFIRMED');return {accepted:false};}
- return {accepted:true};
+ // No reservation: retry the same closed source, not the send. If the job
+ // advanced, its durable journal owns the result (including uncertain delivery).
+ const advanced=await currentPilot(p.chat);
+ if(advanced?.token===p.token&&advanced.job!==p.job)return {accepted:true};
+ if(advanced?.token===p.token&&advanced.job===p.job&&await enabledPilot(advanced))return retry('CONTROL');
+ return {accepted:false};
 }
 
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
