@@ -1033,6 +1033,29 @@ async function verify(profiles,engine,worker,previousWorker){
   ok(release.checkpoint.phase==='RELEASED'&&release.results[0].status==='REVISAR'&&starts.length===before,'uncertain generation not resumed or charged');
   ok((await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup,sourceDisabled:true})).checkpoint.phase==='RELEASED','reimport does not reopen transfer');
  }
+
+ {
+  for(const k of Object.keys(local))delete local[k];for(const k of Object.keys(session))delete session[k];dispatch=boot();
+  const chats=['UPREADY','UPWAIT','UPCHANGED','UPDONE'],reportFor=state=>({status:'RESULTADO GUARDADO',active:false,state,expectedMatch:state==='READY',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,countdownDueAt:Date.now()+60000,captured:{state,expectedMatch:state==='READY',match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}}});
+  for(let i=0;i<chats.length;i++){
+   const chat=chats[i],tab=9800+i;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'UP-DOC-'+i,active:true});
+   ok((await reg(chat,tab)).status==='REGISTRADA','upgrade fixture '+chat);
+   const start=await dispatch({type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:4,periodic:{every:2,message:'Audit'}}});ok(start.job,'upgrade source '+chat);
+   const r=reportFor(i===1?'WAITING':i===3?'COMPLETED':'READY');running.set(start.job.id,clone(r));local['cm046-report-'+start.job.id]=clone(r);
+   if(i===3)await dispatch({type:'pilotPause',chat,explicit:true});
+  }
+  const before=starts.length,x=(await dispatch({type:'upgradePrepare',explicit:true})).checkpoint;
+  ok(x.rows.length===3&&x.rows.find(r=>r.chat==='UPWAIT').remainingMs>0,'waiting time and active set retained');
+  const modified=local['cmF7Pilot-UPCHANGED'];local['cm046-report-'+modified.job].continuationFailure='HUMAN';
+  for(const k of Object.keys(session))delete session[k];dispatch=boot();
+  const release=await dispatch({type:'upgradeRelease',explicit:true,id:x.id});
+  const p=local.cmF4Preferences.UPREADY.handoffResume;
+  ok(release.results.find(r=>r.chat==='UPREADY').status==='CRÉDITO RECUPERADO'&&p.remaining===4&&p.progress.remaining===4&&p.sourceState==='READY'&&p.periodic.every===2,'exact closed ready receipt restored');
+  ok(!local.cmF4Preferences.UPWAIT.handoffResume&&release.results.find(r=>r.chat==='UPWAIT').status==='REVISAR','waiting never promoted to seed');
+  ok(!local.cmF4Preferences.UPCHANGED.handoffResume&&release.results.find(r=>r.chat==='UPCHANGED').status==='REVISAR','changed report not converted to credit');
+  ok(!local.cmF4Preferences.UPDONE.handoffResume&&starts.length===before,'paused or terminal not resumed');
+  ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).status.includes('NO CONFIRMADO')&&local.cmF4Preferences.UPREADY.handoffResume.id===p.id,'release cannot mint duplicate credit');
+ }
  return n;
 }
 const fs=require('node:fs'),path=require('node:path');const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');verify(get('profiles.js').replace(" function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/chatgpt\\.com\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"," function route(raw){if(typeof raw!=='string')return null;const m=raw.match(/^https:\\/\\/fixture\\.invalid\\/(?:g\\/[A-Za-z0-9_-]+\\/)?c\\/([A-Za-z0-9_-]+)\\/?(?:[?#][^\\s]*)?$/);return m?{chat:m[1]}:null;}"),get('engine.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+get('tab-catalog.js')+'\n'+get('session-authority.js')+'\n'+get('worker.js'),get('lineage-contract.js')+'\n'+get('lineage-storage.js')+'\n'+fs.readFileSync(path.join(__dirname,'../edge-e13-local-release-0182/worker.js'),'utf8')).then(n=>console.log(n+' assertions passed')).catch(e=>{console.error(e);process.exitCode=1;});

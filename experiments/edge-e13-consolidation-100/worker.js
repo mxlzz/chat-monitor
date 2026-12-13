@@ -800,7 +800,7 @@ async function historyAction(m){
  let upgradeBusy=false,upgradeOrders=0,upgradeEvents=0;
  const upgradeReads=new Set(['monitorSnapshot','listTargets','listProjects','listAlerts','listInbox','history','report','latestTarget','pilotStatus','getDefaults','notificationMode','audioStatus','reviewState','configExport','exportDiagnostic']);
  const upgradeLocked=x=>x&&x.phase!=='RELEASED';
- const upgradeView=x=>({status:!x?'SIN ACTUALIZACIÓN PREPARADA':x.phase==='EXPORTED'?'INSTALACIÓN TRANSFERIDA; ENVÍOS BLOQUEADOS':x.phase==='SEALED'?'ACTUALIZACIÓN PREPARADA; SESIONES PAUSADAS':x.phase==='RELEASED'?'PREPARACIÓN CERRADA; SIN REANUDACIÓN AUTOMÁTICA':'PREPARACIÓN PENDIENTE; ENVÍOS BLOQUEADOS',checkpoint:x?{id:x.id,phase:x.phase,at:x.at,rows:x.rows.map(({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked})=>({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked}))}:null});
+ const upgradeView=x=>({status:!x?'SIN ACTUALIZACIÓN PREPARADA':x.phase==='EXPORTED'?'INSTALACIÓN TRANSFERIDA; ENVÍOS BLOQUEADOS':x.phase==='SEALED'?'ACTUALIZACIÓN PREPARADA; SESIONES PAUSADAS':x.phase==='RELEASED'?'PREPARACIÓN CERRADA; SIN REANUDACIÓN AUTOMÁTICA':'PREPARACIÓN PENDIENTE; ENVÍOS BLOQUEADOS',...(x?.importedUI?{ui:x.importedUI}:{}),checkpoint:x?{id:x.id,phase:x.phase,at:x.at,rows:x.rows.map(({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked})=>({chat,alias,wasEnabled,progress,state,remainingMs,stopConfirmed,authorityRevoked}))}:null});
  async function prepareUpgrade(m){
   if(m.explicit!==true)return err('PREPARACIÓN NO CONFIRMADA');
   let x=await get(upgradeKey);
@@ -898,12 +898,12 @@ async function historyAction(m){
   if(m.explicit!==true)return err('IMPORTACIÓN NO CONFIRMADA');
   let summary;try{summary=validateTransfer(m.backup);}catch(e){return err(e.message);}
   const b=m.backup,data=await db.get(null),current=data[upgradeKey];
-  if(current?.importedFrom===b.checkpoint.id)return {...upgradeView(current),summary,ui:current.importedUI||b.ui};
+  if(current?.importedFrom===b.checkpoint.id)return {...upgradeView(current),summary,ui:current.importedUI};
   if(Object.keys(data).some(k=>!['cmTechnicalLogV1','cmF8NativeNotified','cmF10AudioPlayed'].includes(k))||Object.keys(await chrome.storage.session.get(null)).length)return err('DESTINO NO VACÍO; USÁ UNA INSTALACIÓN NUEVA');
   if(preview)return {summary,status:'ARCHIVO COMPATIBLE; SIN CAMBIOS'};
   if(m.sourceDisabled!==true)return err('CONFIRMÁ QUE EL ORIGEN ESTÁ DESACTIVADO Y QUE ESTE ES EL ÚNICO DESTINO');
   const x={...b.checkpoint,phase:'SEALED',importedFrom:b.checkpoint.id,importedUI:b.ui},write={...b.data,[upgradeKey]:x};
-  for(const [k,p] of Object.entries(write))if(k.startsWith('cmF7Pilot-')){write[k]={...p,active:false,phase:'PILOTO DETENIDO',reason:p.reason||'MIGRATION'};write[cancelKey(p.token)]=true;}
+  for(const [k,p] of Object.entries(write))if(k.startsWith('cmF7Pilot-')){if(p.active)write[k]={...p,active:false,phase:'PILOTO DETENIDO',reason:p.reason||'MIGRATION'};write[cancelKey(p.token)]=true;}
   await db.set(write);return {...upgradeView(x),summary,ui:b.ui};
  }
 
