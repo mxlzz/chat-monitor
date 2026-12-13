@@ -130,7 +130,7 @@ if(!globalThis.CMF6Engine)globalThis.CMF6Engine=(()=>{
  const event=(p,job,type,reason)=>{try{Promise.resolve(chrome.runtime.sendMessage({type,token:p.token,job,reason})).catch(()=>{});}catch{}};
  async function authorized(t){if(!validPilot(t.pilot))return false;const p=t.pilot;
   const key=pilotKey(t.chat),a=await chrome.storage.local.get(key),b=await chrome.storage.local.get(cancelKey(p.token));const r=a[key];
-  return !b[cancelKey(p.token)]&&r?.token===p.token&&r.active===true&&r.phase==='WATCHING'&&r.job===t.id&&r.attempt===p.attempt&&r.source===p.source&&r.chat===t.chat&&r.limit===p.limit&&r.delayMs===p.delayMs&&(r.protocolVersion??1)===(p.protocolVersion??1)&&(r.waitStreak??0)===(p.waitStreak??0);
+  return !b[cancelKey(p.token)]&&r?.token===p.token&&r.active===true&&r.phase==='WATCHING'&&r.job===t.id&&r.attempt===p.attempt&&r.source===p.source&&r.chat===t.chat&&r.limit===p.limit&&r.delayMs===p.delayMs&&(r.protocolVersion??1)===(p.protocolVersion??1)&&(r.waitStreak??0)===(p.waitStreak??0)&&JSON.stringify(CMF4.waitDelays(r))===JSON.stringify(CMF4.waitDelays(p));
  }
  function pilotState(t){
   const p=pilotHold;

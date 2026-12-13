@@ -939,6 +939,14 @@
         "label": "defaultLimit"
       },
       {
+        "key": "defaultWaitSequence",
+        "kind": "input",
+        "section": "settings",
+        "readonly": false,
+        "type": "text",
+        "label": "1, 5, 10"
+      },
+      {
         "key": "defaultInstructionMode",
         "kind": "select",
         "section": "settings",
@@ -1065,6 +1073,14 @@
         "readonly": false,
         "type": "number",
         "label": "limit"
+      },
+      {
+        "key": "waitSequence",
+        "kind": "input",
+        "section": "detail",
+        "readonly": false,
+        "type": "text",
+        "label": "1, 5, 10"
       },
       {
         "key": "budgetMode",

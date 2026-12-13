@@ -30,3 +30,6 @@ El mensaje periódico solicitado por el titular sustituye una continuación, nun
 
 ## Paridad conductual obligatoria — 2026-12-11
 Antes de retirar/trasladar controles, registrar equivalencia de semántica, accesibilidad, datos y estado. Separar conexión, observación y continuación; snapshot no es estado vivo. Distinguir regresión reproducida, requisito pendiente, reporte no reproducido y mejora verificada. No contabilizar pruebas históricas como cobertura nueva ni promover mientras existan regresiones críticas conocidas.
+
+## Actualización F7 — 2026-12-13
+El titular autoriza editar la secuencia finita de WAITING por chat y valores iniciales. Reemplaza únicamente las duraciones y cantidad de reintentos fijas de F7: por defecto 60/300 s y luego intervención; ejemplo 60/300/600 s y luego intervención. READY reinicia racha, WAITING legado sigue intervención, presupuesto y autorización sin cambios. No aplica a cuotas ni bloqueos.

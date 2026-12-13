@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.UPGRADE.ONEFLOW.CI",
+  "task": "H0.12.E13.100.UPGRADE.WAITCONFIG.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.UPGRADE.ONEFLOW.CI",
-    "description": "Validar CI de importación de una sola operación; evaluar recuperación del turno con prueba vigente en fixture aislado y delimitar autorización; no empaquetar como reanudación automática si no se demuestra.",
+    "task": "H0.12.E13.100.UPGRADE.WAITCONFIG.CI",
+    "description": "Validar CI exacta de WAITING configurable y fixture de importación, corregir regresiones; auditar reanudación integrada y permiso aplicable.",
     "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
-    "acceptance": "Una confirmación importa/restaura/reconecta sin duplicación ni envío ciego, recuperación automática sólo con prueba vigente."
+    "acceptance": "Configuración por chat/default, migración y motor coherentes, WAITING 1/5/10 y reset, CI positiva; no envío ciego."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "CI de créditos 857 positiva; importación/restauración/reconexión unificadas, CI pendiente.",
+  "last_change": "WAITING configurable implementado y fixture importación corregido; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -569,7 +569,13 @@
     "UPGRADE_CONTINUITY": {
       "status": "ready",
       "scope": "Transferencia local y restauración parcial implementadas; recuperación automática de turno y aceptación nativa pendientes.",
-      "next": "H0.12.E13.100.UPGRADE.ONEFLOW.CI",
+      "next": "H0.12.E13.100.UPGRADE.WAITCONFIG.CI",
+      "evidence": "audits/A-E13-100-upgrade-continuity.md"
+    },
+    "WAIT_CONFIG": {
+      "status": "ready",
+      "scope": "Secuencia editable por chat y plantilla, compatibilidad por defecto 1/5, CI pendiente",
+      "next": "H0.12.E13.100.UPGRADE.WAITCONFIG.CI",
       "evidence": "audits/A-E13-100-upgrade-continuity.md"
     }
   }
