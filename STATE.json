@@ -436,8 +436,8 @@
     "expected_evidence": "audits/A-E13-100-low-friction.md",
     "acceptance": "CI completa, intervención abre respuesta exacta y reanudación autorizada; reconectar abre destino exacto sin enviar, no se duplica pestaña sin confirmación."
   },
-  "last_confirmed_base": "785253f10eab72466d50f646abba5e0e735c9cbb",
-  "last_change": "CI 49028533924 success (750 core, 499 integración, 384 UI); acciones contextuales implementadas, 750 core V8 positivos, CI pendiente.",
+  "last_confirmed_base": "28ab892d600b7ac9570711974f00144a09001293",
+  "last_change": "CI 49115683564 negativa por inventario de controles: se elimina botón Resolver duplicado y su instancia inerte; catálogo actualizado tras verificar delta exacta. Nueva CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
