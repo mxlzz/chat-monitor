@@ -849,13 +849,17 @@ async function historyAction(m){
    const exact=!!row.job&&data[jobKey(row.job)]?.chat===row.chat&&p?.job===row.job&&p.token===row.token;
    const terminal=r?.state==='COMPLETED'&&r?.match===true&&r?.delivery==='MARKER_RECEIVED';
    const escalated=r?.state==='WAITING'&&r?.delivery==='MARKER_RECEIVED'&&CMF4.nextPolicy(p,'WAITING').reason==='WAITING_ESCALATED';
-   const closed=exact&&goodPilotReport(r,p);
+   // The intentional revocation of a closed countdown writes STOP and a
+   // diagnostic event. This is not a new turn or evidence of delivery.
+   const comparableReport=value=>{if(!value)return null;const {continuationFailure,trace,controlTrace,diagnosticEvents,diagnosticControlSamples,dropped,controlDropped,gaps,...semantic}=value;return semantic;};
+   const stoppedForUpgrade=exact&&row.stopConfirmed===true&&r?.continuationFailure==='STOP'&&goodPilotReport(row.report,p)&&JSON.stringify(comparableReport(r))===JSON.stringify(comparableReport(row.report));
+   const closed=exact&&(goodPilotReport(r,p)||stoppedForUpgrade);
    // A late, correlated closure of the exact in-flight job is useful.
    // A change to an already closed report is not a new authorization.
-   const sameClosure=!['READY','WAITING'].includes(row.state)||JSON.stringify(r)===JSON.stringify(row.report);
+   const sameClosure=!['READY','WAITING'].includes(row.state)||JSON.stringify(r)===JSON.stringify(row.report)||stoppedForUpgrade;
    const pending=exact&&(!r||r.active||uncertain.includes(r.delivery));
    const notSent=exact&&verifiedNotSent(r);
-   if(v?.chat!==row.chat||!exact||terminal||escalated||!row.progress||r?.continuationFailure&&!pending||!sameClosure||(!closed&&!pending&&!notSent)){results.push({chat:row.chat,status:'REVISAR'});continue;}
+   if(v?.chat!==row.chat||!exact||terminal||escalated||!row.progress||r?.continuationFailure&&!pending&&!stoppedForUpgrade||!sameClosure||(!closed&&!pending&&!notSent)){results.push({chat:row.chat,status:'REVISAR'});continue;}
    const h=await handoffSnapshot(v,row.chat,data),progress=logicalProgress(p,r);
    if(!progress||progress.remaining<=0||progress.limit!==row.progress.limit||progress.remaining>row.progress.remaining+(notSent?1:0)||h.resume?.token!==row.token||h.resume.remaining!==progress.remaining||h.resume.id===v.handoffResume?.id){results.push({chat:row.chat,status:'CRÉDITO ANTERIOR CONSERVADO; REVISAR'});continue;}
    // Preserve reserved/uncertain expenditure: no refund without NOT_SENT.

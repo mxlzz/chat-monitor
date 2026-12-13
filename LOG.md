@@ -1114,3 +1114,7 @@ CI exacta 5d33afe run 49169242700/job 151255918818 success, logs inspeccionados:
 
 ## Corrección de reloj sintético para tercer WAITING (2026-12-13)
 CI 3657265 run 49170014455/job 151258382798 failure: 865 core positivas, incluida migración personalizada y tercera espera con racha 2/3; fallo native en envío al vencer la tercera demora. Causa identificada en fixtureSetTimeout: sólo reconoce 60/300 s, programaba 600 s en reloj real en vez de reloj virtual. Se añade 600000 ms a la lista, sin modificar runtime ni criterios. Nueva CI pendiente.
+
+
+## Auditoría del STOP producido por la propia migración (2026-12-13)
+CI exacta b6b7ea2 run 49170140766/job 151258779949 completed/success, 865 core, 518 native, 435 UI, 700 acción y suites restantes positivas. Se identifica en lectura de engine.js una discrepancia adicional: cancelHeld invalida lease con STOP y persiste continuationFailure/diagnóstico; release exigía JSON idéntico y rechazaba un cierre históricamente válido. Se permite sólo STOP de una detención confirmada con mismo job, informe anterior correlacionado y campos semánticos idénticos, excluyendo diagnóstico; conserva crédito y exige revisión vigente, no restituye lease ni envía. pilotStop espera persistencia del observador detenido. Añadida prueba real del motor DOM sintético de preparación, reporte STOP, recuperación sin envío y revocación. HUMAN u otra modificación material sigue sin promoverse. CI exacta pendiente. Esta mejora no constituye autorización de nueva observación ni adopción automática del turno perdido.

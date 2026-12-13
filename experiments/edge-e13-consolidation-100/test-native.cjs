@@ -425,6 +425,19 @@ async function nativeFixture(src){
  await finishPilot(db2,'DISCB');
  const count=trace.length;ok((await dispatch({type:"auto",alias:"B",chat:"B"})).status==="ACCIÓN NO ADMITIDA"&&trace.length===count,"no generic autonomous path");
  ok(listener({type:"sendTarget"},{url:"https://fixture.invalid/c/B"},()=>{})===false,"sender check");
+ // Actual native observer: migration revokes the held lease, which writes
+ // STOP to the durable report. The already proven closure still carries its
+ // original budget but never gains fresh send authority.
+ const migrate=await seed("MIGRATIONSTOP",{delayMs:10000,limit:5,waitDelays:[60000,300000,600000]},CMF4.withProtocolV2('Continuá'));
+ await finishPilot(migrate,"MIGRATIONSTOP","WAITING");await drain();
+ const oldPilot=journal("MIGRATIONSTOP"),beforeMigration=migrate.w.sent.length;
+ const checkpoint=await dispatch({type:"upgradePrepare",explicit:true});await drain();
+ ok(checkpoint.checkpoint?.phase==="SEALED"&&checkpoint.checkpoint.rows.some(r=>r.chat==="MIGRATIONSTOP"&&r.state==="WAITING"&&r.stopConfirmed),"native migration captures closed waiting");
+ ok(local["cm046-report-"+oldPilot.job].continuationFailure==="STOP"&&local["cmF6PilotCancel-"+oldPilot.token]===true,"native stop writes expected diagnostic and revokes authority");
+ const recovered=await dispatch({type:"upgradeRelease",id:checkpoint.checkpoint.id,explicit:true});
+ const credit=local.cmF4Preferences.MIGRATIONSTOP.handoffResume;
+ ok(recovered.results?.some(r=>r.chat==="MIGRATIONSTOP"&&r.status==="CRÉDITO RECUPERADO")&&credit?.remaining===5&&credit.sourceState==="WAITING"&&credit.migrationReview===true,"intentional native stop preserves credit and requires current review");
+ await leaseTick(migrate,600000);ok(migrate.w.sent.length===beforeMigration,"revoked native countdown cannot send after release");
  return n;
 }
 const get=n=>fs.readFileSync(path.join(__dirname,n),'utf8');

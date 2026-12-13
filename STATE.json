@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.UPGRADE.WAITCONFIG.INTEGRATION.CI",
+  "task": "H0.12.E13.100.UPGRADE.NATIVE.STOP.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -435,13 +435,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.UPGRADE.WAITCONFIG.INTEGRATION.CI",
-    "description": "Verificar CI exacta de reloj nativo y transferencia de secuencia personalizada; cerrar auditoría de continuidad, delimitando la única brecha restante de observación vigente.",
+    "task": "H0.12.E13.100.UPGRADE.NATIVE.STOP.CI",
+    "description": "Verificar CI exacta del STOP intencional en migración nativa; cerrar auditoría y separar bloqueo de reanudación automática de lo ya validado.",
     "expected_evidence": "audits/A-E13-100-upgrade-continuity.md",
-    "acceptance": "CI positiva, 60/300/600 y cuarto WAITING sin envío, lista vacía, transferencia exacta de fase y presupuesto."
+    "acceptance": "Cierre histórico idéntico y STOP confirmado conserva crédito; otro cambio no se promueve; cero envío y lease revocado."
   },
   "last_confirmed_base": "ecca31acb1de13cc3ab9f584b73d92e7e655ba29",
-  "last_change": "865 core positivas; reloj del fixture ampliado a 600s; CI pendiente.",
+  "last_change": "CI WAITING personalizada positiva; corregido STOP intencional de migración, CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -569,13 +569,12 @@
     "UPGRADE_CONTINUITY": {
       "status": "ready",
       "scope": "Transferencia local y restauración parcial implementadas; recuperación automática de turno y aceptación nativa pendientes.",
-      "next": "H0.12.E13.100.UPGRADE.WAITCONFIG.INTEGRATION.CI",
+      "next": "H0.12.E13.100.UPGRADE.NATIVE.STOP.CI",
       "evidence": "audits/A-E13-100-upgrade-continuity.md"
     },
     "WAIT_CONFIG": {
-      "status": "ready",
-      "scope": "Secuencia editable por chat y plantilla, compatibilidad por defecto 1/5, CI pendiente",
-      "next": "H0.12.E13.100.UPGRADE.WAITCONFIG.INTEGRATION.CI",
+      "status": "completed",
+      "scope": "Secuencia personalizada validada 865 core/518 native/435 UI; aceptación física pendiente",
       "evidence": "audits/A-E13-100-upgrade-continuity.md"
     }
   }
