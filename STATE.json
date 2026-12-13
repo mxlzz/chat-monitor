@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
+  "task": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -433,13 +433,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
-    "description": "Preparar revisión de distribución RC8 sin cambios funcionales; versionar y validar CI exacta antes de empaquetar. Mantener nonce, diferir evaluación de tags fijos a línea separada.",
-    "expected_evidence": "audits/A-E13-100-rc7-negative-ack.md",
-    "acceptance": "CI exacta positiva, manifest y guía coherentes, ningún permiso ni cambio funcional, paquete sólo tras validación."
+    "task": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
+    "description": "Verificar CI de revisión RC8 versionada y empaquetar los 21 archivos exactos si es positiva; verificar hashes, CRC y ZIP.",
+    "expected_evidence": "audits/A-E13-100-rc8-package.md",
+    "acceptance": "CI exacta positiva, ZIP verificado sin pruebas ni datos privados, versión 1.0.0.8; sin permisos nuevos."
   },
-  "last_confirmed_base": "f94332e7fa1c9b7e867ab84221fb55c360eff99a",
-  "last_change": "Reparación RC7 validada CI 49155147805; 795 core, 503 native, 409 UI. Evaluación diferencial exploratoria nonce registrada; sin cambios wire ni paquete.",
+  "last_confirmed_base": "c61fbe35fed307c324ba93ef66d1ade87b40d76f",
+  "last_change": "Preparación RC8 1.0.0.8; nonce conservado por decisión titular y catálogo configurable diferido; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -538,8 +538,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Reparación RC7 con CI positiva; preparación de distribución RC8, aceptación real pendiente.",
-      "next": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
+      "scope": "RC8 versionada; CI exacta pendiente antes de empaquetar.",
+      "next": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "PASSIVE_AUDIO": {
@@ -549,14 +549,19 @@
     },
     "ACTION_COVERAGE": {
       "status": "ready",
-      "scope": "Reparación RC7 con CI positiva; preparación de distribución RC8, aceptación real pendiente.",
-      "next": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
+      "scope": "RC8 versionada; CI exacta pendiente antes de empaquetar.",
+      "next": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
-      "scope": "Reparación RC7 con CI positiva; preparación de distribución RC8, aceptación real pendiente.",
+      "next": "H0.12.E13.100.RC8.DISTRIBUTION.CI",
+      "scope": "RC8 versionada; CI exacta pendiente antes de empaquetar.",
+      "evidence": "audits/A-E13-100-rc7-negative-ack.md"
+    },
+    "CONFIGURABLE_TAGS": {
+      "status": "deferred",
+      "scope": "Solicitud titular 2026-12-13: alta/baja/edición de tags, conservar cuatro predeterminados y nonce; evaluar después de estabilización RC8.",
       "evidence": "audits/A-E13-100-rc7-negative-ack.md"
     }
   }
