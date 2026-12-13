@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "ready",
+  "status": "waiting",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC10.CI",
+  "task": "H0.12.E13.100.RC10.ACCEPTANCE",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -292,7 +292,9 @@
     "H0.12.E13.100.LOW_FRICTION.FINAL.CI",
     "H0.12.E13.100.RC7.RECOVERY_EPOCH.CI",
     "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
-    "H0.12.E13.100.RC8.DISTRIBUTION.CI"
+    "H0.12.E13.100.RC8.DISTRIBUTION.CI",
+    "H0.12.E13.100.RC10.CI",
+    "H0.12.E13.100.RC10.PACKAGE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -380,7 +382,8 @@
     "audits/fixtures/e13-100-action-catalog.json",
     "audits/fixtures/check-e13-100-action-catalog.cjs",
     "audits/fixtures/check-e13-100-parity.cjs",
-    "audits/A-E13-100-rc10-integration.md"
+    "audits/A-E13-100-rc10-integration.md",
+    "audits/A-E13-100-rc10-package.md"
   ],
   "audits": [
     "audits/A-H0.md",
@@ -407,7 +410,8 @@
     "audits/A-E13-100-action-coverage.md",
     "audits/A-E13-100-post-consolidation-parity.md",
     "audits/A-E13-100-rc10-claude-review.md",
-    "audits/A-E13-100-rc10-integration.md"
+    "audits/A-E13-100-rc10-integration.md",
+    "audits/A-E13-100-rc10-package.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -438,13 +442,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC10.CI",
-    "description": "Verificar CI de RC10 con correcciones de aviso flotante y popup; reparar regresiones reproducidas sin ampliar funcionalidades.",
-    "expected_evidence": "audits/A-E13-100-rc10-integration.md",
-    "acceptance": "CI completa sobre revisión exacta positiva; paridad de acciones, WAITING, filtros, tamaño popup y caducidad de avisos globales sin ocultar estados de intervención."
+    "task": "H0.12.E13.100.RC10.ACCEPTANCE",
+    "description": "Aceptación aislada de RC10 en Windows/Edge: carga, navegación, avisos, WAITING, migración y mini monitor con datos sintéticos. Revisar F9 en paralelo cuando se active.",
+    "expected_evidence": "audits/A-E13-100-rc10-package.md",
+    "acceptance": "Sin regresiones físicas en interfaz ni pérdida de datos; sin interacción real fuera de permiso aplicable."
   },
-  "last_confirmed_base": "b519c60747d492f1bcb083bceeaaaaa393885f31",
-  "last_change": "Corregidos avisos flotantes persistentes y ancho raíz de popup RC10; nuevas regresiones de expiración; CI exacta pendiente.",
+  "last_confirmed_base": "37e668126f719cb9cf444938e932b9b8277541d8",
+  "last_change": "RC10 consolidada, CI completa positiva, ZIP verificado; pendiente aceptación aislada del titular y revisión F9.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -502,10 +506,10 @@
       "scope": "0.13.0 publicada; aceptación operativa focalizada pendiente."
     },
     "UI_REDESIGN": {
-      "status": "ready",
-      "scope": "RC10 integrada; CI exacta y aceptación física pendientes.",
-      "next": "H0.12.E13.100.RC10.CI",
-      "evidence": "audits/A-E13-100-rc10-integration.md"
+      "status": "waiting",
+      "next": "H0.12.E13.100.RC10.ACCEPTANCE",
+      "scope": "RC10 empaquetada, CI positiva; aceptación física pendiente. No se reconstruye automáticamente observador perdido.",
+      "evidence": "audits/A-E13-100-rc10-package.md"
     },
     "COMPACT_PROTOCOL": {
       "status": "waiting",
@@ -542,10 +546,10 @@
       "evidence": "LOG.md"
     },
     "CONSOLIDATION": {
-      "status": "ready",
-      "scope": "RC10 integrada; CI exacta y aceptación física pendientes.",
-      "next": "H0.12.E13.100.RC10.CI",
-      "evidence": "audits/A-E13-100-rc10-integration.md"
+      "status": "waiting",
+      "next": "H0.12.E13.100.RC10.ACCEPTANCE",
+      "scope": "RC10 empaquetada, CI positiva; aceptación física pendiente. No se reconstruye automáticamente observador perdido.",
+      "evidence": "audits/A-E13-100-rc10-package.md"
     },
     "PASSIVE_AUDIO": {
       "status": "blocked",
@@ -553,16 +557,16 @@
       "evidence": "audits/A-E13-100-rc3-candidate.md"
     },
     "ACTION_COVERAGE": {
-      "status": "ready",
-      "scope": "RC10 integrada; CI exacta y aceptación física pendientes.",
-      "next": "H0.12.E13.100.RC10.CI",
-      "evidence": "audits/A-E13-100-rc10-integration.md"
+      "status": "waiting",
+      "next": "H0.12.E13.100.RC10.ACCEPTANCE",
+      "scope": "RC10 empaquetada, CI positiva; aceptación física pendiente. No se reconstruye automáticamente observador perdido.",
+      "evidence": "audits/A-E13-100-rc10-package.md"
     },
     "HANDOFF_CONTINUITY": {
       "status": "waiting",
-      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
-      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc9-package.md"
+      "next": "H0.12.E13.100.RC10.ACCEPTANCE",
+      "scope": "RC10 empaquetada, CI positiva; aceptación física pendiente. No se reconstruye automáticamente observador perdido.",
+      "evidence": "audits/A-E13-100-rc10-package.md"
     },
     "CONFIGURABLE_TAGS": {
       "status": "deferred",
@@ -571,9 +575,9 @@
     },
     "UPGRADE_CONTINUITY": {
       "status": "waiting",
-      "scope": "RC9 empaquetada; recuperación conjunta explícita y aceptación aislada pendiente; observador perdido no se recupera automáticamente.",
-      "next": "H0.12.E13.100.RC9.ACCEPTANCE",
-      "evidence": "audits/A-E13-100-rc9-package.md"
+      "next": "H0.12.E13.100.RC10.ACCEPTANCE",
+      "scope": "RC10 empaquetada, CI positiva; aceptación física pendiente. No se reconstruye automáticamente observador perdido.",
+      "evidence": "audits/A-E13-100-rc10-package.md"
     },
     "WAIT_CONFIG": {
       "status": "completed",
@@ -581,8 +585,8 @@
       "evidence": "audits/A-E13-100-rc9-package.md"
     },
     "INTERVENTION_AUTO_REPLY": {
-      "status": "deferred",
-      "scope": "Solicitud explícita de titular: conmutador opt-in de respuesta automática a intervenciones, pendiente de verificación de mecanismo autorizado F9 y de cierre RC10. No autoriza aprobación indiscriminada.",
+      "status": "ready",
+      "scope": "Estabilización RC10 cerrada en CI; revisar F9 y mecanismo autorizado. No enviar ni aprobar automáticamente sin acreditar alcance y autorización.",
       "next": "H0.12.E13.F9.AUTO_REPLY.REVIEW",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
     }
