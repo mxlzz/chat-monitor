@@ -216,6 +216,19 @@ async function nativeFixture(src){
  await leaseTick(backoff,299999);ok(backoff.w.sent.length===2,"second waiting not before 300s");
  await leaseTick(backoff,1);ok(backoff.w.sent.length===3&&journal("BACKOFF").waitStreak===2&&backoff.w.sent[2].startsWith('Continuá\n\n'),"second waiting continuation exact base message");
  await finishPilot(backoff,"BACKOFF","WAITING");await leaseTick(backoff,600000);ok(backoff.w.sent.length===3&&journal("BACKOFF").reason==="WAITING_ESCALATED"&&!(await pilotStatus("BACKOFF")).active,"third waiting escalates, no send");
+ const custom=await seed("BACKCUSTOM",{delayMs:10000,limit:6,waitDelays:[60000,300000,600000]},v2Template);
+ for(const [i,delay] of [60000,300000,600000].entries()){
+  await finishPilot(custom,"BACKCUSTOM","WAITING");const view=await pilotStatus("BACKCUSTOM");
+  ok(view.active&&view.waitStreak===i+1&&view.waitTotal===4&&view.status==="ESPERA DE "+delay/1000+" S","custom waiting exact phase "+i);
+  await leaseTick(custom,delay-1);ok(custom.w.sent.length===i+1,"custom no early send "+i);
+  if(i===2)dispatch=boot();
+  await leaseTick(custom,1);ok(custom.w.sent.length===i+2&&journal("BACKCUSTOM").waitStreak===i+1,"custom waiting sends once "+i);
+ }
+ await finishPilot(custom,"BACKCUSTOM","WAITING");await leaseTick(custom,600000);
+ ok(custom.w.sent.length===4&&journal("BACKCUSTOM").reason==="WAITING_ESCALATED"&&!(await pilotStatus("BACKCUSTOM")).active,"fourth custom waiting escalates, no extra send");
+ const immediate=await seed("BACKNONE",{delayMs:10000,limit:3,waitDelays:[]},v2Template);
+ await finishPilot(immediate,"BACKNONE","WAITING");await leaseTick(immediate,600000);
+ ok(immediate.w.sent.length===1&&journal("BACKNONE").reason==="WAITING_ESCALATED"&&!(await pilotStatus("BACKNONE")).active,"empty sequence immediate intervention");
  const reset=await seed("BACKRESET",{delayMs:10000,limit:5},v2Template);await finishPilot(reset,"BACKRESET","WAITING");await leaseTick(reset,60000);await finishPilot(reset,"BACKRESET","CONTINUAR");ok((await pilotStatus("BACKRESET")).status==="ESPERA DE 10 S","ready restores configured delay");
  await leaseTick(reset,10000);ok(journal("BACKRESET").waitStreak===0&&reset.w.sent.length===3,"ready resets streak");
  await finishPilot(reset,"BACKRESET","WAITING");ok((await pilotStatus("BACKRESET")).status==="ESPERA DE 60 S","next waiting starts from first");

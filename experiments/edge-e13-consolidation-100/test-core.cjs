@@ -1019,7 +1019,9 @@ async function verify(profiles,engine,worker,previousWorker){
   const chat='TRANSFER',tab=9874;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'TRANSFER-DOC',active:true});
   for(const k of Object.keys(local))delete local[k];for(const k of Object.keys(session))delete session[k];dispatch=boot();
   ok((await reg(chat,tab)).status==='REGISTRADA','transfer source registered');
-  const start=await dispatch({type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:5}});
+  const customAuto={delayMs:4000,limit:5,waitDelays:[60000,300000,600000]};
+  ok((await dispatch({type:'saveTarget',alias:chat,chat,text:'Continuá',expected:'READY',cfg:{},auto:customAuto,explicit:true})).status==='AJUSTES GUARDADOS','custom waiting settings stored before migration');
+  const start=await dispatch({type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:customAuto});
   ok(start.job&&start.report.active,'transfer source active');const before=starts.length;
   const x=(await dispatch({type:'upgradePrepare',explicit:true})).checkpoint;ok(x.phase==='SEALED','source sealed');
   const exported=await dispatch({type:'upgradeExport',explicit:true,id:x.id,ui:{'cm-theme':'dark','cm071-draft-TRANSFER':'synthetic draft'}});
@@ -1039,12 +1041,13 @@ async function verify(profiles,engine,worker,previousWorker){
   const release=await dispatch({type:'upgradeRelease',explicit:true,id:x.id});
   ok(release.checkpoint.phase==='RELEASED'&&release.results[0].status==='CRÉDITO CONSERVADO; CONCILIAR ENTREGA'&&local.cmF4Preferences[chat].handoffResume.remaining===5&&starts.length===before,'uncertain generation retains credit without a send or refund');
   ok((await dispatch({type:'upgradeImport',explicit:true,backup:exported.backup,sourceDisabled:true})).checkpoint.phase==='RELEASED','reimport does not reopen transfer');
-  const h=local.cmF4Preferences[chat].handoffResume;ok((await reg(chat,tab)).status==='REGISTRADA','imported chat can reconnect');
+  const h=local.cmF4Preferences[chat].handoffResume;ok(JSON.stringify(h.waitDelays)===JSON.stringify(customAuto.waitDelays)&&JSON.stringify(local.cmF4Preferences[chat].auto.waitDelays)===JSON.stringify(customAuto.waitDelays),'custom waiting saved settings and interrupted receipt survive transfer');ok((await reg(chat,tab)).status==='REGISTRADA','imported chat can reconnect');
   const resume={type:'resumeDestination',alias:chat,chat,resumeId:h.id,expectedRemaining:h.remaining,explicit:true,humanVerified:true};
   ok((await dispatch(resume)).status.includes('PENDIENTE')&&starts.length===before,'pending journal prevents spending migration credit');
   ok((await dispatch({type:'reconcileTarget',alias:chat,chat,humanVerified:true,explicit:true})).status==='ENTREGA CONCILIADA','existing reconciliation unlocks recovered credit');
   ok((await dispatch({...resume,humanVerified:false})).status.includes('REVISÁ EL ÚLTIMO TURNO')&&starts.length===before,'explicit migrated turn review required');
   const resumed=await dispatch(resume);ok(resumed.job&&starts.length===before+1&&local['cmF7Pilot-'+chat].limit===4,'manual continuation spends one retained unit');
+  ok(JSON.stringify(local['cmF7Pilot-'+chat].waitDelays)===JSON.stringify(customAuto.waitDelays),'resumed transfer uses original waiting sequence');
   await dispatch({type:'pilotPause',chat,explicit:true});
  }
 
@@ -1054,8 +1057,8 @@ async function verify(profiles,engine,worker,previousWorker){
   for(let i=0;i<chats.length;i++){
    const chat=chats[i],tab=9800+i;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'UP-DOC-'+i,active:true});
    ok((await reg(chat,tab)).status==='REGISTRADA','upgrade fixture '+chat);
-   const start=await dispatch({type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:4,periodic:{every:2,message:'Audit'}}});ok(start.job,'upgrade source '+chat);
-   const r=reportFor(i===1?'WAITING':i===3?'COMPLETED':'READY');running.set(start.job.id,clone(r));local['cm046-report-'+start.job.id]=clone(r);
+   const start=await dispatch({type:'pilotStart',alias:chat,chat,text:CMF4.withProtocolV2('Continuá'),explicit:true,supervised:true,auto:{delayMs:4000,limit:4,periodic:{every:2,message:'Audit'},...(i===1?{waitDelays:[60000,300000,600000]}:{})}});ok(start.job,'upgrade source '+chat);
+   const r=reportFor(i===1?'WAITING':i===3?'COMPLETED':'READY');if(i===1){local['cmF7Pilot-'+chat].waitStreak=2;r.countdownDueAt=Date.now()+600000;}running.set(start.job.id,clone(r));local['cm046-report-'+start.job.id]=clone(r);
    if(i===3)await dispatch({type:'pilotPause',chat,explicit:true});if(i===4)delete session['cmF7Session-'+chat];
   }
   const before=starts.length,x=(await dispatch({type:'upgradePrepare',explicit:true})).checkpoint;
@@ -1065,13 +1068,13 @@ async function verify(profiles,engine,worker,previousWorker){
   const release=await dispatch({type:'upgradeRelease',explicit:true,id:x.id});
   const p=local.cmF4Preferences.UPREADY.handoffResume;
   ok(release.results.find(r=>r.chat==='UPREADY').status==='CRÉDITO RECUPERADO'&&p.remaining===4&&p.progress.remaining===4&&p.sourceState==='READY'&&p.periodic.every===2,'exact closed ready receipt restored');
-  const waiting=local.cmF4Preferences.UPWAIT.handoffResume;ok(waiting?.sourceState==='WAITING'&&waiting.remaining===4&&waiting.migrationNotBefore>Date.now()&&release.results.find(r=>r.chat==='UPWAIT').status==='CRÉDITO RECUPERADO','waiting retains exact credit and remaining delay');
+  const waiting=local.cmF4Preferences.UPWAIT.handoffResume;ok(waiting?.sourceState==='WAITING'&&waiting.remaining===4&&waiting.migrationNotBefore>Date.now()+590000&&waiting.waitStreak===2&&JSON.stringify(waiting.waitDelays)==='[60000,300000,600000]'&&release.results.find(r=>r.chat==='UPWAIT').status==='CRÉDITO RECUPERADO','waiting retains exact credit and remaining delay');
   ok((await reg('UPWAIT',9801)).status==='REGISTRADA','waiting reconnect');const waitOrder={type:'resumeDestination',alias:'UPWAIT',chat:'UPWAIT',resumeId:waiting.id,expectedRemaining:4,explicit:true,humanVerified:true};ok((await dispatch(waitOrder)).status.includes('ESPERA CONSERVADA')&&starts.length===before,'waiting cannot spend credit before remaining delay');
   ok(!local.cmF4Preferences.UPCHANGED.handoffResume&&release.results.find(r=>r.chat==='UPCHANGED').status==='REVISAR','changed report not converted to credit');
   ok(!local.cmF4Preferences.UPDONE.handoffResume&&starts.length===before,'paused or terminal not resumed');
   const orphan=local.cmF4Preferences.UPORPHAN.handoffResume;ok(orphan?.remaining===4&&orphan.wasEnabled===false&&orphan.resumable===true,'legacy orphan with exact closure retains credit, never authority');
   ok((await dispatch({type:'upgradeRelease',explicit:true,id:x.id})).status.includes('NO CONFIRMADO')&&local.cmF4Preferences.UPREADY.handoffResume.id===p.id,'release cannot mint duplicate credit');
-  local.cmF4Preferences.UPWAIT.handoffResume.migrationNotBefore=Date.now()-1;const continued=await dispatch(waitOrder);ok(continued.job&&local['cmF7Pilot-UPWAIT'].waitStreak===1&&starts.length===before+1,'waiting continuation uses remaining credit and preserves streak: '+JSON.stringify({status:continued.status,report:continued.report?.status,streak:local['cmF7Pilot-UPWAIT'].waitStreak}));
+  local.cmF4Preferences.UPWAIT.handoffResume.migrationNotBefore=Date.now()-1;const continued=await dispatch(waitOrder);ok(continued.job&&local['cmF7Pilot-UPWAIT'].waitStreak===3&&JSON.stringify(local['cmF7Pilot-UPWAIT'].waitDelays)==='[60000,300000,600000]'&&starts.length===before+1,'waiting continuation uses remaining credit and preserves streak: '+JSON.stringify({status:continued.status,report:continued.report?.status,streak:local['cmF7Pilot-UPWAIT'].waitStreak}));
  }
  return n;
 }

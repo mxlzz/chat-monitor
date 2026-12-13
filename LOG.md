@@ -1106,3 +1106,7 @@ Se corrige el lector de configuración para formato 3 ya emitido por secuencias 
 
 ## Compatibilidad de proyección WAITING (2026-12-13)
 CI 8957f32 run 49169109609 falló en paridad de proyección 0.18.2: campo waitTotal aparecía también para pilotos sin configuración personalizada. Se emite sólo si la secuencia fue configurada, UI ya tiene fallback 3. CI exacta pendiente; corregir sin modificar fixture histórico. 
+
+
+## Validación integral de WAITING y transferencia (2026-12-13)
+CI exacta 5d33afe run 49169242700/job 151255918818 success, logs inspeccionados: 862 core, 503 native, 435 UI (61/127/127/111/9), 700 acción, 113 consolidación, 11 diferencial, 10 MV3 y suites restantes positivas. Se valida corrección del fixture de importación y paridad por defecto, y se agregan pruebas de integración sintética de secuencia 60/300/600 s con reloj virtual, reinicio worker durante tercer WAITING, escalada cuarta, lista vacía; transferencia entre instalaciones de ajustes y recibo de generación interrumpida, restauración de tercer WAITING con saldo, demora y racha. Criterio: cero envíos extra y no tocar el motor/autoridad. CI exacta de ampliación pendiente. No se simula permiso ni se declara reanudación autónoma de turno perdido. 
