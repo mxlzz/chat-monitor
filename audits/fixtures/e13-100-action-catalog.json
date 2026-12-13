@@ -1267,7 +1267,7 @@
   },
   "groups": {
     "navigation": "floatOpen pauseAll openSide openPanel sideRegister expandSide createProject cancelCatalogSelection register sameTabHandoff updateAndResume reconnectAll catalogAccess catalogRefresh refresh closeDetail detailOpen detailReconnect detailNew",
-    "session": "reconcile start pause sendOnce useBalance recoverBalance resumeCredit recoverResumeCredit selectResumeCredit decisionSend decisionResume",
+    "session": "reconcile start pause sendOnce useBalance recoverBalance resumeCredit recoverResumeCredit selectResumeCredit decisionSend decisionResume resumeAll",
     "configuration": "restoreSaved save saveAsDefault loadDefault saveDefaults addPeriodRule addDefaultRule",
     "projects": "renameProject archiveProject newProject rename attach detach replace handoffAlias handoffBalance remove",
     "activity": "refreshActivity ackActivity inboxSave",

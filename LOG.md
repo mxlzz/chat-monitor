@@ -1122,3 +1122,7 @@ CI exacta b6b7ea2 run 49170140766/job 151258779949 completed/success, 865 core, 
 
 ## Reanudación conjunta explícita de sesiones migradas (2026-12-13)
 CI exacta f2ec99d run 49170311593/job 151259332008 success: 865 core, 524 native, 435 UI, 700 acción, 10 MV3 y restantes positivas. Titular pide botón Reanudar todas antes de RC9. Se implementa en cabecera del panel completo/lateral, visible únicamente si hay créditos de migración anteriormente habilitados; una confirmación lista destinos/saldos y exige revisión humana de los últimos turnos listados. Usa exclusivamente resumeDestination existente, no nueva observación ni vía de envío, comprobación de snapshot tras confirmación, recibo/identidad/revisión exactos, exclusión de pendientes, espera vigente, final/intervención y pausados antes de migrar; pausa durante confirmación invalida lote en esa vista; sin reintento. Informe individual de resultado. No inicia sesiones nuevas ni inventa humanVerified sin confirmación explícita. Pruebas UI de cancelación, lote de dos, exclusiones y visibilidad. CI pendiente. No se resuelve adopción automática del observador ni se prueba servicio real; empaquetar RC9 sólo tras CI positiva, como candidata parcial con recuperación conjunta explícita.
+
+
+## Clasificación de acción conjunta (2026-12-13)
+CI b15268d run 49172854989/job 151267465067 falló en catálogo estático: el control ya inventariado no estaba clasificado en familia session. Se corrige clasificación, sin cambiar runtime. Nueva CI pendiente.
