@@ -426,7 +426,7 @@ function openQuickReview(alert){const task=reviewQueue.catch(()=>{}).then(async(
  });reviewQueue=task;return task;}
 async function noticeButton(id,index){if(typeof id!=='string'||!id.startsWith('cm-alert-')||![0,1].includes(index))return;const chat=id.slice('cm-alert-'.length),notified=await get(notifiedKey)||{},live=(await alertList()).entries.find(x=>x.chat===chat&&x.signature===notified[chat]&&reviewKinds.has(x.kind));if(!live)return;if(index===0)return openQuickReview(live);return openTarget({chat,explicit:true});}
 async function reviewDispatch(token,m){const r=await quickReviewRecord(token);if(!r)return err('La intervención cambió o ya no está disponible. Revisá el monitor antes de responder.');
- if(m?.type==='quickReview')return {chat:r.chat,kind:r.kind};
+ if(m?.type==='quickReview')return {chat:r.chat,kind:r.kind,reason:r.reason};
  if(m?.type==='monitorSnapshot'){const snap=await monitorSnapshot();return {...snap,rows:snap.rows.filter(x=>x.chat===r.chat),projects:[]};}
  if(m?.chat!==r.chat||m.explicit!==true||!['saveTarget','sendTarget','pilotStart','openTarget','openNewTarget','diagnosticUI'].includes(m.type))return err('ACCIÓN NO ADMITIDA EN REVISIÓN');
  const tracked=CMF4.diagnostic.tracked(m.type),started=Date.now();if(tracked)recordDiagnostic(m.type,'REQUEST',r.chat);try{const out=await dispatch(m,null,['sendTarget','pilotStart'].includes(m.type)?r.proof:null);if(tracked)recordDiagnostic(m.type,CMF4.diagnostic.result(out),r.chat,Math.max(0,Date.now()-started),out?.report||out);return out;}catch(e){if(tracked)recordDiagnostic(m.type,'EXCEPTION',r.chat,Math.max(0,Date.now()-started));throw e;}

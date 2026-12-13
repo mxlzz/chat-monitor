@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
+  "task": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -431,14 +431,14 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
-    "description": "Comprobar CI exacta del soak mixto WAITING/CONTINUAR y cierre al límite; cerrar auditoría de relevo registrado y casos de crédito histórico, consolidar candidata antes de empaquetar.",
+    "task": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
+    "description": "Validar CI exacta de acciones contextuales en todos los paneles, corregir negativos; completar auditoría de relevo registrado y recuperación de última unidad antes de empaquetar.",
     "expected_evidence": "audits/A-E13-100-low-friction.md",
-    "acceptance": "CI completa, 48 continuaciones mixtas sin intervención ni duplicados, tiempos WAITING 60/300 s, cierre durable al límite y aviso técnico diferenciado."
+    "acceptance": "CI completa, intervención abre respuesta exacta y reanudación autorizada; reconectar abre destino exacto sin enviar, no se duplica pestaña sin confirmación."
   },
-  "last_confirmed_base": "ea5a031f0c7a69a52553c606ec00c8d6430e9bf8",
-  "last_change": "CI anterior 49027178698 success (748 core, 481 integración, 384 UI); revisión mixta con 750 core V8 positivos; CI pendiente.",
-  "updated_at": "2026-12-12",
+  "last_confirmed_base": "785253f10eab72466d50f646abba5e0e735c9cbb",
+  "last_change": "CI 49028533924 success (750 core, 499 integración, 384 UI); acciones contextuales implementadas, 750 core V8 positivos, CI pendiente.",
+  "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
       "status": "completed",
@@ -536,8 +536,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Soak anterior positivo; regresión WAITING mixto y cierre al límite en validación.",
-      "next": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
+      "scope": "Soak mixto positivo; acciones contextuales en validación, auditoría de relevo pendiente.",
+      "next": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
       "evidence": "audits/A-E13-100-low-friction.md"
     },
     "PASSIVE_AUDIO": {
@@ -553,8 +553,8 @@
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.LOW_FRICTION.MIXED.CI",
-      "scope": "Soak anterior positivo; regresión WAITING mixto y cierre al límite en validación.",
+      "next": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
+      "scope": "Soak mixto positivo; acciones contextuales en validación, auditoría de relevo pendiente.",
       "evidence": "audits/A-E13-100-logical-session.md"
     }
   }

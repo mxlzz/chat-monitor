@@ -372,7 +372,7 @@ async function verify(profiles,engine,worker,previousWorker){
  const beforeReconnect=starts.length,prior=local.cmF4Preferences.I,oldJob=local['cm046-report-'+seeded.job.id];
  const reconnect={type:'reconnectTarget',alias:'I',chat:'I',explicit:true};
  ok((await dispatch({...reconnect,explicit:false})).status==='RECONEXIÓN NO CONFIRMADA','explicit reconnect');
- ok((await dispatch(reconnect)).status==='CONEXIÓN VERIFICADA','same document verified');
+ tabs.get(9).active=false;tabs.get(1).active=true;ok((await dispatch(reconnect)).status==='CONEXIÓN VERIFICADA','same document verified independently of focused tab');
  tabs.get(9).doc='D9new';ok((await dispatch(reconnect)).status.startsWith('RECONECTADO')&&session.cmF4Targets.I.documentId==='D9new','same tab reload recovered');
  ok(local.cmF4Preferences.I===prior&&local['cm046-report-'+seeded.job.id]===oldJob&&starts.length===beforeReconnect,'preferences and history intact, no replay');
  tabs.get(9).discarded=true;ok((await dispatch(reconnect)).status.includes('DESCARGADA'),'discarded no forced wake');delete tabs.get(9).discarded;
