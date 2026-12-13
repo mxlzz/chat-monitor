@@ -1,0 +1,15 @@
+# Auditoría externa RC10 de Claude — 2026-12-13
+
+Alcance: ZIP suministrado por titular; auditoría estática y pruebas unitarias locales sintéticas. SHA-256 1227535b41c5c5080eba4178fd85ff1f270aba5257fd3746294a8d79f79fa8dc. No adopción, publicación de ZIP, nuevos permisos ni prueba en chats reales. HEAD previo ab93deb2657b5bd4237100865a54df962ee90a70; base RC9 b519c60747d492f1bcb083bceeaaaaa393885f31.
+
+## Evidencia
+- 22 entradas ZIP (incluye carpeta icons), 11 JS pasan node --check; 193 IDs de monitor.html, todos únicos y sin referencias literales $() ausentes.
+- Comparación Git blob SHA de 17 archivos de texto con fuente RC9: coinciden worker, engine, profiles, lineage-storage, lineage-contract, session-authority, tab-catalog, alert-audio, alert-tone, popup.js y alert-tone.html. Diferentes monitor.js, monitor.html, monitor.css, popup.html, manifest.json y LEEME.txt. Iconos no comparados. No se identifican permisos nuevos en manifest inspeccionado (activeTab, scripting, storage, sidePanel; opcionales notifications, offscreen y chatgpt.com).
+- Prueba Node de CMF4.nextPolicy: defecto [60,300] escala al tercero; [] al primero; [60,300,600] al cuarto; [60,300,600,1200] al quinto. READY reinicia racha a cero. CMF4.presentation muestra siempre «Tercer WAITING consecutivo», incluso en secuencia vacía o personalizada; monitor.js renderActivity repite el texto. Defecto heredado, no cambio de motor RC10.
+- Importación (monitor.js finishUpgrade) restaura UI, release y reconnectAll; no reanuda envíos. resumeAllRecovered exige revisión y confirmación conjunta, excluye entregas inciertas, demoras pendientes e intervenciones; no es reanudación general de chats pausados. Limitación de RC9 conservada. No afirmar que recuperación automática se ha resuelto.
+- Engine conserva leases/identidad documental, observación por DOM y parada/conciliación ante incertidumbre. Es compatible con limitación conocida del proyecto, no evidencia de estabilidad real. No eliminar salvaguardas de identidad/duplicación.
+- UI: tarjetas, filtros rápidos, iconos, agrupación, acordeones. Dictamen de diseño favorable, no aceptación funcional. Intento de instalar en Chromium headless no obtuvo service worker; navegación mock bloqueada por política del entorno; intento alternativo agotó tiempo. No se acredita UI ejecutada ni tests Edge reales. La CI histórica de RC9 no acredita HTML/CSS/JS modificados.
+- Riesgo de usabilidad: contadores calculados globalmente pero filtro de estado intersecta proyecto activo, puede mostrar cifras mayores que filas visibles; etiqueta de alcance no explícita. Validar también mini monitor, revisión rápida, vista estrecha, diálogos y correspondencia de todas las acciones de RC9.
+
+## Dictamen
+Conservar propuesta visual como candidata externa. Corregir presentación WAITING y revisar alcance de métricas; integrar únicamente tras contraste de diferencias y ejecución de suites de regresión sobre archivos exactos. No sustituir RC9 canónica ni cambiar STATE de aceptación sin integración comprobada. Falta aceptación aislada autorizada y prueba del motor ante pérdidas de observación. Estado del audit externo: AUDIT_REQUIRED.
