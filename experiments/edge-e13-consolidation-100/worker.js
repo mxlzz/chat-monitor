@@ -82,7 +82,7 @@ function savedResumeProgress(h){
 function rowProgress(v,data){
  const p=data[pilotKey(v.chat)],h=v.handoffResume;
  const lastSend=(data[indexKey]||[]).filter(i=>i.mode==='send'&&data[jobKey(i.id)]?.chat===v.chat).at(-1)?.id,oneLatest=h?.status==='reserved'&&!h.pilotToken&&h.reservedMessages===1&&h.job===lastSend;
- if(h&&(!p||p.resumeId===h.id&&h.status!=='reserved'||oneLatest)&&savedResumeProgress(h)){
+ if(h&&(!p||p.resumeId===h.id&&h.status!=='reserved'||h.priorDestinationToken&&h.priorDestinationToken===p.token&&!p.active||oneLatest)&&savedResumeProgress(h)){
   const prior=savedResumeProgress(h),r=h.job?data[reportKey(h.job)]:null,one=h.status==='reserved'&&!h.pilotToken&&h.reservedMessages===1;
   return {...prior,done:prior.done+(one&&['GENERATION_OBSERVED','MARKER_RECEIVED'].includes(r?.delivery)?1:0),pending:one?!!(r&&!verifiedNotSent(r)&&!['GENERATION_OBSERVED','MARKER_RECEIVED'].includes(r.delivery)):prior.pending,remaining:one?(verifiedNotSent(r)?1:0):prior.remaining};
  }
@@ -90,7 +90,7 @@ function rowProgress(v,data){
 }
 const resumableCredit=h=>!!h&&['available','paused'].includes(h.status)&&(h.wasEnabled===true||h.resumable===true)&&Number.isSafeInteger(h.remaining)&&h.remaining>0;
 function resumeSeed(h){
- const state=h.sourceState==='READY'?'READY':'WAITING',choice=CMF4.continuation(h,state,h.attempt+1);
+ const state=h.sourceState==='READY'?'READY':'WAITING',at=savedResumeProgress(h)?.done??((h.periodicOffset??0)+h.attempt),choice=CMF4.continuation({...h,periodicOffset:0},state,at+1);
  return {text:choice.text,last:h.lastPeriodicAttempt??0,...(choice.patch.lastPeriodicAttempt!==undefined?{last:choice.patch.lastPeriodicAttempt}:{}),lastRules:choice.patch.lastPeriodicRules??h.lastPeriodicRules,waitStreak:h.wasEnabled&&h.sourceState==='WAITING'&&CMF4.nextPolicy(h,'WAITING').allow?CMF4.nextPolicy(h,'WAITING').streak:0};
 }
 const verifiedNotSent=r=>r?.active===false&&r.delivery==='NOT_SENT'&&r.archived!==true&&r.storageError!==true&&r.observedGeneration!==true&&r.ambiguous!==true;
@@ -141,6 +141,28 @@ async function selectResumeCredit(m){
   return err('CRÉDITO SELECCIONADO; NO SE ENVIÓ NADA');
  });
 }
+// One logical handoff snapshot for both registration paths.
+async function handoffSnapshot(v,chat,data){
+   const pilot=await currentPilot(chat),leaseEnabled=await enabledPilot(pilot),ended=leaseEnabled?await endedReport(pilot):null,sourceReport=pilot?.job?data[reportKey(pilot.job)]:null,progress=logicalProgress(pilot,sourceReport),remaining=progress?.remaining??transferableBalance(pilot),enabled=leaseEnabled&&!ended&&remaining>0;
+   // Preserve an existing receipt and the prior session separately. Neither
+   // becomes a new send or a second spendable budget by rebinding.
+   let receipt=v.handoffBalance;
+   if(receipt?.status==='reserved'&&!receipt.receiptChat){
+    receipt={...receipt,receiptChat:chat};
+    if(balanceRecovery(v,data)!==null&&pilot?.token===receipt.pilotToken)receipt.seedProof={token:pilot.token,job:pilot.job,attempt:pilot.attempt,limit:pilot.limit};
+   }
+   const sourceState=sourceReport?.match===true&&sourceReport?.delivery==='MARKER_RECEIVED'?sourceReport.state:null;
+   let resume=pilot?{id:CMF4.id('RESUME'),status:enabled?'available':'paused',resumable:remaining>0&&!!pilot.job&&sourceReport?.active===false&&!uncertain.includes(sourceReport.delivery)&&sourceState!=='COMPLETED'&&pilot.reason!=='LIMIT',progress,sourceState,priorDueAt:sourceReport?.countdownDueAt??null,sourceChat:chat,token:pilot.token,remaining,wasEnabled:enabled,reason:ended??pilot.reason??null,message:pilot.message,delayMs:pilot.delayMs,periodic:pilot.periodic??null,lastPeriodicAttempt:pilot.lastPeriodicAttempt??0,...(pilot.periodicRules?.length?{periodicRules:pilot.periodicRules,lastPeriodicRules:pilot.lastPeriodicRules}:{}),periodicOffset:pilot.periodicOffset??0,attempt:pilot.attempt,limit:pilot.limit,protocolVersion:pilot.protocolVersion??1,cfg:pilot.cfg??{},waitStreak:pilot.waitStreak??0}:v.handoffResume;
+   const priorResume=v.handoffResume,priorRecoverable=balanceRecovery(v,data,'handoffResume')!==null;
+   // An interrupted earlier update retains its unspent credit on another address change.
+   if(!enabled&&priorResume&&(resumableCredit(priorResume)||priorRecoverable)){
+    resume={...priorResume};if(priorRecoverable){resume.receiptChat=resume.receiptChat??chat;if(pilot?.token===resume.pilotToken)resume.seedProof={token:pilot.token,job:pilot.job,attempt:0,limit:pilot.limit};}
+   }
+   // Distinct old credit and independent active session: preserve both, do not add them.
+   const parked=[...(v.handoffResumeParked||[])];
+   if(enabled&&priorResume&&(resumableCredit(priorResume)||priorRecoverable)){const previous={...priorResume};if(priorRecoverable){previous.receiptChat=previous.receiptChat??chat;if(pilot?.token===previous.pilotToken)previous.seedProof={token:pilot.token,job:pilot.job,attempt:0,limit:pilot.limit};}if(!parked.some(x=>x.id===previous.id))parked.push(previous);}
+   return {pilot,receipt,resume,parked};
+}
 // Explicit destination update, without registering a second monitored row.
 async function updateDestination(m){
  if(m.explicit!==true||!validAlias(m.alias)||!validAlias(m.name)||!validChat(m.chat)||!validChat(m.newChat)||m.chat===m.newChat||!Number.isInteger(m.tabId))return err('ACTUALIZACIÓN NO CONFIRMADA');
@@ -173,24 +195,7 @@ async function updateDestination(m){
     projectNext=CMF4.projects.replace(state,m.chat,m.newChat,[m.newChat],true,true);
     projectNext.links.find(x=>x.chat===m.chat).label=m.alias;
    }else if(state.links.some(x=>x.chat===m.newChat))return err('EL NUEVO CHAT YA TIENE PROYECTO LOCAL');
-   const pilot=await currentPilot(m.chat),leaseEnabled=await enabledPilot(pilot),ended=leaseEnabled?await endedReport(pilot):null,remaining=transferableBalance(pilot),enabled=leaseEnabled&&!ended&&remaining>0;
-   // Preserve an existing receipt and the prior session separately. Neither
-   // becomes a new send or a second spendable budget by rebinding.
-   let receipt=v.handoffBalance;
-   if(receipt?.status==='reserved'&&!receipt.receiptChat){
-    receipt={...receipt,receiptChat:m.chat};
-    if(balanceRecovery(v,data)!==null&&pilot?.token===receipt.pilotToken)receipt.seedProof={token:pilot.token,job:pilot.job,attempt:pilot.attempt,limit:pilot.limit};
-   }
-   const sourceReport=pilot?.job?data[reportKey(pilot.job)]:null,sourceState=sourceReport?.match===true&&sourceReport?.delivery==='MARKER_RECEIVED'?sourceReport.state:null;
-   let resume=pilot?{id:CMF4.id('RESUME'),status:enabled?'available':'paused',resumable:remaining>0&&!!pilot.job&&sourceReport?.active===false&&!uncertain.includes(sourceReport.delivery)&&sourceState!=='COMPLETED'&&pilot.reason!=='LIMIT',progress:logicalProgress(pilot,sourceReport),sourceState,priorDueAt:sourceReport?.countdownDueAt??null,sourceChat:m.chat,token:pilot.token,remaining,wasEnabled:enabled,reason:ended??pilot.reason??null,message:pilot.message,delayMs:pilot.delayMs,periodic:pilot.periodic??null,lastPeriodicAttempt:pilot.lastPeriodicAttempt??0,...(pilot.periodicRules?.length?{periodicRules:pilot.periodicRules,lastPeriodicRules:pilot.lastPeriodicRules}:{}),periodicOffset:pilot.periodicOffset??0,attempt:pilot.attempt,limit:pilot.limit,protocolVersion:pilot.protocolVersion??1,cfg:pilot.cfg??{},waitStreak:pilot.waitStreak??0}:v.handoffResume;
-   const priorResume=v.handoffResume,priorRecoverable=balanceRecovery(v,data,'handoffResume')!==null;
-   // An interrupted earlier update retains its unspent credit on another address change.
-   if(!enabled&&priorResume&&(resumableCredit(priorResume)||priorRecoverable)){
-    resume={...priorResume};if(priorRecoverable){resume.receiptChat=resume.receiptChat??m.chat;if(pilot?.token===resume.pilotToken)resume.seedProof={token:pilot.token,job:pilot.job,attempt:0,limit:pilot.limit};}
-   }
-   // Distinct old credit and independent active session: preserve both, do not add them.
-   const parked=[...(v.handoffResumeParked||[])];
-   if(enabled&&priorResume&&(resumableCredit(priorResume)||priorRecoverable)){const previous={...priorResume};if(priorRecoverable){previous.receiptChat=previous.receiptChat??m.chat;if(pilot?.token===previous.pilotToken)previous.seedProof={token:pilot.token,job:pilot.job,attempt:0,limit:pilot.limit};}if(!parked.some(x=>x.id===previous.id))parked.push(previous);}
+   const {pilot,receipt,resume,parked}=await handoffSnapshot(v,m.chat,data);
    // Revoke the old lease in the SAME durable write as the new destination.
    // Failed local commits must leave the old authorization intact.
    if([m.chat,m.newChat].some(c=>authority.busy(c))||!unchanged(m.chat,sourceEpoch)||!unchanged(m.newChat,targetEpoch))return err('OPERACIÓN EN CURSO');
@@ -255,6 +260,17 @@ async function replaceProjectChat(m){
    const nextTs={...ts},nextPrefs={...prefs,[m.newAlias]:{...prefs[m.newAlias],...settings}};delete nextTs[m.alias];delete nextPrefs[m.alias];
    if(finalAlias===m.alias){Object.defineProperty(nextTs,m.alias,{value:next,enumerable:true,configurable:true,writable:true});Object.defineProperty(nextPrefs,m.alias,{value:nextPrefs[m.newAlias],enumerable:true,configurable:true,writable:true});delete nextTs[m.newAlias];delete nextPrefs[m.newAlias];}
    if(handoffBalance)nextPrefs[finalAlias]={...nextPrefs[finalAlias],handoffBalance};
+   if(m.keepAlias===true&&m.inherit===true&&m.transferBalance!==true){
+    const data=await db.get(null),source=await handoffSnapshot(prefs[m.alias],m.chat,data),destination=await handoffSnapshot(prefs[m.newAlias],m.newChat,data);
+    // Preserve independent credits without summing or authorizing sends.
+    if(source.resume){
+     const chosen={...source.resume,...(destination.pilot?{priorDestinationToken:destination.pilot.token}:{})},parked=[...source.parked,...destination.parked];
+     if(destination.resume&&(resumableCredit(destination.resume)||balanceRecovery(prefs[m.newAlias],data,'handoffResume')!==null))parked.push(destination.resume);
+     const unique=[...new Map(parked.filter(x=>x?.id&&x.id!==chosen.id).map(x=>[x.id,x])).values()];
+     nextPrefs[finalAlias]={...nextPrefs[finalAlias],handoffResume:chosen,handoffResumeParked:unique};
+    }
+    if(source.receipt&&!destination.receipt)nextPrefs[finalAlias]={...nextPrefs[finalAlias],handoffBalance:source.receipt};
+   }
    try{
      const oldRegistry=await registryFor(prefs,state);
      try{CMLineage.replaceRegistry(oldRegistry,nextPrefs,m.chat,m.newChat,finalAlias);}catch(e){return err(e.message);}
@@ -954,7 +970,7 @@ async function resumeDestination(m){
  if(v?.chat!==m.chat||h?.id!==m.resumeId||!resumableCredit(h)||h.remaining!==m.expectedRemaining||!Number.isSafeInteger(h.remaining)||h.remaining<1||!validTemplate(h.message))return err('SALDO DE SESIÓN NO DISPONIBLE');
  const seed=resumeSeed(h),common={alias:m.alias,chat:m.chat,text:h.message,expected:'READY',cfg:h.cfg||{},explicit:true,handoffId:h.id,expectedRemaining:h.remaining,resumeCredit:true};
  if(h.remaining===1)return dispatch({...common,text:seed.text,type:'sendTarget'});
- return dispatch({...common,type:'pilotStart',seedText:seed.text,supervised:true,auto:{delayMs:h.delayMs,limit:h.remaining-1,periodic:h.periodic,periodicRules:h.periodicRules},resumeOffset:(h.periodicOffset??0)+h.attempt+1,resumeLastPeriodic:seed.last,resumeLastPeriodicRules:seed.lastRules,resumeWaitStreak:seed.waitStreak});
+ return dispatch({...common,type:'pilotStart',seedText:seed.text,supervised:true,auto:{delayMs:h.delayMs,limit:h.remaining-1,periodic:h.periodic,periodicRules:h.periodicRules},resumeOffset:(savedResumeProgress(h)?.done??((h.periodicOffset??0)+h.attempt))+1,resumeLastPeriodic:seed.last,resumeLastPeriodicRules:seed.lastRules,resumeWaitStreak:seed.waitStreak});
 }
 async function startPilot(m,epoch,reviewProof=null){
  if(m.handoffId!==undefined){const prefs=await get(prefsKey)||{},v=prefs[m.alias],h=v?.[m.resumeCredit===true?'handoffResume':'handoffBalance'];if(v?.chat!==m.chat||h?.id!==m.handoffId||(m.resumeCredit===true?!resumableCredit(h):h.status!=='available')||!Number.isSafeInteger(h.remaining)||h.remaining<2||(m.expectedRemaining!==undefined&&m.expectedRemaining!==h.remaining))return err('SALDO NO DISPONIBLE');m={...m,auto:{...m.auto,delayMs:m.auto?.delayMs,limit:h.remaining-1}};}
@@ -969,7 +985,7 @@ async function startPilot(m,epoch,reviewProof=null){
   if(v?.chat!==p.chat||affected(data[handoffKey],m.alias,p.chat)||!unchanged(p.chat,epoch)||reviewProof&&(reviewProof.chat!==p.chat||!reviewProofMatches(reviewProof,data)))return false;
   for(const item of data[indexKey]||[]){const job=data[jobKey(item.id)],report=data[reportKey(item.id)];if(item.mode==='send'&&job?.chat===p.chat&&(!report||report.active||uncertain.includes(report.delivery)))return false;}
   if(m.handoffId!==undefined&&(h?.id!==m.handoffId||(m.resumeCredit===true?!resumableCredit(h):h.status!=='available')||h.remaining!==p.limit+1))return false;
-  if(m.resumeCredit===true&&(!resumableCredit(h)||h.message!==p.message||m.seedText!==resumeSeed(h).text||p.periodicOffset!==(h.periodicOffset??0)+h.attempt+1||p.lastPeriodicAttempt!==resumeSeed(h).last||m.resumeWaitStreak!==resumeSeed(h).waitStreak||JSON.stringify(p.periodic??null)!==JSON.stringify(h.periodic??null)||p.delayMs!==h.delayMs||JSON.stringify(p.periodicRules??[])!==JSON.stringify(h.periodicRules??[])||JSON.stringify(p.lastPeriodicRules??[])!==JSON.stringify(resumeSeed(h).lastRules??[])||p.periodicRules?.length&&(!Array.isArray(p.lastPeriodicRules)||p.lastPeriodicRules.length!==p.periodicRules.length||p.lastPeriodicRules.some(v=>!Number.isSafeInteger(v)||v<0))))return false;
+  if(m.resumeCredit===true&&(!resumableCredit(h)||h.message!==p.message||m.seedText!==resumeSeed(h).text||p.periodicOffset!==(savedResumeProgress(h)?.done??((h.periodicOffset??0)+h.attempt))+1||p.lastPeriodicAttempt!==resumeSeed(h).last||m.resumeWaitStreak!==resumeSeed(h).waitStreak||JSON.stringify(p.periodic??null)!==JSON.stringify(h.periodic??null)||p.delayMs!==h.delayMs||JSON.stringify(p.periodicRules??[])!==JSON.stringify(h.periodicRules??[])||JSON.stringify(p.lastPeriodicRules??[])!==JSON.stringify(resumeSeed(h).lastRules??[])||p.periodicRules?.length&&(!Array.isArray(p.lastPeriodicRules)||p.lastPeriodicRules.length!==p.periodicRules.length||p.lastPeriodicRules.some(v=>!Number.isSafeInteger(v)||v<0))))return false;
   // Count a confirmed resumption seed once; transport attempt still starts at zero.
   if(m.resumeCredit===true){const progress=savedResumeProgress(h);p.logicalBase=progress?.done??0;p.logicalLimit=progress?.limit??p.logicalBase+h.remaining;p.logicalSeed=true;p.waitStreak=resumeSeed(h).waitStreak;}
   else if(m.logicalResume===true&&previous){

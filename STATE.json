@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
+  "task": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -431,13 +431,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
-    "description": "Validar CI exacta de acciones contextuales en todos los paneles, corregir negativos; completar auditoría de relevo registrado y recuperación de última unidad antes de empaquetar.",
+    "task": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
+    "description": "Verificar CI exacta del relevo registrado y acciones contextuales; corregir negativos y cerrar casos de créditos históricos independientes antes de consolidar candidata.",
     "expected_evidence": "audits/A-E13-100-low-friction.md",
-    "acceptance": "CI completa, intervención abre respuesta exacta y reanudación autorizada; reconectar abre destino exacto sin enviar, no se duplica pestaña sin confirmación."
+    "acceptance": "CI integral positiva, contador y saldo original en ambos caminos de relevo, interfaz contextual sin regresiones, no duplicación ni envío al cambiar dirección."
   },
-  "last_confirmed_base": "247cb7f53c7d1a5054d898ae6d3274455b504994",
-  "last_change": "CI 49115787872 negativa en fixture popup obsoleto; 750 core y 499 nativas positivas. Corregida expectativa, recuperación de enlace histórico; 753 core V8 positivas, CI pendiente.",
+  "last_confirmed_base": "0dd235bea1e8c011e8716e73f798e7739ebcc0f7",
+  "last_change": "CI 49116847454 negativa en expectativa antigua del panel desconectado, 753 core/499 native/59 popup positivas. Relevo registrado unificado, 763 core V8 positivas; CI pendiente.",
   "updated_at": "2026-12-13",
   "parallel_tracks": {
     "F1": {
@@ -536,8 +536,8 @@
     },
     "CONSOLIDATION": {
       "status": "ready",
-      "scope": "Soak mixto positivo; acciones contextuales en validación, auditoría de relevo pendiente.",
-      "next": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
+      "scope": "Relevo registrado y controles contextuales corregidos; CI integral pendiente.",
+      "next": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
       "evidence": "audits/A-E13-100-low-friction.md"
     },
     "PASSIVE_AUDIO": {
@@ -553,8 +553,8 @@
     },
     "HANDOFF_CONTINUITY": {
       "status": "ready",
-      "next": "H0.12.E13.100.LOW_FRICTION.ACTIONS.CI",
-      "scope": "Soak mixto positivo; acciones contextuales en validación, auditoría de relevo pendiente.",
+      "next": "H0.12.E13.100.LOW_FRICTION.HANDOFF.CI",
+      "scope": "Relevo registrado y controles contextuales corregidos; CI integral pendiente.",
       "evidence": "audits/A-E13-100-logical-session.md"
     }
   }

@@ -874,6 +874,26 @@ async function verify(profiles,engine,worker,previousWorker){
  ok(!(await dispatch({...order,logicalResume:true})).job,'exhausted session cannot mint budget');
  }
  {
+ const alias='REGISTERED_ORIGIN',chat='REGISTERED_ORIGIN',dest='REGISTERED_SUCCESSOR',tab=994,other=995;
+ tabs.set(tab,{id:tab,url:'https://fixture.invalid/g/P_NATIVE/c/'+chat,doc:'D994',active:false});tabs.set(other,{id:other,url:'https://fixture.invalid/g/P_NATIVE/c/'+dest,doc:'D995',active:true});
+ ok((await reg(alias,tab)).status==='REGISTRADA'&&(await reg(dest,other)).status==='REGISTRADA','registered successor pair');
+ const order={type:'pilotStart',alias,chat,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit:4,periodic:{every:2,message:'Audit'}}};
+ const first=await dispatch(order);ok(first.job,'registered predecessor seed');await dispatch({type:'pilotPause',chat,explicit:true});finish(first.job,'MARKER_RECEIVED','READY');
+ const second=await dispatch({...order,logicalResume:true});ok(second.job,'registered predecessor resumed');await dispatch({type:'pilotPause',chat,explicit:true});finish(second.job,'MARKER_RECEIVED','READY');
+ // Correlated closure, not just a minimal delivery fixture.
+ const report={status:'RESULTADO GUARDADO',active:false,state:'READY',expectedMatch:true,match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured:{state:'READY',expectedMatch:true,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}}};
+ local['cm046-report-'+second.job.id]=clone(report);running.set(second.job.id,clone(report));
+ const before=starts.length;
+ ok((await dispatch({type:'replaceProjectChat',alias,chat,newAlias:dest,newChat:dest,inherit:true,keepAlias:true,explicit:true})).status==='CONVERSACIÓN REEMPLAZADA','registered handoff retains source logical session');
+ const h=local.cmF4Preferences[alias].handoffResume,row=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===dest);
+ ok(row.progress.done===1&&row.progress.limit===4&&row.handoffResume.resumable&&h.remaining===3&&starts.length===before,'registered handoff preserves count, budget and no send');
+ const resumed=await dispatch({type:'resumeDestination',alias,chat:dest,resumeId:h.id,expectedRemaining:3,explicit:true});
+ ok(resumed.job&&starts.length===before+1,'registered successor explicit resume single send');
+ const after=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===dest);
+ ok(after.progress.done===2&&after.progress.limit===4&&after.progress.remaining===2&&local['cmF7Pilot-'+dest].lastPeriodicAttempt===2,'registered handoff preserves cadence and counts seed exactly once '+JSON.stringify({progress:after.progress,phase:local['cmF7Pilot-'+dest].lastPeriodicAttempt}));
+ await dispatch({type:'pilotPause',chat:dest,explicit:true});finish(resumed.job,'MARKER_RECEIVED','READY');
+ }
+ {
  const chat='MULTIRULE',tab=9878;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'MULTI-DOC',active:true});
  ok((await reg(chat,tab)).status==='REGISTRADA','multi target');
  const auto={delayMs:4000,limit:9,periodic:{every:2,message:'A'},periodicRules:[{every:3,message:'B'}],instructionMode:'minimal'};
