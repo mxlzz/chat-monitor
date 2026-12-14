@@ -355,10 +355,10 @@ async function alertList(){
   if(!p.active&&['PAUSED','PAUSE_DURING_START','PILOTO PAUSADO','CANCELADA POR USUARIO','CANCELADA POR INTERVENCIÓN','HUMAN','STOP'].includes(p.reason))continue;
   const r=await get(reportKey(p.job));
   const marker=!r?.active&&r?.match===true&&!r.ambiguous&&CMF4.knownState(r.state)?r.state:'UNKNOWN';
-  if(p.reason==='RECONNECTED'&&!['INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker))continue;
+  if(p.reason==='RECONNECTED'&&![...CMF4.interventionStates,'AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker))continue;
   const reason=ended||(p.active?'SESSION_LOST':p.reason||'UNKNOWN');
   if(['HUMAN','STOP','PAUSED','PILOTO PAUSADO'].includes(reason))continue;
-  const kind=reason==='WAITING_ESCALATED'?'INTERVENCION':reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':reason.startsWith('CONTINUATION_')||['DUE_UNCONFIRMED','CONTROL_CHANGED','STRUCTURE_CHANGED','MARKER_CHANGED','PREFLIGHT','GAP','STORAGE_ERROR'].includes(reason)?'REVIEW':['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
+  const kind=reason==='WAITING_ESCALATED'?'INTERVENCION':reason==='LIMIT'?'LIMIT':p.active&&!ended?'DISCONNECTED':reason.startsWith('CONTINUATION_')||['DUE_UNCONFIRMED','CONTROL_CHANGED','STRUCTURE_CHANGED','MARKER_CHANGED','PREFLIGHT','GAP','STORAGE_ERROR'].includes(reason)?'REVIEW':['WAITING',...CMF4.interventionStates,'AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'].includes(marker)?marker:['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)?'DISCONNECTED':'REVIEW';
   const signature=JSON.stringify([p.job,reason,kind]);
   entries.push({chat:row.chat,alias,job:p.job,kind,reason,signature,read:Object.hasOwn(read,row.chat)&&read[row.chat]===signature});
  }
@@ -371,7 +371,7 @@ async function notificationEntries(entries){const records=await get(inboxKey);re
 async function inboxView(){
  const alerts=(await alertList()).entries,data=await db.get(null),prefs=data[prefsKey]||{},latest=new Map();
  for(const item of data[indexKey]||[]){const j=data[jobKey(item.id)];if(j?.chat)latest.set(j.chat,j.id);}
- const candidates=alerts.filter(a=>['INTERVENCION','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','REVIEW'].includes(a.kind)&&a.job&&latest.get(a.chat)===a.job&&data[reportKey(a.job)]?.active===false).map(a=>({...a,...rowIdentity(data,prefs,a.chat)}));
+ const candidates=alerts.filter(a=>[...CMF4.interventionStates,'WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','REVIEW'].includes(a.kind)&&a.job&&latest.get(a.chat)===a.job&&data[reportKey(a.job)]?.active===false).map(a=>({...a,...rowIdentity(data,prefs,a.chat)}));
  // A linked session replaces the old pilot before seed reservation. Preserve only
  // the exact source proof while there is no newer monitor job.
  for(const [alias,v] of Object.entries(prefs)){
@@ -435,7 +435,7 @@ async function acknowledgeAlerts(m){
 const audio=globalThis.CMAlertAudio?.create({chrome,get,set:v=>db.set(v),alerts:alertList,clients:globalThis.clients});
 const notifiedKey='cmF8NativeNotified';
 const quickReviewKey='cmQuickReviewWindows';
-const reviewKinds=new Set(['INTERVENCION','WAITING','AUDIT_REQUIRED']);
+const reviewKinds=new Set([...CMF4.interventionStates,'WAITING','AUDIT_REQUIRED']);
 let reviewQueue=Promise.resolve();
 function quickReviewToken(url){const prefix=chrome.runtime.getURL('monitor.html')+'?review=';if(typeof url!=='string'||!url.startsWith(prefix))return null;const token=url.slice(prefix.length);return /^REV[A-F0-9]{16}$/.test(token)?token:null;}
 function reviewProofMatches(proof,data){if(!proof||!validChat(proof.chat)||typeof proof.job!=='string')return false;const latest=(data[indexKey]||[]).filter(x=>data[jobKey(x.id)]?.chat===proof.chat).at(-1);const report=data[reportKey(proof.job)];return latest?.id===proof.job&&report?.active===false&&JSON.stringify(report)===proof.report;}
@@ -458,7 +458,7 @@ async function reviewDispatch(token,m){const r=await quickReviewRecord(token);if
  if(m?.chat!==r.chat||m.explicit!==true||!['saveTarget','sendTarget','pilotStart','openTarget','openNewTarget','diagnosticUI'].includes(m.type))return err('ACCIÓN NO ADMITIDA EN REVISIÓN');
  const tracked=CMF4.diagnostic.tracked(m.type),started=Date.now();if(tracked)recordDiagnostic(m.type,'REQUEST',r.chat);try{const out=await dispatch(m,null,['sendTarget','pilotStart'].includes(m.type)?r.proof:null);if(tracked)recordDiagnostic(m.type,CMF4.diagnostic.result(out),r.chat,Math.max(0,Date.now()-started),out?.report||out);return out;}catch(e){if(tracked)recordDiagnostic(m.type,'EXCEPTION',r.chat,Math.max(0,Date.now()-started));throw e;}
 }
-const noticeLabels={RECOVERING:'Continuidad sin confirmar durante 30 minutos; se sigue comprobando',INTERVENCION:'Requiere intervención',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
+const noticeLabels={RECOVERING:'Continuidad sin confirmar durante 30 minutos; se sigue comprobando',INTERVENCION:'Requiere intervención',INTERVENCION_NORMAL:'Intervención normal',INTERVENCION_CRITICA:'Intervención crítica',WAITING:'Requiere intervención',AUDIT_REQUIRED:'Auditoría pendiente',BLOCKED:'Bloqueado',ERROR:'Error',COMPLETED:'Trabajo completado',LIMIT:'Límite alcanzado',DISCONNECTED:'Sesión perdida; reconectar',REVIEW:'Revisar detención'};
 async function nativeNotices(entries){
  if(!chrome.permissions?.contains||!chrome.notifications?.create||!await chrome.permissions.contains({permissions:['notifications']}))return;
  if(chrome.notifications.getPermissionLevel&&await chrome.notifications.getPermissionLevel()!=='granted')return;

@@ -234,6 +234,13 @@ async function nativeFixture(src){
  await finishPilot(reset,"BACKRESET","WAITING");ok((await pilotStatus("BACKRESET")).status==="ESPERA DE 60 S","next waiting starts from first");
  await dispatch({type:'pilotPause',chat:'BACKRESET',explicit:true});await leaseTick(reset,60000);ok(reset.w.sent.length===3,"pause during temporary wait");
  const needs=await seed("NEEDS",{delayMs:10000,limit:3},v2Template);await finishPilot(needs,"NEEDS","INTERVENCION");await leaseTick(needs,600000);ok(needs.w.sent.length===1&&!(await pilotStatus("NEEDS")).active,"intervention immediate");
+ for(const [alias,tag] of [['NEEDNORMAL','INTERVENCION_NORMAL'],['NEEDCRITICA','INTERVENCION_CRITICA']]){
+  const t=await seed(alias,{delayMs:10000,limit:3},v2Template);
+  const f=await finishPilot(t,alias,tag);
+  ok(f.r.state===tag&&f.r.match===true,'classified marker recognized '+tag);
+  await leaseTick(t,600000);
+  ok(t.w.sent.length===1&&!(await pilotStatus(alias)).active,'classified intervention stops without dispatch '+tag);
+ }
  const final=await seed("FINALV2",{delayMs:10000,limit:3},v2Template);const finalDone=await finishPilot(final,"FINALV2","FINALIZADO");ok(finalDone.r.state==="COMPLETED"&&!(await pilotStatus("FINALV2")).active,"new finalized mapped without continuing");
  const periodicRun=await seed('PERIODIC',{delayMs:4000,limit:7,periodic:{every:2,message:'  Audit fixture  '}},v2Template);
  const expectedPeriodic=['Continuá','  Audit fixture  ','Continuá','Continuá','  Audit fixture  ','Continuá','  Audit fixture  '];

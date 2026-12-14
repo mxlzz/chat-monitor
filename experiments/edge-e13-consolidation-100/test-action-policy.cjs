@@ -10,6 +10,8 @@ function behavior(CMF4,ok){
  ['ready resolution',{...base,report:report('READY')},'paused','resume',false,false],
  ['finalized resolution',{...base,report:report('COMPLETED')},'finished',null,false,false],
  ['repeated intervention',{...base,report:report('INTERVENCION')},'attention','resume',true,false],
+ ['normal intervention',{...base,session:{},report:report('INTERVENCION_NORMAL')},'attention','resume',true,false],
+ ['critical intervention',{...base,session:{},report:report('INTERVENCION_CRITICA')},'attention','resume',true,false],
  ['ambiguous ready',{...base,report:report('READY',{ambiguous:true})},'attention','resume',true,false],
  ['uncorrelated ready',{...base,report:report('READY',{correlated:false})},'attention','resume',true,false],
  ['uncertain delivery',{...base,pending:1,report:report('READY',{delivery:'UNCERTAIN'})},'attention','resume',false,true],
@@ -31,7 +33,7 @@ function behavior(CMF4,ok){
  ['pending without registration',{registered:false,session:{},pending:1},'attention','resume',false,true],
  ];
  for(const [name,row,key,action,resolve,block] of vectors){const actual=CMF4.rowActions(row);ok(CMF4.presentation(row).key===key,name+' projection');ok(actual.action===action,name+' action');ok(actual.resolve===resolve,name+' resolve');ok(!!actual.block===block,name+' block');}
- for(const registered of [false,true])for(const pending of [0,1,2])for(const active of [false,true])for(const state of ['READY','WAITING','INTERVENCION','COMPLETED','ERROR'])for(const ambiguous of [false,true]){
+ for(const registered of [false,true])for(const pending of [0,1,2])for(const active of [false,true])for(const state of ['READY','WAITING','INTERVENCION','INTERVENCION_NORMAL','INTERVENCION_CRITICA','COMPLETED','ERROR'])for(const ambiguous of [false,true]){
   const row={registered,pending,session:{active,reason:'WAITING_ESCALATED'},report:report(state,{ambiguous})},a=CMF4.rowActions(row);
   ok(!active||a.action==='pause'&&!a.resolve,'active may always pause; never resolve');
   ok(!pending||!a.resolve,'pending never resolve');

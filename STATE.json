@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.CARD_NAVIGATION.CI",
+  "task": "H0.12.E13.F9.CLASSIFIED_TAGS.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -296,7 +296,8 @@
     "H0.12.E13.100.RC10.CI",
     "H0.12.E13.100.RC10.PACKAGE",
     "H0.12.E13.F9.AUTO_REPLY.REVIEW",
-    "H0.12.E13.F9.AUTO_REPLY.FIXTURE"
+    "H0.12.E13.F9.AUTO_REPLY.FIXTURE",
+    "H0.12.E13.100.CARD_NAVIGATION.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -445,13 +446,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.CARD_NAVIGATION.CI",
-    "description": "Validar CI exacta de inversión de navegación en cinco vistas; corregir regresiones demostradas sin alterar motor.",
-    "expected_evidence": "audits/A-E13-100-card-navigation-rc10.md",
-    "acceptance": "CI positiva, nombre/fondo abren chat exacto una vez; Ajustes abre configuración exacta sin navegación; acciones principales y confirmaciones sin cambios."
+    "task": "H0.12.E13.F9.CLASSIFIED_TAGS.CI",
+    "description": "Comprobar CI exacta de tags clasificados, corregir fallos reproducidos y contrastar compatibilidad anterior.",
+    "expected_evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
+    "acceptance": "CI positiva; ambos tags detectados en fixture, estados y revisión manual correctos, no despacho automático, compatibilidad de mensajes históricos."
   },
   "last_confirmed_base": "37e668126f719cb9cf444938e932b9b8277541d8",
-  "last_change": "Navegación de tarjetas invertida conforme solicitud; CI pendiente; propuesta de tags normal/crítica registrada sin despacho real.",
+  "last_change": "Navegación CI positiva; clasificación de intervención implementada en candidato sin auto-despacho; pruebas puras positivas, CI pendiente.",
   "updated_at": "2026-12-14",
   "parallel_tracks": {
     "F1": {
@@ -590,13 +591,19 @@
     "INTERVENTION_AUTO_REPLY": {
       "status": "blocked",
       "next": "H0.12.E13.F9.AUTO_REPLY.AUTHORIZED_TRANSPORT",
-      "scope": "Contrato sintético ON/OFF y revocación validado; no habilitar despacho real hasta acreditar canal y alcance autorizados; alternativa instrucciones de delegación y respuesta asistida actuales. Propuesta de tags normal/crítica registrada; no resuelve autorización por sí sola.",
+      "scope": "Clasificación v2 normal/crítica implementada en candidato, sin auto-despacho. Contrato configurable sintético validado; transporte autorizado aún bloqueado.",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
     },
     "CARD_NAVIGATION": {
-      "status": "ready",
-      "next": "H0.12.E13.100.CARD_NAVIGATION.CI",
+      "status": "waiting",
+      "next": "H0.12.E13.100.RC10.ACCEPTANCE",
+      "scope": "CI positiva; pendiente aceptación física y empaquetado posterior",
       "evidence": "audits/A-E13-100-card-navigation-rc10.md"
+    },
+    "CLASSIFIED_TAGS": {
+      "status": "ready",
+      "next": "H0.12.E13.F9.CLASSIFIED_TAGS.CI",
+      "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
     }
   }
 }

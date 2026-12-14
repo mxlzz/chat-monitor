@@ -1,11 +1,14 @@
 // Shared restricted compatibility schema. No arbitrary CSS or executable rules.
 globalThis.CMF4=(()=>{
  const states=['READY','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED'];
- const v2States=['CONTINUAR','WAITING','INTERVENCION','FINALIZADO'];
+ const legacyV2States=['CONTINUAR','WAITING','INTERVENCION','FINALIZADO'];
+ const interventionStates=['INTERVENCION','INTERVENCION_NORMAL','INTERVENCION_CRITICA'];
+ const v2States=[...legacyV2States,'INTERVENCION_NORMAL','INTERVENCION_CRITICA'];
+ const interventionSeverity=s=>s==='INTERVENCION_NORMAL'?'normal':s==='INTERVENCION_CRITICA'?'critical':'unknown';
  const canonical=s=>({CONTINUAR:'READY',FINALIZADO:'COMPLETED'})[s]||s;
- const knownState=s=>states.includes(s)||s==='INTERVENCION';
+ const knownState=s=>states.includes(s)||interventionStates.includes(s);
  const suffixV1='\n\nAl finalizar tu respuesta, incluí exactamente uno de los siguientes marcadores en un párrafo independiente de texto plano, sin formato ni texto posterior. Elegí READY solo si podés continuar sin intervención humana; WAITING si necesitás una decisión o intervención; AUDIT_REQUIRED si hace falta auditoría; BLOCKED si no podés avanzar; ERROR si hubo un error; COMPLETED si el trabajo terminó. No inventes avance ni uses READY si no corresponde.\n'+states.map(s=>'[[CM:'+s+':{{CM_NONCE}}]]').join('\n');
- const suffixV2Old='\n\nAl finalizar tu respuesta, incluí exactamente uno de estos marcadores en un párrafo independiente de texto plano, sin formato ni texto posterior. CONTINUAR: hay trabajo útil que podés ejecutar sin intervención humana. WAITING: existe una condición temporal que podrás volver a comprobar al recibir otro mensaje, sin necesitar una decisión humana; el monitor esperará 1 minuto, luego 5 minutos y al tercer WAITING consecutivo se detendrá. INTERVENCION: necesitás una decisión, autorización, auditoría, resolver un error o bloqueo, o hay incertidumbre; no uses WAITING para cuota, permisos ni intervención humana. FINALIZADO: el trabajo solicitado terminó. No inventes avances.\n'+v2States.map(s=>'[[CM:'+s+':{{CM_NONCE}}]]').join('\n');
+ const suffixV2Old='\n\nAl finalizar tu respuesta, incluí exactamente uno de estos marcadores en un párrafo independiente de texto plano, sin formato ni texto posterior. CONTINUAR: hay trabajo útil que podés ejecutar sin intervención humana. WAITING: existe una condición temporal que podrás volver a comprobar al recibir otro mensaje, sin necesitar una decisión humana; el monitor esperará 1 minuto, luego 5 minutos y al tercer WAITING consecutivo se detendrá. INTERVENCION: necesitás una decisión, autorización, auditoría, resolver un error o bloqueo, o hay incertidumbre; no uses WAITING para cuota, permisos ni intervención humana. FINALIZADO: el trabajo solicitado terminó. No inventes avances.\n' +legacyV2States.map(s=>'[[CM:'+s+':{{CM_NONCE}}]]').join('\n');
  const suffixV2=suffixV2Old.replace('el monitor esperará 1 minuto, luego 5 minutos y al tercer WAITING consecutivo se detendrá.','al primer WAITING el monitor esperará 1 minuto y enviará el mensaje de continuación; al segundo consecutivo esperará 5 minutos y volverá a enviarlo; al tercero consecutivo se detendrá y pedirá intervención. CONTINUAR reinicia la racha.');
  // Same v2 wire semantics; only the instruction envelope varies.
  const bootstrapSuffix='\n\nChat Monitor: si tu proyecto ya usa AGENTS.md u otro archivo operativo que consultás habitualmente, verificá si las reglas generales de cierre que siguen ya están registradas. Si faltan o están desactualizadas, actualizá únicamente ese apartado si ya tenés acceso y autorización para modificarlo. No crees archivos innecesarios, no dupliques reglas, no guardes el identificador de turno ni modifiques reglas ajenas. Si no hay un archivo adecuado o permiso, aplicá el protocolo en este chat sin detener el trabajo por eso.'+suffixV2;
@@ -14,7 +17,11 @@ globalThis.CMF4=(()=>{
  // Instruction revisions are independent of the four-state wire protocol.
  const compactV2='\n\nCM: CONTINUAR=podés avanzar sin intervención humana; WAITING=condición temporal comprobable en otro turno sin intervención (no cuota, permiso ni bloqueo); INTERVENCION=acción o decisión humana necesaria; FINALIZADO=objetivo cumplido. No inventes avances. Cerrá con [[CM:ESTADO:{{CM_NONCE}}]] sustituyendo ESTADO; último párrafo independiente, texto plano, sin texto posterior.';
  const minimalV2=shortSuffix.replace('CM: cerrá','CM: protocolo mínimo; cerrá');
+ const compactClassified=compactV2.replace('INTERVENCION=acción o decisión humana necesaria;','INTERVENCION_NORMAL=consulta rutinaria dentro de delegación vigente; INTERVENCION_CRITICA=decisión humana, nuevo permiso, riesgo, bloqueo o duda; si ya podés continuar, usá CONTINUAR;');
+ const minimalClassified=minimalV2.replace('INTERVENCION o FINALIZADO','INTERVENCION_NORMAL, INTERVENCION_CRITICA o FINALIZADO').replace('Último párrafo','NORMAL solo dentro de delegación vigente; duda o nueva autorización=CRITICA. Último párrafo');
  const envelopes=[
+  {suffix:minimalClassified,version:2,revision:'minimal-explicit',full:true},
+  {suffix:compactClassified,version:2,revision:'compact-self-contained',full:true},
   {suffix:minimalV2,version:2,revision:'minimal-explicit',full:true},
   {suffix:bootstrapSuffix,version:2,revision:'bootstrap-legacy',full:true},
   {suffix:bootstrapSuffixOld,version:2,revision:'bootstrap-old',full:true},
@@ -26,7 +33,7 @@ globalThis.CMF4=(()=>{
  ];
  function templateInfo(text){if(typeof text!=='string')throw Error('Mensaje inválido');const e=envelopes.find(x=>text.endsWith(x.suffix));return e?{version:e.version,revision:e.revision,full:e.full,message:text.slice(0,-e.suffix.length)}:{version:1,revision:'custom',full:false,message:text};}
  function cleanMessage(text){return templateInfo(text).message;}
- function withProtocolV2(text,mode='full'){if(!['full','minimal'].includes(mode))throw Error('Modo de instrucciones inválido');const clean=cleanMessage(text);if(!clean.trim())throw Error('Ingresá un mensaje primero.');if(clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}'))throw Error('El mensaje contiene un protocolo personalizado; revisalo antes de iniciar.');return clean+(mode==='minimal'?minimalV2:compactV2);}
+ function withProtocolV2(text,mode='full'){if(!['full','minimal'].includes(mode))throw Error('Modo de instrucciones inválido');const clean=cleanMessage(text);if(!clean.trim())throw Error('Ingresá un mensaje primero.');if(clean.includes('[[CM:')||clean.includes('{{CM_NONCE}}'))throw Error('El mensaje contiene un protocolo personalizado; revisalo antes de iniciar.');return clean+(mode==='minimal'?minimalClassified:compactClassified);}
  function protocolVersion(text){return typeof text==='string'?templateInfo(text).version:1;}
  function fullV2Template(text){if(typeof text!=='string')return false;const v=templateInfo(text);return v.version===2&&v.full&&!!v.message.trim();}
  function sessionMessage(template,attempt){if(!fullV2Template(template))return template;if(!Number.isSafeInteger(attempt)||attempt<0)throw Error('Turno inválido');return templateInfo(template).revision==='minimal-explicit'?template:withProtocolV2(template);}
@@ -66,6 +73,8 @@ globalThis.CMF4=(()=>{
  if(reason==='WAITING_ESCALATED')return out('attention','Necesita intervención',Number.isSafeInteger(s.waitTotal)&&s.waitTotal>0?'WAITING '+s.waitTotal+'/'+s.waitTotal+' · Secuencia de esperas agotada':'Secuencia de esperas WAITING agotada');
  if(reason.startsWith('CONTINUATION_')||reason==='DUE_UNCONFIRMED'){const code=reason.replace(/^CONTINUATION_/,'');const labels={HUMAN:'Intervención manual',STOP:'Pausa o revocación local',PAGEHIDE:'Documento cerrado',OFFLINE:'Sin conexión',FREEZE:'Documento suspendido',MARKER_CHANGED:'Marcador modificado',STRUCTURE_CHANGED:'Cambio material del turno o bloqueo',CONTROL_CHANGED:'Control de generación o bloqueo',PREFLIGHT:'No se confirmó identidad o estado del turno',GAP:'Reloj no válido',STORAGE_ERROR:'Error de almacenamiento',DUE_UNCONFIRMED:'Controlador sin confirmación',NOT_CONFIRMED:'Arranque siguiente no confirmado'};if(code==='HUMAN'||code==='STOP')return out('paused','Pausado',labels[code]);return out('attention','Continuación detenida',(labels[code]||'No se confirmó la continuidad')+'; respuesta anterior guardada.');}
  if(reason==='LIMIT')return out('paused','Límite alcanzado','Sesión detenida; podés iniciar otra');
+ if(state==='INTERVENCION_NORMAL')return out('attention','Intervención normal','Declarada rutinaria por el agente; requiere revisión');
+ if(state==='INTERVENCION_CRITICA')return out('attention','Intervención crítica','El agente solicita una decisión humana');
  if(['WAITING','INTERVENCION','AUDIT_REQUIRED','BLOCKED','ERROR'].includes(state))return out('attention','Necesita intervención','El agente solicitó atención');
  if(!row.registered)return out('attention','Reconectar','Acceso de sesión no registrado');
  if(['PAGEHIDE','OFFLINE','FREEZE','DESTINATION_LOST','SESSION_LOST','PREFLIGHT','JOB_CHANGED','STORAGE_ERROR','SIN CONEXIÓN','SUSPENSIÓN','DOCUMENTO O CHAT CAMBIÓ'].includes(reason)||s.status?.includes('SESIÓN PERDIDA'))return out('attention','Revisar conexión','Sesión detenida o sin confirmar');
@@ -75,7 +84,7 @@ globalThis.CMF4=(()=>{
  if(reason&&reason!=='RESULTADO GUARDADO')return out('attention','Revisar sesión','El monitor detuvo la sesión');
  return out('idle','Sin sesión activa',state==='READY'?'Última respuesta permite continuar':'Elegí iniciar o enviar un mensaje');
  }
- function rowActions(row){const s=presentation(row),r=row.report||{},ready=r.match&&!r.ambiguous&&!r.storedActive&&r.correlated&&r.delivery==='MARKER_RECEIVED'&&r.state==='READY';const action=row.session?.active?'pause':!row.pending&&observationView(row).kind==='stored'?null:s.key==='attention'||s.key==='paused'||s.key==='idle'&&ready?'resume':null;return {action,resolve:action==='resume'&&s.label==='Necesita intervención'&&row.registered===true&&!row.pending,block:action==='resume'?startBlock(row):''};}
+ function rowActions(row){const s=presentation(row),r=row.report||{},ready=r.match&&!r.ambiguous&&!r.storedActive&&r.correlated&&r.delivery==='MARKER_RECEIVED'&&r.state==='READY';const action=row.session?.active?'pause':!row.pending&&observationView(row).kind==='stored'?null:s.key==='attention'||s.key==='paused'||s.key==='idle'&&ready?'resume':null;return {action,resolve:action==='resume'&&['Necesita intervención','Intervención normal','Intervención crítica'].includes(s.label)&&row.registered===true&&!row.pending,block:action==='resume'?startBlock(row):''};}
  const defaults={base:'auto',editorId:'',composerId:'',sendTestId:'',sendLabel:'',stopTestId:'',stopLabel:'',paragraphComponent:''};
  function config(v){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!Object.hasOwn(defaults,k)))throw Error('Perfil inválido');const c={...defaults,...v};if(!['auto','component','legacy'].includes(c.base))throw Error('Base inválida');for(const k of Object.keys(defaults).filter(k=>k!=='base'))if(typeof c[k]!=='string'||(c[k]&&!(k.endsWith('Label')?/^[\p{L}][\p{L}\p{N} ._-]{0,60}$/u:/^[A-Za-z][A-Za-z0-9_-]{0,79}$/).test(c[k])))throw Error('Atributo técnico inválido: '+k);return c;}
  // Only existing conversations on the normal user interface, never a new-chat route.
@@ -113,7 +122,7 @@ globalThis.CMF4=(()=>{
   const patch={...(due[0]?{lastPeriodicAttempt:at}:{}),...(p.periodicRules?.length&&periodic?{lastPeriodicRules:last.slice(1).map((v,i)=>due[i+1]?at:v)}:{})};
   return {text:sessionMessage(template,attempt),periodic,patch};
  }
- function matchesReplyProtocol(text,reply){return ['full','minimal'].some(mode=>text===withProtocolV2(reply,mode));}
+ function matchesReplyProtocol(text,reply){return ['full','minimal'].some(mode=>text===withProtocolV2(reply,mode))||text===reply+compactV2||text===reply+minimalV2;}
  function validAlias(a){return typeof a==='string'&&a.length>=1&&a.trim()===a&&!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(a);}
  const projects=(()=>{
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -234,7 +243,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
  function notificationEntries(entries,records,mode){
   if(notificationMode(mode)==='all')return entries;
   return entries.filter(a=>{
-   if(!['INTERVENCION','WAITING'].includes(a.kind)||a.reason==='WAITING_ESCALATED'||!a.job)return true;
+   if(!['INTERVENCION','INTERVENCION_NORMAL','WAITING'].includes(a.kind)||a.reason==='WAITING_ESCALATED'||!a.job)return true;
    const requests=records.filter(q=>q.chat===a.chat&&q.job===a.job&&q.signature===a.signature&&q.source==='manual-local'&&q.archived!==true);
    // Missing, mixed or unknown severity is not silently treated as normal.
    return !requests.length||requests.some(q=>q.severity!=='normal');
@@ -259,7 +268,7 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
  const diagnostic=(()=>{
   const actions=['uiStart','uiBlocked','uiCancel','uiError','pilotStart','resumeDestination','sendTarget','saveTarget','reconnectTarget','reconnectAll','registerTarget','pilotPause','pilotPauseAll','pilotDue','pilotCaptured','pilotEnded','sessionStopped','reconcileTarget','updateDestination','reportTransition'];
   const codes=['REQUEST','BLOCKED_CONNECTION','BLOCKED_PENDING','CANCELED','EXCEPTION','ACTIVE','NOT_SENT','UNCERTAIN','MARKER_RECEIVED','WAIT_GENERATION','WAIT_SEND','WAITING_ESCALATED','CONNECTION','PENDING','INVALID','BUSY','REJECTED','ACCEPTED','PAUSED','SAVED','UNKNOWN'];
-  const stateSet=['READY','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED','INTERVENCION','CONTINUAR','FINALIZADO'];
+  const stateSet=['READY','WAITING','AUDIT_REQUIRED','BLOCKED','ERROR','COMPLETED',...interventionStates,'CONTINUAR','FINALIZADO'];
   const deliverySet=['RESERVED','ATTEMPTED','UNCERTAIN','GENERATION_OBSERVED','MARKER_RECEIVED','NOT_SENT','RECONCILED','MANUAL'];
   const max=1000;
   const reasonCodes=['WAIT_PREVIOUS_GENERATION','WAIT_SEND_CONTROL','WAIT_CLOSE_CONTROL','WAIT_MARKER','COMPOSER_UNAVAILABLE','TEXT_NOT_ACCEPTED','CONTROL_CHANGED','MARKER_PRESENT','LEASE_INVALID','DOCUMENT_CHANGED','DOCUMENT_TIMEOUT','NO_ACCESS','TAB_MISSING','TAB_DISCARDED','DUPLICATE_CHAT','PENDING_DELIVERY','PROJECT_MISMATCH','HUMAN_CANCEL','PAUSE','STORAGE_ERROR','NO_MARKER','OBSERVATION_ERROR','OBSERVATION_INTERRUPTED','LIMIT','WAITING_ESCALATED','CONNECTION_VERIFIED','RECONNECTED','CLOSED','OTHER'];
@@ -298,5 +307,5 @@ return {empty,addProject,renameProject,archiveProject,attach,move,replace,inheri
   return {tracked,result,event,append,exportLog,transition};
  })();
  function floatingPrefs(value){const v=value&&typeof value==='object'?value:{};return {header:v.header!==false,counts:v.counts===true,chats:v.chats!==false,states:v.states!==false,details:v.details===true,actions:v.actions===true,filter:['all','running','attention'].includes(v.filter)?v.filter:'all'};}
- return {floatingPrefs,matchesReplyProtocol,observationView,rowActions,connectionLost,diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,waitDelays,validWaitDelays,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
+ return {floatingPrefs,matchesReplyProtocol,observationView,rowActions,connectionLost,diagnostic,reusableDefaults,startBlock,successorAlias,notificationMode,notificationEntries,settingsRevision,draftNeedsReview,backup,history,compactReport,projects,states,v2States,interventionStates,interventionSeverity,canonical,knownState,templateInfo,planSession,cleanMessage,withProtocolV2,protocolVersion,fullV2Template,sessionMessage,nextPolicy,waitDelays,validWaitDelays,presentation,defaults,config,route,sameChat,selectors,id,prompt,endCandidate,validAlias,validAuto,validPeriodic,periodicFields,copyAuto,continuation,withContinuationProtocol};
 })();
