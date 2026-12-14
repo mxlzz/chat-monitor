@@ -3,9 +3,9 @@
   "project": "chat-monitor",
   "objective": "OBJECTIVE.md",
   "plan": "PLAN.md",
-  "status": "waiting",
+  "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.100.RC10.ACCEPTANCE",
+  "task": "H0.12.E13.100.CARD_NAVIGATION.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -413,7 +413,8 @@
     "audits/A-E13-100-post-consolidation-parity.md",
     "audits/A-E13-100-rc10-claude-review.md",
     "audits/A-E13-100-rc10-integration.md",
-    "audits/A-E13-100-rc10-package.md"
+    "audits/A-E13-100-rc10-package.md",
+    "audits/A-E13-100-card-navigation-rc10.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -444,13 +445,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.100.RC10.ACCEPTANCE",
-    "description": "Aceptación aislada de RC10 en Windows/Edge: carga, navegación, avisos, WAITING, migración y mini monitor con datos sintéticos. F9 auto-respuesta real bloqueada; contrato sintético validado.",
-    "expected_evidence": "audits/A-E13-100-rc10-package.md",
-    "acceptance": "Sin regresiones físicas en interfaz ni pérdida de datos; sin interacción real fuera de permiso aplicable."
+    "task": "H0.12.E13.100.CARD_NAVIGATION.CI",
+    "description": "Validar CI exacta de inversión de navegación en cinco vistas; corregir regresiones demostradas sin alterar motor.",
+    "expected_evidence": "audits/A-E13-100-card-navigation-rc10.md",
+    "acceptance": "CI positiva, nombre/fondo abren chat exacto una vez; Ajustes abre configuración exacta sin navegación; acciones principales y confirmaciones sin cambios."
   },
   "last_confirmed_base": "37e668126f719cb9cf444938e932b9b8277541d8",
-  "last_change": "F9 auto-respuesta evaluada; conmutador y revocación validados en modelo sintético; integración real bloqueada; RC10 intacta.",
+  "last_change": "Navegación de tarjetas invertida conforme solicitud; CI pendiente; propuesta de tags normal/crítica registrada sin despacho real.",
   "updated_at": "2026-12-14",
   "parallel_tracks": {
     "F1": {
@@ -589,8 +590,13 @@
     "INTERVENTION_AUTO_REPLY": {
       "status": "blocked",
       "next": "H0.12.E13.F9.AUTO_REPLY.AUTHORIZED_TRANSPORT",
-      "scope": "Contrato sintético ON/OFF y revocación validado; no habilitar despacho real hasta acreditar canal y alcance autorizados; alternativa instrucciones de delegación y respuesta asistida actuales.",
+      "scope": "Contrato sintético ON/OFF y revocación validado; no habilitar despacho real hasta acreditar canal y alcance autorizados; alternativa instrucciones de delegación y respuesta asistida actuales. Propuesta de tags normal/crítica registrada; no resuelve autorización por sí sola.",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
+    },
+    "CARD_NAVIGATION": {
+      "status": "ready",
+      "next": "H0.12.E13.100.CARD_NAVIGATION.CI",
+      "evidence": "audits/A-E13-100-card-navigation-rc10.md"
     }
   }
 }

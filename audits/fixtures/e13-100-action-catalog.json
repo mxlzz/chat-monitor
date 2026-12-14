@@ -1493,7 +1493,7 @@
       "key": "mini.open",
       "kind": "button",
       "surface": "mini",
-      "action": "openTarget",
+      "action": "click card background / accessible float-info button -> floatingOpen",
       "execution": "not-run"
     },
     {
@@ -1549,7 +1549,7 @@
       "key": "row.open",
       "kind": "button",
       "surface": "shared",
-      "action": "openChat",
+      "action": "click card background / accessible chat-info button -> openChat",
       "execution": "not-run"
     },
     {
@@ -1563,7 +1563,7 @@
       "key": "row.settings",
       "kind": "button",
       "surface": "shared",
-      "action": "click row/accessible info button -> choose",
+      "action": "dedicated gear button -> choose",
       "execution": "not-run"
     },
     {
@@ -1682,7 +1682,7 @@
       "key": "mini.settings",
       "kind": "button",
       "surface": "mini",
-      "action": "openPanel(chat)",
+      "action": "Ajustes button in optional action group -> floatingSettings",
       "execution": "fixture pending"
     },
     {
