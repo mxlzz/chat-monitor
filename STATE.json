@@ -5,7 +5,7 @@
   "plan": "PLAN.md",
   "status": "ready",
   "milestone": "H0.12.E13.100",
-  "task": "H0.12.E13.F9.CLASSIFIED_TAGS.CI",
+  "task": "H0.12.E13.100.READY_UNCONFIRMED.CI",
   "completed_tasks": [
     "H0.01",
     "H0.02",
@@ -297,7 +297,8 @@
     "H0.12.E13.100.RC10.PACKAGE",
     "H0.12.E13.F9.AUTO_REPLY.REVIEW",
     "H0.12.E13.F9.AUTO_REPLY.FIXTURE",
-    "H0.12.E13.100.CARD_NAVIGATION.CI"
+    "H0.12.E13.100.CARD_NAVIGATION.CI",
+    "H0.12.E13.F9.CLASSIFIED_TAGS.CI"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -415,7 +416,8 @@
     "audits/A-E13-100-rc10-claude-review.md",
     "audits/A-E13-100-rc10-integration.md",
     "audits/A-E13-100-rc10-package.md",
-    "audits/A-E13-100-card-navigation-rc10.md"
+    "audits/A-E13-100-card-navigation-rc10.md",
+    "audits/A-E13-100-ready-unconfirmed.md"
   ],
   "decisions": [
     "LOG.md#2026-11-25--inicialización",
@@ -446,13 +448,13 @@
     "Sites: disponibilidad del plugin en chats existentes y confirmaciones de escritura no probadas; R4 sigue sin solución"
   ],
   "next_action": {
-    "task": "H0.12.E13.F9.CLASSIFIED_TAGS.CI",
-    "description": "Verificar CI exacta del protocolo de cinco tags y corregir sólo regresiones reproducidas; consolidar candidata posterior.",
-    "expected_evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
-    "acceptance": "CI positiva; cinco tags sin marcador normal redundante, compatibilidad de versiones distribuidas, resolución manual y navegación conservadas."
+    "task": "H0.12.E13.100.READY_UNCONFIRMED.CI",
+    "description": "Verificar CI del caso READY con acuse perdido; contrastar eventos técnicos pilotCaptured/pilotDue de incidencia si titular aporta exportación anonimizada.",
+    "expected_evidence": "audits/A-E13-100-ready-unconfirmed.md",
+    "acceptance": "Reproducción sintética y verificación de continuidad existente sin duplicación; diagnóstico real no inferido sin evidencia."
   },
   "last_confirmed_base": "37e668126f719cb9cf444938e932b9b8277541d8",
-  "last_change": "Simplificación a cinco tags según titular; se conserva INTERVENCION y se añade sólo CRITICA; fallo popup anterior identificado; CI nueva pendiente.",
+  "last_change": "Protocolo cinco tags CI positiva; nueva incidencia READY con confirmación de controlador ausente reproducida en proyección; fixture READY añadido; falta diagnóstico técnico real.",
   "updated_at": "2026-12-14",
   "parallel_tracks": {
     "F1": {
@@ -601,9 +603,15 @@
       "evidence": "audits/A-E13-100-card-navigation-rc10.md"
     },
     "CLASSIFIED_TAGS": {
-      "status": "ready",
-      "next": "H0.12.E13.F9.CLASSIFIED_TAGS.CI",
+      "status": "waiting",
+      "next": "H0.12.E13.100.RC10.ACCEPTANCE",
+      "scope": "Cinco tags CI positiva; auto-respuesta real pendiente; paquete histórico intacto.",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
+    },
+    "READY_UNCONFIRMED": {
+      "status": "ready",
+      "next": "H0.12.E13.100.READY_UNCONFIRMED.CI",
+      "evidence": "audits/A-E13-100-ready-unconfirmed.md"
     }
   }
 }

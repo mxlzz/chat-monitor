@@ -849,15 +849,17 @@ async function verify(profiles,engine,worker,previousWorker){
  const resumed=await dispatch(order);ok(resumed.job&&starts.length===baseCount+4&&local['cmF7Pilot-'+chat].waitStreak===0&&local['cmF7Pilot-'+chat].periodic.every===3,'manual reauthorization after third waiting resets streak and preserves config');
  ok(!(await dispatch(order)).job&&starts.length===baseCount+4,'repeat resume cannot duplicate seed');await permissionRemoved({permissions:['notifications']});ok((await dispatch({type:'pilotStatus',chat})).active,'notification revocation does not pause session');await permissionRemoved({origins:['https://chatgpt.com/*']});ok(!(await dispatch({type:'pilotStatus',chat})).active&&starts.length===baseCount+4,'host revocation pauses existing session without replay');
  }
- {
- const chat='WAITLOSTACK',tab=991;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc:'D991',active:false});
+ for(const [closedState,tab] of [['WAITING',991],['READY',993]]){
+ const chat=closedState==='WAITING'?'WAITLOSTACK':'READYLOSTACK',doc='D'+tab;tabs.set(tab,{id:tab,url:'https://fixture.invalid/c/'+chat,doc,active:false});
  ok((await reg(chat,tab)).status==='REGISTRADA','lost ack target');const order={type:'pilotStart',alias:chat,chat,explicit:true,supervised:true,text:CMF4.withProtocolV2('Continuá'),auto:{delayMs:4000,limit:2}};
  const before=starts.length,seed=await dispatch(order);ok(seed.job,'lost ack seed');
- const p=local['cmF7Pilot-'+chat],sender={url:tabs.get(tab).url,tab:{id:tab},frameId:0,documentId:'D991'},event=m=>new Promise(resolve=>{if(!listener(m,sender,resolve))resolve({accepted:false});});
- const captured={state:'WAITING',expectedMatch:false,match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}};
- const r={status:'RESULTADO GUARDADO',active:false,expectedMatch:false,state:'WAITING',match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured,countdownDueAt:Date.now()-1};
+ const p=local['cmF7Pilot-'+chat],sender={url:tabs.get(tab).url,tab:{id:tab},frameId:0,documentId:doc},event=m=>new Promise(resolve=>{if(!listener(m,sender,resolve))resolve({accepted:false});});
+ const captured={state:closedState,expectedMatch:closedState==='READY',match:true,ambiguous:false,correlationCandidate:true,continuityUncertain:false,scope:true,stop:0,block:0,busy:0,closeSignal:{candidate:true,variant:'ROLLOUT',owner:true,freshUnit:true,freshTurn:true,lastAnswer:true,freshCopy:true,copyCount:1,ordered:true,footerWhileGenerating:false}};
+ const r={status:'RESULTADO GUARDADO',active:false,expectedMatch:closedState==='READY',state:closedState,match:true,delivery:'MARKER_RECEIVED',interrupted:false,storageError:false,ambiguous:false,earlyMarker:false,observedGeneration:true,observedStopDisappearance:true,protocolVersion:2,captured:{...captured,visibility:'hidden'},countdownDueAt:Date.now()-1};
  local['cm046-report-'+p.job]=clone(r);running.set(p.job,clone(r));
- ok((await dispatch({type:'pilotStatus',chat})).status==='CONTINUACIÓN VENCIDA SIN CONFIRMAR','expired missing ack is not silent');
+ const pendingView=await dispatch({type:'pilotStatus',chat});ok(pendingView.status==='CONTINUACIÓN VENCIDA SIN CONFIRMAR'&&pendingView.active,'expired missing ack is not silent '+closedState);
+ const latest=await dispatch({type:'latestTarget',alias:chat,chat});ok(latest.report.archived===true&&latest.report.state===closedState&&local['cm046-report-'+p.job].archived!==true,'archived flag is report presentation only '+closedState);
+ const pendingRow=(await dispatch({type:'monitorSnapshot'})).rows.find(x=>x.chat===chat);ok(CMF4.presentation(pendingRow).label==='Continuación sin confirmar'&&!pendingRow.pending,'closed response not mistaken for pending delivery '+closedState);
  const due=()=>event({type:'pilotDue',token:p.token,job:p.job});
  tabs.get(tab).pilotNotDue=true;
  const early=await due();ok(early.pending&&!early.accepted&&starts.length===before+1,'early due remains pending without reservation');
