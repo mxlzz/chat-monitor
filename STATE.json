@@ -294,7 +294,9 @@
     "H0.12.E13.100.RC8.DISTRIBUTION.PREP",
     "H0.12.E13.100.RC8.DISTRIBUTION.CI",
     "H0.12.E13.100.RC10.CI",
-    "H0.12.E13.100.RC10.PACKAGE"
+    "H0.12.E13.100.RC10.PACKAGE",
+    "H0.12.E13.F9.AUTO_REPLY.REVIEW",
+    "H0.12.E13.F9.AUTO_REPLY.FIXTURE"
   ],
   "evidence": [
     "evidence/H0.01.md",
@@ -443,13 +445,13 @@
   ],
   "next_action": {
     "task": "H0.12.E13.100.RC10.ACCEPTANCE",
-    "description": "Aceptación aislada de RC10 en Windows/Edge: carga, navegación, avisos, WAITING, migración y mini monitor con datos sintéticos. Revisar F9 en paralelo cuando se active.",
+    "description": "Aceptación aislada de RC10 en Windows/Edge: carga, navegación, avisos, WAITING, migración y mini monitor con datos sintéticos. F9 auto-respuesta real bloqueada; contrato sintético validado.",
     "expected_evidence": "audits/A-E13-100-rc10-package.md",
     "acceptance": "Sin regresiones físicas en interfaz ni pérdida de datos; sin interacción real fuera de permiso aplicable."
   },
   "last_confirmed_base": "37e668126f719cb9cf444938e932b9b8277541d8",
-  "last_change": "RC10 consolidada, CI completa positiva, ZIP verificado; pendiente aceptación aislada del titular y revisión F9.",
-  "updated_at": "2026-12-13",
+  "last_change": "F9 auto-respuesta evaluada; conmutador y revocación validados en modelo sintético; integración real bloqueada; RC10 intacta.",
+  "updated_at": "2026-12-14",
   "parallel_tracks": {
     "F1": {
       "status": "completed",
@@ -585,9 +587,9 @@
       "evidence": "audits/A-E13-100-rc9-package.md"
     },
     "INTERVENTION_AUTO_REPLY": {
-      "status": "ready",
-      "scope": "Estabilización RC10 cerrada en CI; revisar F9 y mecanismo autorizado. No enviar ni aprobar automáticamente sin acreditar alcance y autorización.",
-      "next": "H0.12.E13.F9.AUTO_REPLY.REVIEW",
+      "status": "blocked",
+      "next": "H0.12.E13.F9.AUTO_REPLY.AUTHORIZED_TRANSPORT",
+      "scope": "Contrato sintético ON/OFF y revocación validado; no habilitar despacho real hasta acreditar canal y alcance autorizados; alternativa instrucciones de delegación y respuesta asistida actuales.",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
     }
   }

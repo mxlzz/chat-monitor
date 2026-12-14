@@ -1,8 +1,10 @@
 "use strict";
 // Pure synthetic reducer. No browser, network, storage, or dispatch.
-function createCard({id,project,chat,remaining,checkpoint}) {
+function createCard({id,project,chat,remaining,checkpoint,autoReply}) {
  if(!id||!project||!chat||!Number.isSafeInteger(remaining)||remaining<0||!checkpoint)throw Error("invalid card");
- return {id,project,chat,remaining,checkpoint,history:[],op:null,paused:false,requests:{},news:{}};
+ const preference=autoReply??{enabled:false,reply:"Apruebo, continuar"};
+ if(typeof preference.enabled!=="boolean"||typeof preference.reply!=="string"||!preference.reply.trim())throw Error("invalid auto reply preference");
+ return {id,project,chat,remaining,checkpoint,history:[],op:null,paused:false,requests:{},news:{},autoReply:{enabled:preference.enabled,reply:preference.reply,revision:0}};
 }
 function reduce(card,event) {
  const s=JSON.parse(JSON.stringify(card)), e=event, reject=reason=>({card,reason}), ok=()=>({card:s,reason:null});
@@ -10,6 +12,16 @@ function reduce(card,event) {
  const available=()=>!s.paused&&!s.op;
  const safe=()=>e.verified===true&&e.quota!==true&&e.nativeGate!==true&&e.deliveryUncertain!==true&&e.generating!==true;
  switch(e.type){
+ case "auto-reply-settings": {
+  if(e.explicit!==true||e.chat!==s.chat||typeof e.enabled!=="boolean"||typeof e.reply!=="string"||!e.reply.trim())return reject("invalid auto reply preference");
+  const before=s.autoReply??{enabled:false,reply:"Apruebo, continuar",revision:0};
+  if(e.expectedRevision!==before.revision)return reject("stale preference");
+  if(before.enabled===e.enabled&&before.reply===e.reply)return ok();
+  s.autoReply={enabled:e.enabled,reply:e.reply,revision:before.revision+1};
+  // A reserved but undispatched delegated decision can be released; never erase uncertain delivery.
+  if(s.op?.kind==="decision"&&s.op.mode==="delegated"&&s.op.phase==="decision-reserved")s.op=null;
+  return ok();
+ }
  case "pause":s.paused=true;return ok();
  case "resume":if(s.op||!safe()||e.explicit!==true)return reject("reconcile first");s.paused=false;return ok();
  case "handoff":
@@ -43,12 +55,12 @@ function reduce(card,event) {
   if(!available()||!safe()||!q||q.status!=="pending"||q.payload.chat!==s.chat||q.payload.turn!==e.currentTurn||q.payload.project!==s.project||e.permission!==true||s.remaining<1||!e.id||!["approve","reject","reply"].includes(e.choice))return reject("decision not established");
   const auto=e.mode==="delegated",p=q.payload,g=e.grant;
   if(auto){
-   if(e.choice!=="approve"||e.grantVerified!==true||!g||g.revoked!==false||g.project!==s.project||g.action!==p.action||p.severity!=="normal"||e.operationVerified!==true||e.consequential!==false||e.nativeGate!==false||g.reply!==p.reply||e.reply!==g.reply)return reject("not within delegation");
+   if(s.autoReply?.enabled!==true||s.autoReply.reply!==e.reply||e.choice!=="approve"||e.grantVerified!==true||!g||typeof g.id!=="string"||!g.id||g.revoked!==false||g.project!==s.project||g.action!==p.action||p.severity!=="normal"||e.operationVerified!==true||e.consequential!==false||e.nativeGate!==false||g.reply!==p.reply||e.reply!==g.reply)return reject("not within delegation");
   }else if(e.explicit!==true||e.preview!==JSON.stringify(p)||typeof e.reply!=="string"||!e.reply.trim()||e.choice==="approve"&&e.reply!==p.reply)return reject("explicit decision not confirmed");
-  s.op={kind:"decision",phase:"decision-reserved",id:e.id,key:e.key,turn:p.turn,chat:s.chat,reply:e.reply,mode:e.mode,grantId:auto?g.id:null};return ok();
+  s.op={kind:"decision",phase:"decision-reserved",id:e.id,key:e.key,turn:p.turn,chat:s.chat,reply:e.reply,mode:e.mode,grantId:auto?g.id:null,...(auto?{preferenceRevision:s.autoReply.revision}:{})};return ok();
  }
  case "decision-intent":
-  if(!same()||s.op.kind!=="decision"||s.op.phase!=="decision-reserved"||s.paused||!safe()||e.permission!==true||e.currentTurn!==s.op.turn||s.op.chat!==s.chat||s.remaining<1||s.op.mode==="delegated"&&(e.grantStillValid!==true||e.grantId!==s.op.grantId))return reject("decision not ready");
+  if(!same()||s.op.kind!=="decision"||s.op.phase!=="decision-reserved"||s.paused||!safe()||e.permission!==true||e.currentTurn!==s.op.turn||s.op.chat!==s.chat||s.remaining<1||s.op.mode==="delegated"&&(s.autoReply?.enabled!==true||s.autoReply.revision!==s.op.preferenceRevision||s.autoReply.reply!==s.op.reply||e.grantStillValid!==true||e.grantId!==s.op.grantId))return reject("decision not ready");
   s.op.phase="decision-uncertain";s.remaining--;s.requests[s.op.key].status="sending";return ok();
  case "decision-ack":
   if(!same()||s.op.kind!=="decision"||s.op.phase!=="decision-uncertain"||e.verified!==true||e.correlated!==true||e.chat!==s.chat||e.reply!==s.op.reply)return reject("decision not reconciled");
