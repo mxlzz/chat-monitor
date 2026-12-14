@@ -23,7 +23,7 @@ async function verify(profiles,engine,worker,previousWorker){
  for(const kind of ['ERROR','BLOCKED','AUDIT_REQUIRED','REVIEW','DISCONNECTED','LIMIT','COMPLETED','RECOVERING'])ok(f([{...a,kind}],[q]).length===1,'operational alert retained '+kind);
  ok(f([{...a,reason:'WAITING_ESCALATED'}],[q]).length===1,'escalated waiting retained');
  ok(f([{...a,kind:'INTERVENCION_CRITICA'}],[q]).length===1,'critical declaration cannot be muted by local normal record');
- ok(f([{...a,kind:'INTERVENCION_NORMAL'}],[]).length===1,'normal declaration alone does not suppress alert');
+ ok(f([a],[]).length===1,'normal declaration alone does not suppress alert');
  ok(f([a],[]).length===1&&f([a],[q],'invalid').length===1,'unknown or invalid preference defaults safe');
  }
 
@@ -34,15 +34,15 @@ async function verify(profiles,engine,worker,previousWorker){
  const v2=CMF4.withProtocolV2("  Continuá  ");ok(CMF4.protocolVersion(v2)===2&&CMF4.cleanMessage(v2)==="  Continuá  "&&CMF4.withProtocolV2(v2)===v2,"v2 round trip exact");ok(CMF4.cleanMessage(CMF4.withContinuationProtocol("old"))==="old","generated legacy suffix migrates");
  // Historical templates are reproduced from their actual source constants in a separate compatibility fixture.
  ok(CMF4.templateInfo(v2).revision==='compact-self-contained','new revision independent of wire version');
- for(const tag of ['INTERVENCION','INTERVENCION_NORMAL','INTERVENCION_CRITICA']){
+ for(const tag of ['INTERVENCION','INTERVENCION_CRITICA']){
   ok(CMF4.knownState(tag)&&CMF4.v2States.includes(tag)&&CMF4.canonical(tag)===tag,'intervention marker exact '+tag);
   ok(!CMF4.nextPolicy({protocolVersion:2,delayMs:1000},tag).allow,'classification never grants automatic send '+tag);
   const row={registered:true,pending:0,report:{state:tag,match:true,correlated:true,delivery:'MARKER_RECEIVED'}};
   ok(CMF4.presentation(row).key==='attention'&&CMF4.rowActions(row).resolve,'manual resolver retained '+tag);
  }
- ok(CMF4.interventionSeverity('INTERVENCION_NORMAL')==='normal'&&CMF4.interventionSeverity('INTERVENCION_CRITICA')==='critical'&&CMF4.interventionSeverity('INTERVENCION')==='unknown','classification exact');
- ok(v2.includes('INTERVENCION_NORMAL')&&v2.includes('INTERVENCION_CRITICA'),'new full prompt classifies');
- const oldCompact='Continuá'+v2.slice(v2.indexOf('\n\nCM:')).replace('INTERVENCION_NORMAL=consulta rutinaria dentro de delegación vigente; INTERVENCION_CRITICA=decisión humana, nuevo permiso, riesgo, bloqueo o duda; si ya podés continuar, usá CONTINUAR;','INTERVENCION=acción o decisión humana necesaria;');
+ ok(CMF4.interventionSeverity('INTERVENCION')==='normal'&&CMF4.interventionSeverity('INTERVENCION_CRITICA')==='critical'&&CMF4.interventionSeverity('UNKNOWN')==='unknown','classification exact');
+ ok(v2.includes('INTERVENCION=')&&v2.includes('INTERVENCION_CRITICA=')&&CMF4.v2States.length===5&&!v2.includes('INTERVENCION_NORMAL'),'new full prompt classifies');
+ const oldCompact='Continuá'+v2.slice(v2.indexOf('\n\nCM:')).replace('INTERVENCION=consulta rutinaria dentro de delegación vigente; INTERVENCION_CRITICA=decisión humana, nuevo permiso, riesgo, bloqueo o duda; si ya podés continuar, usá CONTINUAR;','INTERVENCION=acción o decisión humana necesaria;');
  ok(CMF4.cleanMessage(oldCompact)==='Continuá'&&CMF4.protocolVersion(oldCompact)===2&&CMF4.matchesReplyProtocol(oldCompact,'Continuá'),'historical compact accepted');
 
  ok(CMF4.sessionMessage(v2,0)===v2&&CMF4.sessionMessage(v2,1)===v2&&CMF4.sessionMessage(v2,10)===v2,'one self-contained envelope');

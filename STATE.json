@@ -447,12 +447,12 @@
   ],
   "next_action": {
     "task": "H0.12.E13.F9.CLASSIFIED_TAGS.CI",
-    "description": "Comprobar CI exacta de tags clasificados, corregir fallos reproducidos y contrastar compatibilidad anterior.",
+    "description": "Verificar CI exacta del protocolo de cinco tags y corregir sólo regresiones reproducidas; consolidar candidata posterior.",
     "expected_evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md",
-    "acceptance": "CI positiva; ambos tags detectados en fixture, estados y revisión manual correctos, no despacho automático, compatibilidad de mensajes históricos."
+    "acceptance": "CI positiva; cinco tags sin marcador normal redundante, compatibilidad de versiones distribuidas, resolución manual y navegación conservadas."
   },
   "last_confirmed_base": "37e668126f719cb9cf444938e932b9b8277541d8",
-  "last_change": "Navegación CI positiva; clasificación de intervención implementada en candidato sin auto-despacho; pruebas puras positivas, CI pendiente.",
+  "last_change": "Simplificación a cinco tags según titular; se conserva INTERVENCION y se añade sólo CRITICA; fallo popup anterior identificado; CI nueva pendiente.",
   "updated_at": "2026-12-14",
   "parallel_tracks": {
     "F1": {
@@ -591,7 +591,7 @@
     "INTERVENTION_AUTO_REPLY": {
       "status": "blocked",
       "next": "H0.12.E13.F9.AUTO_REPLY.AUTHORIZED_TRANSPORT",
-      "scope": "Clasificación v2 normal/crítica implementada en candidato, sin auto-despacho. Contrato configurable sintético validado; transporte autorizado aún bloqueado.",
+      "scope": "Protocolo simplificado de cinco tags en candidata; contrato configurable sintético validado; despacho real bloqueado hasta mecanismo autorizado, sin retroactividad.",
       "evidence": "audits/A-E13-0121-approval-and-recovery-proposal.md"
     },
     "CARD_NAVIGATION": {

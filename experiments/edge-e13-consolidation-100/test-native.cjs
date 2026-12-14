@@ -234,7 +234,7 @@ async function nativeFixture(src){
  await finishPilot(reset,"BACKRESET","WAITING");ok((await pilotStatus("BACKRESET")).status==="ESPERA DE 60 S","next waiting starts from first");
  await dispatch({type:'pilotPause',chat:'BACKRESET',explicit:true});await leaseTick(reset,60000);ok(reset.w.sent.length===3,"pause during temporary wait");
  const needs=await seed("NEEDS",{delayMs:10000,limit:3},v2Template);await finishPilot(needs,"NEEDS","INTERVENCION");await leaseTick(needs,600000);ok(needs.w.sent.length===1&&!(await pilotStatus("NEEDS")).active,"intervention immediate");
- for(const [alias,tag] of [['NEEDNORMAL','INTERVENCION_NORMAL'],['NEEDCRITICA','INTERVENCION_CRITICA']]){
+ for(const [alias,tag] of [['NEEDCRITICA','INTERVENCION_CRITICA']]){
   const t=await seed(alias,{delayMs:10000,limit:3},v2Template);
   const f=await finishPilot(t,alias,tag);
   ok(f.r.state===tag&&f.r.match===true,'classified marker recognized '+tag);
